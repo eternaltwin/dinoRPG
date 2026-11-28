@@ -3,7 +3,7 @@
 	"topBar": {
 		"connexion": "Einloggen",
 		"menu": "Menü",
-		"serverTime": "Server-Zeit",
+		"serverTime": "Serverzeit",
 		"leftMenu": {
 			"shop": "Boutique",
 			"enclosure": "Gehege",
@@ -2682,10 +2682,10 @@
 			"invalidQuantity": "Es ist eine **gültige** Menge erforderlich.",
 			"invalidQuantity_foot": "//Prüfe, ob die Anzahl korrekt ist und ob du Platz dafür hast.//"
 		},
-		"serverTime": "Server-Zeit"
+		"serverTime": "Serverzeit"
 	},
 	"pageTitle": {
-		"replays": "DinoRPG [ Favoriten ]",
+		"replays": "Dino-RPG [ Favoriten ]",
 		"default": "Dino-RPG [ Dinoland-Nachrichten ]",
 		"dinoz": "Dino-RPG [ Profil von {dinoz} ]",
 		"shop": "Dino-RPG [ Händler: {shop} ]",
