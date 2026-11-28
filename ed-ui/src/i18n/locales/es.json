@@ -63,14 +63,14 @@
 			}
 		},
 		"rightMenu": {
-			"replays": "Mis repeticiones",
+			"replays": "Favoritos",
 			"news": "Novedades",
 			"gazette": "Periodino",
 			"ranking": "Clasificación",
-			"clan": "Mi Clan",
+			"clan": "Clan",
 			"clans": "Clanes",
 			"ingredients": "Ingredientes",
-			"account": "Mi Cuenta",
+			"account": "Cuenta",
 			"messagerie": "Mensajería",
 			"forum": "Foro",
 			"api": "API",
@@ -2685,7 +2685,7 @@
 		"serverTime": "Hora del servidor"
 	},
 	"pageTitle": {
-		"replays": "DinoRPG [ Mis repeticiones ]",
+		"replays": "DinoRPG [ Favoritos ]",
 		"default": "DinoRPG [ La actualidad en Dinoland ]",
 		"dinoz": "DinoRPG [ Ficha de {dinoz} ]",
 		"shop": "DinoRPG [ Tienda : {shop} ]",
