@@ -3,7 +3,7 @@
 	"topBar": {
 		"connexion": "Connexion",
 		"menu": "Menu",
-		"serverTime": "Temps du serveur",
+		"serverTime": "Temps du Serveur",
 		"leftMenu": {
 			"shop": "Boutique",
 			"enclosure": "Enclos",
@@ -63,14 +63,14 @@
 			}
 		},
 		"rightMenu": {
-			"replays": "Mes archives",
+			"replays": "Favoris",
 			"news": "Nouveautés",
 			"gazette": "Gazette",
 			"ranking": "Classement",
-			"clan": "Mon Clan",
+			"clan": "Clan",
 			"clans": "Clans",
 			"ingredients": "Ingrédients",
-			"account": "Mon Compte",
+			"account": "Compte",
 			"messagerie": "Messagerie",
 			"forum": "Forum",
 			"api": "API",
@@ -2685,7 +2685,7 @@
 		"serverTime": "Temps du serveur"
 	},
 	"pageTitle": {
-		"replays": "DinoRPG [ Mes archives ]",
+		"replays": "DinoRPG [ Favoris ]",
 		"default": "DinoRPG [ L'actualité de Dinoland ]",
 		"dinoz": "DinoRPG [ Fiche de {dinoz} ]",
 		"shop": "DinoRPG [ Marchand : {shop} ]",
