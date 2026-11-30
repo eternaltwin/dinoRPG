@@ -210,6 +210,30 @@ describe('createMyTeam', () => {
 		} as never);
 		await expect(createMyTeam(req({ team: [1, 2, 3, 4, 5] }))).rejects.toThrow('dojo.qualif.notEnoughRaces');
 	});
+	it('refuses more than 2 dinoz of a race, even with enough other races', async () => {
+		// 5 races at level 10 to pass the race minimum, then 5 strong dinoz of race 1 doing every fight
+		vi.mocked(playerDao.getPlayerDinozInformationForTeam).mockResolvedValue({
+			dinoz: [1, 2, 3, 4, 5, 1, 1, 1, 1, 1].map((raceId, i) => ({ id: i + 1, level: i < 5 ? 10 : 15, raceId }))
+		} as never);
+		await expect(createMyTeam(req({ team: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }))).rejects.toThrow(
+			'dojo.qualif.tooManyOfRace'
+		);
+		expect(dojoDao.replaceMyTeamDao).not.toHaveBeenCalled();
+		expect(dojoDao.upsertQualifPool).not.toHaveBeenCalled();
+	});
+	it('counts a demon in the cap of its race', async () => {
+		// Dinoz 7 is the demon of race 1: with dinoz 1 and 6 it makes 3 dinoz of race 1
+		vi.mocked(playerDao.getPlayerDinozInformationForTeam).mockResolvedValue({
+			dinoz: [1, 2, 3, 4, 5, 1, 1].map((raceId, i) => ({ id: i + 1, level: 20, raceId }))
+		} as never);
+		await expect(createMyTeam(req({ team: [1, 2, 3, 4, 5, 6, 7] }))).rejects.toThrow('dojo.qualif.tooManyOfRace');
+	});
+	it('accepts 2 dinoz of each of 5 races', async () => {
+		vi.mocked(playerDao.getPlayerDinozInformationForTeam).mockResolvedValue({
+			dinoz: [1, 2, 3, 4, 5, 1, 2, 3, 4, 5].map((raceId, i) => ({ id: i + 1, level: 20, raceId }))
+		} as never);
+		await expect(createMyTeam(req({ team: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] }))).resolves.toEqual({ id: 'team' });
+	});
 	it('accepts 5 races and registers the team in the pool of the tournament', async () => {
 		await createMyTeam(req({ team: [1, 2, 3, 4, 5] }));
 		expect(dojoDao.upsertQualifPool).toHaveBeenCalledWith(

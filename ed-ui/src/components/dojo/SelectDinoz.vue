@@ -45,7 +45,7 @@ import { playerStore, useDinozStore } from '../../store/index.js';
 import DZButton from '../common/DZButton.vue';
 import DinozMini from '../dinoz/DinozMini.vue';
 import { DinozDojoFiche } from '@drpg/core/models/dinoz/DinozFiche';
-import { countDistinctRaces, raceIdFromDisplay } from '../../utils/dojo.js';
+import { countDistinctRaces, raceIdFromDisplay, raceNameKey } from '../../utils/dojo.js';
 
 /** A dinoz that can be selected, its race is read from its display when not given */
 export type SelectableDinoz = DinozDojoFiche & { raceId?: number };
@@ -81,6 +81,11 @@ export default defineComponent({
 			type: Number,
 			default: 0
 		},
+		/** Maximum number of dinoz of a same race, no cap when 0 */
+		maxPerRace: {
+			type: Number,
+			default: 0
+		},
 		/** Race of the day: its dinoz are highlighted */
 		featuredRace: {
 			type: Number as PropType<number | null>,
@@ -105,9 +110,29 @@ export default defineComponent({
 		enoughRaces(): boolean {
 			return this.distinctRaces >= this.minRaces;
 		},
+		/** First selected race above maxPerRace, null when none */
+		raceOverCap(): number | null {
+			if (this.maxPerRace <= 0) return null;
+			const perRace = new Map<number, number>();
+			for (const id of this.selectedDinoz) {
+				const dinoz = this.dinozList.find(d => d.id === id);
+				const race = dinoz ? this.raceOf(dinoz) : undefined;
+				if (race === undefined) continue;
+				const count = (perRace.get(race) ?? 0) + 1;
+				if (count > this.maxPerRace) return race;
+				perRace.set(race, count);
+			}
+			return null;
+		},
 		blockingReason(): string | null {
 			if (this.minRaces > 0 && this.selectedDinoz.length >= this.minLimit && !this.enoughRaces) {
 				return this.$t('dojo.ui.notEnoughRaces', { count: this.distinctRaces, min: this.minRaces });
+			}
+			if (this.raceOverCap !== null) {
+				return this.$t('dojo.ui.tooManyOfRace', {
+					race: this.$t(raceNameKey(this.raceOverCap)),
+					max: this.maxPerRace
+				});
 			}
 			return this.ruleError;
 		}
@@ -148,7 +173,7 @@ export default defineComponent({
 					return;
 				}
 				if (this.blockingReason) {
-					// Too few races or a broken rule: the backend would refuse the team
+					// Too few races, too many of a race or a broken rule: the backend would refuse the team
 					this.$toast.open({ message: this.blockingReason, type: 'error' });
 					return;
 				}

@@ -4763,7 +4763,8 @@
 		"ui": {
 			"raceCounter": "Razas diferentes: {count}/{min}",
 			"notEnoughRaces": "Tu equipo solo tiene {count} raza(s) diferente(s): se necesitan al menos {min}.",
-			"minRacesDisclaimer": "Tu equipo debe tener **al menos {min} razas diferentes** (un Dinoz demonio cuenta como su raza). Tus rivales se eligen entre las razas de tu equipo.",
+			"minRacesDisclaimer": "Tu equipo debe tener **al menos {min} razas diferentes** y **como máximo {max} Dinoz de la misma raza** (un Dinoz demonio cuenta como su raza). Tus rivales se eligen entre las razas de tu equipo.",
+			"tooManyOfRace": "Tu equipo tiene demasiados Dinoz de la raza {race}: {max} como máximo.",
 			"featuredRace": {
 				"title": "Raza del día: **{race}**",
 				"short": "Raza del día: {race}",

@@ -11,7 +11,7 @@ const RACES = [
 	{ raceId: 9, letter: '4' } // castivore
 ];
 
-test('the qualification team needs 5 different races before it can be validated', async ({ page, player, db }) => {
+test('the qualification team needs 5 different races and at most 2 dinoz of a race', async ({ page, player, db }) => {
 	test.setTimeout(60_000);
 	// Dinoz sheets need the weekly itinerant merchant place, normally set by a cron job.
 	// Kept afterwards: specs run in parallel and share it
@@ -42,6 +42,7 @@ test('the qualification team needs 5 different races before it can be validated'
 	});
 	// Two dinoz of the first race: they count as a single race
 	const twin = await db.dinoz.create({ data: dinozData('Twin', RACES[0]) });
+	const triplet = await db.dinoz.create({ data: dinozData('Triplet', RACES[0]) });
 	const dinoz = [];
 	for (const [index, race] of RACES.entries()) {
 		dinoz.push(await db.dinoz.create({ data: dinozData(`Race${index}`, race) }));
@@ -66,6 +67,16 @@ test('the qualification team needs 5 different races before it can be validated'
 	// A 5th race unlocks it
 	await page.getByTestId(`select-dinoz-${dinoz[4].id}`).click();
 	await expect(counter).toContainText('5/5');
+	await expect(page.getByTestId('selection-blocked')).toBeHidden();
+	await expect(page.getByTestId('select-dinoz-validate')).not.toHaveClass(/\boff\b/);
+
+	// A 3rd dinoz of the first race goes over the cap
+	await page.getByTestId(`select-dinoz-${triplet.id}`).click();
+	await expect(page.getByTestId('selection-blocked')).toBeVisible();
+	await expect(page.getByTestId('select-dinoz-validate')).toHaveClass(/\boff\b/);
+
+	// Removing it unlocks the validation again
+	await page.getByTestId(`select-dinoz-${triplet.id}`).click();
 	await expect(page.getByTestId('selection-blocked')).toBeHidden();
 	await expect(page.getByTestId('select-dinoz-validate')).not.toHaveClass(/\boff\b/);
 });

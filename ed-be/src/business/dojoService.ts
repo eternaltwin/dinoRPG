@@ -12,6 +12,7 @@ import {
 	DOJO_FIGHT_COST,
 	DOJO_FIGHT_FRIENDS_DINOZ_COST,
 	DOJO_MAX_DAILY_CHALLENGE,
+	DOJO_MAX_PER_RACE,
 	DOJO_MAX_SERIES,
 	DOJO_MIN_RACES,
 	DOJO_OPPONENT_IN_SERIE
@@ -114,6 +115,13 @@ export async function createMyTeam(req: Request) {
 	// A demon shares the raceId of its race, so it counts as that race
 	if (new Set(team.map(d => d.raceId)).size < DOJO_MIN_RACES) {
 		throw new ExpectedError(translate('dojo.qualif.notEnoughRaces', authed, { qty: DOJO_MIN_RACES }));
+	}
+
+	// Without a cap, the races of the minimum would only pass the check while a single race fights every opponent
+	const perRace = new Map<number, number>();
+	for (const dinoz of team) perRace.set(dinoz.raceId, (perRace.get(dinoz.raceId) ?? 0) + 1);
+	if ([...perRace.values()].some(count => count > DOJO_MAX_PER_RACE)) {
+		throw new ExpectedError(translate('dojo.qualif.tooManyOfRace', authed, { max: DOJO_MAX_PER_RACE }));
 	}
 
 	if (team.some(d => d.level < 10)) {

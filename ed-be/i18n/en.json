@@ -276,7 +276,8 @@
 	},
 	"dojo": {
 		"qualif": {
-			"notEnoughRaces": "Your qualification team must include at least {{qty}} different races."
+			"notEnoughRaces": "Your qualification team must include at least {{qty}} different races.",
+			"tooManyOfRace": "Your qualification team cannot include more than {{max}} dinoz of the same race."
 		},
 		"inexistantDojo": "The selected dojo does not exist.",
 		"dinozNotPlayer": "A Dinoz does not belong to the player.",

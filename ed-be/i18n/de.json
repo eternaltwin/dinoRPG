@@ -276,7 +276,8 @@
 	},
 	"dojo": {
 		"qualif": {
-			"notEnoughRaces": "Deine Qualifikationsmannschaft muss mindestens {{qty}} verschiedene Rassen umfassen."
+			"notEnoughRaces": "Deine Qualifikationsmannschaft muss mindestens {{qty}} verschiedene Rassen umfassen.",
+			"tooManyOfRace": "Deine Qualifikationsmannschaft darf höchstens {{max}} Dinoz derselben Rasse umfassen."
 		},
 		"inexistantDojo": "Das ausgewählte Dojo existiert nicht",
 		"dinozNotPlayer": "Ein Dinoz gehört nicht zum Spieler.",

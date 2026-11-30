@@ -7,6 +7,8 @@ export const DOJO_REPUTATION_CHALLENGE = 4;
 export const DOJO_MAX_DAILY_CHALLENGE = 5;
 // Minimum number of distinct races in the qualification team (a demon counts as its race)
 export const DOJO_MIN_RACES = 5;
+// Maximum number of dinoz of a same race in the qualification team (a demon counts as its race)
+export const DOJO_MAX_PER_RACE = 2;
 // Bonus applied for each side (attacker, target) being of the race of the day
 export const DOJO_FEATURED_BONUS = 0.5;
 // One extra point every DOJO_LEVEL_GAP_STEP levels when the target is stronger than the attacker

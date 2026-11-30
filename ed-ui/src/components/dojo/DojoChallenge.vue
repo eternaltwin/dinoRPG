@@ -4,12 +4,13 @@
 		<FeaturedRace v-if="featuredRace !== null && !fightTransformed" :race="featuredRace" />
 		<template v-if="composeTeam">
 			<DZDisclaimer content="dojo.challenge.disclaimer" help round />
-			<DZDisclaimer content="dojo.ui.minRacesDisclaimer" :params="{ min: dojoMinRaces }" round />
+			<DZDisclaimer content="dojo.ui.minRacesDisclaimer" :params="{ min: dojoMinRaces, max: dojoMaxPerRace }" round />
 			<SelectDinoz
 				:dinozList="myDinoz"
 				:selectLimit="10"
 				:minLimit="5"
 				:minRaces="dojoMinRaces"
+				:maxPerRace="dojoMaxPerRace"
 				:featuredRace="featuredRace"
 				@validate="composeMyTeam"
 			></SelectDinoz>
@@ -124,7 +125,7 @@ import FightRecap from './FightRecap.vue';
 import { preFightLoader } from '@drpg/core/models/fight/transpiler';
 import { FightStep } from '@drpg/core/models/fight/FightStep';
 import { FighterRecap, FullFightStats } from '@drpg/core/models/fight/FightResult';
-import DOJO_MAX_SERIES, { DOJO_MIN_RACES } from '@drpg/core/utils/dojoConstants';
+import DOJO_MAX_SERIES, { DOJO_MAX_PER_RACE, DOJO_MIN_RACES } from '@drpg/core/utils/dojoConstants';
 import { QualifGain } from '@drpg/core/utils/dojoQualif';
 import FeaturedRace from './FeaturedRace.vue';
 import QualifGainRecap from './QualifGainRecap.vue';
@@ -161,6 +162,7 @@ export default defineComponent({
 			composeTeam: false as boolean,
 			myDinoz: [] as SelectableDinoz[],
 			dojoMinRaces: DOJO_MIN_RACES,
+			dojoMaxPerRace: DOJO_MAX_PER_RACE,
 			gain: undefined as QualifGain | undefined,
 
 			opponent: {} as Pick<Dinoz, 'id' | 'name' | 'level' | 'display'>,

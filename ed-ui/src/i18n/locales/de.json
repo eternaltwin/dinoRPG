@@ -4763,7 +4763,8 @@
 		"ui": {
 			"raceCounter": "Verschiedene Rassen: {count}/{min}",
 			"notEnoughRaces": "Dein Team hat nur {count} verschiedene Rasse(n): mindestens {min} sind nötig.",
-			"minRacesDisclaimer": "Dein Team muss **mindestens {min} verschiedene Rassen** haben (ein Dämonen-Dinoz zählt als seine Rasse). Deine Gegner werden aus den Rassen deines Teams gezogen.",
+			"minRacesDisclaimer": "Dein Team muss **mindestens {min} verschiedene Rassen** und **höchstens {max} Dinoz derselben Rasse** haben (ein Dämonen-Dinoz zählt als seine Rasse). Deine Gegner werden aus den Rassen deines Teams gezogen.",
+			"tooManyOfRace": "Dein Team hat zu viele Dinoz der Rasse {race}: höchstens {max}.",
 			"featuredRace": {
 				"title": "Rasse des Tages: **{race}**",
 				"short": "Rasse des Tages: {race}",
