@@ -1376,6 +1376,31 @@ export async function getIrmaUsageInfo(dinozId: number) {
 	});
 }
 
+/**
+ * Start the unfreezing of a dinoz if it is still frozen. The check and the write are a single statement, so concurrent
+ * requests can't unfreeze the same dinoz twice.
+ * @returns `true` if the dinoz was claimed, `false` if it is no longer frozen
+ */
+export async function claimDinozForUnfreeze(dinozId: number, playerId: string, until: Date): Promise<boolean> {
+	return withSpan(claimDinozForUnfreeze.name, async () => {
+		const updated = await prisma.dinoz.updateMany({
+			where: { id: dinozId, playerId, unavailableReason: UnavailableReason.frozen },
+			data: { unavailableReason: UnavailableReason.unfreezing, unavailableUntil: until }
+		});
+		return updated.count > 0;
+	});
+}
+
+/** Make an unfreezing dinoz available again, nothing happens if it is no longer unfreezing. */
+export async function finishDinozUnfreeze(dinozId: number) {
+	return withSpan(finishDinozUnfreeze.name, async () => {
+		await prisma.dinoz.updateMany({
+			where: { id: dinozId, unavailableReason: UnavailableReason.unfreezing },
+			data: { unavailableReason: null, unavailableUntil: null }
+		});
+	});
+}
+
 export async function checkFrozenDinoz(dinozId: number) {
 	return withSpan(checkFrozenDinoz.name, async () => {
 		return await prisma.dinoz.findUnique({

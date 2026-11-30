@@ -1588,7 +1588,7 @@
 				"ok2": "Nicht wahr?! Ich bin bis hierher gelaufen, als ich von der Erschütterung erfuhr, und deshalb bin ich der Erste gewesen, der diese Grotte entdeckt hat! Ich habe ihr auch schon einen Namen gegeben: Die Grotte von Relativnull! Wie gefällt dir das?",
 				"ok3": "Nicht wahr?! Na gut, du machst einen netten Eindruck und deshalb werde ich dir einen Tipp geben! Wenn du deinen Dinoz in die Grotte von Relativnull stellst, dann friert er ein...",
 				"congel": "Jap! Er-friert-ein! Aber die Temperatur ist so niedrig, dass er dabei nicht sterben wird! Du wirst deinen Dinoz zwar nicht mehr verwenden können, aber dafür wird er nicht mehr zur GESAMTMENGE deiner Dinoz gezählt, was dir ermöglichen wird, MEHR Dinoz halten zu können! Allerdings musst du auf die Nebenwirkungen aufpassen...",
-				"congel2": "Ja, sobald dein Dinoz eingefroren ist, wird er nicht mehr zur GESAMTMENGE deiner Dinoz gezählt, aber du kannst ihn erst wieder auftauen, wenn du wieder UNTERHALB dieser Gesamtmenge bist. Das bedeutet, dass du einen anderen Dinoz einfrieren musst, um den zu ersetzen, den du auftauen möchtest. Und dann wird dein Dinoz noch einen ganzen Tag zum Auftauen brauchen, also musst du da etwas Geduld haben... Alles klar soweit?",
+				"congel2": "Ja, sobald dein Dinoz eingefroren ist, wird er nicht mehr zur GESAMTMENGE deiner Dinoz gezählt, aber du kannst ihn erst wieder auftauen, wenn du wieder UNTERHALB dieser Gesamtmenge bist. Das bedeutet, dass du einen anderen Dinoz einfrieren musst, um den zu ersetzen, den du auftauen möchtest. Und dann wird dein Dinoz noch eine Stunde zum Auftauen brauchen, also musst du da etwas Geduld haben... Alles klar soweit?",
 				"thanks": "Gern geschehen! Du kannst dich jederzeit an mich wenden, wenn du meine Hilfe für die Erkundung eines anderen geheimnisvollen Untergrundes brauchst!",
 				"bye": "Tschau! Und pass ja auf, dass du dem Spalt nicht zu nahe kommst!"
 			},
@@ -4697,12 +4697,12 @@
 		"restEnd": "Dein Dinoz hat beim Ausruhen bereits das Maximum an Lebenspunkten wiederhergestellt.",
 		"dojoTeam": "Dieser Dinoz ist bei einem Wettkampf angemeldet. Er kann die Stufe {max} nicht überschreiten bis der laufende Wettkampf beendet ist.",
 		"unavailable": {
-			"unfreezing": "Dieser Dinoz ist am Auftauen und wird um {midnightTime} verfügbar sein.",
+			"unfreezing": "Dieser Dinoz ist am Auftauen und wird in {unavailableTime} verfügbar sein.",
 			"unsacrificing": "Das Ritual zur Wiedererweckung deines Dinoz von den Toten wird um {unavailableTime} abgeschlossen sein.",
 			"restingAttack": "Dein Dinoz muss noch {attackTime} Sekunden lang Pause machen, bevor er eine weitere Aktion ausführen kann.",
 			"dungeon": "Dein Dinoz erkundet gerade ein Verlies. Um Hilfe zu bekommen, müsste dieser es erst verlassen.",
 			"sacrificed": "Dein Dinoz wurde geopfert. Du kannst ihn nach Belieben wiedererwecken – der Vorgang wäre nach 24 Stunden abgeschlossen.",
-			"frozen": "Dein Dinoz ist eingefroren. Du kannst ihn nach Belieben auftauen – der Vorgang wäre dann um Mitternacht abgeschlossen.",
+			"frozen": "Dein Dinoz ist eingefroren. Du kannst ihn nach Belieben auftauen – der Vorgang dauert eine Stunde.",
 			"defending": "Dein Dinoz verteidigt eure Klanburg.",
 			"selling": "Dein Dinoz wird verkauft.",
 			"superdom": "Dein Dinoz ist am SuperDom.",
