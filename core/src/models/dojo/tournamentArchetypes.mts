@@ -269,19 +269,19 @@ export const REQUIRED_SKILL_POOL: Skill[] = [
 
 /** Skills drawn by `skill_forbidden`: strong skills of the base tree (not sphere skills), widespread in tournaments */
 export const FORBIDDEN_SKILL_POOL: Skill[] = [
-	Skill.CHEF_DE_GUERRE,
-	Skill.BRAVE,
-	Skill.MAITRE_ELEMENTAIRE,
+	Skill.SELF_CONTROL,
+	Skill.TORCHE,
+	Skill.ETAT_PRIMAL,
+	Skill.RESISTANCE_A_LA_MAGIE,
 	Skill.ESPRIT_GORILLOZ,
-	Skill.COLOSSE,
-	Skill.GRIFFES_EMPOISONNEES,
-	Skill.SANG_ACIDE,
-	Skill.MAITRE_NAGEUR,
-	Skill.BENEDICTION,
-	Skill.REINCARNATION,
-	Skill.ARCHANGE_CORROSIF,
-	Skill.MEDITATION_TRANSCENDANTALE,
-	Skill.SOUFFLE_DE_VIE
+	Skill.SUMO,
+	Skill.CLONE_AQUEUX,
+	Skill.PETRIFICATION,
+	Skill.CONCENTRATION,
+	Skill.EMBUCHE,
+	Skill.ADRENALINE,
+	Skill.SPECIALISTE,
+	Skill.VENT_VIF
 ];
 
 type RollBody = Omit<SubRoll, 'meta' | 'key'>;
