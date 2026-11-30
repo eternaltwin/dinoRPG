@@ -701,7 +701,7 @@
 	"news": {
 		"actualites": "Dinoland's News",
 		"overload": "Show old updates",
-		"noTranslation": "This piece of news has not been translated, please consult it in another language or wait for a translation to be published"
+		"noTranslation": "This news has not been translated, please consult it in another language or wait for a translation to be published"
 	},
 	"place": {
 		"name": {
