@@ -70,7 +70,7 @@ const fullCtx = (random = seeded(1)): ArchetypeContext => ({
 	recentRegisteredRaces: { [RaceEnum.SIRAIN]: 100, [RaceEnum.WINKS]: 50, [RaceEnum.MOUEFFE]: 3 },
 	lastFeaturedRaces: [RaceEnum.SIRAIN, RaceEnum.WINKS, RaceEnum.PIGMOU, RaceEnum.ROCKY],
 	lastChampionRaces: [RaceEnum.SIRAIN, RaceEnum.WINKS, RaceEnum.SIRAIN],
-	lastFinalistSkills: { [Skill.FORCE]: 20, [Skill.BRAVE]: 12, [Skill.CARAPACE]: 3 },
+	lastFinalistSkills: { [Skill.FORCE]: 20, [Skill.SELF_CONTROL]: 12, [Skill.CARAPACE]: 3 },
 	racePopulation: { [RaceEnum.SIRAIN]: 1000, [RaceEnum.WINKS]: 10 },
 	random
 });
@@ -342,7 +342,7 @@ describe('sub rolls', () => {
 		expect(ban.teamRace).not.toContain(RaceEnum.SIRAIN);
 		expect(roll('heritage').rules.requireOneOf).toEqual([RaceEnum.SIRAIN, RaceEnum.WINKS]);
 		// Force is the most widespread but is a base skill: only the curated pool can be forbidden
-		expect(roll('skill_echo').rules.skillForbidden).toBe(Skill.BRAVE);
+		expect(roll('skill_echo').rules.skillForbidden).toBe(Skill.SELF_CONTROL);
 	});
 
 	it('echo subs are unavailable without history', () => {
