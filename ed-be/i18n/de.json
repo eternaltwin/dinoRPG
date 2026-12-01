@@ -743,5 +743,14 @@
 		"tierFrom": "- Ab {{min}} Punkten: {{rewards}}",
 		"tierRange": "- Von {{min}} bis {{max}} Punkten: {{rewards}}",
 		"none": "- Keine"
+	},
+	"rankRewards": {
+		"tooManyTiers": "Zu viele Belohnungsstufen.",
+		"invalidRange": "Stufe {{tier}}: ungültige Ränge (der erste Rang beginnt bei 1, der letzte ist leer oder größer oder gleich dem ersten).",
+		"overlap": "Stufe {{tier}}: sie überschneidet sich mit einer anderen Stufe.",
+		"tooManyItems": "Stufe {{tier}}: zu viele Gegenstände.",
+		"unknownItem": "Stufe {{tier}}: unbekannter Gegenstand.",
+		"invalidQuantity": "Stufe {{tier}}: ungültige Menge.",
+		"duplicateItem": "Stufe {{tier}}: derselbe Gegenstand ist doppelt aufgeführt."
 	}
 }
