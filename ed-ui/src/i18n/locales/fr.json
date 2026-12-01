@@ -4774,7 +4774,8 @@
 			},
 			"gain": {
 				"title": "Réputation gagnée",
-				"base": "Victoire et défi",
+				"win": "Victoire",
+				"challenge": "Défi réussi",
 				"levelBonus": "Bonus d'écart de niveau",
 				"featured": "Bonus de la race du jour",
 				"total": "Total",
@@ -5650,6 +5651,7 @@
 		"matchFinished": "Match terminé",
 		"scoreLine": "Ligne de score : {line}",
 		"quota": "Quota : {used}/{max}",
+		"alive": "En vie sur le terrain : {count}",
 		"timeLeft": "Temps restant : {time}",
 		"nextTick": "Prochain tick dans {time}",
 		"timeline": {
@@ -5693,7 +5695,9 @@
 		"noSelection": "Aucun Dinoz sélectionné.",
 		"won": "victoire",
 		"lost": "défaite",
-		"journalEntry": "{clan} attaque : {outcome}, {count} participants, {dead} morts",
+		"journalAttack": "Notre attaque contre {clan} : {outcome}",
+		"journalDefence": "{clan} nous attaque : {outcome}",
+		"journalSide": "{clan} : {count} dinoz, {dead} morts",
 		"replay": "Revoir",
 		"noFights": "Aucun combat pour le moment.",
 		"moreFights": "Voir plus",
