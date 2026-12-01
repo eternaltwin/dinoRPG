@@ -120,7 +120,7 @@ export async function getRankingWarClansRequest(page: number) {
 	});
 }
 
-export async function getEventRankingClansRequest(page: number, event: EventType) {
+export async function getEventRankingClansRequest(page: number, event: EventType, season: number) {
 	return withSpan(getEventRankingClansRequest.name, async () => {
 		const topClans: {
 			id: number;
@@ -134,11 +134,10 @@ export async function getEventRankingClansRequest(page: number, event: EventType
       c.name,
       c."treasureValue",
       c.langs,
-      SUM(e."totalProgression") as "totalScore"
+      SUM(ecc.points) as "totalScore"
     FROM "Clan" c
-    INNER JOIN "ClanMember" cm ON c.id = cm."clanId"
-    INNER JOIN "Events" e ON cm."playerId" = e."playerId"
-    WHERE e.event = ${event}::"EventType"
+    INNER JOIN "EventClanContribution" ecc ON c.id = ecc."clanId"
+    WHERE ecc.event = ${event}::"EventType" AND ecc.season = ${season}
     GROUP BY c.id, c.name
     ORDER BY "totalScore" DESC
     LIMIT 20
@@ -462,12 +461,15 @@ export async function getClanMembersListRequest(clanId: number) {
 							}
 						},
 						lastLogin: true,
-						Events: {
+						// Points this member scored for this clan during the current event
+						eventClanContributions: {
 							select: {
-								totalProgression: true
+								points: true
 							},
 							where: {
-								event: event?.name
+								clanId,
+								event: event?.name,
+								season: event?.season
 							}
 						}
 					}
@@ -539,6 +541,7 @@ export async function acceptPlayerJoinRequest(requestId: number, acceptorId: str
 			}
 		});
 
+		const currentEvent = currentEvents()[0];
 		const [clanMember] = await prisma.$transaction([
 			prisma.clanMember.create({
 				data: {
@@ -557,7 +560,10 @@ export async function acceptPlayerJoinRequest(requestId: number, acceptorId: str
 							name: true,
 							lastLogin: true,
 							leaderOf: { select: { id: true } },
-							Events: { select: { totalProgression: true } }
+							eventClanContributions: {
+								select: { points: true },
+								where: { clanId: joinRequest.clanId, event: currentEvent?.name, season: currentEvent?.season }
+							}
 						}
 					},
 					clan: { select: { id: true, name: true } }

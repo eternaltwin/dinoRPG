@@ -1,3 +1,4 @@
+import { currentEvents, GameEvent } from '@drpg/core/models/event/Events';
 import { Item } from '@drpg/core/models/item/ItemList';
 import { PlayerCommonData, PlayerLoginData } from '@drpg/core/models/player/PlayerCommonData';
 import { Reward } from '@drpg/core/models/reward/RewardList';
@@ -142,7 +143,7 @@ export class OAuth {
 				await addPlayerInRanking(player.id);
 
 				await increaseItemQuantity(player.id, Item.DAILY_TICKET, 1);
-				if (dayjs().month() === 11) {
+				if (currentEvents().some(event => event.name === GameEvent.CHRISTMAS)) {
 					await increaseItemQuantity(player.id, Item.CHRISTMAS_TICKET, 1);
 				}
 				await createLog(LogType.PlayerCreated, player.id, undefined, player.name.toString(), player.id);

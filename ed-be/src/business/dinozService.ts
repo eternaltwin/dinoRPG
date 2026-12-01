@@ -1,4 +1,4 @@
-import { PlayerForConditionCheck } from '@drpg/core/constants';
+import { PlayerForConditionCheck, UNFREEZE_DURATION } from '@drpg/core/constants';
 import { WAR_EVENT_TYPES } from './clanEventService.js';
 import { Action, ActionFiche, actionList } from '@drpg/core/models/dinoz/ActionList';
 import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
@@ -52,6 +52,8 @@ import { digTreasures } from '../constants/digTreasures.js';
 import { TemporaryStatus } from '../constants/index.js';
 import {
 	checkFrozenDinoz,
+	claimDinozForUnfreeze,
+	finishDinozUnfreeze,
 	claimDinozActions,
 	checkRestDinoz,
 	setRestingState,
@@ -1635,7 +1637,7 @@ export async function unfrozeDinoz(req: Request) {
 	}
 
 	if (dinoz.unavailableReason !== UnavailableReason.frozen) {
-		throw new ExpectedError('error.dinozNotAvailable');
+		throw new ExpectedError(translate('error.dinozNotAvailable', authed));
 	}
 
 	// Check if player can unfreeze the dinoz
@@ -1643,9 +1645,11 @@ export async function unfrozeDinoz(req: Request) {
 		throw new ExpectedError(translate('tooManyActiveDinoz', authed));
 	}
 
-	await updateDinoz(dinozId, {
-		unavailableReason: UnavailableReason.unfreezing
-	});
+	const endDate = new Date(Date.now() + UNFREEZE_DURATION);
+	if (!(await claimDinozForUnfreeze(dinozId, authed.id, endDate))) {
+		throw new ExpectedError(translate('error.dinozNotAvailable', authed));
+	}
+	scheduleJob(`unfreeze_${dinozId}`, endDate, () => finishDinozUnfreeze(dinozId));
 }
 
 export async function restDinoz(req: Request) {
@@ -1717,6 +1721,9 @@ export async function scheduleDinozEndOfUnavailability() {
 		switch (d.unavailableReason) {
 			case UnavailableReason.unsacrificing:
 				scheduleJob(`unsacrifice_${d.id}`, d.unavailableUntil, () => finishDinozUnsacrifice(d.id));
+				break;
+			case UnavailableReason.unfreezing:
+				scheduleJob(`unfreeze_${d.id}`, d.unavailableUntil, () => finishDinozUnfreeze(d.id));
 				break;
 			default:
 				// Nothing to do by default

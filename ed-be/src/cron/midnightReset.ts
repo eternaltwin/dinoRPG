@@ -12,13 +12,16 @@ const midnightReset = async () => {
 		await prisma.$transaction(
 			async tx => {
 				await tx.$executeRaw`SELECT pg_advisory_xact_lock(${SHARED_DINOZ_OPERATIONS_LOCK})`;
-				// Unfreeze dinoz
+				// Unfreezing lasts UNFREEZE_DURATION through a job: this only catches the dinoz unfreezing before the
+				// timer existed (no end date) and the ones whose job was missed
 				await tx.dinoz.updateMany({
 					where: {
-						unavailableReason: UnavailableReason.unfreezing
+						unavailableReason: UnavailableReason.unfreezing,
+						OR: [{ unavailableUntil: null }, { unavailableUntil: { lte: new Date() } }]
 					},
 					data: {
-						unavailableReason: null
+						unavailableReason: null,
+						unavailableUntil: null
 					}
 				});
 

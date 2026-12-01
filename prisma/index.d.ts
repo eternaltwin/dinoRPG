@@ -354,6 +354,11 @@ export type FightWatched = $Result.DefaultSelection<Prisma.$FightWatchedPayload>
  */
 export type Tournament = $Result.DefaultSelection<Prisma.$TournamentPayload>
 /**
+ * Model DojoQualifPool
+ * Dinoz that were part of a qualification team, used as opponent pool for the next qualifications
+ */
+export type DojoQualifPool = $Result.DefaultSelection<Prisma.$DojoQualifPoolPayload>
+/**
  * Model TournamentTeam
  * 
  */
@@ -373,6 +378,24 @@ export type GameDinoz = $Result.DefaultSelection<Prisma.$GameDinozPayload>
  * 
  */
 export type Events = $Result.DefaultSelection<Prisma.$EventsPayload>
+/**
+ * Model EventClanContribution
+ * Event points a player scored for a clan: the clan ranking sums them, so they stay with the clan
+ * the player belonged to when he scored them, whatever clan he joins afterwards.
+ */
+export type EventClanContribution = $Result.DefaultSelection<Prisma.$EventClanContributionPayload>
+/**
+ * Model EventClosure
+ * Closure of an event occurrence: written once, in the same transaction as the ranking archive and the
+ * rewards, so its primary key keeps a second run (restart, other instance) from paying twice.
+ */
+export type EventClosure = $Result.DefaultSelection<Prisma.$EventClosurePayload>
+/**
+ * Model EventClanRanking
+ * Final clan ranking of a closed event occurrence (competition ranking: tied clans share a rank). No foreign
+ * key to Clan: the archive outlives the clan, whose name is copied.
+ */
+export type EventClanRanking = $Result.DefaultSelection<Prisma.$EventClanRankingPayload>
 /**
  * Model ServerState
  * 
@@ -589,6 +612,7 @@ export const NewsType: {
   war_mana: 'war_mana',
   championship: 'championship',
   tid_start: 'tid_start',
+  tid_vote: 'tid_vote',
   tid_end: 'tid_end',
   event_christmas: 'event_christmas',
   story: 'story',
@@ -1508,6 +1532,16 @@ export class PrismaClient<
   get tournament(): Prisma.TournamentDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.dojoQualifPool`: Exposes CRUD operations for the **DojoQualifPool** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DojoQualifPools
+    * const dojoQualifPools = await prisma.dojoQualifPool.findMany()
+    * ```
+    */
+  get dojoQualifPool(): Prisma.DojoQualifPoolDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.tournamentTeam`: Exposes CRUD operations for the **TournamentTeam** model.
     * Example usage:
     * ```ts
@@ -1546,6 +1580,36 @@ export class PrismaClient<
     * ```
     */
   get events(): Prisma.EventsDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.eventClanContribution`: Exposes CRUD operations for the **EventClanContribution** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EventClanContributions
+    * const eventClanContributions = await prisma.eventClanContribution.findMany()
+    * ```
+    */
+  get eventClanContribution(): Prisma.EventClanContributionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.eventClosure`: Exposes CRUD operations for the **EventClosure** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EventClosures
+    * const eventClosures = await prisma.eventClosure.findMany()
+    * ```
+    */
+  get eventClosure(): Prisma.EventClosureDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.eventClanRanking`: Exposes CRUD operations for the **EventClanRanking** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EventClanRankings
+    * const eventClanRankings = await prisma.eventClanRanking.findMany()
+    * ```
+    */
+  get eventClanRanking(): Prisma.EventClanRankingDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.serverState`: Exposes CRUD operations for the **ServerState** model.
@@ -2090,10 +2154,14 @@ export namespace Prisma {
     FightArchive: 'FightArchive',
     FightWatched: 'FightWatched',
     Tournament: 'Tournament',
+    DojoQualifPool: 'DojoQualifPool',
     TournamentTeam: 'TournamentTeam',
     FBTournament: 'FBTournament',
     GameDinoz: 'GameDinoz',
     Events: 'Events',
+    EventClanContribution: 'EventClanContribution',
+    EventClosure: 'EventClosure',
+    EventClanRanking: 'EventClanRanking',
     ServerState: 'ServerState',
     DungeonRun: 'DungeonRun',
     Dungeon: 'Dungeon'
@@ -2112,7 +2180,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "serverState" | "dungeonRun" | "dungeon"
+      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "eventClosure" | "eventClanRanking" | "serverState" | "dungeonRun" | "dungeon"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7074,6 +7142,80 @@ export namespace Prisma {
           }
         }
       }
+      DojoQualifPool: {
+        payload: Prisma.$DojoQualifPoolPayload<ExtArgs>
+        fields: Prisma.DojoQualifPoolFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DojoQualifPoolFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DojoQualifPoolFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload>
+          }
+          findFirst: {
+            args: Prisma.DojoQualifPoolFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DojoQualifPoolFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload>
+          }
+          findMany: {
+            args: Prisma.DojoQualifPoolFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload>[]
+          }
+          create: {
+            args: Prisma.DojoQualifPoolCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload>
+          }
+          createMany: {
+            args: Prisma.DojoQualifPoolCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DojoQualifPoolCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload>[]
+          }
+          delete: {
+            args: Prisma.DojoQualifPoolDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload>
+          }
+          update: {
+            args: Prisma.DojoQualifPoolUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload>
+          }
+          deleteMany: {
+            args: Prisma.DojoQualifPoolDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DojoQualifPoolUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DojoQualifPoolUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload>[]
+          }
+          upsert: {
+            args: Prisma.DojoQualifPoolUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DojoQualifPoolPayload>
+          }
+          aggregate: {
+            args: Prisma.DojoQualifPoolAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDojoQualifPool>
+          }
+          groupBy: {
+            args: Prisma.DojoQualifPoolGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DojoQualifPoolGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DojoQualifPoolCountArgs<ExtArgs>
+            result: $Utils.Optional<DojoQualifPoolCountAggregateOutputType> | number
+          }
+        }
+      }
       TournamentTeam: {
         payload: Prisma.$TournamentTeamPayload<ExtArgs>
         fields: Prisma.TournamentTeamFieldRefs
@@ -7367,6 +7509,228 @@ export namespace Prisma {
           count: {
             args: Prisma.EventsCountArgs<ExtArgs>
             result: $Utils.Optional<EventsCountAggregateOutputType> | number
+          }
+        }
+      }
+      EventClanContribution: {
+        payload: Prisma.$EventClanContributionPayload<ExtArgs>
+        fields: Prisma.EventClanContributionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EventClanContributionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EventClanContributionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          findFirst: {
+            args: Prisma.EventClanContributionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EventClanContributionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          findMany: {
+            args: Prisma.EventClanContributionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>[]
+          }
+          create: {
+            args: Prisma.EventClanContributionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          createMany: {
+            args: Prisma.EventClanContributionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EventClanContributionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>[]
+          }
+          delete: {
+            args: Prisma.EventClanContributionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          update: {
+            args: Prisma.EventClanContributionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          deleteMany: {
+            args: Prisma.EventClanContributionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EventClanContributionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EventClanContributionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>[]
+          }
+          upsert: {
+            args: Prisma.EventClanContributionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          aggregate: {
+            args: Prisma.EventClanContributionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEventClanContribution>
+          }
+          groupBy: {
+            args: Prisma.EventClanContributionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EventClanContributionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EventClanContributionCountArgs<ExtArgs>
+            result: $Utils.Optional<EventClanContributionCountAggregateOutputType> | number
+          }
+        }
+      }
+      EventClosure: {
+        payload: Prisma.$EventClosurePayload<ExtArgs>
+        fields: Prisma.EventClosureFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EventClosureFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EventClosureFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          findFirst: {
+            args: Prisma.EventClosureFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EventClosureFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          findMany: {
+            args: Prisma.EventClosureFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>[]
+          }
+          create: {
+            args: Prisma.EventClosureCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          createMany: {
+            args: Prisma.EventClosureCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EventClosureCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>[]
+          }
+          delete: {
+            args: Prisma.EventClosureDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          update: {
+            args: Prisma.EventClosureUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          deleteMany: {
+            args: Prisma.EventClosureDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EventClosureUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EventClosureUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>[]
+          }
+          upsert: {
+            args: Prisma.EventClosureUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          aggregate: {
+            args: Prisma.EventClosureAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEventClosure>
+          }
+          groupBy: {
+            args: Prisma.EventClosureGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EventClosureGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EventClosureCountArgs<ExtArgs>
+            result: $Utils.Optional<EventClosureCountAggregateOutputType> | number
+          }
+        }
+      }
+      EventClanRanking: {
+        payload: Prisma.$EventClanRankingPayload<ExtArgs>
+        fields: Prisma.EventClanRankingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EventClanRankingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EventClanRankingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          findFirst: {
+            args: Prisma.EventClanRankingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EventClanRankingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          findMany: {
+            args: Prisma.EventClanRankingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>[]
+          }
+          create: {
+            args: Prisma.EventClanRankingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          createMany: {
+            args: Prisma.EventClanRankingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EventClanRankingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>[]
+          }
+          delete: {
+            args: Prisma.EventClanRankingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          update: {
+            args: Prisma.EventClanRankingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          deleteMany: {
+            args: Prisma.EventClanRankingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EventClanRankingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EventClanRankingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>[]
+          }
+          upsert: {
+            args: Prisma.EventClanRankingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          aggregate: {
+            args: Prisma.EventClanRankingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEventClanRanking>
+          }
+          groupBy: {
+            args: Prisma.EventClanRankingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EventClanRankingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EventClanRankingCountArgs<ExtArgs>
+            result: $Utils.Optional<EventClanRankingCountAggregateOutputType> | number
           }
         }
       }
@@ -7782,10 +8146,14 @@ export namespace Prisma {
     fightArchive?: FightArchiveOmit
     fightWatched?: FightWatchedOmit
     tournament?: TournamentOmit
+    dojoQualifPool?: DojoQualifPoolOmit
     tournamentTeam?: TournamentTeamOmit
     fBTournament?: FBTournamentOmit
     gameDinoz?: GameDinozOmit
     events?: EventsOmit
+    eventClanContribution?: EventClanContributionOmit
+    eventClosure?: EventClosureOmit
+    eventClanRanking?: EventClanRankingOmit
     serverState?: ServerStateOmit
     dungeonRun?: DungeonRunOmit
     dungeon?: DungeonOmit
@@ -7916,6 +8284,7 @@ export namespace Prisma {
     npcs: number
     DojoOpponents: number
     DojoTeam: number
+    DojoQualifPool: number
     TournamentTeam: number
   }
 
@@ -7936,6 +8305,7 @@ export namespace Prisma {
     npcs?: boolean | DinozCountOutputTypeCountNpcsArgs
     DojoOpponents?: boolean | DinozCountOutputTypeCountDojoOpponentsArgs
     DojoTeam?: boolean | DinozCountOutputTypeCountDojoTeamArgs
+    DojoQualifPool?: boolean | DinozCountOutputTypeCountDojoQualifPoolArgs
     TournamentTeam?: boolean | DinozCountOutputTypeCountTournamentTeamArgs
   }
 
@@ -8060,6 +8430,13 @@ export namespace Prisma {
    */
   export type DinozCountOutputTypeCountDojoTeamArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DojoTeamWhereInput
+  }
+
+  /**
+   * DinozCountOutputType without action
+   */
+  export type DinozCountOutputTypeCountDojoQualifPoolArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DojoQualifPoolWhereInput
   }
 
   /**
@@ -8270,6 +8647,7 @@ export namespace Prisma {
     ips: number
     pollVotes: number
     Events: number
+    eventClanContributions: number
     dinozBuilds: number
     dungeonRuns: number
   }
@@ -8306,6 +8684,7 @@ export namespace Prisma {
     ips?: boolean | PlayerCountOutputTypeCountIpsArgs
     pollVotes?: boolean | PlayerCountOutputTypeCountPollVotesArgs
     Events?: boolean | PlayerCountOutputTypeCountEventsArgs
+    eventClanContributions?: boolean | PlayerCountOutputTypeCountEventClanContributionsArgs
     dinozBuilds?: boolean | PlayerCountOutputTypeCountDinozBuildsArgs
     dungeonRuns?: boolean | PlayerCountOutputTypeCountDungeonRunsArgs
   }
@@ -8541,6 +8920,13 @@ export namespace Prisma {
   /**
    * PlayerCountOutputType without action
    */
+  export type PlayerCountOutputTypeCountEventClanContributionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClanContributionWhereInput
+  }
+
+  /**
+   * PlayerCountOutputType without action
+   */
   export type PlayerCountOutputTypeCountDinozBuildsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DinozBuildWhereInput
   }
@@ -8702,6 +9088,7 @@ export namespace Prisma {
     championshipRegistrations: number
     championshipHomeMatches: number
     championshipAwayMatches: number
+    eventContributions: number
   }
 
   export type ClanCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8720,6 +9107,7 @@ export namespace Prisma {
     championshipRegistrations?: boolean | ClanCountOutputTypeCountChampionshipRegistrationsArgs
     championshipHomeMatches?: boolean | ClanCountOutputTypeCountChampionshipHomeMatchesArgs
     championshipAwayMatches?: boolean | ClanCountOutputTypeCountChampionshipAwayMatchesArgs
+    eventContributions?: boolean | ClanCountOutputTypeCountEventContributionsArgs
   }
 
   // Custom InputTypes
@@ -8836,6 +9224,13 @@ export namespace Prisma {
    */
   export type ClanCountOutputTypeCountChampionshipAwayMatchesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClanChampionshipMatchWhereInput
+  }
+
+  /**
+   * ClanCountOutputType without action
+   */
+  export type ClanCountOutputTypeCountEventContributionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClanContributionWhereInput
   }
 
 
@@ -9064,11 +9459,13 @@ export namespace Prisma {
   export type TournamentCountOutputType = {
     participants: number
     fights: number
+    qualifPool: number
   }
 
   export type TournamentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     participants?: boolean | TournamentCountOutputTypeCountParticipantsArgs
     fights?: boolean | TournamentCountOutputTypeCountFightsArgs
+    qualifPool?: boolean | TournamentCountOutputTypeCountQualifPoolArgs
   }
 
   // Custom InputTypes
@@ -9094,6 +9491,13 @@ export namespace Prisma {
    */
   export type TournamentCountOutputTypeCountFightsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FightArchiveWhereInput
+  }
+
+  /**
+   * TournamentCountOutputType without action
+   */
+  export type TournamentCountOutputTypeCountQualifPoolArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DojoQualifPoolWhereInput
   }
 
 
@@ -9268,6 +9672,37 @@ export namespace Prisma {
    */
   export type GameDinozCountOutputTypeCountFightArchiveRightArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FightArchiveWhereInput
+  }
+
+
+  /**
+   * Count Type EventClosureCountOutputType
+   */
+
+  export type EventClosureCountOutputType = {
+    ranking: number
+  }
+
+  export type EventClosureCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    ranking?: boolean | EventClosureCountOutputTypeCountRankingArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * EventClosureCountOutputType without action
+   */
+  export type EventClosureCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosureCountOutputType
+     */
+    select?: EventClosureCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * EventClosureCountOutputType without action
+   */
+  export type EventClosureCountOutputTypeCountRankingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClanRankingWhereInput
   }
 
 
@@ -10884,6 +11319,7 @@ export namespace Prisma {
     npcs?: boolean | Dinoz$npcsArgs<ExtArgs>
     DojoOpponents?: boolean | Dinoz$DojoOpponentsArgs<ExtArgs>
     DojoTeam?: boolean | Dinoz$DojoTeamArgs<ExtArgs>
+    DojoQualifPool?: boolean | Dinoz$DojoQualifPoolArgs<ExtArgs>
     TournamentTeam?: boolean | Dinoz$TournamentTeamArgs<ExtArgs>
     _count?: boolean | DinozCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["dinoz"]>
@@ -11027,6 +11463,7 @@ export namespace Prisma {
     npcs?: boolean | Dinoz$npcsArgs<ExtArgs>
     DojoOpponents?: boolean | Dinoz$DojoOpponentsArgs<ExtArgs>
     DojoTeam?: boolean | Dinoz$DojoTeamArgs<ExtArgs>
+    DojoQualifPool?: boolean | Dinoz$DojoQualifPoolArgs<ExtArgs>
     TournamentTeam?: boolean | Dinoz$TournamentTeamArgs<ExtArgs>
     _count?: boolean | DinozCountOutputTypeDefaultArgs<ExtArgs>
   }
@@ -11070,6 +11507,7 @@ export namespace Prisma {
       npcs: Prisma.$NPCPayload<ExtArgs>[]
       DojoOpponents: Prisma.$DojoOpponentsPayload<ExtArgs>[]
       DojoTeam: Prisma.$DojoTeamPayload<ExtArgs>[]
+      DojoQualifPool: Prisma.$DojoQualifPoolPayload<ExtArgs>[]
       TournamentTeam: Prisma.$TournamentTeamPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -11521,6 +11959,7 @@ export namespace Prisma {
     npcs<T extends Dinoz$npcsArgs<ExtArgs> = {}>(args?: Subset<T, Dinoz$npcsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NPCPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     DojoOpponents<T extends Dinoz$DojoOpponentsArgs<ExtArgs> = {}>(args?: Subset<T, Dinoz$DojoOpponentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DojoOpponentsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     DojoTeam<T extends Dinoz$DojoTeamArgs<ExtArgs> = {}>(args?: Subset<T, Dinoz$DojoTeamArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DojoTeamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    DojoQualifPool<T extends Dinoz$DojoQualifPoolArgs<ExtArgs> = {}>(args?: Subset<T, Dinoz$DojoQualifPoolArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     TournamentTeam<T extends Dinoz$TournamentTeamArgs<ExtArgs> = {}>(args?: Subset<T, Dinoz$TournamentTeamArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TournamentTeamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -12469,6 +12908,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DojoTeamScalarFieldEnum | DojoTeamScalarFieldEnum[]
+  }
+
+  /**
+   * Dinoz.DojoQualifPool
+   */
+  export type Dinoz$DojoQualifPoolArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    where?: DojoQualifPoolWhereInput
+    orderBy?: DojoQualifPoolOrderByWithRelationInput | DojoQualifPoolOrderByWithRelationInput[]
+    cursor?: DojoQualifPoolWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DojoQualifPoolScalarFieldEnum | DojoQualifPoolScalarFieldEnum[]
   }
 
   /**
@@ -24061,6 +24524,7 @@ export namespace Prisma {
     id: number
     pollId: number
     optionText: number
+    labels: number
     orderIndex: number
     createdDate: number
     _all: number
@@ -24099,6 +24563,7 @@ export namespace Prisma {
     id?: true
     pollId?: true
     optionText?: true
+    labels?: true
     orderIndex?: true
     createdDate?: true
     _all?: true
@@ -24194,6 +24659,7 @@ export namespace Prisma {
     id: number
     pollId: number
     optionText: string
+    labels: JsonValue | null
     orderIndex: number
     createdDate: Date
     _count: PollOptionCountAggregateOutputType | null
@@ -24221,6 +24687,7 @@ export namespace Prisma {
     id?: boolean
     pollId?: boolean
     optionText?: boolean
+    labels?: boolean
     orderIndex?: boolean
     createdDate?: boolean
     poll?: boolean | PollDefaultArgs<ExtArgs>
@@ -24232,6 +24699,7 @@ export namespace Prisma {
     id?: boolean
     pollId?: boolean
     optionText?: boolean
+    labels?: boolean
     orderIndex?: boolean
     createdDate?: boolean
     poll?: boolean | PollDefaultArgs<ExtArgs>
@@ -24241,6 +24709,7 @@ export namespace Prisma {
     id?: boolean
     pollId?: boolean
     optionText?: boolean
+    labels?: boolean
     orderIndex?: boolean
     createdDate?: boolean
     poll?: boolean | PollDefaultArgs<ExtArgs>
@@ -24250,11 +24719,12 @@ export namespace Prisma {
     id?: boolean
     pollId?: boolean
     optionText?: boolean
+    labels?: boolean
     orderIndex?: boolean
     createdDate?: boolean
   }
 
-  export type PollOptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "pollId" | "optionText" | "orderIndex" | "createdDate", ExtArgs["result"]["pollOption"]>
+  export type PollOptionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "pollId" | "optionText" | "labels" | "orderIndex" | "createdDate", ExtArgs["result"]["pollOption"]>
   export type PollOptionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     poll?: boolean | PollDefaultArgs<ExtArgs>
     votes?: boolean | PollOption$votesArgs<ExtArgs>
@@ -24277,6 +24747,10 @@ export namespace Prisma {
       id: number
       pollId: number
       optionText: string
+      /**
+       * Translated labels of the option (Record<Lang, string>), optionText is the fallback
+       */
+      labels: Prisma.JsonValue | null
       orderIndex: number
       createdDate: Date
     }, ExtArgs["result"]["pollOption"]>
@@ -24707,6 +25181,7 @@ export namespace Prisma {
     readonly id: FieldRef<"PollOption", 'Int'>
     readonly pollId: FieldRef<"PollOption", 'Int'>
     readonly optionText: FieldRef<"PollOption", 'String'>
+    readonly labels: FieldRef<"PollOption", 'Json'>
     readonly orderIndex: FieldRef<"PollOption", 'Int'>
     readonly createdDate: FieldRef<"PollOption", 'DateTime'>
   }
@@ -28983,6 +29458,7 @@ export namespace Prisma {
     ips?: boolean | Player$ipsArgs<ExtArgs>
     pollVotes?: boolean | Player$pollVotesArgs<ExtArgs>
     Events?: boolean | Player$EventsArgs<ExtArgs>
+    eventClanContributions?: boolean | Player$eventClanContributionsArgs<ExtArgs>
     dinozBuilds?: boolean | Player$dinozBuildsArgs<ExtArgs>
     dungeonRuns?: boolean | Player$dungeonRunsArgs<ExtArgs>
     eternaltwinToken?: boolean | Player$eternaltwinTokenArgs<ExtArgs>
@@ -29144,6 +29620,7 @@ export namespace Prisma {
     ips?: boolean | Player$ipsArgs<ExtArgs>
     pollVotes?: boolean | Player$pollVotesArgs<ExtArgs>
     Events?: boolean | Player$EventsArgs<ExtArgs>
+    eventClanContributions?: boolean | Player$eventClanContributionsArgs<ExtArgs>
     dinozBuilds?: boolean | Player$dinozBuildsArgs<ExtArgs>
     dungeonRuns?: boolean | Player$dungeonRunsArgs<ExtArgs>
     eternaltwinToken?: boolean | Player$eternaltwinTokenArgs<ExtArgs>
@@ -29199,6 +29676,7 @@ export namespace Prisma {
       ips: Prisma.$PlayerIpPayload<ExtArgs>[]
       pollVotes: Prisma.$PollVotePayload<ExtArgs>[]
       Events: Prisma.$EventsPayload<ExtArgs>[]
+      eventClanContributions: Prisma.$EventClanContributionPayload<ExtArgs>[]
       dinozBuilds: Prisma.$DinozBuildPayload<ExtArgs>[]
       dungeonRuns: Prisma.$DungeonRunPayload<ExtArgs>[]
       eternaltwinToken: Prisma.$PlayerEternaltwinTokenPayload<ExtArgs> | null
@@ -29670,6 +30148,7 @@ export namespace Prisma {
     ips<T extends Player$ipsArgs<ExtArgs> = {}>(args?: Subset<T, Player$ipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlayerIpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pollVotes<T extends Player$pollVotesArgs<ExtArgs> = {}>(args?: Subset<T, Player$pollVotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PollVotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     Events<T extends Player$EventsArgs<ExtArgs> = {}>(args?: Subset<T, Player$EventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    eventClanContributions<T extends Player$eventClanContributionsArgs<ExtArgs> = {}>(args?: Subset<T, Player$eventClanContributionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     dinozBuilds<T extends Player$dinozBuildsArgs<ExtArgs> = {}>(args?: Subset<T, Player$dinozBuildsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DinozBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     dungeonRuns<T extends Player$dungeonRunsArgs<ExtArgs> = {}>(args?: Subset<T, Player$dungeonRunsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DungeonRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     eternaltwinToken<T extends Player$eternaltwinTokenArgs<ExtArgs> = {}>(args?: Subset<T, Player$eternaltwinTokenArgs<ExtArgs>>): Prisma__PlayerEternaltwinTokenClient<$Result.GetResult<Prisma.$PlayerEternaltwinTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -31020,6 +31499,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EventsScalarFieldEnum | EventsScalarFieldEnum[]
+  }
+
+  /**
+   * Player.eventClanContributions
+   */
+  export type Player$eventClanContributionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    where?: EventClanContributionWhereInput
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    cursor?: EventClanContributionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EventClanContributionScalarFieldEnum | EventClanContributionScalarFieldEnum[]
   }
 
   /**
@@ -59663,6 +60166,7 @@ export namespace Prisma {
     championshipRegistrations?: boolean | Clan$championshipRegistrationsArgs<ExtArgs>
     championshipHomeMatches?: boolean | Clan$championshipHomeMatchesArgs<ExtArgs>
     championshipAwayMatches?: boolean | Clan$championshipAwayMatchesArgs<ExtArgs>
+    eventContributions?: boolean | Clan$eventContributionsArgs<ExtArgs>
     _count?: boolean | ClanCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clan"]>
 
@@ -59717,6 +60221,7 @@ export namespace Prisma {
     championshipRegistrations?: boolean | Clan$championshipRegistrationsArgs<ExtArgs>
     championshipHomeMatches?: boolean | Clan$championshipHomeMatchesArgs<ExtArgs>
     championshipAwayMatches?: boolean | Clan$championshipAwayMatchesArgs<ExtArgs>
+    eventContributions?: boolean | Clan$eventContributionsArgs<ExtArgs>
     _count?: boolean | ClanCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClanIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -59746,6 +60251,7 @@ export namespace Prisma {
       championshipRegistrations: Prisma.$ClanChampionshipRegistrationPayload<ExtArgs>[]
       championshipHomeMatches: Prisma.$ClanChampionshipMatchPayload<ExtArgs>[]
       championshipAwayMatches: Prisma.$ClanChampionshipMatchPayload<ExtArgs>[]
+      eventContributions: Prisma.$EventClanContributionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -60166,6 +60672,7 @@ export namespace Prisma {
     championshipRegistrations<T extends Clan$championshipRegistrationsArgs<ExtArgs> = {}>(args?: Subset<T, Clan$championshipRegistrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanChampionshipRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     championshipHomeMatches<T extends Clan$championshipHomeMatchesArgs<ExtArgs> = {}>(args?: Subset<T, Clan$championshipHomeMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanChampionshipMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     championshipAwayMatches<T extends Clan$championshipAwayMatchesArgs<ExtArgs> = {}>(args?: Subset<T, Clan$championshipAwayMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanChampionshipMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    eventContributions<T extends Clan$eventContributionsArgs<ExtArgs> = {}>(args?: Subset<T, Clan$eventContributionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -60988,6 +61495,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ClanChampionshipMatchScalarFieldEnum | ClanChampionshipMatchScalarFieldEnum[]
+  }
+
+  /**
+   * Clan.eventContributions
+   */
+  export type Clan$eventContributionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    where?: EventClanContributionWhereInput
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    cursor?: EventClanContributionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EventClanContributionScalarFieldEnum | EventClanContributionScalarFieldEnum[]
   }
 
   /**
@@ -88503,6 +89034,8 @@ export namespace Prisma {
     raceMinimum: number | null
     levelLimit: number | null
     cashPrice: number | null
+    featuredRaces: number | null
+    nextPollId: number | null
   }
 
   export type TournamentSumAggregateOutputType = {
@@ -88510,6 +89043,8 @@ export namespace Prisma {
     raceMinimum: number | null
     levelLimit: number | null
     cashPrice: number | null
+    featuredRaces: number[]
+    nextPollId: number | null
   }
 
   export type TournamentMinAggregateOutputType = {
@@ -88523,6 +89058,8 @@ export namespace Prisma {
     levelLimit: number | null
     cashPrice: number | null
     nextRound: Date | null
+    metaArchetype: string | null
+    nextPollId: number | null
   }
 
   export type TournamentMaxAggregateOutputType = {
@@ -88536,6 +89073,8 @@ export namespace Prisma {
     levelLimit: number | null
     cashPrice: number | null
     nextRound: Date | null
+    metaArchetype: string | null
+    nextPollId: number | null
   }
 
   export type TournamentCountAggregateOutputType = {
@@ -88549,6 +89088,11 @@ export namespace Prisma {
     levelLimit: number
     cashPrice: number
     nextRound: number
+    metaArchetype: number
+    rules: number
+    featuredRaces: number
+    nextCandidates: number
+    nextPollId: number
     _all: number
   }
 
@@ -88558,6 +89102,8 @@ export namespace Prisma {
     raceMinimum?: true
     levelLimit?: true
     cashPrice?: true
+    featuredRaces?: true
+    nextPollId?: true
   }
 
   export type TournamentSumAggregateInputType = {
@@ -88565,6 +89111,8 @@ export namespace Prisma {
     raceMinimum?: true
     levelLimit?: true
     cashPrice?: true
+    featuredRaces?: true
+    nextPollId?: true
   }
 
   export type TournamentMinAggregateInputType = {
@@ -88578,6 +89126,8 @@ export namespace Prisma {
     levelLimit?: true
     cashPrice?: true
     nextRound?: true
+    metaArchetype?: true
+    nextPollId?: true
   }
 
   export type TournamentMaxAggregateInputType = {
@@ -88591,6 +89141,8 @@ export namespace Prisma {
     levelLimit?: true
     cashPrice?: true
     nextRound?: true
+    metaArchetype?: true
+    nextPollId?: true
   }
 
   export type TournamentCountAggregateInputType = {
@@ -88604,6 +89156,11 @@ export namespace Prisma {
     levelLimit?: true
     cashPrice?: true
     nextRound?: true
+    metaArchetype?: true
+    rules?: true
+    featuredRaces?: true
+    nextCandidates?: true
+    nextPollId?: true
     _all?: true
   }
 
@@ -88704,6 +89261,11 @@ export namespace Prisma {
     levelLimit: number
     cashPrice: number
     nextRound: Date
+    metaArchetype: string
+    rules: JsonValue
+    featuredRaces: number[]
+    nextCandidates: JsonValue | null
+    nextPollId: number | null
     _count: TournamentCountAggregateOutputType | null
     _avg: TournamentAvgAggregateOutputType | null
     _sum: TournamentSumAggregateOutputType | null
@@ -88736,8 +89298,14 @@ export namespace Prisma {
     levelLimit?: boolean
     cashPrice?: boolean
     nextRound?: boolean
+    metaArchetype?: boolean
+    rules?: boolean
+    featuredRaces?: boolean
+    nextCandidates?: boolean
+    nextPollId?: boolean
     participants?: boolean | Tournament$participantsArgs<ExtArgs>
     fights?: boolean | Tournament$fightsArgs<ExtArgs>
+    qualifPool?: boolean | Tournament$qualifPoolArgs<ExtArgs>
     _count?: boolean | TournamentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["tournament"]>
 
@@ -88752,6 +89320,11 @@ export namespace Prisma {
     levelLimit?: boolean
     cashPrice?: boolean
     nextRound?: boolean
+    metaArchetype?: boolean
+    rules?: boolean
+    featuredRaces?: boolean
+    nextCandidates?: boolean
+    nextPollId?: boolean
   }, ExtArgs["result"]["tournament"]>
 
   export type TournamentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -88765,6 +89338,11 @@ export namespace Prisma {
     levelLimit?: boolean
     cashPrice?: boolean
     nextRound?: boolean
+    metaArchetype?: boolean
+    rules?: boolean
+    featuredRaces?: boolean
+    nextCandidates?: boolean
+    nextPollId?: boolean
   }, ExtArgs["result"]["tournament"]>
 
   export type TournamentSelectScalar = {
@@ -88778,12 +89356,18 @@ export namespace Prisma {
     levelLimit?: boolean
     cashPrice?: boolean
     nextRound?: boolean
+    metaArchetype?: boolean
+    rules?: boolean
+    featuredRaces?: boolean
+    nextCandidates?: boolean
+    nextPollId?: boolean
   }
 
-  export type TournamentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "date" | "formatName" | "teamSize" | "raceMinimum" | "poison" | "teamRace" | "levelLimit" | "cashPrice" | "nextRound", ExtArgs["result"]["tournament"]>
+  export type TournamentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "date" | "formatName" | "teamSize" | "raceMinimum" | "poison" | "teamRace" | "levelLimit" | "cashPrice" | "nextRound" | "metaArchetype" | "rules" | "featuredRaces" | "nextCandidates" | "nextPollId", ExtArgs["result"]["tournament"]>
   export type TournamentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     participants?: boolean | Tournament$participantsArgs<ExtArgs>
     fights?: boolean | Tournament$fightsArgs<ExtArgs>
+    qualifPool?: boolean | Tournament$qualifPoolArgs<ExtArgs>
     _count?: boolean | TournamentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TournamentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -88794,6 +89378,7 @@ export namespace Prisma {
     objects: {
       participants: Prisma.$TournamentTeamPayload<ExtArgs>[]
       fights: Prisma.$FightArchivePayload<ExtArgs>[]
+      qualifPool: Prisma.$DojoQualifPoolPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -88806,6 +89391,23 @@ export namespace Prisma {
       levelLimit: number
       cashPrice: number
       nextRound: Date
+      /**
+       * Key of the meta archetype (races, restrictive, ffa, echo)
+       */
+      metaArchetype: string
+      /**
+       * Resolved rules of the sub archetype (see core TournamentRules)
+       */
+      rules: Prisma.JsonValue
+      /**
+       * Race of the day for each day of the qualification
+       */
+      featuredRaces: number[]
+      /**
+       * Sub archetypes proposed to the vote for the next tournament
+       */
+      nextCandidates: Prisma.JsonValue | null
+      nextPollId: number | null
     }, ExtArgs["result"]["tournament"]>
     composites: {}
   }
@@ -89202,6 +89804,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     participants<T extends Tournament$participantsArgs<ExtArgs> = {}>(args?: Subset<T, Tournament$participantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TournamentTeamPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     fights<T extends Tournament$fightsArgs<ExtArgs> = {}>(args?: Subset<T, Tournament$fightsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$FightArchivePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    qualifPool<T extends Tournament$qualifPoolArgs<ExtArgs> = {}>(args?: Subset<T, Tournament$qualifPoolArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -89241,6 +89844,11 @@ export namespace Prisma {
     readonly levelLimit: FieldRef<"Tournament", 'Int'>
     readonly cashPrice: FieldRef<"Tournament", 'Int'>
     readonly nextRound: FieldRef<"Tournament", 'DateTime'>
+    readonly metaArchetype: FieldRef<"Tournament", 'String'>
+    readonly rules: FieldRef<"Tournament", 'Json'>
+    readonly featuredRaces: FieldRef<"Tournament", 'Int[]'>
+    readonly nextCandidates: FieldRef<"Tournament", 'Json'>
+    readonly nextPollId: FieldRef<"Tournament", 'Int'>
   }
     
 
@@ -89691,6 +90299,30 @@ export namespace Prisma {
   }
 
   /**
+   * Tournament.qualifPool
+   */
+  export type Tournament$qualifPoolArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    where?: DojoQualifPoolWhereInput
+    orderBy?: DojoQualifPoolOrderByWithRelationInput | DojoQualifPoolOrderByWithRelationInput[]
+    cursor?: DojoQualifPoolWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DojoQualifPoolScalarFieldEnum | DojoQualifPoolScalarFieldEnum[]
+  }
+
+  /**
    * Tournament without action
    */
   export type TournamentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -89706,6 +90338,1128 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: TournamentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DojoQualifPool
+   */
+
+  export type AggregateDojoQualifPool = {
+    _count: DojoQualifPoolCountAggregateOutputType | null
+    _avg: DojoQualifPoolAvgAggregateOutputType | null
+    _sum: DojoQualifPoolSumAggregateOutputType | null
+    _min: DojoQualifPoolMinAggregateOutputType | null
+    _max: DojoQualifPoolMaxAggregateOutputType | null
+  }
+
+  export type DojoQualifPoolAvgAggregateOutputType = {
+    dinozId: number | null
+    raceId: number | null
+    level: number | null
+  }
+
+  export type DojoQualifPoolSumAggregateOutputType = {
+    dinozId: number | null
+    raceId: number | null
+    level: number | null
+  }
+
+  export type DojoQualifPoolMinAggregateOutputType = {
+    id: string | null
+    tournamentId: string | null
+    dinozId: number | null
+    raceId: number | null
+    level: number | null
+  }
+
+  export type DojoQualifPoolMaxAggregateOutputType = {
+    id: string | null
+    tournamentId: string | null
+    dinozId: number | null
+    raceId: number | null
+    level: number | null
+  }
+
+  export type DojoQualifPoolCountAggregateOutputType = {
+    id: number
+    tournamentId: number
+    dinozId: number
+    raceId: number
+    level: number
+    _all: number
+  }
+
+
+  export type DojoQualifPoolAvgAggregateInputType = {
+    dinozId?: true
+    raceId?: true
+    level?: true
+  }
+
+  export type DojoQualifPoolSumAggregateInputType = {
+    dinozId?: true
+    raceId?: true
+    level?: true
+  }
+
+  export type DojoQualifPoolMinAggregateInputType = {
+    id?: true
+    tournamentId?: true
+    dinozId?: true
+    raceId?: true
+    level?: true
+  }
+
+  export type DojoQualifPoolMaxAggregateInputType = {
+    id?: true
+    tournamentId?: true
+    dinozId?: true
+    raceId?: true
+    level?: true
+  }
+
+  export type DojoQualifPoolCountAggregateInputType = {
+    id?: true
+    tournamentId?: true
+    dinozId?: true
+    raceId?: true
+    level?: true
+    _all?: true
+  }
+
+  export type DojoQualifPoolAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DojoQualifPool to aggregate.
+     */
+    where?: DojoQualifPoolWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DojoQualifPools to fetch.
+     */
+    orderBy?: DojoQualifPoolOrderByWithRelationInput | DojoQualifPoolOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DojoQualifPoolWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DojoQualifPools from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DojoQualifPools.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DojoQualifPools
+    **/
+    _count?: true | DojoQualifPoolCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DojoQualifPoolAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DojoQualifPoolSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DojoQualifPoolMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DojoQualifPoolMaxAggregateInputType
+  }
+
+  export type GetDojoQualifPoolAggregateType<T extends DojoQualifPoolAggregateArgs> = {
+        [P in keyof T & keyof AggregateDojoQualifPool]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDojoQualifPool[P]>
+      : GetScalarType<T[P], AggregateDojoQualifPool[P]>
+  }
+
+
+
+
+  export type DojoQualifPoolGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DojoQualifPoolWhereInput
+    orderBy?: DojoQualifPoolOrderByWithAggregationInput | DojoQualifPoolOrderByWithAggregationInput[]
+    by: DojoQualifPoolScalarFieldEnum[] | DojoQualifPoolScalarFieldEnum
+    having?: DojoQualifPoolScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DojoQualifPoolCountAggregateInputType | true
+    _avg?: DojoQualifPoolAvgAggregateInputType
+    _sum?: DojoQualifPoolSumAggregateInputType
+    _min?: DojoQualifPoolMinAggregateInputType
+    _max?: DojoQualifPoolMaxAggregateInputType
+  }
+
+  export type DojoQualifPoolGroupByOutputType = {
+    id: string
+    tournamentId: string
+    dinozId: number
+    raceId: number
+    level: number
+    _count: DojoQualifPoolCountAggregateOutputType | null
+    _avg: DojoQualifPoolAvgAggregateOutputType | null
+    _sum: DojoQualifPoolSumAggregateOutputType | null
+    _min: DojoQualifPoolMinAggregateOutputType | null
+    _max: DojoQualifPoolMaxAggregateOutputType | null
+  }
+
+  type GetDojoQualifPoolGroupByPayload<T extends DojoQualifPoolGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DojoQualifPoolGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DojoQualifPoolGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DojoQualifPoolGroupByOutputType[P]>
+            : GetScalarType<T[P], DojoQualifPoolGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DojoQualifPoolSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tournamentId?: boolean
+    dinozId?: boolean
+    raceId?: boolean
+    level?: boolean
+    tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    dinoz?: boolean | DinozDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["dojoQualifPool"]>
+
+  export type DojoQualifPoolSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tournamentId?: boolean
+    dinozId?: boolean
+    raceId?: boolean
+    level?: boolean
+    tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    dinoz?: boolean | DinozDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["dojoQualifPool"]>
+
+  export type DojoQualifPoolSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tournamentId?: boolean
+    dinozId?: boolean
+    raceId?: boolean
+    level?: boolean
+    tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    dinoz?: boolean | DinozDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["dojoQualifPool"]>
+
+  export type DojoQualifPoolSelectScalar = {
+    id?: boolean
+    tournamentId?: boolean
+    dinozId?: boolean
+    raceId?: boolean
+    level?: boolean
+  }
+
+  export type DojoQualifPoolOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tournamentId" | "dinozId" | "raceId" | "level", ExtArgs["result"]["dojoQualifPool"]>
+  export type DojoQualifPoolInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    dinoz?: boolean | DinozDefaultArgs<ExtArgs>
+  }
+  export type DojoQualifPoolIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    dinoz?: boolean | DinozDefaultArgs<ExtArgs>
+  }
+  export type DojoQualifPoolIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tournament?: boolean | TournamentDefaultArgs<ExtArgs>
+    dinoz?: boolean | DinozDefaultArgs<ExtArgs>
+  }
+
+  export type $DojoQualifPoolPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DojoQualifPool"
+    objects: {
+      tournament: Prisma.$TournamentPayload<ExtArgs>
+      dinoz: Prisma.$DinozPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tournamentId: string
+      dinozId: number
+      raceId: number
+      level: number
+    }, ExtArgs["result"]["dojoQualifPool"]>
+    composites: {}
+  }
+
+  type DojoQualifPoolGetPayload<S extends boolean | null | undefined | DojoQualifPoolDefaultArgs> = $Result.GetResult<Prisma.$DojoQualifPoolPayload, S>
+
+  type DojoQualifPoolCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DojoQualifPoolFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: DojoQualifPoolCountAggregateInputType | true
+    }
+
+  export interface DojoQualifPoolDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DojoQualifPool'], meta: { name: 'DojoQualifPool' } }
+    /**
+     * Find zero or one DojoQualifPool that matches the filter.
+     * @param {DojoQualifPoolFindUniqueArgs} args - Arguments to find a DojoQualifPool
+     * @example
+     * // Get one DojoQualifPool
+     * const dojoQualifPool = await prisma.dojoQualifPool.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DojoQualifPoolFindUniqueArgs>(args: SelectSubset<T, DojoQualifPoolFindUniqueArgs<ExtArgs>>): Prisma__DojoQualifPoolClient<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DojoQualifPool that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DojoQualifPoolFindUniqueOrThrowArgs} args - Arguments to find a DojoQualifPool
+     * @example
+     * // Get one DojoQualifPool
+     * const dojoQualifPool = await prisma.dojoQualifPool.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DojoQualifPoolFindUniqueOrThrowArgs>(args: SelectSubset<T, DojoQualifPoolFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DojoQualifPoolClient<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DojoQualifPool that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DojoQualifPoolFindFirstArgs} args - Arguments to find a DojoQualifPool
+     * @example
+     * // Get one DojoQualifPool
+     * const dojoQualifPool = await prisma.dojoQualifPool.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DojoQualifPoolFindFirstArgs>(args?: SelectSubset<T, DojoQualifPoolFindFirstArgs<ExtArgs>>): Prisma__DojoQualifPoolClient<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DojoQualifPool that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DojoQualifPoolFindFirstOrThrowArgs} args - Arguments to find a DojoQualifPool
+     * @example
+     * // Get one DojoQualifPool
+     * const dojoQualifPool = await prisma.dojoQualifPool.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DojoQualifPoolFindFirstOrThrowArgs>(args?: SelectSubset<T, DojoQualifPoolFindFirstOrThrowArgs<ExtArgs>>): Prisma__DojoQualifPoolClient<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DojoQualifPools that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DojoQualifPoolFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DojoQualifPools
+     * const dojoQualifPools = await prisma.dojoQualifPool.findMany()
+     * 
+     * // Get first 10 DojoQualifPools
+     * const dojoQualifPools = await prisma.dojoQualifPool.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const dojoQualifPoolWithIdOnly = await prisma.dojoQualifPool.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DojoQualifPoolFindManyArgs>(args?: SelectSubset<T, DojoQualifPoolFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DojoQualifPool.
+     * @param {DojoQualifPoolCreateArgs} args - Arguments to create a DojoQualifPool.
+     * @example
+     * // Create one DojoQualifPool
+     * const DojoQualifPool = await prisma.dojoQualifPool.create({
+     *   data: {
+     *     // ... data to create a DojoQualifPool
+     *   }
+     * })
+     * 
+     */
+    create<T extends DojoQualifPoolCreateArgs>(args: SelectSubset<T, DojoQualifPoolCreateArgs<ExtArgs>>): Prisma__DojoQualifPoolClient<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DojoQualifPools.
+     * @param {DojoQualifPoolCreateManyArgs} args - Arguments to create many DojoQualifPools.
+     * @example
+     * // Create many DojoQualifPools
+     * const dojoQualifPool = await prisma.dojoQualifPool.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DojoQualifPoolCreateManyArgs>(args?: SelectSubset<T, DojoQualifPoolCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DojoQualifPools and returns the data saved in the database.
+     * @param {DojoQualifPoolCreateManyAndReturnArgs} args - Arguments to create many DojoQualifPools.
+     * @example
+     * // Create many DojoQualifPools
+     * const dojoQualifPool = await prisma.dojoQualifPool.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DojoQualifPools and only return the `id`
+     * const dojoQualifPoolWithIdOnly = await prisma.dojoQualifPool.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DojoQualifPoolCreateManyAndReturnArgs>(args?: SelectSubset<T, DojoQualifPoolCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DojoQualifPool.
+     * @param {DojoQualifPoolDeleteArgs} args - Arguments to delete one DojoQualifPool.
+     * @example
+     * // Delete one DojoQualifPool
+     * const DojoQualifPool = await prisma.dojoQualifPool.delete({
+     *   where: {
+     *     // ... filter to delete one DojoQualifPool
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DojoQualifPoolDeleteArgs>(args: SelectSubset<T, DojoQualifPoolDeleteArgs<ExtArgs>>): Prisma__DojoQualifPoolClient<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DojoQualifPool.
+     * @param {DojoQualifPoolUpdateArgs} args - Arguments to update one DojoQualifPool.
+     * @example
+     * // Update one DojoQualifPool
+     * const dojoQualifPool = await prisma.dojoQualifPool.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DojoQualifPoolUpdateArgs>(args: SelectSubset<T, DojoQualifPoolUpdateArgs<ExtArgs>>): Prisma__DojoQualifPoolClient<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DojoQualifPools.
+     * @param {DojoQualifPoolDeleteManyArgs} args - Arguments to filter DojoQualifPools to delete.
+     * @example
+     * // Delete a few DojoQualifPools
+     * const { count } = await prisma.dojoQualifPool.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DojoQualifPoolDeleteManyArgs>(args?: SelectSubset<T, DojoQualifPoolDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DojoQualifPools.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DojoQualifPoolUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DojoQualifPools
+     * const dojoQualifPool = await prisma.dojoQualifPool.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DojoQualifPoolUpdateManyArgs>(args: SelectSubset<T, DojoQualifPoolUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DojoQualifPools and returns the data updated in the database.
+     * @param {DojoQualifPoolUpdateManyAndReturnArgs} args - Arguments to update many DojoQualifPools.
+     * @example
+     * // Update many DojoQualifPools
+     * const dojoQualifPool = await prisma.dojoQualifPool.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DojoQualifPools and only return the `id`
+     * const dojoQualifPoolWithIdOnly = await prisma.dojoQualifPool.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DojoQualifPoolUpdateManyAndReturnArgs>(args: SelectSubset<T, DojoQualifPoolUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DojoQualifPool.
+     * @param {DojoQualifPoolUpsertArgs} args - Arguments to update or create a DojoQualifPool.
+     * @example
+     * // Update or create a DojoQualifPool
+     * const dojoQualifPool = await prisma.dojoQualifPool.upsert({
+     *   create: {
+     *     // ... data to create a DojoQualifPool
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DojoQualifPool we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DojoQualifPoolUpsertArgs>(args: SelectSubset<T, DojoQualifPoolUpsertArgs<ExtArgs>>): Prisma__DojoQualifPoolClient<$Result.GetResult<Prisma.$DojoQualifPoolPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DojoQualifPools.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DojoQualifPoolCountArgs} args - Arguments to filter DojoQualifPools to count.
+     * @example
+     * // Count the number of DojoQualifPools
+     * const count = await prisma.dojoQualifPool.count({
+     *   where: {
+     *     // ... the filter for the DojoQualifPools we want to count
+     *   }
+     * })
+    **/
+    count<T extends DojoQualifPoolCountArgs>(
+      args?: Subset<T, DojoQualifPoolCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DojoQualifPoolCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DojoQualifPool.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DojoQualifPoolAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DojoQualifPoolAggregateArgs>(args: Subset<T, DojoQualifPoolAggregateArgs>): Prisma.PrismaPromise<GetDojoQualifPoolAggregateType<T>>
+
+    /**
+     * Group by DojoQualifPool.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DojoQualifPoolGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DojoQualifPoolGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DojoQualifPoolGroupByArgs['orderBy'] }
+        : { orderBy?: DojoQualifPoolGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DojoQualifPoolGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDojoQualifPoolGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DojoQualifPool model
+   */
+  readonly fields: DojoQualifPoolFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DojoQualifPool.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DojoQualifPoolClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tournament<T extends TournamentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TournamentDefaultArgs<ExtArgs>>): Prisma__TournamentClient<$Result.GetResult<Prisma.$TournamentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    dinoz<T extends DinozDefaultArgs<ExtArgs> = {}>(args?: Subset<T, DinozDefaultArgs<ExtArgs>>): Prisma__DinozClient<$Result.GetResult<Prisma.$DinozPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DojoQualifPool model
+   */
+  interface DojoQualifPoolFieldRefs {
+    readonly id: FieldRef<"DojoQualifPool", 'String'>
+    readonly tournamentId: FieldRef<"DojoQualifPool", 'String'>
+    readonly dinozId: FieldRef<"DojoQualifPool", 'Int'>
+    readonly raceId: FieldRef<"DojoQualifPool", 'Int'>
+    readonly level: FieldRef<"DojoQualifPool", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DojoQualifPool findUnique
+   */
+  export type DojoQualifPoolFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    /**
+     * Filter, which DojoQualifPool to fetch.
+     */
+    where: DojoQualifPoolWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * DojoQualifPool findUniqueOrThrow
+   */
+  export type DojoQualifPoolFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    /**
+     * Filter, which DojoQualifPool to fetch.
+     */
+    where: DojoQualifPoolWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * DojoQualifPool findFirst
+   */
+  export type DojoQualifPoolFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    /**
+     * Filter, which DojoQualifPool to fetch.
+     */
+    where?: DojoQualifPoolWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DojoQualifPools to fetch.
+     */
+    orderBy?: DojoQualifPoolOrderByWithRelationInput | DojoQualifPoolOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DojoQualifPools.
+     */
+    cursor?: DojoQualifPoolWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DojoQualifPools from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DojoQualifPools.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DojoQualifPools.
+     */
+    distinct?: DojoQualifPoolScalarFieldEnum | DojoQualifPoolScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * DojoQualifPool findFirstOrThrow
+   */
+  export type DojoQualifPoolFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    /**
+     * Filter, which DojoQualifPool to fetch.
+     */
+    where?: DojoQualifPoolWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DojoQualifPools to fetch.
+     */
+    orderBy?: DojoQualifPoolOrderByWithRelationInput | DojoQualifPoolOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DojoQualifPools.
+     */
+    cursor?: DojoQualifPoolWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DojoQualifPools from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DojoQualifPools.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DojoQualifPools.
+     */
+    distinct?: DojoQualifPoolScalarFieldEnum | DojoQualifPoolScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * DojoQualifPool findMany
+   */
+  export type DojoQualifPoolFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    /**
+     * Filter, which DojoQualifPools to fetch.
+     */
+    where?: DojoQualifPoolWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DojoQualifPools to fetch.
+     */
+    orderBy?: DojoQualifPoolOrderByWithRelationInput | DojoQualifPoolOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DojoQualifPools.
+     */
+    cursor?: DojoQualifPoolWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DojoQualifPools from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DojoQualifPools.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DojoQualifPools.
+     */
+    distinct?: DojoQualifPoolScalarFieldEnum | DojoQualifPoolScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * DojoQualifPool create
+   */
+  export type DojoQualifPoolCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DojoQualifPool.
+     */
+    data: XOR<DojoQualifPoolCreateInput, DojoQualifPoolUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * DojoQualifPool createMany
+   */
+  export type DojoQualifPoolCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DojoQualifPools.
+     */
+    data: DojoQualifPoolCreateManyInput | DojoQualifPoolCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DojoQualifPool createManyAndReturn
+   */
+  export type DojoQualifPoolCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * The data used to create many DojoQualifPools.
+     */
+    data: DojoQualifPoolCreateManyInput | DojoQualifPoolCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DojoQualifPool update
+   */
+  export type DojoQualifPoolUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DojoQualifPool.
+     */
+    data: XOR<DojoQualifPoolUpdateInput, DojoQualifPoolUncheckedUpdateInput>
+    /**
+     * Choose, which DojoQualifPool to update.
+     */
+    where: DojoQualifPoolWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * DojoQualifPool updateMany
+   */
+  export type DojoQualifPoolUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DojoQualifPools.
+     */
+    data: XOR<DojoQualifPoolUpdateManyMutationInput, DojoQualifPoolUncheckedUpdateManyInput>
+    /**
+     * Filter which DojoQualifPools to update
+     */
+    where?: DojoQualifPoolWhereInput
+    /**
+     * Limit how many DojoQualifPools to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DojoQualifPool updateManyAndReturn
+   */
+  export type DojoQualifPoolUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * The data used to update DojoQualifPools.
+     */
+    data: XOR<DojoQualifPoolUpdateManyMutationInput, DojoQualifPoolUncheckedUpdateManyInput>
+    /**
+     * Filter which DojoQualifPools to update
+     */
+    where?: DojoQualifPoolWhereInput
+    /**
+     * Limit how many DojoQualifPools to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DojoQualifPool upsert
+   */
+  export type DojoQualifPoolUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DojoQualifPool to update in case it exists.
+     */
+    where: DojoQualifPoolWhereUniqueInput
+    /**
+     * In case the DojoQualifPool found by the `where` argument doesn't exist, create a new DojoQualifPool with this data.
+     */
+    create: XOR<DojoQualifPoolCreateInput, DojoQualifPoolUncheckedCreateInput>
+    /**
+     * In case the DojoQualifPool was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DojoQualifPoolUpdateInput, DojoQualifPoolUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * DojoQualifPool delete
+   */
+  export type DojoQualifPoolDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
+    /**
+     * Filter which DojoQualifPool to delete.
+     */
+    where: DojoQualifPoolWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * DojoQualifPool deleteMany
+   */
+  export type DojoQualifPoolDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DojoQualifPools to delete
+     */
+    where?: DojoQualifPoolWhereInput
+    /**
+     * Limit how many DojoQualifPools to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DojoQualifPool without action
+   */
+  export type DojoQualifPoolDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DojoQualifPool
+     */
+    select?: DojoQualifPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DojoQualifPool
+     */
+    omit?: DojoQualifPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DojoQualifPoolInclude<ExtArgs> | null
   }
 
 
@@ -93742,17 +95496,20 @@ export namespace Prisma {
   }
 
   export type EventsAvgAggregateOutputType = {
+    season: number | null
     totalProgression: number | null
     dailyProgression: number | null
   }
 
   export type EventsSumAggregateOutputType = {
+    season: number | null
     totalProgression: number | null
     dailyProgression: number | null
   }
 
   export type EventsMinAggregateOutputType = {
     event: $Enums.EventType | null
+    season: number | null
     playerId: string | null
     totalProgression: number | null
     dailyProgression: number | null
@@ -93760,6 +95517,7 @@ export namespace Prisma {
 
   export type EventsMaxAggregateOutputType = {
     event: $Enums.EventType | null
+    season: number | null
     playerId: string | null
     totalProgression: number | null
     dailyProgression: number | null
@@ -93767,6 +95525,7 @@ export namespace Prisma {
 
   export type EventsCountAggregateOutputType = {
     event: number
+    season: number
     playerId: number
     totalProgression: number
     dailyProgression: number
@@ -93775,17 +95534,20 @@ export namespace Prisma {
 
 
   export type EventsAvgAggregateInputType = {
+    season?: true
     totalProgression?: true
     dailyProgression?: true
   }
 
   export type EventsSumAggregateInputType = {
+    season?: true
     totalProgression?: true
     dailyProgression?: true
   }
 
   export type EventsMinAggregateInputType = {
     event?: true
+    season?: true
     playerId?: true
     totalProgression?: true
     dailyProgression?: true
@@ -93793,6 +95555,7 @@ export namespace Prisma {
 
   export type EventsMaxAggregateInputType = {
     event?: true
+    season?: true
     playerId?: true
     totalProgression?: true
     dailyProgression?: true
@@ -93800,6 +95563,7 @@ export namespace Prisma {
 
   export type EventsCountAggregateInputType = {
     event?: true
+    season?: true
     playerId?: true
     totalProgression?: true
     dailyProgression?: true
@@ -93894,6 +95658,7 @@ export namespace Prisma {
 
   export type EventsGroupByOutputType = {
     event: $Enums.EventType
+    season: number
     playerId: string
     totalProgression: number
     dailyProgression: number
@@ -93920,6 +95685,7 @@ export namespace Prisma {
 
   export type EventsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     event?: boolean
+    season?: boolean
     playerId?: boolean
     totalProgression?: boolean
     dailyProgression?: boolean
@@ -93928,6 +95694,7 @@ export namespace Prisma {
 
   export type EventsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     event?: boolean
+    season?: boolean
     playerId?: boolean
     totalProgression?: boolean
     dailyProgression?: boolean
@@ -93936,6 +95703,7 @@ export namespace Prisma {
 
   export type EventsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     event?: boolean
+    season?: boolean
     playerId?: boolean
     totalProgression?: boolean
     dailyProgression?: boolean
@@ -93944,12 +95712,13 @@ export namespace Prisma {
 
   export type EventsSelectScalar = {
     event?: boolean
+    season?: boolean
     playerId?: boolean
     totalProgression?: boolean
     dailyProgression?: boolean
   }
 
-  export type EventsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"event" | "playerId" | "totalProgression" | "dailyProgression", ExtArgs["result"]["events"]>
+  export type EventsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"event" | "season" | "playerId" | "totalProgression" | "dailyProgression", ExtArgs["result"]["events"]>
   export type EventsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     player?: boolean | PlayerDefaultArgs<ExtArgs>
   }
@@ -93967,6 +95736,10 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       event: $Enums.EventType
+      /**
+       * Year the event occurrence started; rows of past seasons are kept as an archive.
+       */
+      season: number
       playerId: string
       totalProgression: number
       dailyProgression: number
@@ -94053,8 +95826,8 @@ export namespace Prisma {
      * // Get first 10 Events
      * const events = await prisma.events.findMany({ take: 10 })
      * 
-     * // Only select the `playerId`
-     * const eventsWithPlayerIdOnly = await prisma.events.findMany({ select: { playerId: true } })
+     * // Only select the `season`
+     * const eventsWithSeasonOnly = await prisma.events.findMany({ select: { season: true } })
      * 
      */
     findMany<T extends EventsFindManyArgs>(args?: SelectSubset<T, EventsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -94098,9 +95871,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many Events and only return the `playerId`
-     * const eventsWithPlayerIdOnly = await prisma.events.createManyAndReturn({
-     *   select: { playerId: true },
+     * // Create many Events and only return the `season`
+     * const eventsWithSeasonOnly = await prisma.events.createManyAndReturn({
+     *   select: { season: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -94189,9 +95962,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Events and only return the `playerId`
-     * const eventsWithPlayerIdOnly = await prisma.events.updateManyAndReturn({
-     *   select: { playerId: true },
+     * // Update zero or more Events and only return the `season`
+     * const eventsWithSeasonOnly = await prisma.events.updateManyAndReturn({
+     *   select: { season: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -94395,6 +96168,7 @@ export namespace Prisma {
    */
   interface EventsFieldRefs {
     readonly event: FieldRef<"Events", 'EventType'>
+    readonly season: FieldRef<"Events", 'Int'>
     readonly playerId: FieldRef<"Events", 'String'>
     readonly totalProgression: FieldRef<"Events", 'Int'>
     readonly dailyProgression: FieldRef<"Events", 'Int'>
@@ -94823,6 +96597,3354 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: EventsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EventClanContribution
+   */
+
+  export type AggregateEventClanContribution = {
+    _count: EventClanContributionCountAggregateOutputType | null
+    _avg: EventClanContributionAvgAggregateOutputType | null
+    _sum: EventClanContributionSumAggregateOutputType | null
+    _min: EventClanContributionMinAggregateOutputType | null
+    _max: EventClanContributionMaxAggregateOutputType | null
+  }
+
+  export type EventClanContributionAvgAggregateOutputType = {
+    season: number | null
+    clanId: number | null
+    points: number | null
+  }
+
+  export type EventClanContributionSumAggregateOutputType = {
+    season: number | null
+    clanId: number | null
+    points: number | null
+  }
+
+  export type EventClanContributionMinAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    clanId: number | null
+    playerId: string | null
+    points: number | null
+  }
+
+  export type EventClanContributionMaxAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    clanId: number | null
+    playerId: string | null
+    points: number | null
+  }
+
+  export type EventClanContributionCountAggregateOutputType = {
+    event: number
+    season: number
+    clanId: number
+    playerId: number
+    points: number
+    _all: number
+  }
+
+
+  export type EventClanContributionAvgAggregateInputType = {
+    season?: true
+    clanId?: true
+    points?: true
+  }
+
+  export type EventClanContributionSumAggregateInputType = {
+    season?: true
+    clanId?: true
+    points?: true
+  }
+
+  export type EventClanContributionMinAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    playerId?: true
+    points?: true
+  }
+
+  export type EventClanContributionMaxAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    playerId?: true
+    points?: true
+  }
+
+  export type EventClanContributionCountAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    playerId?: true
+    points?: true
+    _all?: true
+  }
+
+  export type EventClanContributionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClanContribution to aggregate.
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanContributions to fetch.
+     */
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EventClanContributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanContributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanContributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EventClanContributions
+    **/
+    _count?: true | EventClanContributionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EventClanContributionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EventClanContributionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EventClanContributionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EventClanContributionMaxAggregateInputType
+  }
+
+  export type GetEventClanContributionAggregateType<T extends EventClanContributionAggregateArgs> = {
+        [P in keyof T & keyof AggregateEventClanContribution]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEventClanContribution[P]>
+      : GetScalarType<T[P], AggregateEventClanContribution[P]>
+  }
+
+
+
+
+  export type EventClanContributionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClanContributionWhereInput
+    orderBy?: EventClanContributionOrderByWithAggregationInput | EventClanContributionOrderByWithAggregationInput[]
+    by: EventClanContributionScalarFieldEnum[] | EventClanContributionScalarFieldEnum
+    having?: EventClanContributionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EventClanContributionCountAggregateInputType | true
+    _avg?: EventClanContributionAvgAggregateInputType
+    _sum?: EventClanContributionSumAggregateInputType
+    _min?: EventClanContributionMinAggregateInputType
+    _max?: EventClanContributionMaxAggregateInputType
+  }
+
+  export type EventClanContributionGroupByOutputType = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    playerId: string
+    points: number
+    _count: EventClanContributionCountAggregateOutputType | null
+    _avg: EventClanContributionAvgAggregateOutputType | null
+    _sum: EventClanContributionSumAggregateOutputType | null
+    _min: EventClanContributionMinAggregateOutputType | null
+    _max: EventClanContributionMaxAggregateOutputType | null
+  }
+
+  type GetEventClanContributionGroupByPayload<T extends EventClanContributionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EventClanContributionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EventClanContributionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EventClanContributionGroupByOutputType[P]>
+            : GetScalarType<T[P], EventClanContributionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EventClanContributionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    playerId?: boolean
+    points?: boolean
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanContribution"]>
+
+  export type EventClanContributionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    playerId?: boolean
+    points?: boolean
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanContribution"]>
+
+  export type EventClanContributionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    playerId?: boolean
+    points?: boolean
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanContribution"]>
+
+  export type EventClanContributionSelectScalar = {
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    playerId?: boolean
+    points?: boolean
+  }
+
+  export type EventClanContributionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"event" | "season" | "clanId" | "playerId" | "points", ExtArgs["result"]["eventClanContribution"]>
+  export type EventClanContributionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }
+  export type EventClanContributionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }
+  export type EventClanContributionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }
+
+  export type $EventClanContributionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EventClanContribution"
+    objects: {
+      clan: Prisma.$ClanPayload<ExtArgs>
+      player: Prisma.$PlayerPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      event: $Enums.EventType
+      /**
+       * Same season as Events.season.
+       */
+      season: number
+      clanId: number
+      playerId: string
+      points: number
+    }, ExtArgs["result"]["eventClanContribution"]>
+    composites: {}
+  }
+
+  type EventClanContributionGetPayload<S extends boolean | null | undefined | EventClanContributionDefaultArgs> = $Result.GetResult<Prisma.$EventClanContributionPayload, S>
+
+  type EventClanContributionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EventClanContributionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: EventClanContributionCountAggregateInputType | true
+    }
+
+  export interface EventClanContributionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EventClanContribution'], meta: { name: 'EventClanContribution' } }
+    /**
+     * Find zero or one EventClanContribution that matches the filter.
+     * @param {EventClanContributionFindUniqueArgs} args - Arguments to find a EventClanContribution
+     * @example
+     * // Get one EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EventClanContributionFindUniqueArgs>(args: SelectSubset<T, EventClanContributionFindUniqueArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EventClanContribution that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EventClanContributionFindUniqueOrThrowArgs} args - Arguments to find a EventClanContribution
+     * @example
+     * // Get one EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EventClanContributionFindUniqueOrThrowArgs>(args: SelectSubset<T, EventClanContributionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClanContribution that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionFindFirstArgs} args - Arguments to find a EventClanContribution
+     * @example
+     * // Get one EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EventClanContributionFindFirstArgs>(args?: SelectSubset<T, EventClanContributionFindFirstArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClanContribution that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionFindFirstOrThrowArgs} args - Arguments to find a EventClanContribution
+     * @example
+     * // Get one EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EventClanContributionFindFirstOrThrowArgs>(args?: SelectSubset<T, EventClanContributionFindFirstOrThrowArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EventClanContributions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EventClanContributions
+     * const eventClanContributions = await prisma.eventClanContribution.findMany()
+     * 
+     * // Get first 10 EventClanContributions
+     * const eventClanContributions = await prisma.eventClanContribution.findMany({ take: 10 })
+     * 
+     * // Only select the `season`
+     * const eventClanContributionWithSeasonOnly = await prisma.eventClanContribution.findMany({ select: { season: true } })
+     * 
+     */
+    findMany<T extends EventClanContributionFindManyArgs>(args?: SelectSubset<T, EventClanContributionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EventClanContribution.
+     * @param {EventClanContributionCreateArgs} args - Arguments to create a EventClanContribution.
+     * @example
+     * // Create one EventClanContribution
+     * const EventClanContribution = await prisma.eventClanContribution.create({
+     *   data: {
+     *     // ... data to create a EventClanContribution
+     *   }
+     * })
+     * 
+     */
+    create<T extends EventClanContributionCreateArgs>(args: SelectSubset<T, EventClanContributionCreateArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EventClanContributions.
+     * @param {EventClanContributionCreateManyArgs} args - Arguments to create many EventClanContributions.
+     * @example
+     * // Create many EventClanContributions
+     * const eventClanContribution = await prisma.eventClanContribution.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EventClanContributionCreateManyArgs>(args?: SelectSubset<T, EventClanContributionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EventClanContributions and returns the data saved in the database.
+     * @param {EventClanContributionCreateManyAndReturnArgs} args - Arguments to create many EventClanContributions.
+     * @example
+     * // Create many EventClanContributions
+     * const eventClanContribution = await prisma.eventClanContribution.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EventClanContributions and only return the `season`
+     * const eventClanContributionWithSeasonOnly = await prisma.eventClanContribution.createManyAndReturn({
+     *   select: { season: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EventClanContributionCreateManyAndReturnArgs>(args?: SelectSubset<T, EventClanContributionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EventClanContribution.
+     * @param {EventClanContributionDeleteArgs} args - Arguments to delete one EventClanContribution.
+     * @example
+     * // Delete one EventClanContribution
+     * const EventClanContribution = await prisma.eventClanContribution.delete({
+     *   where: {
+     *     // ... filter to delete one EventClanContribution
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EventClanContributionDeleteArgs>(args: SelectSubset<T, EventClanContributionDeleteArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EventClanContribution.
+     * @param {EventClanContributionUpdateArgs} args - Arguments to update one EventClanContribution.
+     * @example
+     * // Update one EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EventClanContributionUpdateArgs>(args: SelectSubset<T, EventClanContributionUpdateArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EventClanContributions.
+     * @param {EventClanContributionDeleteManyArgs} args - Arguments to filter EventClanContributions to delete.
+     * @example
+     * // Delete a few EventClanContributions
+     * const { count } = await prisma.eventClanContribution.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EventClanContributionDeleteManyArgs>(args?: SelectSubset<T, EventClanContributionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClanContributions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EventClanContributions
+     * const eventClanContribution = await prisma.eventClanContribution.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EventClanContributionUpdateManyArgs>(args: SelectSubset<T, EventClanContributionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClanContributions and returns the data updated in the database.
+     * @param {EventClanContributionUpdateManyAndReturnArgs} args - Arguments to update many EventClanContributions.
+     * @example
+     * // Update many EventClanContributions
+     * const eventClanContribution = await prisma.eventClanContribution.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EventClanContributions and only return the `season`
+     * const eventClanContributionWithSeasonOnly = await prisma.eventClanContribution.updateManyAndReturn({
+     *   select: { season: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EventClanContributionUpdateManyAndReturnArgs>(args: SelectSubset<T, EventClanContributionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EventClanContribution.
+     * @param {EventClanContributionUpsertArgs} args - Arguments to update or create a EventClanContribution.
+     * @example
+     * // Update or create a EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.upsert({
+     *   create: {
+     *     // ... data to create a EventClanContribution
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EventClanContribution we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EventClanContributionUpsertArgs>(args: SelectSubset<T, EventClanContributionUpsertArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EventClanContributions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionCountArgs} args - Arguments to filter EventClanContributions to count.
+     * @example
+     * // Count the number of EventClanContributions
+     * const count = await prisma.eventClanContribution.count({
+     *   where: {
+     *     // ... the filter for the EventClanContributions we want to count
+     *   }
+     * })
+    **/
+    count<T extends EventClanContributionCountArgs>(
+      args?: Subset<T, EventClanContributionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EventClanContributionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EventClanContribution.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EventClanContributionAggregateArgs>(args: Subset<T, EventClanContributionAggregateArgs>): Prisma.PrismaPromise<GetEventClanContributionAggregateType<T>>
+
+    /**
+     * Group by EventClanContribution.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EventClanContributionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EventClanContributionGroupByArgs['orderBy'] }
+        : { orderBy?: EventClanContributionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EventClanContributionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEventClanContributionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EventClanContribution model
+   */
+  readonly fields: EventClanContributionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EventClanContribution.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EventClanContributionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    clan<T extends ClanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClanDefaultArgs<ExtArgs>>): Prisma__ClanClient<$Result.GetResult<Prisma.$ClanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    player<T extends PlayerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlayerDefaultArgs<ExtArgs>>): Prisma__PlayerClient<$Result.GetResult<Prisma.$PlayerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EventClanContribution model
+   */
+  interface EventClanContributionFieldRefs {
+    readonly event: FieldRef<"EventClanContribution", 'EventType'>
+    readonly season: FieldRef<"EventClanContribution", 'Int'>
+    readonly clanId: FieldRef<"EventClanContribution", 'Int'>
+    readonly playerId: FieldRef<"EventClanContribution", 'String'>
+    readonly points: FieldRef<"EventClanContribution", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EventClanContribution findUnique
+   */
+  export type EventClanContributionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanContribution to fetch.
+     */
+    where: EventClanContributionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution findUniqueOrThrow
+   */
+  export type EventClanContributionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanContribution to fetch.
+     */
+    where: EventClanContributionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution findFirst
+   */
+  export type EventClanContributionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanContribution to fetch.
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanContributions to fetch.
+     */
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClanContributions.
+     */
+    cursor?: EventClanContributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanContributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanContributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanContributions.
+     */
+    distinct?: EventClanContributionScalarFieldEnum | EventClanContributionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution findFirstOrThrow
+   */
+  export type EventClanContributionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanContribution to fetch.
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanContributions to fetch.
+     */
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClanContributions.
+     */
+    cursor?: EventClanContributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanContributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanContributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanContributions.
+     */
+    distinct?: EventClanContributionScalarFieldEnum | EventClanContributionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution findMany
+   */
+  export type EventClanContributionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanContributions to fetch.
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanContributions to fetch.
+     */
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EventClanContributions.
+     */
+    cursor?: EventClanContributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanContributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanContributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanContributions.
+     */
+    distinct?: EventClanContributionScalarFieldEnum | EventClanContributionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution create
+   */
+  export type EventClanContributionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EventClanContribution.
+     */
+    data: XOR<EventClanContributionCreateInput, EventClanContributionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution createMany
+   */
+  export type EventClanContributionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EventClanContributions.
+     */
+    data: EventClanContributionCreateManyInput | EventClanContributionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EventClanContribution createManyAndReturn
+   */
+  export type EventClanContributionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * The data used to create many EventClanContributions.
+     */
+    data: EventClanContributionCreateManyInput | EventClanContributionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EventClanContribution update
+   */
+  export type EventClanContributionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EventClanContribution.
+     */
+    data: XOR<EventClanContributionUpdateInput, EventClanContributionUncheckedUpdateInput>
+    /**
+     * Choose, which EventClanContribution to update.
+     */
+    where: EventClanContributionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution updateMany
+   */
+  export type EventClanContributionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EventClanContributions.
+     */
+    data: XOR<EventClanContributionUpdateManyMutationInput, EventClanContributionUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClanContributions to update
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * Limit how many EventClanContributions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClanContribution updateManyAndReturn
+   */
+  export type EventClanContributionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * The data used to update EventClanContributions.
+     */
+    data: XOR<EventClanContributionUpdateManyMutationInput, EventClanContributionUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClanContributions to update
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * Limit how many EventClanContributions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EventClanContribution upsert
+   */
+  export type EventClanContributionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EventClanContribution to update in case it exists.
+     */
+    where: EventClanContributionWhereUniqueInput
+    /**
+     * In case the EventClanContribution found by the `where` argument doesn't exist, create a new EventClanContribution with this data.
+     */
+    create: XOR<EventClanContributionCreateInput, EventClanContributionUncheckedCreateInput>
+    /**
+     * In case the EventClanContribution was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EventClanContributionUpdateInput, EventClanContributionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution delete
+   */
+  export type EventClanContributionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter which EventClanContribution to delete.
+     */
+    where: EventClanContributionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution deleteMany
+   */
+  export type EventClanContributionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClanContributions to delete
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * Limit how many EventClanContributions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClanContribution without action
+   */
+  export type EventClanContributionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EventClosure
+   */
+
+  export type AggregateEventClosure = {
+    _count: EventClosureCountAggregateOutputType | null
+    _avg: EventClosureAvgAggregateOutputType | null
+    _sum: EventClosureSumAggregateOutputType | null
+    _min: EventClosureMinAggregateOutputType | null
+    _max: EventClosureMaxAggregateOutputType | null
+  }
+
+  export type EventClosureAvgAggregateOutputType = {
+    season: number | null
+  }
+
+  export type EventClosureSumAggregateOutputType = {
+    season: number | null
+  }
+
+  export type EventClosureMinAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    closedAt: Date | null
+  }
+
+  export type EventClosureMaxAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    closedAt: Date | null
+  }
+
+  export type EventClosureCountAggregateOutputType = {
+    event: number
+    season: number
+    closedAt: number
+    _all: number
+  }
+
+
+  export type EventClosureAvgAggregateInputType = {
+    season?: true
+  }
+
+  export type EventClosureSumAggregateInputType = {
+    season?: true
+  }
+
+  export type EventClosureMinAggregateInputType = {
+    event?: true
+    season?: true
+    closedAt?: true
+  }
+
+  export type EventClosureMaxAggregateInputType = {
+    event?: true
+    season?: true
+    closedAt?: true
+  }
+
+  export type EventClosureCountAggregateInputType = {
+    event?: true
+    season?: true
+    closedAt?: true
+    _all?: true
+  }
+
+  export type EventClosureAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClosure to aggregate.
+     */
+    where?: EventClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClosures to fetch.
+     */
+    orderBy?: EventClosureOrderByWithRelationInput | EventClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EventClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EventClosures
+    **/
+    _count?: true | EventClosureCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EventClosureAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EventClosureSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EventClosureMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EventClosureMaxAggregateInputType
+  }
+
+  export type GetEventClosureAggregateType<T extends EventClosureAggregateArgs> = {
+        [P in keyof T & keyof AggregateEventClosure]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEventClosure[P]>
+      : GetScalarType<T[P], AggregateEventClosure[P]>
+  }
+
+
+
+
+  export type EventClosureGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClosureWhereInput
+    orderBy?: EventClosureOrderByWithAggregationInput | EventClosureOrderByWithAggregationInput[]
+    by: EventClosureScalarFieldEnum[] | EventClosureScalarFieldEnum
+    having?: EventClosureScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EventClosureCountAggregateInputType | true
+    _avg?: EventClosureAvgAggregateInputType
+    _sum?: EventClosureSumAggregateInputType
+    _min?: EventClosureMinAggregateInputType
+    _max?: EventClosureMaxAggregateInputType
+  }
+
+  export type EventClosureGroupByOutputType = {
+    event: $Enums.EventType
+    season: number
+    closedAt: Date
+    _count: EventClosureCountAggregateOutputType | null
+    _avg: EventClosureAvgAggregateOutputType | null
+    _sum: EventClosureSumAggregateOutputType | null
+    _min: EventClosureMinAggregateOutputType | null
+    _max: EventClosureMaxAggregateOutputType | null
+  }
+
+  type GetEventClosureGroupByPayload<T extends EventClosureGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EventClosureGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EventClosureGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EventClosureGroupByOutputType[P]>
+            : GetScalarType<T[P], EventClosureGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EventClosureSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    closedAt?: boolean
+    ranking?: boolean | EventClosure$rankingArgs<ExtArgs>
+    _count?: boolean | EventClosureCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClosure"]>
+
+  export type EventClosureSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    closedAt?: boolean
+  }, ExtArgs["result"]["eventClosure"]>
+
+  export type EventClosureSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    closedAt?: boolean
+  }, ExtArgs["result"]["eventClosure"]>
+
+  export type EventClosureSelectScalar = {
+    event?: boolean
+    season?: boolean
+    closedAt?: boolean
+  }
+
+  export type EventClosureOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"event" | "season" | "closedAt", ExtArgs["result"]["eventClosure"]>
+  export type EventClosureInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    ranking?: boolean | EventClosure$rankingArgs<ExtArgs>
+    _count?: boolean | EventClosureCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type EventClosureIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type EventClosureIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $EventClosurePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EventClosure"
+    objects: {
+      ranking: Prisma.$EventClanRankingPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      event: $Enums.EventType
+      season: number
+      closedAt: Date
+    }, ExtArgs["result"]["eventClosure"]>
+    composites: {}
+  }
+
+  type EventClosureGetPayload<S extends boolean | null | undefined | EventClosureDefaultArgs> = $Result.GetResult<Prisma.$EventClosurePayload, S>
+
+  type EventClosureCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EventClosureFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: EventClosureCountAggregateInputType | true
+    }
+
+  export interface EventClosureDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EventClosure'], meta: { name: 'EventClosure' } }
+    /**
+     * Find zero or one EventClosure that matches the filter.
+     * @param {EventClosureFindUniqueArgs} args - Arguments to find a EventClosure
+     * @example
+     * // Get one EventClosure
+     * const eventClosure = await prisma.eventClosure.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EventClosureFindUniqueArgs>(args: SelectSubset<T, EventClosureFindUniqueArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EventClosure that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EventClosureFindUniqueOrThrowArgs} args - Arguments to find a EventClosure
+     * @example
+     * // Get one EventClosure
+     * const eventClosure = await prisma.eventClosure.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EventClosureFindUniqueOrThrowArgs>(args: SelectSubset<T, EventClosureFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClosure that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureFindFirstArgs} args - Arguments to find a EventClosure
+     * @example
+     * // Get one EventClosure
+     * const eventClosure = await prisma.eventClosure.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EventClosureFindFirstArgs>(args?: SelectSubset<T, EventClosureFindFirstArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClosure that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureFindFirstOrThrowArgs} args - Arguments to find a EventClosure
+     * @example
+     * // Get one EventClosure
+     * const eventClosure = await prisma.eventClosure.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EventClosureFindFirstOrThrowArgs>(args?: SelectSubset<T, EventClosureFindFirstOrThrowArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EventClosures that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EventClosures
+     * const eventClosures = await prisma.eventClosure.findMany()
+     * 
+     * // Get first 10 EventClosures
+     * const eventClosures = await prisma.eventClosure.findMany({ take: 10 })
+     * 
+     * // Only select the `season`
+     * const eventClosureWithSeasonOnly = await prisma.eventClosure.findMany({ select: { season: true } })
+     * 
+     */
+    findMany<T extends EventClosureFindManyArgs>(args?: SelectSubset<T, EventClosureFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EventClosure.
+     * @param {EventClosureCreateArgs} args - Arguments to create a EventClosure.
+     * @example
+     * // Create one EventClosure
+     * const EventClosure = await prisma.eventClosure.create({
+     *   data: {
+     *     // ... data to create a EventClosure
+     *   }
+     * })
+     * 
+     */
+    create<T extends EventClosureCreateArgs>(args: SelectSubset<T, EventClosureCreateArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EventClosures.
+     * @param {EventClosureCreateManyArgs} args - Arguments to create many EventClosures.
+     * @example
+     * // Create many EventClosures
+     * const eventClosure = await prisma.eventClosure.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EventClosureCreateManyArgs>(args?: SelectSubset<T, EventClosureCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EventClosures and returns the data saved in the database.
+     * @param {EventClosureCreateManyAndReturnArgs} args - Arguments to create many EventClosures.
+     * @example
+     * // Create many EventClosures
+     * const eventClosure = await prisma.eventClosure.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EventClosures and only return the `season`
+     * const eventClosureWithSeasonOnly = await prisma.eventClosure.createManyAndReturn({
+     *   select: { season: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EventClosureCreateManyAndReturnArgs>(args?: SelectSubset<T, EventClosureCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EventClosure.
+     * @param {EventClosureDeleteArgs} args - Arguments to delete one EventClosure.
+     * @example
+     * // Delete one EventClosure
+     * const EventClosure = await prisma.eventClosure.delete({
+     *   where: {
+     *     // ... filter to delete one EventClosure
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EventClosureDeleteArgs>(args: SelectSubset<T, EventClosureDeleteArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EventClosure.
+     * @param {EventClosureUpdateArgs} args - Arguments to update one EventClosure.
+     * @example
+     * // Update one EventClosure
+     * const eventClosure = await prisma.eventClosure.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EventClosureUpdateArgs>(args: SelectSubset<T, EventClosureUpdateArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EventClosures.
+     * @param {EventClosureDeleteManyArgs} args - Arguments to filter EventClosures to delete.
+     * @example
+     * // Delete a few EventClosures
+     * const { count } = await prisma.eventClosure.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EventClosureDeleteManyArgs>(args?: SelectSubset<T, EventClosureDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClosures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EventClosures
+     * const eventClosure = await prisma.eventClosure.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EventClosureUpdateManyArgs>(args: SelectSubset<T, EventClosureUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClosures and returns the data updated in the database.
+     * @param {EventClosureUpdateManyAndReturnArgs} args - Arguments to update many EventClosures.
+     * @example
+     * // Update many EventClosures
+     * const eventClosure = await prisma.eventClosure.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EventClosures and only return the `season`
+     * const eventClosureWithSeasonOnly = await prisma.eventClosure.updateManyAndReturn({
+     *   select: { season: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EventClosureUpdateManyAndReturnArgs>(args: SelectSubset<T, EventClosureUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EventClosure.
+     * @param {EventClosureUpsertArgs} args - Arguments to update or create a EventClosure.
+     * @example
+     * // Update or create a EventClosure
+     * const eventClosure = await prisma.eventClosure.upsert({
+     *   create: {
+     *     // ... data to create a EventClosure
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EventClosure we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EventClosureUpsertArgs>(args: SelectSubset<T, EventClosureUpsertArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EventClosures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureCountArgs} args - Arguments to filter EventClosures to count.
+     * @example
+     * // Count the number of EventClosures
+     * const count = await prisma.eventClosure.count({
+     *   where: {
+     *     // ... the filter for the EventClosures we want to count
+     *   }
+     * })
+    **/
+    count<T extends EventClosureCountArgs>(
+      args?: Subset<T, EventClosureCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EventClosureCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EventClosure.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EventClosureAggregateArgs>(args: Subset<T, EventClosureAggregateArgs>): Prisma.PrismaPromise<GetEventClosureAggregateType<T>>
+
+    /**
+     * Group by EventClosure.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EventClosureGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EventClosureGroupByArgs['orderBy'] }
+        : { orderBy?: EventClosureGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EventClosureGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEventClosureGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EventClosure model
+   */
+  readonly fields: EventClosureFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EventClosure.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EventClosureClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    ranking<T extends EventClosure$rankingArgs<ExtArgs> = {}>(args?: Subset<T, EventClosure$rankingArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EventClosure model
+   */
+  interface EventClosureFieldRefs {
+    readonly event: FieldRef<"EventClosure", 'EventType'>
+    readonly season: FieldRef<"EventClosure", 'Int'>
+    readonly closedAt: FieldRef<"EventClosure", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EventClosure findUnique
+   */
+  export type EventClosureFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClosure to fetch.
+     */
+    where: EventClosureWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure findUniqueOrThrow
+   */
+  export type EventClosureFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClosure to fetch.
+     */
+    where: EventClosureWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure findFirst
+   */
+  export type EventClosureFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClosure to fetch.
+     */
+    where?: EventClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClosures to fetch.
+     */
+    orderBy?: EventClosureOrderByWithRelationInput | EventClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClosures.
+     */
+    cursor?: EventClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClosures.
+     */
+    distinct?: EventClosureScalarFieldEnum | EventClosureScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure findFirstOrThrow
+   */
+  export type EventClosureFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClosure to fetch.
+     */
+    where?: EventClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClosures to fetch.
+     */
+    orderBy?: EventClosureOrderByWithRelationInput | EventClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClosures.
+     */
+    cursor?: EventClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClosures.
+     */
+    distinct?: EventClosureScalarFieldEnum | EventClosureScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure findMany
+   */
+  export type EventClosureFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClosures to fetch.
+     */
+    where?: EventClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClosures to fetch.
+     */
+    orderBy?: EventClosureOrderByWithRelationInput | EventClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EventClosures.
+     */
+    cursor?: EventClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClosures.
+     */
+    distinct?: EventClosureScalarFieldEnum | EventClosureScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure create
+   */
+  export type EventClosureCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EventClosure.
+     */
+    data: XOR<EventClosureCreateInput, EventClosureUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure createMany
+   */
+  export type EventClosureCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EventClosures.
+     */
+    data: EventClosureCreateManyInput | EventClosureCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EventClosure createManyAndReturn
+   */
+  export type EventClosureCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * The data used to create many EventClosures.
+     */
+    data: EventClosureCreateManyInput | EventClosureCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EventClosure update
+   */
+  export type EventClosureUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EventClosure.
+     */
+    data: XOR<EventClosureUpdateInput, EventClosureUncheckedUpdateInput>
+    /**
+     * Choose, which EventClosure to update.
+     */
+    where: EventClosureWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure updateMany
+   */
+  export type EventClosureUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EventClosures.
+     */
+    data: XOR<EventClosureUpdateManyMutationInput, EventClosureUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClosures to update
+     */
+    where?: EventClosureWhereInput
+    /**
+     * Limit how many EventClosures to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClosure updateManyAndReturn
+   */
+  export type EventClosureUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * The data used to update EventClosures.
+     */
+    data: XOR<EventClosureUpdateManyMutationInput, EventClosureUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClosures to update
+     */
+    where?: EventClosureWhereInput
+    /**
+     * Limit how many EventClosures to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClosure upsert
+   */
+  export type EventClosureUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EventClosure to update in case it exists.
+     */
+    where: EventClosureWhereUniqueInput
+    /**
+     * In case the EventClosure found by the `where` argument doesn't exist, create a new EventClosure with this data.
+     */
+    create: XOR<EventClosureCreateInput, EventClosureUncheckedCreateInput>
+    /**
+     * In case the EventClosure was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EventClosureUpdateInput, EventClosureUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure delete
+   */
+  export type EventClosureDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter which EventClosure to delete.
+     */
+    where: EventClosureWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure deleteMany
+   */
+  export type EventClosureDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClosures to delete
+     */
+    where?: EventClosureWhereInput
+    /**
+     * Limit how many EventClosures to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClosure.ranking
+   */
+  export type EventClosure$rankingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    where?: EventClanRankingWhereInput
+    orderBy?: EventClanRankingOrderByWithRelationInput | EventClanRankingOrderByWithRelationInput[]
+    cursor?: EventClanRankingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EventClanRankingScalarFieldEnum | EventClanRankingScalarFieldEnum[]
+  }
+
+  /**
+   * EventClosure without action
+   */
+  export type EventClosureDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EventClanRanking
+   */
+
+  export type AggregateEventClanRanking = {
+    _count: EventClanRankingCountAggregateOutputType | null
+    _avg: EventClanRankingAvgAggregateOutputType | null
+    _sum: EventClanRankingSumAggregateOutputType | null
+    _min: EventClanRankingMinAggregateOutputType | null
+    _max: EventClanRankingMaxAggregateOutputType | null
+  }
+
+  export type EventClanRankingAvgAggregateOutputType = {
+    season: number | null
+    clanId: number | null
+    rank: number | null
+    score: number | null
+  }
+
+  export type EventClanRankingSumAggregateOutputType = {
+    season: number | null
+    clanId: number | null
+    rank: number | null
+    score: number | null
+  }
+
+  export type EventClanRankingMinAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    clanId: number | null
+    clanName: string | null
+    rank: number | null
+    score: number | null
+  }
+
+  export type EventClanRankingMaxAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    clanId: number | null
+    clanName: string | null
+    rank: number | null
+    score: number | null
+  }
+
+  export type EventClanRankingCountAggregateOutputType = {
+    event: number
+    season: number
+    clanId: number
+    clanName: number
+    rank: number
+    score: number
+    _all: number
+  }
+
+
+  export type EventClanRankingAvgAggregateInputType = {
+    season?: true
+    clanId?: true
+    rank?: true
+    score?: true
+  }
+
+  export type EventClanRankingSumAggregateInputType = {
+    season?: true
+    clanId?: true
+    rank?: true
+    score?: true
+  }
+
+  export type EventClanRankingMinAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    clanName?: true
+    rank?: true
+    score?: true
+  }
+
+  export type EventClanRankingMaxAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    clanName?: true
+    rank?: true
+    score?: true
+  }
+
+  export type EventClanRankingCountAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    clanName?: true
+    rank?: true
+    score?: true
+    _all?: true
+  }
+
+  export type EventClanRankingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClanRanking to aggregate.
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanRankings to fetch.
+     */
+    orderBy?: EventClanRankingOrderByWithRelationInput | EventClanRankingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EventClanRankingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanRankings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanRankings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EventClanRankings
+    **/
+    _count?: true | EventClanRankingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EventClanRankingAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EventClanRankingSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EventClanRankingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EventClanRankingMaxAggregateInputType
+  }
+
+  export type GetEventClanRankingAggregateType<T extends EventClanRankingAggregateArgs> = {
+        [P in keyof T & keyof AggregateEventClanRanking]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEventClanRanking[P]>
+      : GetScalarType<T[P], AggregateEventClanRanking[P]>
+  }
+
+
+
+
+  export type EventClanRankingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClanRankingWhereInput
+    orderBy?: EventClanRankingOrderByWithAggregationInput | EventClanRankingOrderByWithAggregationInput[]
+    by: EventClanRankingScalarFieldEnum[] | EventClanRankingScalarFieldEnum
+    having?: EventClanRankingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EventClanRankingCountAggregateInputType | true
+    _avg?: EventClanRankingAvgAggregateInputType
+    _sum?: EventClanRankingSumAggregateInputType
+    _min?: EventClanRankingMinAggregateInputType
+    _max?: EventClanRankingMaxAggregateInputType
+  }
+
+  export type EventClanRankingGroupByOutputType = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+    _count: EventClanRankingCountAggregateOutputType | null
+    _avg: EventClanRankingAvgAggregateOutputType | null
+    _sum: EventClanRankingSumAggregateOutputType | null
+    _min: EventClanRankingMinAggregateOutputType | null
+    _max: EventClanRankingMaxAggregateOutputType | null
+  }
+
+  type GetEventClanRankingGroupByPayload<T extends EventClanRankingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EventClanRankingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EventClanRankingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EventClanRankingGroupByOutputType[P]>
+            : GetScalarType<T[P], EventClanRankingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EventClanRankingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    clanName?: boolean
+    rank?: boolean
+    score?: boolean
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanRanking"]>
+
+  export type EventClanRankingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    clanName?: boolean
+    rank?: boolean
+    score?: boolean
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanRanking"]>
+
+  export type EventClanRankingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    clanName?: boolean
+    rank?: boolean
+    score?: boolean
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanRanking"]>
+
+  export type EventClanRankingSelectScalar = {
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    clanName?: boolean
+    rank?: boolean
+    score?: boolean
+  }
+
+  export type EventClanRankingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"event" | "season" | "clanId" | "clanName" | "rank" | "score", ExtArgs["result"]["eventClanRanking"]>
+  export type EventClanRankingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }
+  export type EventClanRankingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }
+  export type EventClanRankingIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }
+
+  export type $EventClanRankingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EventClanRanking"
+    objects: {
+      closure: Prisma.$EventClosurePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      event: $Enums.EventType
+      season: number
+      clanId: number
+      clanName: string
+      rank: number
+      score: number
+    }, ExtArgs["result"]["eventClanRanking"]>
+    composites: {}
+  }
+
+  type EventClanRankingGetPayload<S extends boolean | null | undefined | EventClanRankingDefaultArgs> = $Result.GetResult<Prisma.$EventClanRankingPayload, S>
+
+  type EventClanRankingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EventClanRankingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: EventClanRankingCountAggregateInputType | true
+    }
+
+  export interface EventClanRankingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EventClanRanking'], meta: { name: 'EventClanRanking' } }
+    /**
+     * Find zero or one EventClanRanking that matches the filter.
+     * @param {EventClanRankingFindUniqueArgs} args - Arguments to find a EventClanRanking
+     * @example
+     * // Get one EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EventClanRankingFindUniqueArgs>(args: SelectSubset<T, EventClanRankingFindUniqueArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EventClanRanking that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EventClanRankingFindUniqueOrThrowArgs} args - Arguments to find a EventClanRanking
+     * @example
+     * // Get one EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EventClanRankingFindUniqueOrThrowArgs>(args: SelectSubset<T, EventClanRankingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClanRanking that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingFindFirstArgs} args - Arguments to find a EventClanRanking
+     * @example
+     * // Get one EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EventClanRankingFindFirstArgs>(args?: SelectSubset<T, EventClanRankingFindFirstArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClanRanking that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingFindFirstOrThrowArgs} args - Arguments to find a EventClanRanking
+     * @example
+     * // Get one EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EventClanRankingFindFirstOrThrowArgs>(args?: SelectSubset<T, EventClanRankingFindFirstOrThrowArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EventClanRankings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EventClanRankings
+     * const eventClanRankings = await prisma.eventClanRanking.findMany()
+     * 
+     * // Get first 10 EventClanRankings
+     * const eventClanRankings = await prisma.eventClanRanking.findMany({ take: 10 })
+     * 
+     * // Only select the `season`
+     * const eventClanRankingWithSeasonOnly = await prisma.eventClanRanking.findMany({ select: { season: true } })
+     * 
+     */
+    findMany<T extends EventClanRankingFindManyArgs>(args?: SelectSubset<T, EventClanRankingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EventClanRanking.
+     * @param {EventClanRankingCreateArgs} args - Arguments to create a EventClanRanking.
+     * @example
+     * // Create one EventClanRanking
+     * const EventClanRanking = await prisma.eventClanRanking.create({
+     *   data: {
+     *     // ... data to create a EventClanRanking
+     *   }
+     * })
+     * 
+     */
+    create<T extends EventClanRankingCreateArgs>(args: SelectSubset<T, EventClanRankingCreateArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EventClanRankings.
+     * @param {EventClanRankingCreateManyArgs} args - Arguments to create many EventClanRankings.
+     * @example
+     * // Create many EventClanRankings
+     * const eventClanRanking = await prisma.eventClanRanking.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EventClanRankingCreateManyArgs>(args?: SelectSubset<T, EventClanRankingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EventClanRankings and returns the data saved in the database.
+     * @param {EventClanRankingCreateManyAndReturnArgs} args - Arguments to create many EventClanRankings.
+     * @example
+     * // Create many EventClanRankings
+     * const eventClanRanking = await prisma.eventClanRanking.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EventClanRankings and only return the `season`
+     * const eventClanRankingWithSeasonOnly = await prisma.eventClanRanking.createManyAndReturn({
+     *   select: { season: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EventClanRankingCreateManyAndReturnArgs>(args?: SelectSubset<T, EventClanRankingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EventClanRanking.
+     * @param {EventClanRankingDeleteArgs} args - Arguments to delete one EventClanRanking.
+     * @example
+     * // Delete one EventClanRanking
+     * const EventClanRanking = await prisma.eventClanRanking.delete({
+     *   where: {
+     *     // ... filter to delete one EventClanRanking
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EventClanRankingDeleteArgs>(args: SelectSubset<T, EventClanRankingDeleteArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EventClanRanking.
+     * @param {EventClanRankingUpdateArgs} args - Arguments to update one EventClanRanking.
+     * @example
+     * // Update one EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EventClanRankingUpdateArgs>(args: SelectSubset<T, EventClanRankingUpdateArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EventClanRankings.
+     * @param {EventClanRankingDeleteManyArgs} args - Arguments to filter EventClanRankings to delete.
+     * @example
+     * // Delete a few EventClanRankings
+     * const { count } = await prisma.eventClanRanking.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EventClanRankingDeleteManyArgs>(args?: SelectSubset<T, EventClanRankingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClanRankings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EventClanRankings
+     * const eventClanRanking = await prisma.eventClanRanking.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EventClanRankingUpdateManyArgs>(args: SelectSubset<T, EventClanRankingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClanRankings and returns the data updated in the database.
+     * @param {EventClanRankingUpdateManyAndReturnArgs} args - Arguments to update many EventClanRankings.
+     * @example
+     * // Update many EventClanRankings
+     * const eventClanRanking = await prisma.eventClanRanking.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EventClanRankings and only return the `season`
+     * const eventClanRankingWithSeasonOnly = await prisma.eventClanRanking.updateManyAndReturn({
+     *   select: { season: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EventClanRankingUpdateManyAndReturnArgs>(args: SelectSubset<T, EventClanRankingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EventClanRanking.
+     * @param {EventClanRankingUpsertArgs} args - Arguments to update or create a EventClanRanking.
+     * @example
+     * // Update or create a EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.upsert({
+     *   create: {
+     *     // ... data to create a EventClanRanking
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EventClanRanking we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EventClanRankingUpsertArgs>(args: SelectSubset<T, EventClanRankingUpsertArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EventClanRankings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingCountArgs} args - Arguments to filter EventClanRankings to count.
+     * @example
+     * // Count the number of EventClanRankings
+     * const count = await prisma.eventClanRanking.count({
+     *   where: {
+     *     // ... the filter for the EventClanRankings we want to count
+     *   }
+     * })
+    **/
+    count<T extends EventClanRankingCountArgs>(
+      args?: Subset<T, EventClanRankingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EventClanRankingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EventClanRanking.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EventClanRankingAggregateArgs>(args: Subset<T, EventClanRankingAggregateArgs>): Prisma.PrismaPromise<GetEventClanRankingAggregateType<T>>
+
+    /**
+     * Group by EventClanRanking.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EventClanRankingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EventClanRankingGroupByArgs['orderBy'] }
+        : { orderBy?: EventClanRankingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EventClanRankingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEventClanRankingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EventClanRanking model
+   */
+  readonly fields: EventClanRankingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EventClanRanking.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EventClanRankingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    closure<T extends EventClosureDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventClosureDefaultArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EventClanRanking model
+   */
+  interface EventClanRankingFieldRefs {
+    readonly event: FieldRef<"EventClanRanking", 'EventType'>
+    readonly season: FieldRef<"EventClanRanking", 'Int'>
+    readonly clanId: FieldRef<"EventClanRanking", 'Int'>
+    readonly clanName: FieldRef<"EventClanRanking", 'String'>
+    readonly rank: FieldRef<"EventClanRanking", 'Int'>
+    readonly score: FieldRef<"EventClanRanking", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EventClanRanking findUnique
+   */
+  export type EventClanRankingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanRanking to fetch.
+     */
+    where: EventClanRankingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking findUniqueOrThrow
+   */
+  export type EventClanRankingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanRanking to fetch.
+     */
+    where: EventClanRankingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking findFirst
+   */
+  export type EventClanRankingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanRanking to fetch.
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanRankings to fetch.
+     */
+    orderBy?: EventClanRankingOrderByWithRelationInput | EventClanRankingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClanRankings.
+     */
+    cursor?: EventClanRankingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanRankings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanRankings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanRankings.
+     */
+    distinct?: EventClanRankingScalarFieldEnum | EventClanRankingScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking findFirstOrThrow
+   */
+  export type EventClanRankingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanRanking to fetch.
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanRankings to fetch.
+     */
+    orderBy?: EventClanRankingOrderByWithRelationInput | EventClanRankingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClanRankings.
+     */
+    cursor?: EventClanRankingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanRankings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanRankings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanRankings.
+     */
+    distinct?: EventClanRankingScalarFieldEnum | EventClanRankingScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking findMany
+   */
+  export type EventClanRankingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanRankings to fetch.
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanRankings to fetch.
+     */
+    orderBy?: EventClanRankingOrderByWithRelationInput | EventClanRankingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EventClanRankings.
+     */
+    cursor?: EventClanRankingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanRankings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanRankings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanRankings.
+     */
+    distinct?: EventClanRankingScalarFieldEnum | EventClanRankingScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking create
+   */
+  export type EventClanRankingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EventClanRanking.
+     */
+    data: XOR<EventClanRankingCreateInput, EventClanRankingUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking createMany
+   */
+  export type EventClanRankingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EventClanRankings.
+     */
+    data: EventClanRankingCreateManyInput | EventClanRankingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EventClanRanking createManyAndReturn
+   */
+  export type EventClanRankingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * The data used to create many EventClanRankings.
+     */
+    data: EventClanRankingCreateManyInput | EventClanRankingCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EventClanRanking update
+   */
+  export type EventClanRankingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EventClanRanking.
+     */
+    data: XOR<EventClanRankingUpdateInput, EventClanRankingUncheckedUpdateInput>
+    /**
+     * Choose, which EventClanRanking to update.
+     */
+    where: EventClanRankingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking updateMany
+   */
+  export type EventClanRankingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EventClanRankings.
+     */
+    data: XOR<EventClanRankingUpdateManyMutationInput, EventClanRankingUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClanRankings to update
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * Limit how many EventClanRankings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClanRanking updateManyAndReturn
+   */
+  export type EventClanRankingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * The data used to update EventClanRankings.
+     */
+    data: XOR<EventClanRankingUpdateManyMutationInput, EventClanRankingUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClanRankings to update
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * Limit how many EventClanRankings to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EventClanRanking upsert
+   */
+  export type EventClanRankingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EventClanRanking to update in case it exists.
+     */
+    where: EventClanRankingWhereUniqueInput
+    /**
+     * In case the EventClanRanking found by the `where` argument doesn't exist, create a new EventClanRanking with this data.
+     */
+    create: XOR<EventClanRankingCreateInput, EventClanRankingUncheckedCreateInput>
+    /**
+     * In case the EventClanRanking was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EventClanRankingUpdateInput, EventClanRankingUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking delete
+   */
+  export type EventClanRankingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter which EventClanRanking to delete.
+     */
+    where: EventClanRankingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking deleteMany
+   */
+  export type EventClanRankingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClanRankings to delete
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * Limit how many EventClanRankings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClanRanking without action
+   */
+  export type EventClanRankingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
   }
 
 
@@ -98532,6 +103654,7 @@ export namespace Prisma {
     id: 'id',
     pollId: 'pollId',
     optionText: 'optionText',
+    labels: 'labels',
     orderIndex: 'orderIndex',
     createdDate: 'createdDate'
   };
@@ -99232,10 +104355,26 @@ export namespace Prisma {
     teamRace: 'teamRace',
     levelLimit: 'levelLimit',
     cashPrice: 'cashPrice',
-    nextRound: 'nextRound'
+    nextRound: 'nextRound',
+    metaArchetype: 'metaArchetype',
+    rules: 'rules',
+    featuredRaces: 'featuredRaces',
+    nextCandidates: 'nextCandidates',
+    nextPollId: 'nextPollId'
   };
 
   export type TournamentScalarFieldEnum = (typeof TournamentScalarFieldEnum)[keyof typeof TournamentScalarFieldEnum]
+
+
+  export const DojoQualifPoolScalarFieldEnum: {
+    id: 'id',
+    tournamentId: 'tournamentId',
+    dinozId: 'dinozId',
+    raceId: 'raceId',
+    level: 'level'
+  };
+
+  export type DojoQualifPoolScalarFieldEnum = (typeof DojoQualifPoolScalarFieldEnum)[keyof typeof DojoQualifPoolScalarFieldEnum]
 
 
   export const TournamentTeamScalarFieldEnum: {
@@ -99291,12 +104430,45 @@ export namespace Prisma {
 
   export const EventsScalarFieldEnum: {
     event: 'event',
+    season: 'season',
     playerId: 'playerId',
     totalProgression: 'totalProgression',
     dailyProgression: 'dailyProgression'
   };
 
   export type EventsScalarFieldEnum = (typeof EventsScalarFieldEnum)[keyof typeof EventsScalarFieldEnum]
+
+
+  export const EventClanContributionScalarFieldEnum: {
+    event: 'event',
+    season: 'season',
+    clanId: 'clanId',
+    playerId: 'playerId',
+    points: 'points'
+  };
+
+  export type EventClanContributionScalarFieldEnum = (typeof EventClanContributionScalarFieldEnum)[keyof typeof EventClanContributionScalarFieldEnum]
+
+
+  export const EventClosureScalarFieldEnum: {
+    event: 'event',
+    season: 'season',
+    closedAt: 'closedAt'
+  };
+
+  export type EventClosureScalarFieldEnum = (typeof EventClosureScalarFieldEnum)[keyof typeof EventClosureScalarFieldEnum]
+
+
+  export const EventClanRankingScalarFieldEnum: {
+    event: 'event',
+    season: 'season',
+    clanId: 'clanId',
+    clanName: 'clanName',
+    rank: 'rank',
+    score: 'score'
+  };
+
+  export type EventClanRankingScalarFieldEnum = (typeof EventClanRankingScalarFieldEnum)[keyof typeof EventClanRankingScalarFieldEnum]
 
 
   export const ServerStateScalarFieldEnum: {
@@ -99356,6 +104528,14 @@ export namespace Prisma {
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
   export const JsonNullValueInput: {
@@ -99501,6 +104681,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
    * Reference to a field of type 'AdminRole'
    */
   export type EnumAdminRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AdminRole'>
@@ -99525,20 +104719,6 @@ export namespace Prisma {
    * Reference to a field of type 'Lang[]'
    */
   export type ListEnumLangFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Lang[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Json'
-   */
-  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-  /**
-   * Reference to a field of type 'QueryMode'
-   */
-  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -99836,6 +105016,7 @@ export namespace Prisma {
     npcs?: NPCListRelationFilter
     DojoOpponents?: DojoOpponentsListRelationFilter
     DojoTeam?: DojoTeamListRelationFilter
+    DojoQualifPool?: DojoQualifPoolListRelationFilter
     TournamentTeam?: TournamentTeamListRelationFilter
   }
 
@@ -99894,6 +105075,7 @@ export namespace Prisma {
     npcs?: NPCOrderByRelationAggregateInput
     DojoOpponents?: DojoOpponentsOrderByRelationAggregateInput
     DojoTeam?: DojoTeamOrderByRelationAggregateInput
+    DojoQualifPool?: DojoQualifPoolOrderByRelationAggregateInput
     TournamentTeam?: TournamentTeamOrderByRelationAggregateInput
   }
 
@@ -99955,6 +105137,7 @@ export namespace Prisma {
     npcs?: NPCListRelationFilter
     DojoOpponents?: DojoOpponentsListRelationFilter
     DojoTeam?: DojoTeamListRelationFilter
+    DojoQualifPool?: DojoQualifPoolListRelationFilter
     TournamentTeam?: TournamentTeamListRelationFilter
   }, "id">
 
@@ -100662,6 +105845,7 @@ export namespace Prisma {
     id?: IntFilter<"PollOption"> | number
     pollId?: IntFilter<"PollOption"> | number
     optionText?: StringFilter<"PollOption"> | string
+    labels?: JsonNullableFilter<"PollOption">
     orderIndex?: IntFilter<"PollOption"> | number
     createdDate?: DateTimeFilter<"PollOption"> | Date | string
     poll?: XOR<PollScalarRelationFilter, PollWhereInput>
@@ -100672,6 +105856,7 @@ export namespace Prisma {
     id?: SortOrder
     pollId?: SortOrder
     optionText?: SortOrder
+    labels?: SortOrderInput | SortOrder
     orderIndex?: SortOrder
     createdDate?: SortOrder
     poll?: PollOrderByWithRelationInput
@@ -100685,6 +105870,7 @@ export namespace Prisma {
     NOT?: PollOptionWhereInput | PollOptionWhereInput[]
     pollId?: IntFilter<"PollOption"> | number
     optionText?: StringFilter<"PollOption"> | string
+    labels?: JsonNullableFilter<"PollOption">
     orderIndex?: IntFilter<"PollOption"> | number
     createdDate?: DateTimeFilter<"PollOption"> | Date | string
     poll?: XOR<PollScalarRelationFilter, PollWhereInput>
@@ -100695,6 +105881,7 @@ export namespace Prisma {
     id?: SortOrder
     pollId?: SortOrder
     optionText?: SortOrder
+    labels?: SortOrderInput | SortOrder
     orderIndex?: SortOrder
     createdDate?: SortOrder
     _count?: PollOptionCountOrderByAggregateInput
@@ -100711,6 +105898,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"PollOption"> | number
     pollId?: IntWithAggregatesFilter<"PollOption"> | number
     optionText?: StringWithAggregatesFilter<"PollOption"> | string
+    labels?: JsonNullableWithAggregatesFilter<"PollOption">
     orderIndex?: IntWithAggregatesFilter<"PollOption"> | number
     createdDate?: DateTimeWithAggregatesFilter<"PollOption"> | Date | string
   }
@@ -100956,6 +106144,7 @@ export namespace Prisma {
     ips?: PlayerIpListRelationFilter
     pollVotes?: PollVoteListRelationFilter
     Events?: EventsListRelationFilter
+    eventClanContributions?: EventClanContributionListRelationFilter
     dinozBuilds?: DinozBuildListRelationFilter
     dungeonRuns?: DungeonRunListRelationFilter
     eternaltwinToken?: XOR<PlayerEternaltwinTokenNullableScalarRelationFilter, PlayerEternaltwinTokenWhereInput> | null
@@ -101034,6 +106223,7 @@ export namespace Prisma {
     ips?: PlayerIpOrderByRelationAggregateInput
     pollVotes?: PollVoteOrderByRelationAggregateInput
     Events?: EventsOrderByRelationAggregateInput
+    eventClanContributions?: EventClanContributionOrderByRelationAggregateInput
     dinozBuilds?: DinozBuildOrderByRelationAggregateInput
     dungeonRuns?: DungeonRunOrderByRelationAggregateInput
     eternaltwinToken?: PlayerEternaltwinTokenOrderByWithRelationInput
@@ -101115,6 +106305,7 @@ export namespace Prisma {
     ips?: PlayerIpListRelationFilter
     pollVotes?: PollVoteListRelationFilter
     Events?: EventsListRelationFilter
+    eventClanContributions?: EventClanContributionListRelationFilter
     dinozBuilds?: DinozBuildListRelationFilter
     dungeonRuns?: DungeonRunListRelationFilter
     eternaltwinToken?: XOR<PlayerEternaltwinTokenNullableScalarRelationFilter, PlayerEternaltwinTokenWhereInput> | null
@@ -102720,6 +107911,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationListRelationFilter
     championshipHomeMatches?: ClanChampionshipMatchListRelationFilter
     championshipAwayMatches?: ClanChampionshipMatchListRelationFilter
+    eventContributions?: EventClanContributionListRelationFilter
   }
 
   export type ClanOrderByWithRelationInput = {
@@ -102747,6 +107939,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationOrderByRelationAggregateInput
     championshipHomeMatches?: ClanChampionshipMatchOrderByRelationAggregateInput
     championshipAwayMatches?: ClanChampionshipMatchOrderByRelationAggregateInput
+    eventContributions?: EventClanContributionOrderByRelationAggregateInput
   }
 
   export type ClanWhereUniqueInput = Prisma.AtLeast<{
@@ -102777,6 +107970,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationListRelationFilter
     championshipHomeMatches?: ClanChampionshipMatchListRelationFilter
     championshipAwayMatches?: ClanChampionshipMatchListRelationFilter
+    eventContributions?: EventClanContributionListRelationFilter
   }, "id" | "name" | "leaderId">
 
   export type ClanOrderByWithAggregationInput = {
@@ -104596,8 +109790,14 @@ export namespace Prisma {
     levelLimit?: IntFilter<"Tournament"> | number
     cashPrice?: IntFilter<"Tournament"> | number
     nextRound?: DateTimeFilter<"Tournament"> | Date | string
+    metaArchetype?: StringFilter<"Tournament"> | string
+    rules?: JsonFilter<"Tournament">
+    featuredRaces?: IntNullableListFilter<"Tournament">
+    nextCandidates?: JsonNullableFilter<"Tournament">
+    nextPollId?: IntNullableFilter<"Tournament"> | number | null
     participants?: TournamentTeamListRelationFilter
     fights?: FightArchiveListRelationFilter
+    qualifPool?: DojoQualifPoolListRelationFilter
   }
 
   export type TournamentOrderByWithRelationInput = {
@@ -104611,8 +109811,14 @@ export namespace Prisma {
     levelLimit?: SortOrder
     cashPrice?: SortOrder
     nextRound?: SortOrder
+    metaArchetype?: SortOrder
+    rules?: SortOrder
+    featuredRaces?: SortOrder
+    nextCandidates?: SortOrderInput | SortOrder
+    nextPollId?: SortOrderInput | SortOrder
     participants?: TournamentTeamOrderByRelationAggregateInput
     fights?: FightArchiveOrderByRelationAggregateInput
+    qualifPool?: DojoQualifPoolOrderByRelationAggregateInput
   }
 
   export type TournamentWhereUniqueInput = Prisma.AtLeast<{
@@ -104629,8 +109835,14 @@ export namespace Prisma {
     levelLimit?: IntFilter<"Tournament"> | number
     cashPrice?: IntFilter<"Tournament"> | number
     nextRound?: DateTimeFilter<"Tournament"> | Date | string
+    metaArchetype?: StringFilter<"Tournament"> | string
+    rules?: JsonFilter<"Tournament">
+    featuredRaces?: IntNullableListFilter<"Tournament">
+    nextCandidates?: JsonNullableFilter<"Tournament">
+    nextPollId?: IntNullableFilter<"Tournament"> | number | null
     participants?: TournamentTeamListRelationFilter
     fights?: FightArchiveListRelationFilter
+    qualifPool?: DojoQualifPoolListRelationFilter
   }, "id" | "id">
 
   export type TournamentOrderByWithAggregationInput = {
@@ -104644,6 +109856,11 @@ export namespace Prisma {
     levelLimit?: SortOrder
     cashPrice?: SortOrder
     nextRound?: SortOrder
+    metaArchetype?: SortOrder
+    rules?: SortOrder
+    featuredRaces?: SortOrder
+    nextCandidates?: SortOrderInput | SortOrder
+    nextPollId?: SortOrderInput | SortOrder
     _count?: TournamentCountOrderByAggregateInput
     _avg?: TournamentAvgOrderByAggregateInput
     _max?: TournamentMaxOrderByAggregateInput
@@ -104665,6 +109882,72 @@ export namespace Prisma {
     levelLimit?: IntWithAggregatesFilter<"Tournament"> | number
     cashPrice?: IntWithAggregatesFilter<"Tournament"> | number
     nextRound?: DateTimeWithAggregatesFilter<"Tournament"> | Date | string
+    metaArchetype?: StringWithAggregatesFilter<"Tournament"> | string
+    rules?: JsonWithAggregatesFilter<"Tournament">
+    featuredRaces?: IntNullableListFilter<"Tournament">
+    nextCandidates?: JsonNullableWithAggregatesFilter<"Tournament">
+    nextPollId?: IntNullableWithAggregatesFilter<"Tournament"> | number | null
+  }
+
+  export type DojoQualifPoolWhereInput = {
+    AND?: DojoQualifPoolWhereInput | DojoQualifPoolWhereInput[]
+    OR?: DojoQualifPoolWhereInput[]
+    NOT?: DojoQualifPoolWhereInput | DojoQualifPoolWhereInput[]
+    id?: UuidFilter<"DojoQualifPool"> | string
+    tournamentId?: UuidFilter<"DojoQualifPool"> | string
+    dinozId?: IntFilter<"DojoQualifPool"> | number
+    raceId?: IntFilter<"DojoQualifPool"> | number
+    level?: IntFilter<"DojoQualifPool"> | number
+    tournament?: XOR<TournamentScalarRelationFilter, TournamentWhereInput>
+    dinoz?: XOR<DinozScalarRelationFilter, DinozWhereInput>
+  }
+
+  export type DojoQualifPoolOrderByWithRelationInput = {
+    id?: SortOrder
+    tournamentId?: SortOrder
+    dinozId?: SortOrder
+    raceId?: SortOrder
+    level?: SortOrder
+    tournament?: TournamentOrderByWithRelationInput
+    dinoz?: DinozOrderByWithRelationInput
+  }
+
+  export type DojoQualifPoolWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tournamentId_dinozId?: DojoQualifPoolTournamentIdDinozIdCompoundUniqueInput
+    AND?: DojoQualifPoolWhereInput | DojoQualifPoolWhereInput[]
+    OR?: DojoQualifPoolWhereInput[]
+    NOT?: DojoQualifPoolWhereInput | DojoQualifPoolWhereInput[]
+    tournamentId?: UuidFilter<"DojoQualifPool"> | string
+    dinozId?: IntFilter<"DojoQualifPool"> | number
+    raceId?: IntFilter<"DojoQualifPool"> | number
+    level?: IntFilter<"DojoQualifPool"> | number
+    tournament?: XOR<TournamentScalarRelationFilter, TournamentWhereInput>
+    dinoz?: XOR<DinozScalarRelationFilter, DinozWhereInput>
+  }, "id" | "tournamentId_dinozId">
+
+  export type DojoQualifPoolOrderByWithAggregationInput = {
+    id?: SortOrder
+    tournamentId?: SortOrder
+    dinozId?: SortOrder
+    raceId?: SortOrder
+    level?: SortOrder
+    _count?: DojoQualifPoolCountOrderByAggregateInput
+    _avg?: DojoQualifPoolAvgOrderByAggregateInput
+    _max?: DojoQualifPoolMaxOrderByAggregateInput
+    _min?: DojoQualifPoolMinOrderByAggregateInput
+    _sum?: DojoQualifPoolSumOrderByAggregateInput
+  }
+
+  export type DojoQualifPoolScalarWhereWithAggregatesInput = {
+    AND?: DojoQualifPoolScalarWhereWithAggregatesInput | DojoQualifPoolScalarWhereWithAggregatesInput[]
+    OR?: DojoQualifPoolScalarWhereWithAggregatesInput[]
+    NOT?: DojoQualifPoolScalarWhereWithAggregatesInput | DojoQualifPoolScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"DojoQualifPool"> | string
+    tournamentId?: UuidWithAggregatesFilter<"DojoQualifPool"> | string
+    dinozId?: IntWithAggregatesFilter<"DojoQualifPool"> | number
+    raceId?: IntWithAggregatesFilter<"DojoQualifPool"> | number
+    level?: IntWithAggregatesFilter<"DojoQualifPool"> | number
   }
 
   export type TournamentTeamWhereInput = {
@@ -104973,6 +110256,7 @@ export namespace Prisma {
     OR?: EventsWhereInput[]
     NOT?: EventsWhereInput | EventsWhereInput[]
     event?: EnumEventTypeFilter<"Events"> | $Enums.EventType
+    season?: IntFilter<"Events"> | number
     playerId?: UuidFilter<"Events"> | string
     totalProgression?: IntFilter<"Events"> | number
     dailyProgression?: IntFilter<"Events"> | number
@@ -104981,6 +110265,7 @@ export namespace Prisma {
 
   export type EventsOrderByWithRelationInput = {
     event?: SortOrder
+    season?: SortOrder
     playerId?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
@@ -104988,19 +110273,21 @@ export namespace Prisma {
   }
 
   export type EventsWhereUniqueInput = Prisma.AtLeast<{
-    event_playerId?: EventsEventPlayerIdCompoundUniqueInput
+    event_season_playerId?: EventsEventSeasonPlayerIdCompoundUniqueInput
     AND?: EventsWhereInput | EventsWhereInput[]
     OR?: EventsWhereInput[]
     NOT?: EventsWhereInput | EventsWhereInput[]
     event?: EnumEventTypeFilter<"Events"> | $Enums.EventType
+    season?: IntFilter<"Events"> | number
     playerId?: UuidFilter<"Events"> | string
     totalProgression?: IntFilter<"Events"> | number
     dailyProgression?: IntFilter<"Events"> | number
     player?: XOR<PlayerScalarRelationFilter, PlayerWhereInput>
-  }, "event_playerId">
+  }, "event_season_playerId">
 
   export type EventsOrderByWithAggregationInput = {
     event?: SortOrder
+    season?: SortOrder
     playerId?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
@@ -105016,9 +110303,182 @@ export namespace Prisma {
     OR?: EventsScalarWhereWithAggregatesInput[]
     NOT?: EventsScalarWhereWithAggregatesInput | EventsScalarWhereWithAggregatesInput[]
     event?: EnumEventTypeWithAggregatesFilter<"Events"> | $Enums.EventType
+    season?: IntWithAggregatesFilter<"Events"> | number
     playerId?: UuidWithAggregatesFilter<"Events"> | string
     totalProgression?: IntWithAggregatesFilter<"Events"> | number
     dailyProgression?: IntWithAggregatesFilter<"Events"> | number
+  }
+
+  export type EventClanContributionWhereInput = {
+    AND?: EventClanContributionWhereInput | EventClanContributionWhereInput[]
+    OR?: EventClanContributionWhereInput[]
+    NOT?: EventClanContributionWhereInput | EventClanContributionWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanContribution"> | $Enums.EventType
+    season?: IntFilter<"EventClanContribution"> | number
+    clanId?: IntFilter<"EventClanContribution"> | number
+    playerId?: UuidFilter<"EventClanContribution"> | string
+    points?: IntFilter<"EventClanContribution"> | number
+    clan?: XOR<ClanScalarRelationFilter, ClanWhereInput>
+    player?: XOR<PlayerScalarRelationFilter, PlayerWhereInput>
+  }
+
+  export type EventClanContributionOrderByWithRelationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    playerId?: SortOrder
+    points?: SortOrder
+    clan?: ClanOrderByWithRelationInput
+    player?: PlayerOrderByWithRelationInput
+  }
+
+  export type EventClanContributionWhereUniqueInput = Prisma.AtLeast<{
+    event_season_clanId_playerId?: EventClanContributionEventSeasonClanIdPlayerIdCompoundUniqueInput
+    AND?: EventClanContributionWhereInput | EventClanContributionWhereInput[]
+    OR?: EventClanContributionWhereInput[]
+    NOT?: EventClanContributionWhereInput | EventClanContributionWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanContribution"> | $Enums.EventType
+    season?: IntFilter<"EventClanContribution"> | number
+    clanId?: IntFilter<"EventClanContribution"> | number
+    playerId?: UuidFilter<"EventClanContribution"> | string
+    points?: IntFilter<"EventClanContribution"> | number
+    clan?: XOR<ClanScalarRelationFilter, ClanWhereInput>
+    player?: XOR<PlayerScalarRelationFilter, PlayerWhereInput>
+  }, "event_season_clanId_playerId">
+
+  export type EventClanContributionOrderByWithAggregationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    playerId?: SortOrder
+    points?: SortOrder
+    _count?: EventClanContributionCountOrderByAggregateInput
+    _avg?: EventClanContributionAvgOrderByAggregateInput
+    _max?: EventClanContributionMaxOrderByAggregateInput
+    _min?: EventClanContributionMinOrderByAggregateInput
+    _sum?: EventClanContributionSumOrderByAggregateInput
+  }
+
+  export type EventClanContributionScalarWhereWithAggregatesInput = {
+    AND?: EventClanContributionScalarWhereWithAggregatesInput | EventClanContributionScalarWhereWithAggregatesInput[]
+    OR?: EventClanContributionScalarWhereWithAggregatesInput[]
+    NOT?: EventClanContributionScalarWhereWithAggregatesInput | EventClanContributionScalarWhereWithAggregatesInput[]
+    event?: EnumEventTypeWithAggregatesFilter<"EventClanContribution"> | $Enums.EventType
+    season?: IntWithAggregatesFilter<"EventClanContribution"> | number
+    clanId?: IntWithAggregatesFilter<"EventClanContribution"> | number
+    playerId?: UuidWithAggregatesFilter<"EventClanContribution"> | string
+    points?: IntWithAggregatesFilter<"EventClanContribution"> | number
+  }
+
+  export type EventClosureWhereInput = {
+    AND?: EventClosureWhereInput | EventClosureWhereInput[]
+    OR?: EventClosureWhereInput[]
+    NOT?: EventClosureWhereInput | EventClosureWhereInput[]
+    event?: EnumEventTypeFilter<"EventClosure"> | $Enums.EventType
+    season?: IntFilter<"EventClosure"> | number
+    closedAt?: DateTimeFilter<"EventClosure"> | Date | string
+    ranking?: EventClanRankingListRelationFilter
+  }
+
+  export type EventClosureOrderByWithRelationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    closedAt?: SortOrder
+    ranking?: EventClanRankingOrderByRelationAggregateInput
+  }
+
+  export type EventClosureWhereUniqueInput = Prisma.AtLeast<{
+    event_season?: EventClosureEventSeasonCompoundUniqueInput
+    AND?: EventClosureWhereInput | EventClosureWhereInput[]
+    OR?: EventClosureWhereInput[]
+    NOT?: EventClosureWhereInput | EventClosureWhereInput[]
+    event?: EnumEventTypeFilter<"EventClosure"> | $Enums.EventType
+    season?: IntFilter<"EventClosure"> | number
+    closedAt?: DateTimeFilter<"EventClosure"> | Date | string
+    ranking?: EventClanRankingListRelationFilter
+  }, "event_season">
+
+  export type EventClosureOrderByWithAggregationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    closedAt?: SortOrder
+    _count?: EventClosureCountOrderByAggregateInput
+    _avg?: EventClosureAvgOrderByAggregateInput
+    _max?: EventClosureMaxOrderByAggregateInput
+    _min?: EventClosureMinOrderByAggregateInput
+    _sum?: EventClosureSumOrderByAggregateInput
+  }
+
+  export type EventClosureScalarWhereWithAggregatesInput = {
+    AND?: EventClosureScalarWhereWithAggregatesInput | EventClosureScalarWhereWithAggregatesInput[]
+    OR?: EventClosureScalarWhereWithAggregatesInput[]
+    NOT?: EventClosureScalarWhereWithAggregatesInput | EventClosureScalarWhereWithAggregatesInput[]
+    event?: EnumEventTypeWithAggregatesFilter<"EventClosure"> | $Enums.EventType
+    season?: IntWithAggregatesFilter<"EventClosure"> | number
+    closedAt?: DateTimeWithAggregatesFilter<"EventClosure"> | Date | string
+  }
+
+  export type EventClanRankingWhereInput = {
+    AND?: EventClanRankingWhereInput | EventClanRankingWhereInput[]
+    OR?: EventClanRankingWhereInput[]
+    NOT?: EventClanRankingWhereInput | EventClanRankingWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanRanking"> | $Enums.EventType
+    season?: IntFilter<"EventClanRanking"> | number
+    clanId?: IntFilter<"EventClanRanking"> | number
+    clanName?: StringFilter<"EventClanRanking"> | string
+    rank?: IntFilter<"EventClanRanking"> | number
+    score?: IntFilter<"EventClanRanking"> | number
+    closure?: XOR<EventClosureScalarRelationFilter, EventClosureWhereInput>
+  }
+
+  export type EventClanRankingOrderByWithRelationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    clanName?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+    closure?: EventClosureOrderByWithRelationInput
+  }
+
+  export type EventClanRankingWhereUniqueInput = Prisma.AtLeast<{
+    event_season_clanId?: EventClanRankingEventSeasonClanIdCompoundUniqueInput
+    AND?: EventClanRankingWhereInput | EventClanRankingWhereInput[]
+    OR?: EventClanRankingWhereInput[]
+    NOT?: EventClanRankingWhereInput | EventClanRankingWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanRanking"> | $Enums.EventType
+    season?: IntFilter<"EventClanRanking"> | number
+    clanId?: IntFilter<"EventClanRanking"> | number
+    clanName?: StringFilter<"EventClanRanking"> | string
+    rank?: IntFilter<"EventClanRanking"> | number
+    score?: IntFilter<"EventClanRanking"> | number
+    closure?: XOR<EventClosureScalarRelationFilter, EventClosureWhereInput>
+  }, "event_season_clanId">
+
+  export type EventClanRankingOrderByWithAggregationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    clanName?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+    _count?: EventClanRankingCountOrderByAggregateInput
+    _avg?: EventClanRankingAvgOrderByAggregateInput
+    _max?: EventClanRankingMaxOrderByAggregateInput
+    _min?: EventClanRankingMinOrderByAggregateInput
+    _sum?: EventClanRankingSumOrderByAggregateInput
+  }
+
+  export type EventClanRankingScalarWhereWithAggregatesInput = {
+    AND?: EventClanRankingScalarWhereWithAggregatesInput | EventClanRankingScalarWhereWithAggregatesInput[]
+    OR?: EventClanRankingScalarWhereWithAggregatesInput[]
+    NOT?: EventClanRankingScalarWhereWithAggregatesInput | EventClanRankingScalarWhereWithAggregatesInput[]
+    event?: EnumEventTypeWithAggregatesFilter<"EventClanRanking"> | $Enums.EventType
+    season?: IntWithAggregatesFilter<"EventClanRanking"> | number
+    clanId?: IntWithAggregatesFilter<"EventClanRanking"> | number
+    clanName?: StringWithAggregatesFilter<"EventClanRanking"> | string
+    rank?: IntWithAggregatesFilter<"EventClanRanking"> | number
+    score?: IntWithAggregatesFilter<"EventClanRanking"> | number
   }
 
   export type ServerStateWhereInput = {
@@ -105363,6 +110823,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -105416,6 +110877,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -105468,6 +110930,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -105521,6 +110984,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -106193,6 +111657,7 @@ export namespace Prisma {
 
   export type PollOptionCreateInput = {
     optionText: string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: number
     createdDate?: Date | string
     poll: PollCreateNestedOneWithoutOptionsInput
@@ -106203,6 +111668,7 @@ export namespace Prisma {
     id?: number
     pollId: number
     optionText: string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: number
     createdDate?: Date | string
     votes?: PollVoteUncheckedCreateNestedManyWithoutPollOptionInput
@@ -106210,6 +111676,7 @@ export namespace Prisma {
 
   export type PollOptionUpdateInput = {
     optionText?: StringFieldUpdateOperationsInput | string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     poll?: PollUpdateOneRequiredWithoutOptionsNestedInput
@@ -106220,6 +111687,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     pollId?: IntFieldUpdateOperationsInput | number
     optionText?: StringFieldUpdateOperationsInput | string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     votes?: PollVoteUncheckedUpdateManyWithoutPollOptionNestedInput
@@ -106229,12 +111697,14 @@ export namespace Prisma {
     id?: number
     pollId: number
     optionText: string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: number
     createdDate?: Date | string
   }
 
   export type PollOptionUpdateManyMutationInput = {
     optionText?: StringFieldUpdateOperationsInput | string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -106243,6 +111713,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     pollId?: IntFieldUpdateOperationsInput | number
     optionText?: StringFieldUpdateOperationsInput | string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -106454,6 +111925,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -106530,6 +112002,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -106606,6 +112079,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -106682,6 +112156,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -108187,6 +113662,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateInput = {
@@ -108213,6 +113689,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanUpdateInput = {
@@ -108238,6 +113715,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateInput = {
@@ -108264,6 +113742,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanCreateManyInput = {
@@ -110027,8 +115506,14 @@ export namespace Prisma {
     levelLimit?: number
     cashPrice?: number
     nextRound?: Date | string
+    metaArchetype?: string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentCreatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: number | null
     participants?: TournamentTeamCreateNestedManyWithoutTournamentInput
     fights?: FightArchiveCreateNestedManyWithoutTournamentInput
+    qualifPool?: DojoQualifPoolCreateNestedManyWithoutTournamentInput
   }
 
   export type TournamentUncheckedCreateInput = {
@@ -110042,8 +115527,14 @@ export namespace Prisma {
     levelLimit?: number
     cashPrice?: number
     nextRound?: Date | string
+    metaArchetype?: string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentCreatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: number | null
     participants?: TournamentTeamUncheckedCreateNestedManyWithoutTournamentInput
     fights?: FightArchiveUncheckedCreateNestedManyWithoutTournamentInput
+    qualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutTournamentInput
   }
 
   export type TournamentUpdateInput = {
@@ -110057,8 +115548,14 @@ export namespace Prisma {
     levelLimit?: IntFieldUpdateOperationsInput | number
     cashPrice?: IntFieldUpdateOperationsInput | number
     nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
+    metaArchetype?: StringFieldUpdateOperationsInput | string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentUpdatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: NullableIntFieldUpdateOperationsInput | number | null
     participants?: TournamentTeamUpdateManyWithoutTournamentNestedInput
     fights?: FightArchiveUpdateManyWithoutTournamentNestedInput
+    qualifPool?: DojoQualifPoolUpdateManyWithoutTournamentNestedInput
   }
 
   export type TournamentUncheckedUpdateInput = {
@@ -110072,8 +115569,14 @@ export namespace Prisma {
     levelLimit?: IntFieldUpdateOperationsInput | number
     cashPrice?: IntFieldUpdateOperationsInput | number
     nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
+    metaArchetype?: StringFieldUpdateOperationsInput | string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentUpdatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: NullableIntFieldUpdateOperationsInput | number | null
     participants?: TournamentTeamUncheckedUpdateManyWithoutTournamentNestedInput
     fights?: FightArchiveUncheckedUpdateManyWithoutTournamentNestedInput
+    qualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutTournamentNestedInput
   }
 
   export type TournamentCreateManyInput = {
@@ -110087,6 +115590,11 @@ export namespace Prisma {
     levelLimit?: number
     cashPrice?: number
     nextRound?: Date | string
+    metaArchetype?: string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentCreatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: number | null
   }
 
   export type TournamentUpdateManyMutationInput = {
@@ -110100,6 +115608,11 @@ export namespace Prisma {
     levelLimit?: IntFieldUpdateOperationsInput | number
     cashPrice?: IntFieldUpdateOperationsInput | number
     nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
+    metaArchetype?: StringFieldUpdateOperationsInput | string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentUpdatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type TournamentUncheckedUpdateManyInput = {
@@ -110113,6 +115626,65 @@ export namespace Prisma {
     levelLimit?: IntFieldUpdateOperationsInput | number
     cashPrice?: IntFieldUpdateOperationsInput | number
     nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
+    metaArchetype?: StringFieldUpdateOperationsInput | string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentUpdatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type DojoQualifPoolCreateInput = {
+    id?: string
+    raceId: number
+    level: number
+    tournament: TournamentCreateNestedOneWithoutQualifPoolInput
+    dinoz: DinozCreateNestedOneWithoutDojoQualifPoolInput
+  }
+
+  export type DojoQualifPoolUncheckedCreateInput = {
+    id?: string
+    tournamentId: string
+    dinozId: number
+    raceId: number
+    level: number
+  }
+
+  export type DojoQualifPoolUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
+    tournament?: TournamentUpdateOneRequiredWithoutQualifPoolNestedInput
+    dinoz?: DinozUpdateOneRequiredWithoutDojoQualifPoolNestedInput
+  }
+
+  export type DojoQualifPoolUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tournamentId?: StringFieldUpdateOperationsInput | string
+    dinozId?: IntFieldUpdateOperationsInput | number
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type DojoQualifPoolCreateManyInput = {
+    id?: string
+    tournamentId: string
+    dinozId: number
+    raceId: number
+    level: number
+  }
+
+  export type DojoQualifPoolUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type DojoQualifPoolUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tournamentId?: StringFieldUpdateOperationsInput | string
+    dinozId?: IntFieldUpdateOperationsInput | number
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
   }
 
   export type TournamentTeamCreateInput = {
@@ -110457,6 +116029,7 @@ export namespace Prisma {
 
   export type EventsCreateInput = {
     event: $Enums.EventType
+    season: number
     totalProgression: number
     dailyProgression: number
     player: PlayerCreateNestedOneWithoutEventsInput
@@ -110464,6 +116037,7 @@ export namespace Prisma {
 
   export type EventsUncheckedCreateInput = {
     event: $Enums.EventType
+    season: number
     playerId: string
     totalProgression: number
     dailyProgression: number
@@ -110471,6 +116045,7 @@ export namespace Prisma {
 
   export type EventsUpdateInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
     player?: PlayerUpdateOneRequiredWithoutEventsNestedInput
@@ -110478,6 +116053,7 @@ export namespace Prisma {
 
   export type EventsUncheckedUpdateInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     playerId?: StringFieldUpdateOperationsInput | string
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
@@ -110485,6 +116061,7 @@ export namespace Prisma {
 
   export type EventsCreateManyInput = {
     event: $Enums.EventType
+    season: number
     playerId: string
     totalProgression: number
     dailyProgression: number
@@ -110492,15 +116069,176 @@ export namespace Prisma {
 
   export type EventsUpdateManyMutationInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
   }
 
   export type EventsUncheckedUpdateManyInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     playerId?: StringFieldUpdateOperationsInput | string
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanContributionCreateInput = {
+    event: $Enums.EventType
+    season: number
+    points?: number
+    clan: ClanCreateNestedOneWithoutEventContributionsInput
+    player: PlayerCreateNestedOneWithoutEventClanContributionsInput
+  }
+
+  export type EventClanContributionUncheckedCreateInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    playerId: string
+    points?: number
+  }
+
+  export type EventClanContributionUpdateInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+    clan?: ClanUpdateOneRequiredWithoutEventContributionsNestedInput
+    player?: PlayerUpdateOneRequiredWithoutEventClanContributionsNestedInput
+  }
+
+  export type EventClanContributionUncheckedUpdateInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    playerId?: StringFieldUpdateOperationsInput | string
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanContributionCreateManyInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    playerId: string
+    points?: number
+  }
+
+  export type EventClanContributionUpdateManyMutationInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanContributionUncheckedUpdateManyInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    playerId?: StringFieldUpdateOperationsInput | string
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClosureCreateInput = {
+    event: $Enums.EventType
+    season: number
+    closedAt?: Date | string
+    ranking?: EventClanRankingCreateNestedManyWithoutClosureInput
+  }
+
+  export type EventClosureUncheckedCreateInput = {
+    event: $Enums.EventType
+    season: number
+    closedAt?: Date | string
+    ranking?: EventClanRankingUncheckedCreateNestedManyWithoutClosureInput
+  }
+
+  export type EventClosureUpdateInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ranking?: EventClanRankingUpdateManyWithoutClosureNestedInput
+  }
+
+  export type EventClosureUncheckedUpdateInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ranking?: EventClanRankingUncheckedUpdateManyWithoutClosureNestedInput
+  }
+
+  export type EventClosureCreateManyInput = {
+    event: $Enums.EventType
+    season: number
+    closedAt?: Date | string
+  }
+
+  export type EventClosureUpdateManyMutationInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EventClosureUncheckedUpdateManyInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EventClanRankingCreateInput = {
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+    closure: EventClosureCreateNestedOneWithoutRankingInput
+  }
+
+  export type EventClanRankingUncheckedCreateInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+  }
+
+  export type EventClanRankingUpdateInput = {
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+    closure?: EventClosureUpdateOneRequiredWithoutRankingNestedInput
+  }
+
+  export type EventClanRankingUncheckedUpdateInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanRankingCreateManyInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+  }
+
+  export type EventClanRankingUpdateManyMutationInput = {
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanRankingUncheckedUpdateManyInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
   }
 
   export type ServerStateCreateInput = {
@@ -111059,6 +116797,12 @@ export namespace Prisma {
     none?: DojoTeamWhereInput
   }
 
+  export type DojoQualifPoolListRelationFilter = {
+    every?: DojoQualifPoolWhereInput
+    some?: DojoQualifPoolWhereInput
+    none?: DojoQualifPoolWhereInput
+  }
+
   export type TournamentTeamListRelationFilter = {
     every?: TournamentTeamWhereInput
     some?: TournamentTeamWhereInput
@@ -111127,6 +116871,10 @@ export namespace Prisma {
   }
 
   export type DojoTeamOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type DojoQualifPoolOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -111951,6 +117699,29 @@ export namespace Prisma {
     id?: SortOrder
     newsId?: SortOrder
   }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type PollScalarRelationFilter = {
     is?: PollWhereInput
@@ -111961,6 +117732,7 @@ export namespace Prisma {
     id?: SortOrder
     pollId?: SortOrder
     optionText?: SortOrder
+    labels?: SortOrder
     orderIndex?: SortOrder
     createdDate?: SortOrder
   }
@@ -111991,6 +117763,32 @@ export namespace Prisma {
     id?: SortOrder
     pollId?: SortOrder
     orderIndex?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type PollOptionScalarRelationFilter = {
@@ -112278,6 +118076,12 @@ export namespace Prisma {
     none?: EventsWhereInput
   }
 
+  export type EventClanContributionListRelationFilter = {
+    every?: EventClanContributionWhereInput
+    some?: EventClanContributionWhereInput
+    none?: EventClanContributionWhereInput
+  }
+
   export type DinozBuildListRelationFilter = {
     every?: DinozBuildWhereInput
     some?: DinozBuildWhereInput
@@ -112376,6 +118180,10 @@ export namespace Prisma {
   }
 
   export type EventsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EventClanContributionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -115042,6 +120850,11 @@ export namespace Prisma {
     levelLimit?: SortOrder
     cashPrice?: SortOrder
     nextRound?: SortOrder
+    metaArchetype?: SortOrder
+    rules?: SortOrder
+    featuredRaces?: SortOrder
+    nextCandidates?: SortOrder
+    nextPollId?: SortOrder
   }
 
   export type TournamentAvgOrderByAggregateInput = {
@@ -115049,6 +120862,8 @@ export namespace Prisma {
     raceMinimum?: SortOrder
     levelLimit?: SortOrder
     cashPrice?: SortOrder
+    featuredRaces?: SortOrder
+    nextPollId?: SortOrder
   }
 
   export type TournamentMaxOrderByAggregateInput = {
@@ -115062,6 +120877,8 @@ export namespace Prisma {
     levelLimit?: SortOrder
     cashPrice?: SortOrder
     nextRound?: SortOrder
+    metaArchetype?: SortOrder
+    nextPollId?: SortOrder
   }
 
   export type TournamentMinOrderByAggregateInput = {
@@ -115075,6 +120892,8 @@ export namespace Prisma {
     levelLimit?: SortOrder
     cashPrice?: SortOrder
     nextRound?: SortOrder
+    metaArchetype?: SortOrder
+    nextPollId?: SortOrder
   }
 
   export type TournamentSumOrderByAggregateInput = {
@@ -115082,6 +120901,54 @@ export namespace Prisma {
     raceMinimum?: SortOrder
     levelLimit?: SortOrder
     cashPrice?: SortOrder
+    featuredRaces?: SortOrder
+    nextPollId?: SortOrder
+  }
+
+  export type TournamentScalarRelationFilter = {
+    is?: TournamentWhereInput
+    isNot?: TournamentWhereInput
+  }
+
+  export type DojoQualifPoolTournamentIdDinozIdCompoundUniqueInput = {
+    tournamentId: string
+    dinozId: number
+  }
+
+  export type DojoQualifPoolCountOrderByAggregateInput = {
+    id?: SortOrder
+    tournamentId?: SortOrder
+    dinozId?: SortOrder
+    raceId?: SortOrder
+    level?: SortOrder
+  }
+
+  export type DojoQualifPoolAvgOrderByAggregateInput = {
+    dinozId?: SortOrder
+    raceId?: SortOrder
+    level?: SortOrder
+  }
+
+  export type DojoQualifPoolMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tournamentId?: SortOrder
+    dinozId?: SortOrder
+    raceId?: SortOrder
+    level?: SortOrder
+  }
+
+  export type DojoQualifPoolMinOrderByAggregateInput = {
+    id?: SortOrder
+    tournamentId?: SortOrder
+    dinozId?: SortOrder
+    raceId?: SortOrder
+    level?: SortOrder
+  }
+
+  export type DojoQualifPoolSumOrderByAggregateInput = {
+    dinozId?: SortOrder
+    raceId?: SortOrder
+    level?: SortOrder
   }
 
   export type TournamentTeamDojoIdTournamentIdCompoundUniqueInput = {
@@ -115291,25 +121158,29 @@ export namespace Prisma {
     not?: NestedEnumEventTypeFilter<$PrismaModel> | $Enums.EventType
   }
 
-  export type EventsEventPlayerIdCompoundUniqueInput = {
+  export type EventsEventSeasonPlayerIdCompoundUniqueInput = {
     event: $Enums.EventType
+    season: number
     playerId: string
   }
 
   export type EventsCountOrderByAggregateInput = {
     event?: SortOrder
+    season?: SortOrder
     playerId?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
   }
 
   export type EventsAvgOrderByAggregateInput = {
+    season?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
   }
 
   export type EventsMaxOrderByAggregateInput = {
     event?: SortOrder
+    season?: SortOrder
     playerId?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
@@ -115317,12 +121188,14 @@ export namespace Prisma {
 
   export type EventsMinOrderByAggregateInput = {
     event?: SortOrder
+    season?: SortOrder
     playerId?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
   }
 
   export type EventsSumOrderByAggregateInput = {
+    season?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
   }
@@ -115335,6 +121208,142 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumEventTypeFilter<$PrismaModel>
     _max?: NestedEnumEventTypeFilter<$PrismaModel>
+  }
+
+  export type EventClanContributionEventSeasonClanIdPlayerIdCompoundUniqueInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    playerId: string
+  }
+
+  export type EventClanContributionCountOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    playerId?: SortOrder
+    points?: SortOrder
+  }
+
+  export type EventClanContributionAvgOrderByAggregateInput = {
+    season?: SortOrder
+    clanId?: SortOrder
+    points?: SortOrder
+  }
+
+  export type EventClanContributionMaxOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    playerId?: SortOrder
+    points?: SortOrder
+  }
+
+  export type EventClanContributionMinOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    playerId?: SortOrder
+    points?: SortOrder
+  }
+
+  export type EventClanContributionSumOrderByAggregateInput = {
+    season?: SortOrder
+    clanId?: SortOrder
+    points?: SortOrder
+  }
+
+  export type EventClanRankingListRelationFilter = {
+    every?: EventClanRankingWhereInput
+    some?: EventClanRankingWhereInput
+    none?: EventClanRankingWhereInput
+  }
+
+  export type EventClanRankingOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EventClosureEventSeasonCompoundUniqueInput = {
+    event: $Enums.EventType
+    season: number
+  }
+
+  export type EventClosureCountOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type EventClosureAvgOrderByAggregateInput = {
+    season?: SortOrder
+  }
+
+  export type EventClosureMaxOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type EventClosureMinOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type EventClosureSumOrderByAggregateInput = {
+    season?: SortOrder
+  }
+
+  export type EventClosureScalarRelationFilter = {
+    is?: EventClosureWhereInput
+    isNot?: EventClosureWhereInput
+  }
+
+  export type EventClanRankingEventSeasonClanIdCompoundUniqueInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+  }
+
+  export type EventClanRankingCountOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    clanName?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+  }
+
+  export type EventClanRankingAvgOrderByAggregateInput = {
+    season?: SortOrder
+    clanId?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+  }
+
+  export type EventClanRankingMaxOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    clanName?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+  }
+
+  export type EventClanRankingMinOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    clanName?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+  }
+
+  export type EventClanRankingSumOrderByAggregateInput = {
+    season?: SortOrder
+    clanId?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
   }
 
   export type EnumServerActionFilter<$PrismaModel = never> = {
@@ -115748,6 +121757,13 @@ export namespace Prisma {
     connect?: DojoTeamWhereUniqueInput | DojoTeamWhereUniqueInput[]
   }
 
+  export type DojoQualifPoolCreateNestedManyWithoutDinozInput = {
+    create?: XOR<DojoQualifPoolCreateWithoutDinozInput, DojoQualifPoolUncheckedCreateWithoutDinozInput> | DojoQualifPoolCreateWithoutDinozInput[] | DojoQualifPoolUncheckedCreateWithoutDinozInput[]
+    connectOrCreate?: DojoQualifPoolCreateOrConnectWithoutDinozInput | DojoQualifPoolCreateOrConnectWithoutDinozInput[]
+    createMany?: DojoQualifPoolCreateManyDinozInputEnvelope
+    connect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+  }
+
   export type TournamentTeamCreateNestedManyWithoutDinozInput = {
     create?: XOR<TournamentTeamCreateWithoutDinozInput, TournamentTeamUncheckedCreateWithoutDinozInput> | TournamentTeamCreateWithoutDinozInput[] | TournamentTeamUncheckedCreateWithoutDinozInput[]
     connectOrCreate?: TournamentTeamCreateOrConnectWithoutDinozInput | TournamentTeamCreateOrConnectWithoutDinozInput[]
@@ -115870,6 +121886,13 @@ export namespace Prisma {
     connectOrCreate?: DojoTeamCreateOrConnectWithoutDinozInput | DojoTeamCreateOrConnectWithoutDinozInput[]
     createMany?: DojoTeamCreateManyDinozInputEnvelope
     connect?: DojoTeamWhereUniqueInput | DojoTeamWhereUniqueInput[]
+  }
+
+  export type DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput = {
+    create?: XOR<DojoQualifPoolCreateWithoutDinozInput, DojoQualifPoolUncheckedCreateWithoutDinozInput> | DojoQualifPoolCreateWithoutDinozInput[] | DojoQualifPoolUncheckedCreateWithoutDinozInput[]
+    connectOrCreate?: DojoQualifPoolCreateOrConnectWithoutDinozInput | DojoQualifPoolCreateOrConnectWithoutDinozInput[]
+    createMany?: DojoQualifPoolCreateManyDinozInputEnvelope
+    connect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
   }
 
   export type TournamentTeamUncheckedCreateNestedManyWithoutDinozInput = {
@@ -116188,6 +122211,20 @@ export namespace Prisma {
     deleteMany?: DojoTeamScalarWhereInput | DojoTeamScalarWhereInput[]
   }
 
+  export type DojoQualifPoolUpdateManyWithoutDinozNestedInput = {
+    create?: XOR<DojoQualifPoolCreateWithoutDinozInput, DojoQualifPoolUncheckedCreateWithoutDinozInput> | DojoQualifPoolCreateWithoutDinozInput[] | DojoQualifPoolUncheckedCreateWithoutDinozInput[]
+    connectOrCreate?: DojoQualifPoolCreateOrConnectWithoutDinozInput | DojoQualifPoolCreateOrConnectWithoutDinozInput[]
+    upsert?: DojoQualifPoolUpsertWithWhereUniqueWithoutDinozInput | DojoQualifPoolUpsertWithWhereUniqueWithoutDinozInput[]
+    createMany?: DojoQualifPoolCreateManyDinozInputEnvelope
+    set?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    disconnect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    delete?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    connect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    update?: DojoQualifPoolUpdateWithWhereUniqueWithoutDinozInput | DojoQualifPoolUpdateWithWhereUniqueWithoutDinozInput[]
+    updateMany?: DojoQualifPoolUpdateManyWithWhereWithoutDinozInput | DojoQualifPoolUpdateManyWithWhereWithoutDinozInput[]
+    deleteMany?: DojoQualifPoolScalarWhereInput | DojoQualifPoolScalarWhereInput[]
+  }
+
   export type TournamentTeamUpdateManyWithoutDinozNestedInput = {
     create?: XOR<TournamentTeamCreateWithoutDinozInput, TournamentTeamUncheckedCreateWithoutDinozInput> | TournamentTeamCreateWithoutDinozInput[] | TournamentTeamUncheckedCreateWithoutDinozInput[]
     connectOrCreate?: TournamentTeamCreateOrConnectWithoutDinozInput | TournamentTeamCreateOrConnectWithoutDinozInput[]
@@ -116437,6 +122474,20 @@ export namespace Prisma {
     update?: DojoTeamUpdateWithWhereUniqueWithoutDinozInput | DojoTeamUpdateWithWhereUniqueWithoutDinozInput[]
     updateMany?: DojoTeamUpdateManyWithWhereWithoutDinozInput | DojoTeamUpdateManyWithWhereWithoutDinozInput[]
     deleteMany?: DojoTeamScalarWhereInput | DojoTeamScalarWhereInput[]
+  }
+
+  export type DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput = {
+    create?: XOR<DojoQualifPoolCreateWithoutDinozInput, DojoQualifPoolUncheckedCreateWithoutDinozInput> | DojoQualifPoolCreateWithoutDinozInput[] | DojoQualifPoolUncheckedCreateWithoutDinozInput[]
+    connectOrCreate?: DojoQualifPoolCreateOrConnectWithoutDinozInput | DojoQualifPoolCreateOrConnectWithoutDinozInput[]
+    upsert?: DojoQualifPoolUpsertWithWhereUniqueWithoutDinozInput | DojoQualifPoolUpsertWithWhereUniqueWithoutDinozInput[]
+    createMany?: DojoQualifPoolCreateManyDinozInputEnvelope
+    set?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    disconnect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    delete?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    connect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    update?: DojoQualifPoolUpdateWithWhereUniqueWithoutDinozInput | DojoQualifPoolUpdateWithWhereUniqueWithoutDinozInput[]
+    updateMany?: DojoQualifPoolUpdateManyWithWhereWithoutDinozInput | DojoQualifPoolUpdateManyWithWhereWithoutDinozInput[]
+    deleteMany?: DojoQualifPoolScalarWhereInput | DojoQualifPoolScalarWhereInput[]
   }
 
   export type TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput = {
@@ -117330,6 +123381,13 @@ export namespace Prisma {
     connect?: EventsWhereUniqueInput | EventsWhereUniqueInput[]
   }
 
+  export type EventClanContributionCreateNestedManyWithoutPlayerInput = {
+    create?: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput> | EventClanContributionCreateWithoutPlayerInput[] | EventClanContributionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutPlayerInput | EventClanContributionCreateOrConnectWithoutPlayerInput[]
+    createMany?: EventClanContributionCreateManyPlayerInputEnvelope
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+  }
+
   export type DinozBuildCreateNestedManyWithoutPlayerInput = {
     create?: XOR<DinozBuildCreateWithoutPlayerInput, DinozBuildUncheckedCreateWithoutPlayerInput> | DinozBuildCreateWithoutPlayerInput[] | DinozBuildUncheckedCreateWithoutPlayerInput[]
     connectOrCreate?: DinozBuildCreateOrConnectWithoutPlayerInput | DinozBuildCreateOrConnectWithoutPlayerInput[]
@@ -117595,6 +123653,13 @@ export namespace Prisma {
     connectOrCreate?: EventsCreateOrConnectWithoutPlayerInput | EventsCreateOrConnectWithoutPlayerInput[]
     createMany?: EventsCreateManyPlayerInputEnvelope
     connect?: EventsWhereUniqueInput | EventsWhereUniqueInput[]
+  }
+
+  export type EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput = {
+    create?: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput> | EventClanContributionCreateWithoutPlayerInput[] | EventClanContributionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutPlayerInput | EventClanContributionCreateOrConnectWithoutPlayerInput[]
+    createMany?: EventClanContributionCreateManyPlayerInputEnvelope
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
   }
 
   export type DinozBuildUncheckedCreateNestedManyWithoutPlayerInput = {
@@ -118134,6 +124199,20 @@ export namespace Prisma {
     deleteMany?: EventsScalarWhereInput | EventsScalarWhereInput[]
   }
 
+  export type EventClanContributionUpdateManyWithoutPlayerNestedInput = {
+    create?: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput> | EventClanContributionCreateWithoutPlayerInput[] | EventClanContributionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutPlayerInput | EventClanContributionCreateOrConnectWithoutPlayerInput[]
+    upsert?: EventClanContributionUpsertWithWhereUniqueWithoutPlayerInput | EventClanContributionUpsertWithWhereUniqueWithoutPlayerInput[]
+    createMany?: EventClanContributionCreateManyPlayerInputEnvelope
+    set?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    disconnect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    delete?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    update?: EventClanContributionUpdateWithWhereUniqueWithoutPlayerInput | EventClanContributionUpdateWithWhereUniqueWithoutPlayerInput[]
+    updateMany?: EventClanContributionUpdateManyWithWhereWithoutPlayerInput | EventClanContributionUpdateManyWithWhereWithoutPlayerInput[]
+    deleteMany?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
+  }
+
   export type DinozBuildUpdateManyWithoutPlayerNestedInput = {
     create?: XOR<DinozBuildCreateWithoutPlayerInput, DinozBuildUncheckedCreateWithoutPlayerInput> | DinozBuildCreateWithoutPlayerInput[] | DinozBuildUncheckedCreateWithoutPlayerInput[]
     connectOrCreate?: DinozBuildCreateOrConnectWithoutPlayerInput | DinozBuildCreateOrConnectWithoutPlayerInput[]
@@ -118654,6 +124733,20 @@ export namespace Prisma {
     update?: EventsUpdateWithWhereUniqueWithoutPlayerInput | EventsUpdateWithWhereUniqueWithoutPlayerInput[]
     updateMany?: EventsUpdateManyWithWhereWithoutPlayerInput | EventsUpdateManyWithWhereWithoutPlayerInput[]
     deleteMany?: EventsScalarWhereInput | EventsScalarWhereInput[]
+  }
+
+  export type EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput = {
+    create?: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput> | EventClanContributionCreateWithoutPlayerInput[] | EventClanContributionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutPlayerInput | EventClanContributionCreateOrConnectWithoutPlayerInput[]
+    upsert?: EventClanContributionUpsertWithWhereUniqueWithoutPlayerInput | EventClanContributionUpsertWithWhereUniqueWithoutPlayerInput[]
+    createMany?: EventClanContributionCreateManyPlayerInputEnvelope
+    set?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    disconnect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    delete?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    update?: EventClanContributionUpdateWithWhereUniqueWithoutPlayerInput | EventClanContributionUpdateWithWhereUniqueWithoutPlayerInput[]
+    updateMany?: EventClanContributionUpdateManyWithWhereWithoutPlayerInput | EventClanContributionUpdateManyWithWhereWithoutPlayerInput[]
+    deleteMany?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
   }
 
   export type DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput = {
@@ -119607,6 +125700,13 @@ export namespace Prisma {
     connect?: ClanChampionshipMatchWhereUniqueInput | ClanChampionshipMatchWhereUniqueInput[]
   }
 
+  export type EventClanContributionCreateNestedManyWithoutClanInput = {
+    create?: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput> | EventClanContributionCreateWithoutClanInput[] | EventClanContributionUncheckedCreateWithoutClanInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutClanInput | EventClanContributionCreateOrConnectWithoutClanInput[]
+    createMany?: EventClanContributionCreateManyClanInputEnvelope
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+  }
+
   export type ClanCastleUncheckedCreateNestedOneWithoutClanInput = {
     create?: XOR<ClanCastleCreateWithoutClanInput, ClanCastleUncheckedCreateWithoutClanInput>
     connectOrCreate?: ClanCastleCreateOrConnectWithoutClanInput
@@ -119716,6 +125816,13 @@ export namespace Prisma {
     connectOrCreate?: ClanChampionshipMatchCreateOrConnectWithoutAwayClanInput | ClanChampionshipMatchCreateOrConnectWithoutAwayClanInput[]
     createMany?: ClanChampionshipMatchCreateManyAwayClanInputEnvelope
     connect?: ClanChampionshipMatchWhereUniqueInput | ClanChampionshipMatchWhereUniqueInput[]
+  }
+
+  export type EventClanContributionUncheckedCreateNestedManyWithoutClanInput = {
+    create?: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput> | EventClanContributionCreateWithoutClanInput[] | EventClanContributionUncheckedCreateWithoutClanInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutClanInput | EventClanContributionCreateOrConnectWithoutClanInput[]
+    createMany?: EventClanContributionCreateManyClanInputEnvelope
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
   }
 
   export type ClanUpdatelangsInput = {
@@ -119951,6 +126058,20 @@ export namespace Prisma {
     deleteMany?: ClanChampionshipMatchScalarWhereInput | ClanChampionshipMatchScalarWhereInput[]
   }
 
+  export type EventClanContributionUpdateManyWithoutClanNestedInput = {
+    create?: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput> | EventClanContributionCreateWithoutClanInput[] | EventClanContributionUncheckedCreateWithoutClanInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutClanInput | EventClanContributionCreateOrConnectWithoutClanInput[]
+    upsert?: EventClanContributionUpsertWithWhereUniqueWithoutClanInput | EventClanContributionUpsertWithWhereUniqueWithoutClanInput[]
+    createMany?: EventClanContributionCreateManyClanInputEnvelope
+    set?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    disconnect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    delete?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    update?: EventClanContributionUpdateWithWhereUniqueWithoutClanInput | EventClanContributionUpdateWithWhereUniqueWithoutClanInput[]
+    updateMany?: EventClanContributionUpdateManyWithWhereWithoutClanInput | EventClanContributionUpdateManyWithWhereWithoutClanInput[]
+    deleteMany?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
+  }
+
   export type ClanCastleUncheckedUpdateOneWithoutClanNestedInput = {
     create?: XOR<ClanCastleCreateWithoutClanInput, ClanCastleUncheckedCreateWithoutClanInput>
     connectOrCreate?: ClanCastleCreateOrConnectWithoutClanInput
@@ -120169,6 +126290,20 @@ export namespace Prisma {
     update?: ClanChampionshipMatchUpdateWithWhereUniqueWithoutAwayClanInput | ClanChampionshipMatchUpdateWithWhereUniqueWithoutAwayClanInput[]
     updateMany?: ClanChampionshipMatchUpdateManyWithWhereWithoutAwayClanInput | ClanChampionshipMatchUpdateManyWithWhereWithoutAwayClanInput[]
     deleteMany?: ClanChampionshipMatchScalarWhereInput | ClanChampionshipMatchScalarWhereInput[]
+  }
+
+  export type EventClanContributionUncheckedUpdateManyWithoutClanNestedInput = {
+    create?: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput> | EventClanContributionCreateWithoutClanInput[] | EventClanContributionUncheckedCreateWithoutClanInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutClanInput | EventClanContributionCreateOrConnectWithoutClanInput[]
+    upsert?: EventClanContributionUpsertWithWhereUniqueWithoutClanInput | EventClanContributionUpsertWithWhereUniqueWithoutClanInput[]
+    createMany?: EventClanContributionCreateManyClanInputEnvelope
+    set?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    disconnect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    delete?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    update?: EventClanContributionUpdateWithWhereUniqueWithoutClanInput | EventClanContributionUpdateWithWhereUniqueWithoutClanInput[]
+    updateMany?: EventClanContributionUpdateManyWithWhereWithoutClanInput | EventClanContributionUpdateManyWithWhereWithoutClanInput[]
+    deleteMany?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
   }
 
   export type ClanCastleCreatedefenseOrderInput = {
@@ -121580,6 +127715,10 @@ export namespace Prisma {
     update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutFightWatchedInput, PlayerUpdateWithoutFightWatchedInput>, PlayerUncheckedUpdateWithoutFightWatchedInput>
   }
 
+  export type TournamentCreatefeaturedRacesInput = {
+    set: number[]
+  }
+
   export type TournamentTeamCreateNestedManyWithoutTournamentInput = {
     create?: XOR<TournamentTeamCreateWithoutTournamentInput, TournamentTeamUncheckedCreateWithoutTournamentInput> | TournamentTeamCreateWithoutTournamentInput[] | TournamentTeamUncheckedCreateWithoutTournamentInput[]
     connectOrCreate?: TournamentTeamCreateOrConnectWithoutTournamentInput | TournamentTeamCreateOrConnectWithoutTournamentInput[]
@@ -121594,6 +127733,13 @@ export namespace Prisma {
     connect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
   }
 
+  export type DojoQualifPoolCreateNestedManyWithoutTournamentInput = {
+    create?: XOR<DojoQualifPoolCreateWithoutTournamentInput, DojoQualifPoolUncheckedCreateWithoutTournamentInput> | DojoQualifPoolCreateWithoutTournamentInput[] | DojoQualifPoolUncheckedCreateWithoutTournamentInput[]
+    connectOrCreate?: DojoQualifPoolCreateOrConnectWithoutTournamentInput | DojoQualifPoolCreateOrConnectWithoutTournamentInput[]
+    createMany?: DojoQualifPoolCreateManyTournamentInputEnvelope
+    connect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+  }
+
   export type TournamentTeamUncheckedCreateNestedManyWithoutTournamentInput = {
     create?: XOR<TournamentTeamCreateWithoutTournamentInput, TournamentTeamUncheckedCreateWithoutTournamentInput> | TournamentTeamCreateWithoutTournamentInput[] | TournamentTeamUncheckedCreateWithoutTournamentInput[]
     connectOrCreate?: TournamentTeamCreateOrConnectWithoutTournamentInput | TournamentTeamCreateOrConnectWithoutTournamentInput[]
@@ -121606,6 +127752,18 @@ export namespace Prisma {
     connectOrCreate?: FightArchiveCreateOrConnectWithoutTournamentInput | FightArchiveCreateOrConnectWithoutTournamentInput[]
     createMany?: FightArchiveCreateManyTournamentInputEnvelope
     connect?: FightArchiveWhereUniqueInput | FightArchiveWhereUniqueInput[]
+  }
+
+  export type DojoQualifPoolUncheckedCreateNestedManyWithoutTournamentInput = {
+    create?: XOR<DojoQualifPoolCreateWithoutTournamentInput, DojoQualifPoolUncheckedCreateWithoutTournamentInput> | DojoQualifPoolCreateWithoutTournamentInput[] | DojoQualifPoolUncheckedCreateWithoutTournamentInput[]
+    connectOrCreate?: DojoQualifPoolCreateOrConnectWithoutTournamentInput | DojoQualifPoolCreateOrConnectWithoutTournamentInput[]
+    createMany?: DojoQualifPoolCreateManyTournamentInputEnvelope
+    connect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+  }
+
+  export type TournamentUpdatefeaturedRacesInput = {
+    set?: number[]
+    push?: number | number[]
   }
 
   export type TournamentTeamUpdateManyWithoutTournamentNestedInput = {
@@ -121636,6 +127794,20 @@ export namespace Prisma {
     deleteMany?: FightArchiveScalarWhereInput | FightArchiveScalarWhereInput[]
   }
 
+  export type DojoQualifPoolUpdateManyWithoutTournamentNestedInput = {
+    create?: XOR<DojoQualifPoolCreateWithoutTournamentInput, DojoQualifPoolUncheckedCreateWithoutTournamentInput> | DojoQualifPoolCreateWithoutTournamentInput[] | DojoQualifPoolUncheckedCreateWithoutTournamentInput[]
+    connectOrCreate?: DojoQualifPoolCreateOrConnectWithoutTournamentInput | DojoQualifPoolCreateOrConnectWithoutTournamentInput[]
+    upsert?: DojoQualifPoolUpsertWithWhereUniqueWithoutTournamentInput | DojoQualifPoolUpsertWithWhereUniqueWithoutTournamentInput[]
+    createMany?: DojoQualifPoolCreateManyTournamentInputEnvelope
+    set?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    disconnect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    delete?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    connect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    update?: DojoQualifPoolUpdateWithWhereUniqueWithoutTournamentInput | DojoQualifPoolUpdateWithWhereUniqueWithoutTournamentInput[]
+    updateMany?: DojoQualifPoolUpdateManyWithWhereWithoutTournamentInput | DojoQualifPoolUpdateManyWithWhereWithoutTournamentInput[]
+    deleteMany?: DojoQualifPoolScalarWhereInput | DojoQualifPoolScalarWhereInput[]
+  }
+
   export type TournamentTeamUncheckedUpdateManyWithoutTournamentNestedInput = {
     create?: XOR<TournamentTeamCreateWithoutTournamentInput, TournamentTeamUncheckedCreateWithoutTournamentInput> | TournamentTeamCreateWithoutTournamentInput[] | TournamentTeamUncheckedCreateWithoutTournamentInput[]
     connectOrCreate?: TournamentTeamCreateOrConnectWithoutTournamentInput | TournamentTeamCreateOrConnectWithoutTournamentInput[]
@@ -121662,6 +127834,48 @@ export namespace Prisma {
     update?: FightArchiveUpdateWithWhereUniqueWithoutTournamentInput | FightArchiveUpdateWithWhereUniqueWithoutTournamentInput[]
     updateMany?: FightArchiveUpdateManyWithWhereWithoutTournamentInput | FightArchiveUpdateManyWithWhereWithoutTournamentInput[]
     deleteMany?: FightArchiveScalarWhereInput | FightArchiveScalarWhereInput[]
+  }
+
+  export type DojoQualifPoolUncheckedUpdateManyWithoutTournamentNestedInput = {
+    create?: XOR<DojoQualifPoolCreateWithoutTournamentInput, DojoQualifPoolUncheckedCreateWithoutTournamentInput> | DojoQualifPoolCreateWithoutTournamentInput[] | DojoQualifPoolUncheckedCreateWithoutTournamentInput[]
+    connectOrCreate?: DojoQualifPoolCreateOrConnectWithoutTournamentInput | DojoQualifPoolCreateOrConnectWithoutTournamentInput[]
+    upsert?: DojoQualifPoolUpsertWithWhereUniqueWithoutTournamentInput | DojoQualifPoolUpsertWithWhereUniqueWithoutTournamentInput[]
+    createMany?: DojoQualifPoolCreateManyTournamentInputEnvelope
+    set?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    disconnect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    delete?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    connect?: DojoQualifPoolWhereUniqueInput | DojoQualifPoolWhereUniqueInput[]
+    update?: DojoQualifPoolUpdateWithWhereUniqueWithoutTournamentInput | DojoQualifPoolUpdateWithWhereUniqueWithoutTournamentInput[]
+    updateMany?: DojoQualifPoolUpdateManyWithWhereWithoutTournamentInput | DojoQualifPoolUpdateManyWithWhereWithoutTournamentInput[]
+    deleteMany?: DojoQualifPoolScalarWhereInput | DojoQualifPoolScalarWhereInput[]
+  }
+
+  export type TournamentCreateNestedOneWithoutQualifPoolInput = {
+    create?: XOR<TournamentCreateWithoutQualifPoolInput, TournamentUncheckedCreateWithoutQualifPoolInput>
+    connectOrCreate?: TournamentCreateOrConnectWithoutQualifPoolInput
+    connect?: TournamentWhereUniqueInput
+  }
+
+  export type DinozCreateNestedOneWithoutDojoQualifPoolInput = {
+    create?: XOR<DinozCreateWithoutDojoQualifPoolInput, DinozUncheckedCreateWithoutDojoQualifPoolInput>
+    connectOrCreate?: DinozCreateOrConnectWithoutDojoQualifPoolInput
+    connect?: DinozWhereUniqueInput
+  }
+
+  export type TournamentUpdateOneRequiredWithoutQualifPoolNestedInput = {
+    create?: XOR<TournamentCreateWithoutQualifPoolInput, TournamentUncheckedCreateWithoutQualifPoolInput>
+    connectOrCreate?: TournamentCreateOrConnectWithoutQualifPoolInput
+    upsert?: TournamentUpsertWithoutQualifPoolInput
+    connect?: TournamentWhereUniqueInput
+    update?: XOR<XOR<TournamentUpdateToOneWithWhereWithoutQualifPoolInput, TournamentUpdateWithoutQualifPoolInput>, TournamentUncheckedUpdateWithoutQualifPoolInput>
+  }
+
+  export type DinozUpdateOneRequiredWithoutDojoQualifPoolNestedInput = {
+    create?: XOR<DinozCreateWithoutDojoQualifPoolInput, DinozUncheckedCreateWithoutDojoQualifPoolInput>
+    connectOrCreate?: DinozCreateOrConnectWithoutDojoQualifPoolInput
+    upsert?: DinozUpsertWithoutDojoQualifPoolInput
+    connect?: DinozWhereUniqueInput
+    update?: XOR<XOR<DinozUpdateToOneWithWhereWithoutDojoQualifPoolInput, DinozUpdateWithoutDojoQualifPoolInput>, DinozUncheckedUpdateWithoutDojoQualifPoolInput>
   }
 
   export type DojoCreateNestedOneWithoutTournamentTeamInput = {
@@ -122266,6 +128480,90 @@ export namespace Prisma {
     update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutEventsInput, PlayerUpdateWithoutEventsInput>, PlayerUncheckedUpdateWithoutEventsInput>
   }
 
+  export type ClanCreateNestedOneWithoutEventContributionsInput = {
+    create?: XOR<ClanCreateWithoutEventContributionsInput, ClanUncheckedCreateWithoutEventContributionsInput>
+    connectOrCreate?: ClanCreateOrConnectWithoutEventContributionsInput
+    connect?: ClanWhereUniqueInput
+  }
+
+  export type PlayerCreateNestedOneWithoutEventClanContributionsInput = {
+    create?: XOR<PlayerCreateWithoutEventClanContributionsInput, PlayerUncheckedCreateWithoutEventClanContributionsInput>
+    connectOrCreate?: PlayerCreateOrConnectWithoutEventClanContributionsInput
+    connect?: PlayerWhereUniqueInput
+  }
+
+  export type ClanUpdateOneRequiredWithoutEventContributionsNestedInput = {
+    create?: XOR<ClanCreateWithoutEventContributionsInput, ClanUncheckedCreateWithoutEventContributionsInput>
+    connectOrCreate?: ClanCreateOrConnectWithoutEventContributionsInput
+    upsert?: ClanUpsertWithoutEventContributionsInput
+    connect?: ClanWhereUniqueInput
+    update?: XOR<XOR<ClanUpdateToOneWithWhereWithoutEventContributionsInput, ClanUpdateWithoutEventContributionsInput>, ClanUncheckedUpdateWithoutEventContributionsInput>
+  }
+
+  export type PlayerUpdateOneRequiredWithoutEventClanContributionsNestedInput = {
+    create?: XOR<PlayerCreateWithoutEventClanContributionsInput, PlayerUncheckedCreateWithoutEventClanContributionsInput>
+    connectOrCreate?: PlayerCreateOrConnectWithoutEventClanContributionsInput
+    upsert?: PlayerUpsertWithoutEventClanContributionsInput
+    connect?: PlayerWhereUniqueInput
+    update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutEventClanContributionsInput, PlayerUpdateWithoutEventClanContributionsInput>, PlayerUncheckedUpdateWithoutEventClanContributionsInput>
+  }
+
+  export type EventClanRankingCreateNestedManyWithoutClosureInput = {
+    create?: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput> | EventClanRankingCreateWithoutClosureInput[] | EventClanRankingUncheckedCreateWithoutClosureInput[]
+    connectOrCreate?: EventClanRankingCreateOrConnectWithoutClosureInput | EventClanRankingCreateOrConnectWithoutClosureInput[]
+    createMany?: EventClanRankingCreateManyClosureInputEnvelope
+    connect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+  }
+
+  export type EventClanRankingUncheckedCreateNestedManyWithoutClosureInput = {
+    create?: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput> | EventClanRankingCreateWithoutClosureInput[] | EventClanRankingUncheckedCreateWithoutClosureInput[]
+    connectOrCreate?: EventClanRankingCreateOrConnectWithoutClosureInput | EventClanRankingCreateOrConnectWithoutClosureInput[]
+    createMany?: EventClanRankingCreateManyClosureInputEnvelope
+    connect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+  }
+
+  export type EventClanRankingUpdateManyWithoutClosureNestedInput = {
+    create?: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput> | EventClanRankingCreateWithoutClosureInput[] | EventClanRankingUncheckedCreateWithoutClosureInput[]
+    connectOrCreate?: EventClanRankingCreateOrConnectWithoutClosureInput | EventClanRankingCreateOrConnectWithoutClosureInput[]
+    upsert?: EventClanRankingUpsertWithWhereUniqueWithoutClosureInput | EventClanRankingUpsertWithWhereUniqueWithoutClosureInput[]
+    createMany?: EventClanRankingCreateManyClosureInputEnvelope
+    set?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    disconnect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    delete?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    connect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    update?: EventClanRankingUpdateWithWhereUniqueWithoutClosureInput | EventClanRankingUpdateWithWhereUniqueWithoutClosureInput[]
+    updateMany?: EventClanRankingUpdateManyWithWhereWithoutClosureInput | EventClanRankingUpdateManyWithWhereWithoutClosureInput[]
+    deleteMany?: EventClanRankingScalarWhereInput | EventClanRankingScalarWhereInput[]
+  }
+
+  export type EventClanRankingUncheckedUpdateManyWithoutClosureNestedInput = {
+    create?: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput> | EventClanRankingCreateWithoutClosureInput[] | EventClanRankingUncheckedCreateWithoutClosureInput[]
+    connectOrCreate?: EventClanRankingCreateOrConnectWithoutClosureInput | EventClanRankingCreateOrConnectWithoutClosureInput[]
+    upsert?: EventClanRankingUpsertWithWhereUniqueWithoutClosureInput | EventClanRankingUpsertWithWhereUniqueWithoutClosureInput[]
+    createMany?: EventClanRankingCreateManyClosureInputEnvelope
+    set?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    disconnect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    delete?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    connect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    update?: EventClanRankingUpdateWithWhereUniqueWithoutClosureInput | EventClanRankingUpdateWithWhereUniqueWithoutClosureInput[]
+    updateMany?: EventClanRankingUpdateManyWithWhereWithoutClosureInput | EventClanRankingUpdateManyWithWhereWithoutClosureInput[]
+    deleteMany?: EventClanRankingScalarWhereInput | EventClanRankingScalarWhereInput[]
+  }
+
+  export type EventClosureCreateNestedOneWithoutRankingInput = {
+    create?: XOR<EventClosureCreateWithoutRankingInput, EventClosureUncheckedCreateWithoutRankingInput>
+    connectOrCreate?: EventClosureCreateOrConnectWithoutRankingInput
+    connect?: EventClosureWhereUniqueInput
+  }
+
+  export type EventClosureUpdateOneRequiredWithoutRankingNestedInput = {
+    create?: XOR<EventClosureCreateWithoutRankingInput, EventClosureUncheckedCreateWithoutRankingInput>
+    connectOrCreate?: EventClosureCreateOrConnectWithoutRankingInput
+    upsert?: EventClosureUpsertWithoutRankingInput
+    connect?: EventClosureWhereUniqueInput
+    update?: XOR<XOR<EventClosureUpdateToOneWithWhereWithoutRankingInput, EventClosureUpdateWithoutRankingInput>, EventClosureUncheckedUpdateWithoutRankingInput>
+  }
+
   export type EnumServerActionFieldUpdateOperationsInput = {
     set?: $Enums.ServerAction
   }
@@ -122705,6 +129003,29 @@ export namespace Prisma {
     _min?: NestedBytesNullableFilter<$PrismaModel>
     _max?: NestedBytesNullableFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type NestedEnumAdminRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.AdminRole | EnumAdminRoleFieldRefInput<$PrismaModel>
@@ -123065,6 +129386,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -123117,6 +129439,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -123520,6 +129843,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -123595,6 +129919,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -123666,6 +129991,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -123718,6 +130044,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -123774,6 +130101,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -123826,6 +130154,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -124036,6 +130365,30 @@ export namespace Prisma {
 
   export type DojoTeamCreateManyDinozInputEnvelope = {
     data: DojoTeamCreateManyDinozInput | DojoTeamCreateManyDinozInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DojoQualifPoolCreateWithoutDinozInput = {
+    id?: string
+    raceId: number
+    level: number
+    tournament: TournamentCreateNestedOneWithoutQualifPoolInput
+  }
+
+  export type DojoQualifPoolUncheckedCreateWithoutDinozInput = {
+    id?: string
+    tournamentId: string
+    raceId: number
+    level: number
+  }
+
+  export type DojoQualifPoolCreateOrConnectWithoutDinozInput = {
+    where: DojoQualifPoolWhereUniqueInput
+    create: XOR<DojoQualifPoolCreateWithoutDinozInput, DojoQualifPoolUncheckedCreateWithoutDinozInput>
+  }
+
+  export type DojoQualifPoolCreateManyDinozInputEnvelope = {
+    data: DojoQualifPoolCreateManyDinozInput | DojoQualifPoolCreateManyDinozInput[]
     skipDuplicates?: boolean
   }
 
@@ -124429,6 +130782,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -124504,6 +130858,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -124587,6 +130942,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -124639,6 +130995,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -124895,6 +131252,33 @@ export namespace Prisma {
     fighted?: BoolFilter<"DojoTeam"> | boolean
   }
 
+  export type DojoQualifPoolUpsertWithWhereUniqueWithoutDinozInput = {
+    where: DojoQualifPoolWhereUniqueInput
+    update: XOR<DojoQualifPoolUpdateWithoutDinozInput, DojoQualifPoolUncheckedUpdateWithoutDinozInput>
+    create: XOR<DojoQualifPoolCreateWithoutDinozInput, DojoQualifPoolUncheckedCreateWithoutDinozInput>
+  }
+
+  export type DojoQualifPoolUpdateWithWhereUniqueWithoutDinozInput = {
+    where: DojoQualifPoolWhereUniqueInput
+    data: XOR<DojoQualifPoolUpdateWithoutDinozInput, DojoQualifPoolUncheckedUpdateWithoutDinozInput>
+  }
+
+  export type DojoQualifPoolUpdateManyWithWhereWithoutDinozInput = {
+    where: DojoQualifPoolScalarWhereInput
+    data: XOR<DojoQualifPoolUpdateManyMutationInput, DojoQualifPoolUncheckedUpdateManyWithoutDinozInput>
+  }
+
+  export type DojoQualifPoolScalarWhereInput = {
+    AND?: DojoQualifPoolScalarWhereInput | DojoQualifPoolScalarWhereInput[]
+    OR?: DojoQualifPoolScalarWhereInput[]
+    NOT?: DojoQualifPoolScalarWhereInput | DojoQualifPoolScalarWhereInput[]
+    id?: UuidFilter<"DojoQualifPool"> | string
+    tournamentId?: UuidFilter<"DojoQualifPool"> | string
+    dinozId?: IntFilter<"DojoQualifPool"> | number
+    raceId?: IntFilter<"DojoQualifPool"> | number
+    level?: IntFilter<"DojoQualifPool"> | number
+  }
+
   export type TournamentTeamUpsertWithWhereUniqueWithoutDinozInput = {
     where: TournamentTeamWhereUniqueInput
     update: XOR<TournamentTeamUpdateWithoutDinozInput, TournamentTeamUncheckedUpdateWithoutDinozInput>
@@ -124969,6 +131353,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -125021,6 +131406,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -125172,6 +131558,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -125224,6 +131611,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -125361,6 +131749,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -125413,6 +131802,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -125562,6 +131952,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -125614,6 +132005,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -125759,6 +132151,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -125811,6 +132204,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -125878,6 +132272,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -125930,6 +132325,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -125981,6 +132377,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -126033,6 +132430,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -126164,6 +132562,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -126216,6 +132615,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -126337,6 +132737,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -126389,6 +132790,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -126520,6 +132922,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -126572,6 +132975,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -126693,6 +133097,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -126745,6 +133150,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -126876,6 +133282,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -126928,6 +133335,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -127072,6 +133480,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
   }
@@ -127147,6 +133556,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
   }
@@ -127204,6 +133614,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -127256,6 +133667,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -127351,6 +133763,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
   }
@@ -127426,6 +133839,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
   }
@@ -127583,6 +133997,7 @@ export namespace Prisma {
 
   export type PollOptionCreateWithoutPollInput = {
     optionText: string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: number
     createdDate?: Date | string
     votes?: PollVoteCreateNestedManyWithoutPollOptionInput
@@ -127591,6 +134006,7 @@ export namespace Prisma {
   export type PollOptionUncheckedCreateWithoutPollInput = {
     id?: number
     optionText: string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: number
     createdDate?: Date | string
     votes?: PollVoteUncheckedCreateNestedManyWithoutPollOptionInput
@@ -127698,6 +134114,7 @@ export namespace Prisma {
     id?: IntFilter<"PollOption"> | number
     pollId?: IntFilter<"PollOption"> | number
     optionText?: StringFilter<"PollOption"> | string
+    labels?: JsonNullableFilter<"PollOption">
     orderIndex?: IntFilter<"PollOption"> | number
     createdDate?: DateTimeFilter<"PollOption"> | Date | string
   }
@@ -127842,6 +134259,7 @@ export namespace Prisma {
 
   export type PollOptionCreateWithoutVotesInput = {
     optionText: string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: number
     createdDate?: Date | string
     poll: PollCreateNestedOneWithoutOptionsInput
@@ -127851,6 +134269,7 @@ export namespace Prisma {
     id?: number
     pollId: number
     optionText: string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: number
     createdDate?: Date | string
   }
@@ -127930,6 +134349,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozCreateNestedManyWithoutPlayerInput
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -128005,6 +134425,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedCreateNestedManyWithoutPlayerInput
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -128056,6 +134477,7 @@ export namespace Prisma {
 
   export type PollOptionUpdateWithoutVotesInput = {
     optionText?: StringFieldUpdateOperationsInput | string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     poll?: PollUpdateOneRequiredWithoutOptionsNestedInput
@@ -128065,6 +134487,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     pollId?: IntFieldUpdateOperationsInput | number
     optionText?: StringFieldUpdateOperationsInput | string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -128150,6 +134573,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUpdateManyWithoutPlayerNestedInput
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -128225,6 +134649,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedUpdateManyWithoutPlayerNestedInput
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -128364,6 +134789,7 @@ export namespace Prisma {
     status?: DinozStatusCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -128416,6 +134842,7 @@ export namespace Prisma {
     status?: DinozStatusUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -128483,6 +134910,7 @@ export namespace Prisma {
     status?: DinozStatusUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -128535,6 +134963,7 @@ export namespace Prisma {
     status?: DinozStatusUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -128560,6 +134989,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutPlayersInput = {
@@ -128585,6 +135015,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutPlayersInput = {
@@ -128614,6 +135045,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutLeaderInput = {
@@ -128639,6 +135071,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutLeaderInput = {
@@ -129135,6 +135568,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -129187,6 +135621,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -129766,12 +136201,14 @@ export namespace Prisma {
 
   export type EventsCreateWithoutPlayerInput = {
     event: $Enums.EventType
+    season: number
     totalProgression: number
     dailyProgression: number
   }
 
   export type EventsUncheckedCreateWithoutPlayerInput = {
     event: $Enums.EventType
+    season: number
     totalProgression: number
     dailyProgression: number
   }
@@ -129783,6 +136220,30 @@ export namespace Prisma {
 
   export type EventsCreateManyPlayerInputEnvelope = {
     data: EventsCreateManyPlayerInput | EventsCreateManyPlayerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EventClanContributionCreateWithoutPlayerInput = {
+    event: $Enums.EventType
+    season: number
+    points?: number
+    clan: ClanCreateNestedOneWithoutEventContributionsInput
+  }
+
+  export type EventClanContributionUncheckedCreateWithoutPlayerInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    points?: number
+  }
+
+  export type EventClanContributionCreateOrConnectWithoutPlayerInput = {
+    where: EventClanContributionWhereUniqueInput
+    create: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput>
+  }
+
+  export type EventClanContributionCreateManyPlayerInputEnvelope = {
+    data: EventClanContributionCreateManyPlayerInput | EventClanContributionCreateManyPlayerInput[]
     skipDuplicates?: boolean
   }
 
@@ -129910,6 +136371,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutPlayersInput = {
@@ -129935,6 +136397,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUpsertWithoutLeaderInput = {
@@ -129970,6 +136433,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutLeaderInput = {
@@ -129995,6 +136459,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanHistoryUpsertWithWhereUniqueWithoutAuthorInput = {
@@ -130903,9 +137368,37 @@ export namespace Prisma {
     OR?: EventsScalarWhereInput[]
     NOT?: EventsScalarWhereInput | EventsScalarWhereInput[]
     event?: EnumEventTypeFilter<"Events"> | $Enums.EventType
+    season?: IntFilter<"Events"> | number
     playerId?: UuidFilter<"Events"> | string
     totalProgression?: IntFilter<"Events"> | number
     dailyProgression?: IntFilter<"Events"> | number
+  }
+
+  export type EventClanContributionUpsertWithWhereUniqueWithoutPlayerInput = {
+    where: EventClanContributionWhereUniqueInput
+    update: XOR<EventClanContributionUpdateWithoutPlayerInput, EventClanContributionUncheckedUpdateWithoutPlayerInput>
+    create: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput>
+  }
+
+  export type EventClanContributionUpdateWithWhereUniqueWithoutPlayerInput = {
+    where: EventClanContributionWhereUniqueInput
+    data: XOR<EventClanContributionUpdateWithoutPlayerInput, EventClanContributionUncheckedUpdateWithoutPlayerInput>
+  }
+
+  export type EventClanContributionUpdateManyWithWhereWithoutPlayerInput = {
+    where: EventClanContributionScalarWhereInput
+    data: XOR<EventClanContributionUpdateManyMutationInput, EventClanContributionUncheckedUpdateManyWithoutPlayerInput>
+  }
+
+  export type EventClanContributionScalarWhereInput = {
+    AND?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
+    OR?: EventClanContributionScalarWhereInput[]
+    NOT?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanContribution"> | $Enums.EventType
+    season?: IntFilter<"EventClanContribution"> | number
+    clanId?: IntFilter<"EventClanContribution"> | number
+    playerId?: UuidFilter<"EventClanContribution"> | string
+    points?: IntFilter<"EventClanContribution"> | number
   }
 
   export type DinozBuildUpsertWithWhereUniqueWithoutPlayerInput = {
@@ -131069,6 +137562,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
   }
@@ -131144,6 +137638,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
   }
@@ -131235,6 +137730,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
   }
@@ -131310,6 +137806,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
   }
@@ -131384,6 +137881,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -131459,6 +137957,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -131550,6 +138049,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -131625,6 +138125,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -131700,6 +138201,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -131775,6 +138277,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -131967,6 +138470,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -132042,6 +138546,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -132217,6 +138722,7 @@ export namespace Prisma {
     status?: DinozStatusCreateNestedManyWithoutDinozInput
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -132269,6 +138775,7 @@ export namespace Prisma {
     status?: DinozStatusUncheckedCreateNestedManyWithoutDinozInput
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -132371,6 +138878,7 @@ export namespace Prisma {
     status?: DinozStatusUpdateManyWithoutDinozNestedInput
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -132423,6 +138931,7 @@ export namespace Prisma {
     status?: DinozStatusUncheckedUpdateManyWithoutDinozNestedInput
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -132503,6 +139012,7 @@ export namespace Prisma {
     status?: DinozStatusCreateNestedManyWithoutDinozInput
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -132555,6 +139065,7 @@ export namespace Prisma {
     status?: DinozStatusUncheckedCreateNestedManyWithoutDinozInput
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -132657,6 +139168,7 @@ export namespace Prisma {
     status?: DinozStatusUpdateManyWithoutDinozNestedInput
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -132709,6 +139221,7 @@ export namespace Prisma {
     status?: DinozStatusUncheckedUpdateManyWithoutDinozNestedInput
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -132846,6 +139359,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -132921,6 +139435,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -133012,6 +139527,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -133087,6 +139603,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -133162,6 +139679,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -133237,6 +139755,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -133328,6 +139847,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -133403,6 +139923,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -133516,6 +140037,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -133591,6 +140113,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -133732,6 +140255,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -133807,6 +140331,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -134038,6 +140563,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -134113,6 +140639,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -134204,6 +140731,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -134279,6 +140807,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -134354,6 +140883,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -134429,6 +140959,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -134520,6 +141051,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -134595,6 +141127,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -134670,6 +141203,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -134745,6 +141279,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -134836,6 +141371,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -134911,6 +141447,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -134986,6 +141523,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -135061,6 +141599,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -135152,6 +141691,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -135227,6 +141767,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -135302,6 +141843,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -135377,6 +141919,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -135468,6 +142011,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -135543,6 +142087,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -135618,6 +142163,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -135693,6 +142239,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -135784,6 +142331,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -135859,6 +142407,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -136030,6 +142579,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -136105,6 +142655,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -136232,6 +142783,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -136307,6 +142859,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -136360,6 +142913,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -136412,6 +142966,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -136490,6 +143045,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -136565,6 +143121,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -136680,6 +143237,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -136732,6 +143290,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -136816,6 +143375,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -136891,6 +143451,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -136987,6 +143548,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -137039,6 +143601,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -137117,6 +143680,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -137192,6 +143756,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -137261,6 +143826,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -137313,6 +143879,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -137397,6 +143964,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -137472,6 +144040,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -137525,6 +144094,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -137577,6 +144147,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -137644,6 +144215,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -137696,6 +144268,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -137769,6 +144342,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -137844,6 +144418,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -137935,6 +144510,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -138010,6 +144586,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -138063,6 +144640,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -138115,6 +144693,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -138193,6 +144772,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -138268,6 +144848,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -138337,6 +144918,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -138389,6 +144971,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -138473,6 +145056,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -138548,6 +145132,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -138647,6 +145232,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -138722,6 +145308,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -139041,6 +145628,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -139116,6 +145704,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -139337,6 +145926,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EventClanContributionCreateWithoutClanInput = {
+    event: $Enums.EventType
+    season: number
+    points?: number
+    player: PlayerCreateNestedOneWithoutEventClanContributionsInput
+  }
+
+  export type EventClanContributionUncheckedCreateWithoutClanInput = {
+    event: $Enums.EventType
+    season: number
+    playerId: string
+    points?: number
+  }
+
+  export type EventClanContributionCreateOrConnectWithoutClanInput = {
+    where: EventClanContributionWhereUniqueInput
+    create: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput>
+  }
+
+  export type EventClanContributionCreateManyClanInputEnvelope = {
+    data: EventClanContributionCreateManyClanInput | EventClanContributionCreateManyClanInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ClanCastleUpsertWithoutClanInput = {
     update: XOR<ClanCastleUpdateWithoutClanInput, ClanCastleUncheckedUpdateWithoutClanInput>
     create: XOR<ClanCastleCreateWithoutClanInput, ClanCastleUncheckedCreateWithoutClanInput>
@@ -139448,6 +146061,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -139523,6 +146137,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -139921,6 +146536,22 @@ export namespace Prisma {
     data: XOR<ClanChampionshipMatchUpdateManyMutationInput, ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanInput>
   }
 
+  export type EventClanContributionUpsertWithWhereUniqueWithoutClanInput = {
+    where: EventClanContributionWhereUniqueInput
+    update: XOR<EventClanContributionUpdateWithoutClanInput, EventClanContributionUncheckedUpdateWithoutClanInput>
+    create: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput>
+  }
+
+  export type EventClanContributionUpdateWithWhereUniqueWithoutClanInput = {
+    where: EventClanContributionWhereUniqueInput
+    data: XOR<EventClanContributionUpdateWithoutClanInput, EventClanContributionUncheckedUpdateWithoutClanInput>
+  }
+
+  export type EventClanContributionUpdateManyWithWhereWithoutClanInput = {
+    where: EventClanContributionScalarWhereInput
+    data: XOR<EventClanContributionUpdateManyMutationInput, EventClanContributionUncheckedUpdateManyWithoutClanInput>
+  }
+
   export type ClanCreateWithoutCastleInput = {
     name: string
     treasureValue?: number
@@ -139943,6 +146574,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutCastleInput = {
@@ -139968,6 +146600,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutCastleInput = {
@@ -140023,6 +146656,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -140075,6 +146709,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -140150,6 +146785,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutCastleInput = {
@@ -140175,6 +146811,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type DinozUpsertWithWhereUniqueWithoutCastleInput = {
@@ -140299,6 +146936,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutJoinRequestsInput = {
@@ -140324,6 +146962,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutJoinRequestsInput = {
@@ -140401,6 +147040,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -140476,6 +147116,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -140519,6 +147160,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutJoinRequestsInput = {
@@ -140544,6 +147186,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type PlayerUpsertWithoutClanJoinRequestInput = {
@@ -140627,6 +147270,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -140702,6 +147346,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -140756,6 +147401,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutAttackingWarsInput = {
@@ -140781,6 +147427,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutAttackingWarsInput = {
@@ -140810,6 +147457,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutDefendingWarsInput = {
@@ -140835,6 +147483,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutDefendingWarsInput = {
@@ -140864,6 +147513,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutWarWonInput = {
@@ -140889,6 +147539,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutWarWonInput = {
@@ -140962,6 +147613,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutAttackingWarsInput = {
@@ -140987,6 +147639,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUpsertWithoutDefendingWarsInput = {
@@ -141022,6 +147675,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutDefendingWarsInput = {
@@ -141047,6 +147701,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUpsertWithoutWarWonInput = {
@@ -141082,6 +147737,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutWarWonInput = {
@@ -141107,6 +147763,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanCreateWithoutClanWarRankingInput = {
@@ -141131,6 +147788,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutClanWarRankingInput = {
@@ -141156,6 +147814,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutClanWarRankingInput = {
@@ -141223,6 +147882,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutClanWarRankingInput = {
@@ -141248,6 +147908,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanEventUpsertWithoutClanWarRankingsInput = {
@@ -141544,6 +148205,7 @@ export namespace Prisma {
     warWon?: ClanWarCreateNestedManyWithoutWinnerInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutChampionshipRegistrationsInput = {
@@ -141569,6 +148231,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedCreateNestedManyWithoutWinnerInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutChampionshipRegistrationsInput = {
@@ -141642,6 +148305,7 @@ export namespace Prisma {
     warWon?: ClanWarUpdateManyWithoutWinnerNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutChampionshipRegistrationsInput = {
@@ -141667,6 +148331,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedUpdateManyWithoutWinnerNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanEventCreateWithoutChampionshipMatchesInput = {
@@ -141718,6 +148383,7 @@ export namespace Prisma {
     warWon?: ClanWarCreateNestedManyWithoutWinnerInput
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutChampionshipHomeMatchesInput = {
@@ -141743,6 +148409,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedCreateNestedManyWithoutWinnerInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutChampionshipHomeMatchesInput = {
@@ -141772,6 +148439,7 @@ export namespace Prisma {
     warWon?: ClanWarCreateNestedManyWithoutWinnerInput
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutChampionshipAwayMatchesInput = {
@@ -141797,6 +148465,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedCreateNestedManyWithoutWinnerInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutChampionshipAwayMatchesInput = {
@@ -141963,6 +148632,7 @@ export namespace Prisma {
     warWon?: ClanWarUpdateManyWithoutWinnerNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutChampionshipHomeMatchesInput = {
@@ -141988,6 +148658,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedUpdateManyWithoutWinnerNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUpsertWithoutChampionshipAwayMatchesInput = {
@@ -142023,6 +148694,7 @@ export namespace Prisma {
     warWon?: ClanWarUpdateManyWithoutWinnerNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutChampionshipAwayMatchesInput = {
@@ -142048,6 +148720,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedUpdateManyWithoutWinnerNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanChampionshipPieceUpsertWithWhereUniqueWithoutMatchInput = {
@@ -142227,6 +148900,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -142279,6 +148953,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -142403,6 +149078,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -142455,6 +149131,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -142696,6 +149373,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutIngredientsInput = {
@@ -142721,6 +149399,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutIngredientsInput = {
@@ -142761,6 +149440,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutIngredientsInput = {
@@ -142786,6 +149466,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type PlayerCreateWithoutClanMessageInput = {
@@ -142858,6 +149539,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -142933,6 +149615,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -142965,6 +149648,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutDiscussionInput = {
@@ -142990,6 +149674,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutDiscussionInput = {
@@ -143078,6 +149763,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -143153,6 +149839,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -143191,6 +149878,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutDiscussionInput = {
@@ -143216,6 +149904,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type PlayerCreateWithoutClanHistoryInput = {
@@ -143288,6 +149977,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -143363,6 +150053,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -143395,6 +150086,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutHistoryInput = {
@@ -143420,6 +150112,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutHistoryInput = {
@@ -143508,6 +150201,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -143583,6 +150277,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -143621,6 +150316,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutHistoryInput = {
@@ -143646,6 +150342,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanCreateWithoutMembersInput = {
@@ -143670,6 +150367,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutMembersInput = {
@@ -143695,6 +150393,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutMembersInput = {
@@ -143772,6 +150471,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -143847,6 +150547,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -143890,6 +150591,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutMembersInput = {
@@ -143915,6 +150617,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type PlayerUpsertWithoutClanMemberInput = {
@@ -143998,6 +150701,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -144073,6 +150777,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -144100,6 +150805,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutPagesInput = {
@@ -144125,6 +150831,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutPagesInput = {
@@ -144165,6 +150872,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutPagesInput = {
@@ -144190,6 +150898,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type DinozCreateWithoutModerationInput = {
@@ -144240,6 +150949,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -144292,6 +151002,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -144370,6 +151081,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -144445,6 +151157,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -144525,6 +151238,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -144600,6 +151314,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -144680,6 +151395,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -144755,6 +151471,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -144787,6 +151504,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutTargetedCasesInput = {
@@ -144812,6 +151530,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutTargetedCasesInput = {
@@ -144878,6 +151597,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -144930,6 +151650,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -145014,6 +151735,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -145089,6 +151811,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -145175,6 +151898,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -145250,6 +151974,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -145336,6 +152061,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -145411,6 +152137,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -145449,6 +152176,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutTargetedCasesInput = {
@@ -145474,6 +152202,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type PlayerCreateWithoutCreatedConversationsInput = {
@@ -145546,6 +152275,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -145621,6 +152351,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -145723,6 +152454,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -145798,6 +152530,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -145939,6 +152672,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -146014,6 +152748,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -146128,6 +152863,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -146203,6 +152939,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -146339,6 +153076,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -146414,6 +153152,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -146540,6 +153279,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -146615,6 +153355,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -146748,6 +153489,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -146823,6 +153565,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -146984,6 +153727,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -147059,6 +153803,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -147134,6 +153879,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -147209,6 +153955,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -147300,6 +154047,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -147375,6 +154123,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -147450,6 +154199,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -147525,6 +154275,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -147605,6 +154356,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -147680,6 +154432,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -147760,6 +154513,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -147835,6 +154589,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -147856,7 +154611,13 @@ export namespace Prisma {
     levelLimit?: number
     cashPrice?: number
     nextRound?: Date | string
+    metaArchetype?: string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentCreatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: number | null
     participants?: TournamentTeamCreateNestedManyWithoutTournamentInput
+    qualifPool?: DojoQualifPoolCreateNestedManyWithoutTournamentInput
   }
 
   export type TournamentUncheckedCreateWithoutFightsInput = {
@@ -147870,7 +154631,13 @@ export namespace Prisma {
     levelLimit?: number
     cashPrice?: number
     nextRound?: Date | string
+    metaArchetype?: string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentCreatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: number | null
     participants?: TournamentTeamUncheckedCreateNestedManyWithoutTournamentInput
+    qualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutTournamentInput
   }
 
   export type TournamentCreateOrConnectWithoutFightsInput = {
@@ -148190,6 +154957,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -148265,6 +155033,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -148351,6 +155120,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -148426,6 +155196,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -148512,6 +155283,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -148587,6 +155359,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -148614,7 +155387,13 @@ export namespace Prisma {
     levelLimit?: IntFieldUpdateOperationsInput | number
     cashPrice?: IntFieldUpdateOperationsInput | number
     nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
+    metaArchetype?: StringFieldUpdateOperationsInput | string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentUpdatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: NullableIntFieldUpdateOperationsInput | number | null
     participants?: TournamentTeamUpdateManyWithoutTournamentNestedInput
+    qualifPool?: DojoQualifPoolUpdateManyWithoutTournamentNestedInput
   }
 
   export type TournamentUncheckedUpdateWithoutFightsInput = {
@@ -148628,7 +155407,13 @@ export namespace Prisma {
     levelLimit?: IntFieldUpdateOperationsInput | number
     cashPrice?: IntFieldUpdateOperationsInput | number
     nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
+    metaArchetype?: StringFieldUpdateOperationsInput | string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentUpdatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: NullableIntFieldUpdateOperationsInput | number | null
     participants?: TournamentTeamUncheckedUpdateManyWithoutTournamentNestedInput
+    qualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutTournamentNestedInput
   }
 
   export type TournamentTeamUpsertWithoutFightArchiveLeftInput = {
@@ -149001,6 +155786,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -149076,6 +155862,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -149220,6 +156007,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -149295,6 +156083,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -149382,6 +156171,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DojoQualifPoolCreateWithoutTournamentInput = {
+    id?: string
+    raceId: number
+    level: number
+    dinoz: DinozCreateNestedOneWithoutDojoQualifPoolInput
+  }
+
+  export type DojoQualifPoolUncheckedCreateWithoutTournamentInput = {
+    id?: string
+    dinozId: number
+    raceId: number
+    level: number
+  }
+
+  export type DojoQualifPoolCreateOrConnectWithoutTournamentInput = {
+    where: DojoQualifPoolWhereUniqueInput
+    create: XOR<DojoQualifPoolCreateWithoutTournamentInput, DojoQualifPoolUncheckedCreateWithoutTournamentInput>
+  }
+
+  export type DojoQualifPoolCreateManyTournamentInputEnvelope = {
+    data: DojoQualifPoolCreateManyTournamentInput | DojoQualifPoolCreateManyTournamentInput[]
+    skipDuplicates?: boolean
+  }
+
   export type TournamentTeamUpsertWithWhereUniqueWithoutTournamentInput = {
     where: TournamentTeamWhereUniqueInput
     update: XOR<TournamentTeamUpdateWithoutTournamentInput, TournamentTeamUncheckedUpdateWithoutTournamentInput>
@@ -149412,6 +156225,344 @@ export namespace Prisma {
   export type FightArchiveUpdateManyWithWhereWithoutTournamentInput = {
     where: FightArchiveScalarWhereInput
     data: XOR<FightArchiveUpdateManyMutationInput, FightArchiveUncheckedUpdateManyWithoutTournamentInput>
+  }
+
+  export type DojoQualifPoolUpsertWithWhereUniqueWithoutTournamentInput = {
+    where: DojoQualifPoolWhereUniqueInput
+    update: XOR<DojoQualifPoolUpdateWithoutTournamentInput, DojoQualifPoolUncheckedUpdateWithoutTournamentInput>
+    create: XOR<DojoQualifPoolCreateWithoutTournamentInput, DojoQualifPoolUncheckedCreateWithoutTournamentInput>
+  }
+
+  export type DojoQualifPoolUpdateWithWhereUniqueWithoutTournamentInput = {
+    where: DojoQualifPoolWhereUniqueInput
+    data: XOR<DojoQualifPoolUpdateWithoutTournamentInput, DojoQualifPoolUncheckedUpdateWithoutTournamentInput>
+  }
+
+  export type DojoQualifPoolUpdateManyWithWhereWithoutTournamentInput = {
+    where: DojoQualifPoolScalarWhereInput
+    data: XOR<DojoQualifPoolUpdateManyMutationInput, DojoQualifPoolUncheckedUpdateManyWithoutTournamentInput>
+  }
+
+  export type TournamentCreateWithoutQualifPoolInput = {
+    id?: string
+    date?: Date | string
+    formatName?: string
+    teamSize?: number
+    raceMinimum?: number
+    poison?: boolean
+    teamRace: string
+    levelLimit?: number
+    cashPrice?: number
+    nextRound?: Date | string
+    metaArchetype?: string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentCreatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: number | null
+    participants?: TournamentTeamCreateNestedManyWithoutTournamentInput
+    fights?: FightArchiveCreateNestedManyWithoutTournamentInput
+  }
+
+  export type TournamentUncheckedCreateWithoutQualifPoolInput = {
+    id?: string
+    date?: Date | string
+    formatName?: string
+    teamSize?: number
+    raceMinimum?: number
+    poison?: boolean
+    teamRace: string
+    levelLimit?: number
+    cashPrice?: number
+    nextRound?: Date | string
+    metaArchetype?: string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentCreatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: number | null
+    participants?: TournamentTeamUncheckedCreateNestedManyWithoutTournamentInput
+    fights?: FightArchiveUncheckedCreateNestedManyWithoutTournamentInput
+  }
+
+  export type TournamentCreateOrConnectWithoutQualifPoolInput = {
+    where: TournamentWhereUniqueInput
+    create: XOR<TournamentCreateWithoutQualifPoolInput, TournamentUncheckedCreateWithoutQualifPoolInput>
+  }
+
+  export type DinozCreateWithoutDojoQualifPoolInput = {
+    name: string
+    raceId: number
+    level: number
+    nextUpElementId: number
+    nextUpAltElementId: number
+    placeId: number
+    canChangeName: boolean
+    display: string
+    life: number
+    maxLife: number
+    experience: number
+    nbrUpFire: number
+    nbrUpWood: number
+    nbrUpWater: number
+    nbrUpLightning: number
+    nbrUpAir: number
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    order?: number | null
+    fight?: boolean
+    gather?: boolean
+    remaining?: number
+    FBTournamentStep?: number
+    unavailableReason?: $Enums.UnavailableReason | null
+    unavailableUntil?: Date | string | null
+    seed?: string
+    championshipPieces?: ClanChampionshipPieceCreateNestedManyWithoutDinozInput
+    castle?: ClanCastleCreateNestedOneWithoutDefenderInput
+    build?: DinozBuildCreateNestedOneWithoutDinozsInput
+    catches?: DinozCatchCreateNestedManyWithoutDinozInput
+    dungeonRun?: DungeonRunCreateNestedOneWithoutLeaderInput
+    logs?: LogCreateNestedManyWithoutDinozInput
+    Moderation?: ModerationCreateNestedManyWithoutDinozInput
+    offers?: OfferCreateNestedManyWithoutDinozInput
+    Pantheon?: PantheonCreateNestedManyWithoutDinozInput
+    player: PlayerCreateNestedOneWithoutDinozInput
+    concentration?: ConcentrationCreateNestedOneWithoutDinozInput
+    leader?: DinozCreateNestedOneWithoutFollowersInput
+    followers?: DinozCreateNestedManyWithoutLeaderInput
+    items?: DinozItemCreateNestedManyWithoutDinozInput
+    dinozItemsToDinoz?: DinozItemToDinozCreateNestedManyWithoutDinozInput
+    missions?: DinozMissionCreateNestedManyWithoutDinozInput
+    skills?: DinozSkillCreateNestedManyWithoutDinozInput
+    unlockableSkills?: DinozSkillUnlockableCreateNestedManyWithoutDinozInput
+    status?: DinozStatusCreateNestedManyWithoutDinozInput
+    npcs?: NPCCreateNestedManyWithoutDinozInput
+    DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
+    DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
+  }
+
+  export type DinozUncheckedCreateWithoutDojoQualifPoolInput = {
+    id?: number
+    leaderId?: number | null
+    name: string
+    raceId: number
+    level: number
+    nextUpElementId: number
+    nextUpAltElementId: number
+    placeId: number
+    canChangeName: boolean
+    display: string
+    life: number
+    maxLife: number
+    experience: number
+    nbrUpFire: number
+    nbrUpWood: number
+    nbrUpWater: number
+    nbrUpLightning: number
+    nbrUpAir: number
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    order?: number | null
+    concentrationId?: number | null
+    castleId?: number | null
+    fight?: boolean
+    gather?: boolean
+    remaining?: number
+    FBTournamentStep?: number
+    unavailableReason?: $Enums.UnavailableReason | null
+    unavailableUntil?: Date | string | null
+    seed?: string
+    playerId: string
+    buildId?: string | null
+    championshipPieces?: ClanChampionshipPieceUncheckedCreateNestedManyWithoutDinozInput
+    catches?: DinozCatchUncheckedCreateNestedManyWithoutDinozInput
+    dungeonRun?: DungeonRunUncheckedCreateNestedOneWithoutLeaderInput
+    logs?: LogUncheckedCreateNestedManyWithoutDinozInput
+    Moderation?: ModerationUncheckedCreateNestedManyWithoutDinozInput
+    offers?: OfferUncheckedCreateNestedManyWithoutDinozInput
+    Pantheon?: PantheonUncheckedCreateNestedManyWithoutDinozInput
+    followers?: DinozUncheckedCreateNestedManyWithoutLeaderInput
+    items?: DinozItemUncheckedCreateNestedManyWithoutDinozInput
+    dinozItemsToDinoz?: DinozItemToDinozUncheckedCreateNestedManyWithoutDinozInput
+    missions?: DinozMissionUncheckedCreateNestedManyWithoutDinozInput
+    skills?: DinozSkillUncheckedCreateNestedManyWithoutDinozInput
+    unlockableSkills?: DinozSkillUnlockableUncheckedCreateNestedManyWithoutDinozInput
+    status?: DinozStatusUncheckedCreateNestedManyWithoutDinozInput
+    npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
+    DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
+    DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
+  }
+
+  export type DinozCreateOrConnectWithoutDojoQualifPoolInput = {
+    where: DinozWhereUniqueInput
+    create: XOR<DinozCreateWithoutDojoQualifPoolInput, DinozUncheckedCreateWithoutDojoQualifPoolInput>
+  }
+
+  export type TournamentUpsertWithoutQualifPoolInput = {
+    update: XOR<TournamentUpdateWithoutQualifPoolInput, TournamentUncheckedUpdateWithoutQualifPoolInput>
+    create: XOR<TournamentCreateWithoutQualifPoolInput, TournamentUncheckedCreateWithoutQualifPoolInput>
+    where?: TournamentWhereInput
+  }
+
+  export type TournamentUpdateToOneWithWhereWithoutQualifPoolInput = {
+    where?: TournamentWhereInput
+    data: XOR<TournamentUpdateWithoutQualifPoolInput, TournamentUncheckedUpdateWithoutQualifPoolInput>
+  }
+
+  export type TournamentUpdateWithoutQualifPoolInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    formatName?: StringFieldUpdateOperationsInput | string
+    teamSize?: IntFieldUpdateOperationsInput | number
+    raceMinimum?: IntFieldUpdateOperationsInput | number
+    poison?: BoolFieldUpdateOperationsInput | boolean
+    teamRace?: StringFieldUpdateOperationsInput | string
+    levelLimit?: IntFieldUpdateOperationsInput | number
+    cashPrice?: IntFieldUpdateOperationsInput | number
+    nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
+    metaArchetype?: StringFieldUpdateOperationsInput | string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentUpdatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: NullableIntFieldUpdateOperationsInput | number | null
+    participants?: TournamentTeamUpdateManyWithoutTournamentNestedInput
+    fights?: FightArchiveUpdateManyWithoutTournamentNestedInput
+  }
+
+  export type TournamentUncheckedUpdateWithoutQualifPoolInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    formatName?: StringFieldUpdateOperationsInput | string
+    teamSize?: IntFieldUpdateOperationsInput | number
+    raceMinimum?: IntFieldUpdateOperationsInput | number
+    poison?: BoolFieldUpdateOperationsInput | boolean
+    teamRace?: StringFieldUpdateOperationsInput | string
+    levelLimit?: IntFieldUpdateOperationsInput | number
+    cashPrice?: IntFieldUpdateOperationsInput | number
+    nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
+    metaArchetype?: StringFieldUpdateOperationsInput | string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentUpdatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: NullableIntFieldUpdateOperationsInput | number | null
+    participants?: TournamentTeamUncheckedUpdateManyWithoutTournamentNestedInput
+    fights?: FightArchiveUncheckedUpdateManyWithoutTournamentNestedInput
+  }
+
+  export type DinozUpsertWithoutDojoQualifPoolInput = {
+    update: XOR<DinozUpdateWithoutDojoQualifPoolInput, DinozUncheckedUpdateWithoutDojoQualifPoolInput>
+    create: XOR<DinozCreateWithoutDojoQualifPoolInput, DinozUncheckedCreateWithoutDojoQualifPoolInput>
+    where?: DinozWhereInput
+  }
+
+  export type DinozUpdateToOneWithWhereWithoutDojoQualifPoolInput = {
+    where?: DinozWhereInput
+    data: XOR<DinozUpdateWithoutDojoQualifPoolInput, DinozUncheckedUpdateWithoutDojoQualifPoolInput>
+  }
+
+  export type DinozUpdateWithoutDojoQualifPoolInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
+    nextUpElementId?: IntFieldUpdateOperationsInput | number
+    nextUpAltElementId?: IntFieldUpdateOperationsInput | number
+    placeId?: IntFieldUpdateOperationsInput | number
+    canChangeName?: BoolFieldUpdateOperationsInput | boolean
+    display?: StringFieldUpdateOperationsInput | string
+    life?: IntFieldUpdateOperationsInput | number
+    maxLife?: IntFieldUpdateOperationsInput | number
+    experience?: IntFieldUpdateOperationsInput | number
+    nbrUpFire?: IntFieldUpdateOperationsInput | number
+    nbrUpWood?: IntFieldUpdateOperationsInput | number
+    nbrUpWater?: IntFieldUpdateOperationsInput | number
+    nbrUpLightning?: IntFieldUpdateOperationsInput | number
+    nbrUpAir?: IntFieldUpdateOperationsInput | number
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: NullableIntFieldUpdateOperationsInput | number | null
+    fight?: BoolFieldUpdateOperationsInput | boolean
+    gather?: BoolFieldUpdateOperationsInput | boolean
+    remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
+    unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
+    unavailableUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seed?: StringFieldUpdateOperationsInput | string
+    championshipPieces?: ClanChampionshipPieceUpdateManyWithoutDinozNestedInput
+    castle?: ClanCastleUpdateOneWithoutDefenderNestedInput
+    build?: DinozBuildUpdateOneWithoutDinozsNestedInput
+    catches?: DinozCatchUpdateManyWithoutDinozNestedInput
+    dungeonRun?: DungeonRunUpdateOneWithoutLeaderNestedInput
+    logs?: LogUpdateManyWithoutDinozNestedInput
+    Moderation?: ModerationUpdateManyWithoutDinozNestedInput
+    offers?: OfferUpdateManyWithoutDinozNestedInput
+    Pantheon?: PantheonUpdateManyWithoutDinozNestedInput
+    player?: PlayerUpdateOneRequiredWithoutDinozNestedInput
+    concentration?: ConcentrationUpdateOneWithoutDinozNestedInput
+    leader?: DinozUpdateOneWithoutFollowersNestedInput
+    followers?: DinozUpdateManyWithoutLeaderNestedInput
+    items?: DinozItemUpdateManyWithoutDinozNestedInput
+    dinozItemsToDinoz?: DinozItemToDinozUpdateManyWithoutDinozNestedInput
+    missions?: DinozMissionUpdateManyWithoutDinozNestedInput
+    skills?: DinozSkillUpdateManyWithoutDinozNestedInput
+    unlockableSkills?: DinozSkillUnlockableUpdateManyWithoutDinozNestedInput
+    status?: DinozStatusUpdateManyWithoutDinozNestedInput
+    npcs?: NPCUpdateManyWithoutDinozNestedInput
+    DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
+    DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
+  }
+
+  export type DinozUncheckedUpdateWithoutDojoQualifPoolInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    leaderId?: NullableIntFieldUpdateOperationsInput | number | null
+    name?: StringFieldUpdateOperationsInput | string
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
+    nextUpElementId?: IntFieldUpdateOperationsInput | number
+    nextUpAltElementId?: IntFieldUpdateOperationsInput | number
+    placeId?: IntFieldUpdateOperationsInput | number
+    canChangeName?: BoolFieldUpdateOperationsInput | boolean
+    display?: StringFieldUpdateOperationsInput | string
+    life?: IntFieldUpdateOperationsInput | number
+    maxLife?: IntFieldUpdateOperationsInput | number
+    experience?: IntFieldUpdateOperationsInput | number
+    nbrUpFire?: IntFieldUpdateOperationsInput | number
+    nbrUpWood?: IntFieldUpdateOperationsInput | number
+    nbrUpWater?: IntFieldUpdateOperationsInput | number
+    nbrUpLightning?: IntFieldUpdateOperationsInput | number
+    nbrUpAir?: IntFieldUpdateOperationsInput | number
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: NullableIntFieldUpdateOperationsInput | number | null
+    concentrationId?: NullableIntFieldUpdateOperationsInput | number | null
+    castleId?: NullableIntFieldUpdateOperationsInput | number | null
+    fight?: BoolFieldUpdateOperationsInput | boolean
+    gather?: BoolFieldUpdateOperationsInput | boolean
+    remaining?: IntFieldUpdateOperationsInput | number
+    FBTournamentStep?: IntFieldUpdateOperationsInput | number
+    unavailableReason?: NullableEnumUnavailableReasonFieldUpdateOperationsInput | $Enums.UnavailableReason | null
+    unavailableUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    seed?: StringFieldUpdateOperationsInput | string
+    playerId?: StringFieldUpdateOperationsInput | string
+    buildId?: NullableStringFieldUpdateOperationsInput | string | null
+    championshipPieces?: ClanChampionshipPieceUncheckedUpdateManyWithoutDinozNestedInput
+    catches?: DinozCatchUncheckedUpdateManyWithoutDinozNestedInput
+    dungeonRun?: DungeonRunUncheckedUpdateOneWithoutLeaderNestedInput
+    logs?: LogUncheckedUpdateManyWithoutDinozNestedInput
+    Moderation?: ModerationUncheckedUpdateManyWithoutDinozNestedInput
+    offers?: OfferUncheckedUpdateManyWithoutDinozNestedInput
+    Pantheon?: PantheonUncheckedUpdateManyWithoutDinozNestedInput
+    followers?: DinozUncheckedUpdateManyWithoutLeaderNestedInput
+    items?: DinozItemUncheckedUpdateManyWithoutDinozNestedInput
+    dinozItemsToDinoz?: DinozItemToDinozUncheckedUpdateManyWithoutDinozNestedInput
+    missions?: DinozMissionUncheckedUpdateManyWithoutDinozNestedInput
+    skills?: DinozSkillUncheckedUpdateManyWithoutDinozNestedInput
+    unlockableSkills?: DinozSkillUnlockableUncheckedUpdateManyWithoutDinozNestedInput
+    status?: DinozStatusUncheckedUpdateManyWithoutDinozNestedInput
+    npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
+    DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
+    DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
   export type DojoCreateWithoutTournamentTeamInput = {
@@ -149492,6 +156643,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
   }
 
   export type DinozUncheckedCreateWithoutTournamentTeamInput = {
@@ -149544,6 +156696,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
   }
 
   export type DinozCreateOrConnectWithoutTournamentTeamInput = {
@@ -149562,7 +156715,13 @@ export namespace Prisma {
     levelLimit?: number
     cashPrice?: number
     nextRound?: Date | string
+    metaArchetype?: string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentCreatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: number | null
     fights?: FightArchiveCreateNestedManyWithoutTournamentInput
+    qualifPool?: DojoQualifPoolCreateNestedManyWithoutTournamentInput
   }
 
   export type TournamentUncheckedCreateWithoutParticipantsInput = {
@@ -149576,7 +156735,13 @@ export namespace Prisma {
     levelLimit?: number
     cashPrice?: number
     nextRound?: Date | string
+    metaArchetype?: string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentCreatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: number | null
     fights?: FightArchiveUncheckedCreateNestedManyWithoutTournamentInput
+    qualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutTournamentInput
   }
 
   export type TournamentCreateOrConnectWithoutParticipantsInput = {
@@ -149761,7 +156926,13 @@ export namespace Prisma {
     levelLimit?: IntFieldUpdateOperationsInput | number
     cashPrice?: IntFieldUpdateOperationsInput | number
     nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
+    metaArchetype?: StringFieldUpdateOperationsInput | string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentUpdatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: NullableIntFieldUpdateOperationsInput | number | null
     fights?: FightArchiveUpdateManyWithoutTournamentNestedInput
+    qualifPool?: DojoQualifPoolUpdateManyWithoutTournamentNestedInput
   }
 
   export type TournamentUncheckedUpdateWithoutParticipantsInput = {
@@ -149775,7 +156946,13 @@ export namespace Prisma {
     levelLimit?: IntFieldUpdateOperationsInput | number
     cashPrice?: IntFieldUpdateOperationsInput | number
     nextRound?: DateTimeFieldUpdateOperationsInput | Date | string
+    metaArchetype?: StringFieldUpdateOperationsInput | string
+    rules?: JsonNullValueInput | InputJsonValue
+    featuredRaces?: TournamentUpdatefeaturedRacesInput | number[]
+    nextCandidates?: NullableJsonNullValueInput | InputJsonValue
+    nextPollId?: NullableIntFieldUpdateOperationsInput | number | null
     fights?: FightArchiveUncheckedUpdateManyWithoutTournamentNestedInput
+    qualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutTournamentNestedInput
   }
 
   export type FightArchiveUpsertWithWhereUniqueWithoutTournamentTeamLeftInput = {
@@ -150033,6 +157210,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -150108,6 +157286,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -150440,6 +157619,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -150515,6 +157695,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -150737,6 +157918,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozCreateNestedManyWithoutPlayerInput
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -150812,6 +157994,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedCreateNestedManyWithoutPlayerInput
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -150903,6 +158086,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUpdateManyWithoutPlayerNestedInput
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -150978,9 +158162,540 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedUpdateManyWithoutPlayerNestedInput
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+  }
+
+  export type ClanCreateWithoutEventContributionsInput = {
+    name: string
+    treasureValue?: number
+    creationDate?: Date | string
+    banner?: Bytes | null
+    langs?: ClanCreatelangsInput | $Enums.Lang[]
+    castle?: ClanCastleCreateNestedOneWithoutClanInput
+    leader: PlayerCreateNestedOneWithoutLeaderOfInput
+    history?: ClanHistoryCreateNestedManyWithoutClanInput
+    joinRequests?: ClanJoinRequestCreateNestedManyWithoutClanInput
+    members?: ClanMemberCreateNestedManyWithoutClanInput
+    pages?: ClanPageCreateNestedManyWithoutClanInput
+    ingredients?: ClanIngredientCreateNestedManyWithoutClanInput
+    discussion?: ClanMessageCreateNestedManyWithoutClanInput
+    attackingWars?: ClanWarCreateNestedManyWithoutAttackerInput
+    defendingWars?: ClanWarCreateNestedManyWithoutDefenderInput
+    clanWarRanking?: ClanWarRankingCreateNestedManyWithoutClanInput
+    players?: PlayerCreateNestedManyWithoutClanInput
+    targetedCases?: ModerationCreateNestedManyWithoutTargetClanInput
+    warWon?: ClanWarCreateNestedManyWithoutWinnerInput
+    championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
+    championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
+    championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+  }
+
+  export type ClanUncheckedCreateWithoutEventContributionsInput = {
+    id?: number
+    name: string
+    treasureValue?: number
+    creationDate?: Date | string
+    banner?: Bytes | null
+    leaderId: string
+    langs?: ClanCreatelangsInput | $Enums.Lang[]
+    castle?: ClanCastleUncheckedCreateNestedOneWithoutClanInput
+    history?: ClanHistoryUncheckedCreateNestedManyWithoutClanInput
+    joinRequests?: ClanJoinRequestUncheckedCreateNestedManyWithoutClanInput
+    members?: ClanMemberUncheckedCreateNestedManyWithoutClanInput
+    pages?: ClanPageUncheckedCreateNestedManyWithoutClanInput
+    ingredients?: ClanIngredientUncheckedCreateNestedManyWithoutClanInput
+    discussion?: ClanMessageUncheckedCreateNestedManyWithoutClanInput
+    attackingWars?: ClanWarUncheckedCreateNestedManyWithoutAttackerInput
+    defendingWars?: ClanWarUncheckedCreateNestedManyWithoutDefenderInput
+    clanWarRanking?: ClanWarRankingUncheckedCreateNestedManyWithoutClanInput
+    players?: PlayerUncheckedCreateNestedManyWithoutClanInput
+    targetedCases?: ModerationUncheckedCreateNestedManyWithoutTargetClanInput
+    warWon?: ClanWarUncheckedCreateNestedManyWithoutWinnerInput
+    championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
+    championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
+    championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+  }
+
+  export type ClanCreateOrConnectWithoutEventContributionsInput = {
+    where: ClanWhereUniqueInput
+    create: XOR<ClanCreateWithoutEventContributionsInput, ClanUncheckedCreateWithoutEventContributionsInput>
+  }
+
+  export type PlayerCreateWithoutEventClanContributionsInput = {
+    customText?: string | null
+    name: string
+    connexionToken?: string
+    money: number
+    quetzuBought: number
+    leader?: boolean
+    engineer?: boolean
+    cooker?: boolean
+    shopKeeper?: boolean
+    merchant?: boolean
+    priest?: boolean
+    teacher?: boolean
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    lastLogin?: Date | string
+    matelasseur?: boolean
+    messie?: boolean
+    labruteDone?: boolean
+    role?: $Enums.AdminRole
+    lang?: $Enums.Lang
+    dailyGridRewards?: number
+    skipFight?: boolean
+    skipLevel?: boolean
+    autoReequipItems?: boolean
+    bypassGatheringGrid?: boolean
+    shareArchivedData?: boolean
+    archivedSiteId?: number | null
+    displayedNotifications?: number
+    discoveredSkills?: PlayerCreatediscoveredSkillsInput | number[]
+    lastVersionSeen?: string
+    tosAccepted?: boolean
+    id: string
+    clan?: ClanCreateNestedOneWithoutPlayersInput
+    leaderOf?: ClanCreateNestedOneWithoutLeaderInput
+    ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
+    ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
+    ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
+    Conversation?: ConversationCreateNestedManyWithoutPlayerInput
+    logs?: LogCreateNestedManyWithoutPlayerInput
+    messages?: MessageCreateNestedManyWithoutSenderInput
+    reportedCases?: ModerationCreateNestedManyWithoutReporterInput
+    targetedCases?: ModerationCreateNestedManyWithoutTargetInput
+    notifications?: NotificationCreateNestedManyWithoutPlayerInput
+    offers?: OfferCreateNestedManyWithoutSellerInput
+    bids?: OfferBidCreateNestedManyWithoutUserInput
+    Pantheon?: PantheonCreateNestedManyWithoutPlayerInput
+    conversations?: ParticipantsCreateNestedManyWithoutPlayerInput
+    usernameHistory?: UsernameHistoryCreateNestedManyWithoutPlayerInput
+    ClanMessage?: ClanMessageCreateNestedManyWithoutAuthorInput
+    dinoz?: DinozCreateNestedManyWithoutPlayerInput
+    banCase?: ModerationCreateNestedOneWithoutBannedUserInput
+    playerTracking?: PlayerTrackingCreateNestedManyWithoutPlayerInput
+    dinozShop?: PlayerDinozShopCreateNestedManyWithoutPlayerInput
+    demonShop?: PlayerDemonShopCreateNestedManyWithoutPlayerInput
+    gathers?: PlayerGatherCreateNestedManyWithoutPlayerInput
+    ingredients?: PlayerIngredientCreateNestedManyWithoutPlayerInput
+    items?: PlayerItemCreateNestedManyWithoutPlayerInput
+    quests?: PlayerQuestCreateNestedManyWithoutPlayerInput
+    rewards?: PlayerRewardCreateNestedManyWithoutPlayerInput
+    ranking?: RankingCreateNestedOneWithoutPlayerInput
+    Dojo?: DojoCreateNestedOneWithoutPlayerInput
+    FightArchive?: FightArchiveCreateNestedManyWithoutPlayerInput
+    LeftFightArchives?: FightArchiveCreateNestedManyWithoutLeftPlayerInput
+    RightFightArchives?: FightArchiveCreateNestedManyWithoutRightPlayerInput
+    FightWatched?: FightWatchedCreateNestedManyWithoutPlayerInput
+    GameDinoz?: GameDinozCreateNestedManyWithoutPlayerInput
+    ips?: PlayerIpCreateNestedManyWithoutPlayerInput
+    pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
+    Events?: EventsCreateNestedManyWithoutPlayerInput
+    dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
+    dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
+    eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+  }
+
+  export type PlayerUncheckedCreateWithoutEventClanContributionsInput = {
+    customText?: string | null
+    name: string
+    connexionToken?: string
+    money: number
+    quetzuBought: number
+    leader?: boolean
+    engineer?: boolean
+    cooker?: boolean
+    shopKeeper?: boolean
+    merchant?: boolean
+    priest?: boolean
+    teacher?: boolean
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    lastLogin?: Date | string
+    clanId?: number | null
+    matelasseur?: boolean
+    messie?: boolean
+    labruteDone?: boolean
+    role?: $Enums.AdminRole
+    lang?: $Enums.Lang
+    dailyGridRewards?: number
+    skipFight?: boolean
+    skipLevel?: boolean
+    autoReequipItems?: boolean
+    bypassGatheringGrid?: boolean
+    shareArchivedData?: boolean
+    archivedSiteId?: number | null
+    displayedNotifications?: number
+    banCaseId?: number | null
+    discoveredSkills?: PlayerCreatediscoveredSkillsInput | number[]
+    lastVersionSeen?: string
+    tosAccepted?: boolean
+    id: string
+    leaderOf?: ClanUncheckedCreateNestedOneWithoutLeaderInput
+    ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
+    ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
+    ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+    Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
+    logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
+    messages?: MessageUncheckedCreateNestedManyWithoutSenderInput
+    reportedCases?: ModerationUncheckedCreateNestedManyWithoutReporterInput
+    targetedCases?: ModerationUncheckedCreateNestedManyWithoutTargetInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutPlayerInput
+    offers?: OfferUncheckedCreateNestedManyWithoutSellerInput
+    bids?: OfferBidUncheckedCreateNestedManyWithoutUserInput
+    Pantheon?: PantheonUncheckedCreateNestedManyWithoutPlayerInput
+    conversations?: ParticipantsUncheckedCreateNestedManyWithoutPlayerInput
+    usernameHistory?: UsernameHistoryUncheckedCreateNestedManyWithoutPlayerInput
+    ClanMessage?: ClanMessageUncheckedCreateNestedManyWithoutAuthorInput
+    dinoz?: DinozUncheckedCreateNestedManyWithoutPlayerInput
+    playerTracking?: PlayerTrackingUncheckedCreateNestedManyWithoutPlayerInput
+    dinozShop?: PlayerDinozShopUncheckedCreateNestedManyWithoutPlayerInput
+    demonShop?: PlayerDemonShopUncheckedCreateNestedManyWithoutPlayerInput
+    gathers?: PlayerGatherUncheckedCreateNestedManyWithoutPlayerInput
+    ingredients?: PlayerIngredientUncheckedCreateNestedManyWithoutPlayerInput
+    items?: PlayerItemUncheckedCreateNestedManyWithoutPlayerInput
+    quests?: PlayerQuestUncheckedCreateNestedManyWithoutPlayerInput
+    rewards?: PlayerRewardUncheckedCreateNestedManyWithoutPlayerInput
+    ranking?: RankingUncheckedCreateNestedOneWithoutPlayerInput
+    Dojo?: DojoUncheckedCreateNestedOneWithoutPlayerInput
+    FightArchive?: FightArchiveUncheckedCreateNestedManyWithoutPlayerInput
+    LeftFightArchives?: FightArchiveUncheckedCreateNestedManyWithoutLeftPlayerInput
+    RightFightArchives?: FightArchiveUncheckedCreateNestedManyWithoutRightPlayerInput
+    FightWatched?: FightWatchedUncheckedCreateNestedManyWithoutPlayerInput
+    GameDinoz?: GameDinozUncheckedCreateNestedManyWithoutPlayerInput
+    ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
+    pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
+    Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
+    dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
+    eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+  }
+
+  export type PlayerCreateOrConnectWithoutEventClanContributionsInput = {
+    where: PlayerWhereUniqueInput
+    create: XOR<PlayerCreateWithoutEventClanContributionsInput, PlayerUncheckedCreateWithoutEventClanContributionsInput>
+  }
+
+  export type ClanUpsertWithoutEventContributionsInput = {
+    update: XOR<ClanUpdateWithoutEventContributionsInput, ClanUncheckedUpdateWithoutEventContributionsInput>
+    create: XOR<ClanCreateWithoutEventContributionsInput, ClanUncheckedCreateWithoutEventContributionsInput>
+    where?: ClanWhereInput
+  }
+
+  export type ClanUpdateToOneWithWhereWithoutEventContributionsInput = {
+    where?: ClanWhereInput
+    data: XOR<ClanUpdateWithoutEventContributionsInput, ClanUncheckedUpdateWithoutEventContributionsInput>
+  }
+
+  export type ClanUpdateWithoutEventContributionsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    treasureValue?: IntFieldUpdateOperationsInput | number
+    creationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    banner?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    langs?: ClanUpdatelangsInput | $Enums.Lang[]
+    castle?: ClanCastleUpdateOneWithoutClanNestedInput
+    leader?: PlayerUpdateOneRequiredWithoutLeaderOfNestedInput
+    history?: ClanHistoryUpdateManyWithoutClanNestedInput
+    joinRequests?: ClanJoinRequestUpdateManyWithoutClanNestedInput
+    members?: ClanMemberUpdateManyWithoutClanNestedInput
+    pages?: ClanPageUpdateManyWithoutClanNestedInput
+    ingredients?: ClanIngredientUpdateManyWithoutClanNestedInput
+    discussion?: ClanMessageUpdateManyWithoutClanNestedInput
+    attackingWars?: ClanWarUpdateManyWithoutAttackerNestedInput
+    defendingWars?: ClanWarUpdateManyWithoutDefenderNestedInput
+    clanWarRanking?: ClanWarRankingUpdateManyWithoutClanNestedInput
+    players?: PlayerUpdateManyWithoutClanNestedInput
+    targetedCases?: ModerationUpdateManyWithoutTargetClanNestedInput
+    warWon?: ClanWarUpdateManyWithoutWinnerNestedInput
+    championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
+    championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
+    championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+  }
+
+  export type ClanUncheckedUpdateWithoutEventContributionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    treasureValue?: IntFieldUpdateOperationsInput | number
+    creationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    banner?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    leaderId?: StringFieldUpdateOperationsInput | string
+    langs?: ClanUpdatelangsInput | $Enums.Lang[]
+    castle?: ClanCastleUncheckedUpdateOneWithoutClanNestedInput
+    history?: ClanHistoryUncheckedUpdateManyWithoutClanNestedInput
+    joinRequests?: ClanJoinRequestUncheckedUpdateManyWithoutClanNestedInput
+    members?: ClanMemberUncheckedUpdateManyWithoutClanNestedInput
+    pages?: ClanPageUncheckedUpdateManyWithoutClanNestedInput
+    ingredients?: ClanIngredientUncheckedUpdateManyWithoutClanNestedInput
+    discussion?: ClanMessageUncheckedUpdateManyWithoutClanNestedInput
+    attackingWars?: ClanWarUncheckedUpdateManyWithoutAttackerNestedInput
+    defendingWars?: ClanWarUncheckedUpdateManyWithoutDefenderNestedInput
+    clanWarRanking?: ClanWarRankingUncheckedUpdateManyWithoutClanNestedInput
+    players?: PlayerUncheckedUpdateManyWithoutClanNestedInput
+    targetedCases?: ModerationUncheckedUpdateManyWithoutTargetClanNestedInput
+    warWon?: ClanWarUncheckedUpdateManyWithoutWinnerNestedInput
+    championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
+    championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
+    championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+  }
+
+  export type PlayerUpsertWithoutEventClanContributionsInput = {
+    update: XOR<PlayerUpdateWithoutEventClanContributionsInput, PlayerUncheckedUpdateWithoutEventClanContributionsInput>
+    create: XOR<PlayerCreateWithoutEventClanContributionsInput, PlayerUncheckedCreateWithoutEventClanContributionsInput>
+    where?: PlayerWhereInput
+  }
+
+  export type PlayerUpdateToOneWithWhereWithoutEventClanContributionsInput = {
+    where?: PlayerWhereInput
+    data: XOR<PlayerUpdateWithoutEventClanContributionsInput, PlayerUncheckedUpdateWithoutEventClanContributionsInput>
+  }
+
+  export type PlayerUpdateWithoutEventClanContributionsInput = {
+    customText?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    connexionToken?: StringFieldUpdateOperationsInput | string
+    money?: IntFieldUpdateOperationsInput | number
+    quetzuBought?: IntFieldUpdateOperationsInput | number
+    leader?: BoolFieldUpdateOperationsInput | boolean
+    engineer?: BoolFieldUpdateOperationsInput | boolean
+    cooker?: BoolFieldUpdateOperationsInput | boolean
+    shopKeeper?: BoolFieldUpdateOperationsInput | boolean
+    merchant?: BoolFieldUpdateOperationsInput | boolean
+    priest?: BoolFieldUpdateOperationsInput | boolean
+    teacher?: BoolFieldUpdateOperationsInput | boolean
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    matelasseur?: BoolFieldUpdateOperationsInput | boolean
+    messie?: BoolFieldUpdateOperationsInput | boolean
+    labruteDone?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    dailyGridRewards?: IntFieldUpdateOperationsInput | number
+    skipFight?: BoolFieldUpdateOperationsInput | boolean
+    skipLevel?: BoolFieldUpdateOperationsInput | boolean
+    autoReequipItems?: BoolFieldUpdateOperationsInput | boolean
+    bypassGatheringGrid?: BoolFieldUpdateOperationsInput | boolean
+    shareArchivedData?: BoolFieldUpdateOperationsInput | boolean
+    archivedSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    displayedNotifications?: IntFieldUpdateOperationsInput | number
+    discoveredSkills?: PlayerUpdatediscoveredSkillsInput | number[]
+    lastVersionSeen?: StringFieldUpdateOperationsInput | string
+    tosAccepted?: BoolFieldUpdateOperationsInput | boolean
+    id?: StringFieldUpdateOperationsInput | string
+    clan?: ClanUpdateOneWithoutPlayersNestedInput
+    leaderOf?: ClanUpdateOneWithoutLeaderNestedInput
+    ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
+    ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
+    ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
+    Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
+    logs?: LogUpdateManyWithoutPlayerNestedInput
+    messages?: MessageUpdateManyWithoutSenderNestedInput
+    reportedCases?: ModerationUpdateManyWithoutReporterNestedInput
+    targetedCases?: ModerationUpdateManyWithoutTargetNestedInput
+    notifications?: NotificationUpdateManyWithoutPlayerNestedInput
+    offers?: OfferUpdateManyWithoutSellerNestedInput
+    bids?: OfferBidUpdateManyWithoutUserNestedInput
+    Pantheon?: PantheonUpdateManyWithoutPlayerNestedInput
+    conversations?: ParticipantsUpdateManyWithoutPlayerNestedInput
+    usernameHistory?: UsernameHistoryUpdateManyWithoutPlayerNestedInput
+    ClanMessage?: ClanMessageUpdateManyWithoutAuthorNestedInput
+    dinoz?: DinozUpdateManyWithoutPlayerNestedInput
+    banCase?: ModerationUpdateOneWithoutBannedUserNestedInput
+    playerTracking?: PlayerTrackingUpdateManyWithoutPlayerNestedInput
+    dinozShop?: PlayerDinozShopUpdateManyWithoutPlayerNestedInput
+    demonShop?: PlayerDemonShopUpdateManyWithoutPlayerNestedInput
+    gathers?: PlayerGatherUpdateManyWithoutPlayerNestedInput
+    ingredients?: PlayerIngredientUpdateManyWithoutPlayerNestedInput
+    items?: PlayerItemUpdateManyWithoutPlayerNestedInput
+    quests?: PlayerQuestUpdateManyWithoutPlayerNestedInput
+    rewards?: PlayerRewardUpdateManyWithoutPlayerNestedInput
+    ranking?: RankingUpdateOneWithoutPlayerNestedInput
+    Dojo?: DojoUpdateOneWithoutPlayerNestedInput
+    FightArchive?: FightArchiveUpdateManyWithoutPlayerNestedInput
+    LeftFightArchives?: FightArchiveUpdateManyWithoutLeftPlayerNestedInput
+    RightFightArchives?: FightArchiveUpdateManyWithoutRightPlayerNestedInput
+    FightWatched?: FightWatchedUpdateManyWithoutPlayerNestedInput
+    GameDinoz?: GameDinozUpdateManyWithoutPlayerNestedInput
+    ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
+    pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
+    Events?: EventsUpdateManyWithoutPlayerNestedInput
+    dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
+    dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
+    eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+  }
+
+  export type PlayerUncheckedUpdateWithoutEventClanContributionsInput = {
+    customText?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    connexionToken?: StringFieldUpdateOperationsInput | string
+    money?: IntFieldUpdateOperationsInput | number
+    quetzuBought?: IntFieldUpdateOperationsInput | number
+    leader?: BoolFieldUpdateOperationsInput | boolean
+    engineer?: BoolFieldUpdateOperationsInput | boolean
+    cooker?: BoolFieldUpdateOperationsInput | boolean
+    shopKeeper?: BoolFieldUpdateOperationsInput | boolean
+    merchant?: BoolFieldUpdateOperationsInput | boolean
+    priest?: BoolFieldUpdateOperationsInput | boolean
+    teacher?: BoolFieldUpdateOperationsInput | boolean
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    clanId?: NullableIntFieldUpdateOperationsInput | number | null
+    matelasseur?: BoolFieldUpdateOperationsInput | boolean
+    messie?: BoolFieldUpdateOperationsInput | boolean
+    labruteDone?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    dailyGridRewards?: IntFieldUpdateOperationsInput | number
+    skipFight?: BoolFieldUpdateOperationsInput | boolean
+    skipLevel?: BoolFieldUpdateOperationsInput | boolean
+    autoReequipItems?: BoolFieldUpdateOperationsInput | boolean
+    bypassGatheringGrid?: BoolFieldUpdateOperationsInput | boolean
+    shareArchivedData?: BoolFieldUpdateOperationsInput | boolean
+    archivedSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    displayedNotifications?: IntFieldUpdateOperationsInput | number
+    banCaseId?: NullableIntFieldUpdateOperationsInput | number | null
+    discoveredSkills?: PlayerUpdatediscoveredSkillsInput | number[]
+    lastVersionSeen?: StringFieldUpdateOperationsInput | string
+    tosAccepted?: BoolFieldUpdateOperationsInput | boolean
+    id?: StringFieldUpdateOperationsInput | string
+    leaderOf?: ClanUncheckedUpdateOneWithoutLeaderNestedInput
+    ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
+    ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
+    ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+    Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
+    logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutSenderNestedInput
+    reportedCases?: ModerationUncheckedUpdateManyWithoutReporterNestedInput
+    targetedCases?: ModerationUncheckedUpdateManyWithoutTargetNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutPlayerNestedInput
+    offers?: OfferUncheckedUpdateManyWithoutSellerNestedInput
+    bids?: OfferBidUncheckedUpdateManyWithoutUserNestedInput
+    Pantheon?: PantheonUncheckedUpdateManyWithoutPlayerNestedInput
+    conversations?: ParticipantsUncheckedUpdateManyWithoutPlayerNestedInput
+    usernameHistory?: UsernameHistoryUncheckedUpdateManyWithoutPlayerNestedInput
+    ClanMessage?: ClanMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    dinoz?: DinozUncheckedUpdateManyWithoutPlayerNestedInput
+    playerTracking?: PlayerTrackingUncheckedUpdateManyWithoutPlayerNestedInput
+    dinozShop?: PlayerDinozShopUncheckedUpdateManyWithoutPlayerNestedInput
+    demonShop?: PlayerDemonShopUncheckedUpdateManyWithoutPlayerNestedInput
+    gathers?: PlayerGatherUncheckedUpdateManyWithoutPlayerNestedInput
+    ingredients?: PlayerIngredientUncheckedUpdateManyWithoutPlayerNestedInput
+    items?: PlayerItemUncheckedUpdateManyWithoutPlayerNestedInput
+    quests?: PlayerQuestUncheckedUpdateManyWithoutPlayerNestedInput
+    rewards?: PlayerRewardUncheckedUpdateManyWithoutPlayerNestedInput
+    ranking?: RankingUncheckedUpdateOneWithoutPlayerNestedInput
+    Dojo?: DojoUncheckedUpdateOneWithoutPlayerNestedInput
+    FightArchive?: FightArchiveUncheckedUpdateManyWithoutPlayerNestedInput
+    LeftFightArchives?: FightArchiveUncheckedUpdateManyWithoutLeftPlayerNestedInput
+    RightFightArchives?: FightArchiveUncheckedUpdateManyWithoutRightPlayerNestedInput
+    FightWatched?: FightWatchedUncheckedUpdateManyWithoutPlayerNestedInput
+    GameDinoz?: GameDinozUncheckedUpdateManyWithoutPlayerNestedInput
+    ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
+    pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
+    Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
+    dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
+    eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+  }
+
+  export type EventClanRankingCreateWithoutClosureInput = {
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+  }
+
+  export type EventClanRankingUncheckedCreateWithoutClosureInput = {
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+  }
+
+  export type EventClanRankingCreateOrConnectWithoutClosureInput = {
+    where: EventClanRankingWhereUniqueInput
+    create: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput>
+  }
+
+  export type EventClanRankingCreateManyClosureInputEnvelope = {
+    data: EventClanRankingCreateManyClosureInput | EventClanRankingCreateManyClosureInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EventClanRankingUpsertWithWhereUniqueWithoutClosureInput = {
+    where: EventClanRankingWhereUniqueInput
+    update: XOR<EventClanRankingUpdateWithoutClosureInput, EventClanRankingUncheckedUpdateWithoutClosureInput>
+    create: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput>
+  }
+
+  export type EventClanRankingUpdateWithWhereUniqueWithoutClosureInput = {
+    where: EventClanRankingWhereUniqueInput
+    data: XOR<EventClanRankingUpdateWithoutClosureInput, EventClanRankingUncheckedUpdateWithoutClosureInput>
+  }
+
+  export type EventClanRankingUpdateManyWithWhereWithoutClosureInput = {
+    where: EventClanRankingScalarWhereInput
+    data: XOR<EventClanRankingUpdateManyMutationInput, EventClanRankingUncheckedUpdateManyWithoutClosureInput>
+  }
+
+  export type EventClanRankingScalarWhereInput = {
+    AND?: EventClanRankingScalarWhereInput | EventClanRankingScalarWhereInput[]
+    OR?: EventClanRankingScalarWhereInput[]
+    NOT?: EventClanRankingScalarWhereInput | EventClanRankingScalarWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanRanking"> | $Enums.EventType
+    season?: IntFilter<"EventClanRanking"> | number
+    clanId?: IntFilter<"EventClanRanking"> | number
+    clanName?: StringFilter<"EventClanRanking"> | string
+    rank?: IntFilter<"EventClanRanking"> | number
+    score?: IntFilter<"EventClanRanking"> | number
+  }
+
+  export type EventClosureCreateWithoutRankingInput = {
+    event: $Enums.EventType
+    season: number
+    closedAt?: Date | string
+  }
+
+  export type EventClosureUncheckedCreateWithoutRankingInput = {
+    event: $Enums.EventType
+    season: number
+    closedAt?: Date | string
+  }
+
+  export type EventClosureCreateOrConnectWithoutRankingInput = {
+    where: EventClosureWhereUniqueInput
+    create: XOR<EventClosureCreateWithoutRankingInput, EventClosureUncheckedCreateWithoutRankingInput>
+  }
+
+  export type EventClosureUpsertWithoutRankingInput = {
+    update: XOR<EventClosureUpdateWithoutRankingInput, EventClosureUncheckedUpdateWithoutRankingInput>
+    create: XOR<EventClosureCreateWithoutRankingInput, EventClosureUncheckedCreateWithoutRankingInput>
+    where?: EventClosureWhereInput
+  }
+
+  export type EventClosureUpdateToOneWithWhereWithoutRankingInput = {
+    where?: EventClosureWhereInput
+    data: XOR<EventClosureUpdateWithoutRankingInput, EventClosureUncheckedUpdateWithoutRankingInput>
+  }
+
+  export type EventClosureUpdateWithoutRankingInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EventClosureUncheckedUpdateWithoutRankingInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PlayerCreateWithoutDungeonRunsInput = {
@@ -151054,6 +158769,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
   }
@@ -151129,6 +158845,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
   }
@@ -151227,6 +158944,7 @@ export namespace Prisma {
     npcs?: NPCCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamCreateNestedManyWithoutDinozInput
   }
 
@@ -151279,6 +158997,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedCreateNestedManyWithoutDinozInput
     DojoOpponents?: DojoOpponentsUncheckedCreateNestedManyWithoutDinozInput
     DojoTeam?: DojoTeamUncheckedCreateNestedManyWithoutDinozInput
+    DojoQualifPool?: DojoQualifPoolUncheckedCreateNestedManyWithoutDinozInput
     TournamentTeam?: TournamentTeamUncheckedCreateNestedManyWithoutDinozInput
   }
 
@@ -151369,6 +159088,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
   }
@@ -151444,6 +159164,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
   }
@@ -151554,6 +159275,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -151606,6 +159328,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -151753,6 +159476,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -151805,6 +159529,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -151991,6 +159716,13 @@ export namespace Prisma {
     id?: string
     dojoId: string
     fighted?: boolean
+  }
+
+  export type DojoQualifPoolCreateManyDinozInput = {
+    id?: string
+    tournamentId: string
+    raceId: number
+    level: number
   }
 
   export type ClanChampionshipPieceUpdateWithoutDinozInput = {
@@ -152221,6 +159953,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -152273,6 +160006,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -152477,6 +160211,27 @@ export namespace Prisma {
     fighted?: BoolFieldUpdateOperationsInput | boolean
   }
 
+  export type DojoQualifPoolUpdateWithoutDinozInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
+    tournament?: TournamentUpdateOneRequiredWithoutQualifPoolNestedInput
+  }
+
+  export type DojoQualifPoolUncheckedUpdateWithoutDinozInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tournamentId?: StringFieldUpdateOperationsInput | string
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type DojoQualifPoolUncheckedUpdateManyWithoutDinozInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tournamentId?: StringFieldUpdateOperationsInput | string
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
+  }
+
   export type TournamentTeamUpdateWithoutDinozInput = {
     id?: StringFieldUpdateOperationsInput | string
     dojoId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -152606,6 +160361,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -152658,6 +160414,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -152718,6 +160475,7 @@ export namespace Prisma {
   export type PollOptionCreateManyPollInput = {
     id?: number
     optionText: string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: number
     createdDate?: Date | string
   }
@@ -152731,6 +160489,7 @@ export namespace Prisma {
 
   export type PollOptionUpdateWithoutPollInput = {
     optionText?: StringFieldUpdateOperationsInput | string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     votes?: PollVoteUpdateManyWithoutPollOptionNestedInput
@@ -152739,6 +160498,7 @@ export namespace Prisma {
   export type PollOptionUncheckedUpdateWithoutPollInput = {
     id?: IntFieldUpdateOperationsInput | number
     optionText?: StringFieldUpdateOperationsInput | string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     votes?: PollVoteUncheckedUpdateManyWithoutPollOptionNestedInput
@@ -152747,6 +160507,7 @@ export namespace Prisma {
   export type PollOptionUncheckedUpdateManyWithoutPollInput = {
     id?: IntFieldUpdateOperationsInput | number
     optionText?: StringFieldUpdateOperationsInput | string
+    labels?: NullableJsonNullValueInput | InputJsonValue
     orderIndex?: IntFieldUpdateOperationsInput | number
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -153121,8 +160882,16 @@ export namespace Prisma {
 
   export type EventsCreateManyPlayerInput = {
     event: $Enums.EventType
+    season: number
     totalProgression: number
     dailyProgression: number
+  }
+
+  export type EventClanContributionCreateManyPlayerInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    points?: number
   }
 
   export type DinozBuildCreateManyPlayerInput = {
@@ -153589,6 +161358,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -153641,6 +161411,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -154170,20 +161941,44 @@ export namespace Prisma {
 
   export type EventsUpdateWithoutPlayerInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
   }
 
   export type EventsUncheckedUpdateWithoutPlayerInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
   }
 
   export type EventsUncheckedUpdateManyWithoutPlayerInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanContributionUpdateWithoutPlayerInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+    clan?: ClanUpdateOneRequiredWithoutEventContributionsNestedInput
+  }
+
+  export type EventClanContributionUncheckedUpdateWithoutPlayerInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanContributionUncheckedUpdateManyWithoutPlayerInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
   }
 
   export type DinozBuildUpdateWithoutPlayerInput = {
@@ -154633,6 +162428,13 @@ export namespace Prisma {
     winnerClanId?: number | null
   }
 
+  export type EventClanContributionCreateManyClanInput = {
+    event: $Enums.EventType
+    season: number
+    playerId: string
+    points?: number
+  }
+
   export type ClanHistoryUpdateWithoutClanInput = {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     type?: StringFieldUpdateOperationsInput | string
@@ -154930,6 +162732,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -155005,6 +162808,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -155274,6 +163078,27 @@ export namespace Prisma {
     winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
+  export type EventClanContributionUpdateWithoutClanInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+    player?: PlayerUpdateOneRequiredWithoutEventClanContributionsNestedInput
+  }
+
+  export type EventClanContributionUncheckedUpdateWithoutClanInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    playerId?: StringFieldUpdateOperationsInput | string
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanContributionUncheckedUpdateManyWithoutClanInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    playerId?: StringFieldUpdateOperationsInput | string
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
   export type DinozCreateManyCastleInput = {
     id?: number
     leaderId?: number | null
@@ -155366,6 +163191,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUpdateManyWithoutDinozNestedInput
   }
 
@@ -155418,6 +163244,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
     TournamentTeam?: TournamentTeamUncheckedUpdateManyWithoutDinozNestedInput
   }
 
@@ -155939,6 +163766,13 @@ export namespace Prisma {
     FBTournamentRightId?: number | null
   }
 
+  export type DojoQualifPoolCreateManyTournamentInput = {
+    id?: string
+    dinozId: number
+    raceId: number
+    level: number
+  }
+
   export type TournamentTeamUpdateWithoutTournamentInput = {
     id?: StringFieldUpdateOperationsInput | string
     dojoId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -156025,6 +163859,27 @@ export namespace Prisma {
     FBTournamentId?: NullableStringFieldUpdateOperationsInput | string | null
     FBTournamentLeftId?: NullableIntFieldUpdateOperationsInput | number | null
     FBTournamentRightId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type DojoQualifPoolUpdateWithoutTournamentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
+    dinoz?: DinozUpdateOneRequiredWithoutDojoQualifPoolNestedInput
+  }
+
+  export type DojoQualifPoolUncheckedUpdateWithoutTournamentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dinozId?: IntFieldUpdateOperationsInput | number
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type DojoQualifPoolUncheckedUpdateManyWithoutTournamentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    dinozId?: IntFieldUpdateOperationsInput | number
+    raceId?: IntFieldUpdateOperationsInput | number
+    level?: IntFieldUpdateOperationsInput | number
   }
 
   export type FightArchiveCreateManyTournamentTeamLeftInput = {
@@ -156116,6 +163971,7 @@ export namespace Prisma {
     npcs?: NPCUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUpdateManyWithoutDinozNestedInput
   }
 
   export type DinozUncheckedUpdateWithoutTournamentTeamInput = {
@@ -156168,6 +164024,7 @@ export namespace Prisma {
     npcs?: NPCUncheckedUpdateManyWithoutDinozNestedInput
     DojoOpponents?: DojoOpponentsUncheckedUpdateManyWithoutDinozNestedInput
     DojoTeam?: DojoTeamUncheckedUpdateManyWithoutDinozNestedInput
+    DojoQualifPool?: DojoQualifPoolUncheckedUpdateManyWithoutDinozNestedInput
   }
 
   export type DinozUncheckedUpdateManyWithoutTournamentTeamInput = {
@@ -156796,6 +164653,34 @@ export namespace Prisma {
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
     FBTournamentId?: NullableStringFieldUpdateOperationsInput | string | null
     FBTournamentLeftId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EventClanRankingCreateManyClosureInput = {
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+  }
+
+  export type EventClanRankingUpdateWithoutClosureInput = {
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanRankingUncheckedUpdateWithoutClosureInput = {
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanRankingUncheckedUpdateManyWithoutClosureInput = {
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
   }
 
   export type DungeonRunCreateManyDungeonInput = {

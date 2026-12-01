@@ -94,8 +94,10 @@ export async function getRankingClans(req: Request) {
 	if (req.params.type === ClanRankingType.TREASURE) {
 		return await getRankingClansRequest(page);
 	} else if (req.params.type === ClanRankingType.EVENT) {
-		const event = currentEvents();
-		return await getEventRankingClansRequest(page, event[0].name);
+		const event = currentEvents()[0];
+		// No seasonal event running: the ranking is empty rather than an error.
+		if (!event) return [];
+		return await getEventRankingClansRequest(page, event.name, event.season);
 	} else if (req.params.type === ClanRankingType.WAR) {
 		return await getRankingWarClansRequest(page);
 	}

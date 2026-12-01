@@ -77,8 +77,9 @@ vi.mock('../../prisma.js', () => ({
 }));
 vi.mock('../../business/clanChampionshipMatchService.js', () => ({ removePlayerFromBoards: vi.fn() }));
 vi.mock('../../business/serverEventService.js', () => ({ kickPlayerFromWsChannels: vi.fn() }));
-vi.mock('@drpg/core/models/event/Events', () => ({ currentEvents: () => [{ name: 'evt' }] }));
+vi.mock('@drpg/core/models/event/Events', () => ({ currentEvents: vi.fn() }));
 
+import { currentEvents } from '@drpg/core/models/event/Events';
 import { kickPlayerFromWsChannels } from '../../business/serverEventService.js';
 import * as clansDao from '../../dao/clansDao.js';
 import { getDataForMessageDeletion } from '../../dao/clanMessageDao.js';
@@ -100,6 +101,7 @@ beforeEach(() => {
 	vi.clearAllMocks();
 	vi.mocked(playerDao.auth).mockResolvedValue(auth as never);
 	vi.mocked(clansDao.playerHasRightRequest).mockResolvedValue(true as never);
+	vi.mocked(currentEvents).mockReturnValue([{ name: 'evt', season: 2026 }] as never);
 });
 
 describe('listing & search', () => {
@@ -113,8 +115,20 @@ describe('listing & search', () => {
 		vi.mocked(clansDao.getRankingWarClansRequest).mockResolvedValue(['w'] as never);
 		expect(await svc.getRankingClans(req({ page: '1', type: ClanRankingType.TREASURE }))).toEqual(['t']);
 		expect(await svc.getRankingClans(req({ page: '1', type: ClanRankingType.EVENT }))).toEqual(['e']);
+		expect(clansDao.getEventRankingClansRequest).toHaveBeenCalledWith(1, 'evt', 2026);
 		expect(await svc.getRankingClans(req({ page: '1', type: ClanRankingType.WAR }))).toEqual(['w']);
 		expect(await svc.getRankingClans(req({ page: '1', type: 'other' }))).toEqual(['t']);
+	});
+	it('getRankingClans EVENT returns an empty list when no seasonal event is active', async () => {
+		vi.mocked(currentEvents).mockReturnValue([]);
+		await expect(svc.getRankingClans(req({ page: '1', type: ClanRankingType.EVENT }))).resolves.toEqual([]);
+		expect(clansDao.getEventRankingClansRequest).not.toHaveBeenCalled();
+	});
+	it('getRankingClans EVENT passes the active event name and season', async () => {
+		vi.mocked(currentEvents).mockReturnValue([{ name: 'halloween', season: 2025 }] as never);
+		vi.mocked(clansDao.getEventRankingClansRequest).mockResolvedValue(['e'] as never);
+		expect(await svc.getRankingClans(req({ page: '2', type: ClanRankingType.EVENT }))).toEqual(['e']);
+		expect(clansDao.getEventRankingClansRequest).toHaveBeenCalledWith(2, 'halloween', 2025);
 	});
 	it('searchClanByName and searchClans', async () => {
 		vi.mocked(clansDao.searchClansByNameRequest).mockResolvedValue([{ id: 1 }] as never);

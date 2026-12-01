@@ -9,6 +9,9 @@ vi.mock('../../dao/dinozDao.js', () =>
 	Object.fromEntries(
 		[
 			'checkFrozenDinoz',
+			'claimDinozForUnfreeze',
+			'finishDinozUnfreeze',
+			'getAllUnavailableUntil',
 			'checkRestDinoz',
 			'setRestingState',
 			'claimDinozActions',
@@ -72,6 +75,7 @@ vi.mock('../../prisma.js', () => ({
 	prisma: { clanEvent: { findFirst: vi.fn() }, dinoz: { updateMany: vi.fn() } }
 }));
 vi.mock('../../utils/rewarder.js', () => ({ rewarder: vi.fn() }));
+vi.mock('../../utils/server/safeSchedule.js', () => ({ scheduleJob: vi.fn() }));
 vi.mock('../../utils/tournamentManager.js', () => ({ default: { getCurrentTournamentState: vi.fn() } }));
 vi.mock('../../utils/server/translate.js', () => ({ default: (k: string) => k }));
 vi.mock('../../business/fightService.js', () => ({
@@ -134,6 +138,8 @@ import { getMissionAction } from '../../business/missionsService.js';
 import { movementListener } from '../../business/specialService.js';
 import * as fightService from '../../business/fightService.js';
 import { rewarder } from '../../utils/rewarder.js';
+import { scheduleJob } from '../../utils/server/safeSchedule.js';
+import { UNFREEZE_DURATION } from '@drpg/core/constants';
 import { getCommonGatherInfo, createGrid, updateGrid } from '../../dao/playerGatherDao.js';
 import { createLog } from '../../dao/logDao.js';
 import { increaseIngredientQuantity } from '../../dao/playerIngredientDao.js';
@@ -161,6 +167,7 @@ import {
 	disband,
 	useIrma,
 	frozeDinoz,
+	scheduleDinozEndOfUnavailability,
 	unfrozeDinoz,
 	restDinoz
 } from '../../business/dinozService.js';
@@ -1261,9 +1268,42 @@ describe('unfrozeDinoz', () => {
 				player: { id: 'p1' }
 			} as never);
 			vi.mocked(dinozDao.getActiveDinoz).mockResolvedValue([] as never);
+			vi.mocked(dinozDao.claimDinozForUnfreeze).mockResolvedValue(true);
+			const before = Date.now();
 			await unfrozeDinoz(req({ id: '1' }));
-			expect(dinozDao.updateDinoz).toHaveBeenCalledWith(1, { unavailableReason: UnavailableReason.unfreezing });
+			const until = vi.mocked(dinozDao.claimDinozForUnfreeze).mock.calls[0][2];
+			expect(dinozDao.claimDinozForUnfreeze).toHaveBeenCalledWith(1, 'p1', expect.any(Date));
+			expect(until.getTime() - before).toBeGreaterThanOrEqual(UNFREEZE_DURATION);
+			expect(until.getTime() - Date.now()).toBeLessThanOrEqual(UNFREEZE_DURATION);
+			// The end of the timer is scheduled and makes the dinoz available again
+			expect(scheduleJob).toHaveBeenCalledWith('unfreeze_1', until, expect.any(Function));
+			await vi.mocked(scheduleJob).mock.calls[0][2]();
+			expect(dinozDao.finishDinozUnfreeze).toHaveBeenCalledWith(1);
 		});
+
+		it('unfrozeDinoz refuses a dinoz unfrozen by a concurrent request', async () => {
+			vi.mocked(dinozDao.checkFrozenDinoz).mockResolvedValue({
+				unavailableReason: UnavailableReason.frozen,
+				player: { id: 'p1' }
+			} as never);
+			vi.mocked(dinozDao.getActiveDinoz).mockResolvedValue([] as never);
+			vi.mocked(dinozDao.claimDinozForUnfreeze).mockResolvedValue(false);
+			await expect(unfrozeDinoz(req({ id: '1' }))).rejects.toThrow('error.dinozNotAvailable');
+			expect(scheduleJob).not.toHaveBeenCalled();
+		});
+	});
+});
+
+describe('scheduleDinozEndOfUnavailability', () => {
+	it('schedules the end of a pending unfreezing after a restart', async () => {
+		const until = new Date(Date.now() + 10 * 60 * 1000);
+		vi.mocked(dinozDao.getAllUnavailableUntil).mockResolvedValue([
+			{ id: 3, unavailableReason: UnavailableReason.unfreezing, unavailableUntil: until }
+		] as never);
+		await scheduleDinozEndOfUnavailability();
+		expect(scheduleJob).toHaveBeenCalledWith('unfreeze_3', until, expect.any(Function));
+		await vi.mocked(scheduleJob).mock.calls[0][2]();
+		expect(dinozDao.finishDinozUnfreeze).toHaveBeenCalledWith(3);
 	});
 });
 

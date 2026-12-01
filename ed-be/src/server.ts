@@ -28,6 +28,7 @@ import { IncomingMessage } from 'http';
 import { flushAllRuns } from './dao/dungeonRunDao.js';
 import { checkBans } from './cron/checkBans.js';
 import { purgeFightArchives } from './cron/purgeFightArchives.js';
+import { scheduleEventClosure } from './cron/eventClosure.js';
 import TournamentManager from './utils/tournamentManager.js';
 import { prisma } from './prisma.js';
 import { resumeTournaments } from './business/forceBruteService.js';
@@ -121,6 +122,7 @@ export function main(cx: ServerContext) {
 	startChampionshipTicker().start();
 	void runChampionshipJob('championshipTick', () => championshipTick())();
 	startupTask('scheduleProspector', () => scheduleProspector());
+	startupTask('scheduleEventClosure', () => scheduleEventClosure());
 	startupTask('TournamentManager.resume', () => TournamentManager.resume(prisma));
 	startupTask('resumeTournaments', () => resumeTournaments());
 

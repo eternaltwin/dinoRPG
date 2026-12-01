@@ -117,3 +117,28 @@ export async function setMultipleItem(item: Prisma.PlayerItemCreateManyInput[]) 
 		data: item
 	});
 }
+
+/**
+ * Adds quantities to many inventories at once, one upsert statement per chunk: a row per (player, item), created
+ * when missing. No maximum quantity is applied: callers that must cap do it beforehand.
+ * Each (playerId, itemId) pair must appear only once per call.
+ */
+export async function increaseItemQuantities(
+	grants: { playerId: string; itemId: number; quantity: number }[],
+	tx: TxClient = prisma,
+	chunkSize = 1000
+): Promise<void> {
+	for (let start = 0; start < grants.length; start += chunkSize) {
+		const chunk = grants.slice(start, start + chunkSize);
+		await tx.$executeRaw`
+			INSERT INTO player_item ("playerId", "itemId", quantity)
+			SELECT * FROM UNNEST(
+				${chunk.map(g => g.playerId)}::uuid[],
+				${chunk.map(g => g.itemId)}::int[],
+				${chunk.map(g => g.quantity)}::int[]
+			)
+			ON CONFLICT ("itemId", "playerId")
+			DO UPDATE SET quantity = player_item.quantity + EXCLUDED.quantity
+		`;
+	}
+}

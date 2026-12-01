@@ -251,6 +251,7 @@ exports.Prisma.PollOptionScalarFieldEnum = {
   id: 'id',
   pollId: 'pollId',
   optionText: 'optionText',
+  labels: 'labels',
   orderIndex: 'orderIndex',
   createdDate: 'createdDate'
 };
@@ -789,7 +790,20 @@ exports.Prisma.TournamentScalarFieldEnum = {
   teamRace: 'teamRace',
   levelLimit: 'levelLimit',
   cashPrice: 'cashPrice',
-  nextRound: 'nextRound'
+  nextRound: 'nextRound',
+  metaArchetype: 'metaArchetype',
+  rules: 'rules',
+  featuredRaces: 'featuredRaces',
+  nextCandidates: 'nextCandidates',
+  nextPollId: 'nextPollId'
+};
+
+exports.Prisma.DojoQualifPoolScalarFieldEnum = {
+  id: 'id',
+  tournamentId: 'tournamentId',
+  dinozId: 'dinozId',
+  raceId: 'raceId',
+  level: 'level'
 };
 
 exports.Prisma.TournamentTeamScalarFieldEnum = {
@@ -836,9 +850,33 @@ exports.Prisma.GameDinozScalarFieldEnum = {
 
 exports.Prisma.EventsScalarFieldEnum = {
   event: 'event',
+  season: 'season',
   playerId: 'playerId',
   totalProgression: 'totalProgression',
   dailyProgression: 'dailyProgression'
+};
+
+exports.Prisma.EventClanContributionScalarFieldEnum = {
+  event: 'event',
+  season: 'season',
+  clanId: 'clanId',
+  playerId: 'playerId',
+  points: 'points'
+};
+
+exports.Prisma.EventClosureScalarFieldEnum = {
+  event: 'event',
+  season: 'season',
+  closedAt: 'closedAt'
+};
+
+exports.Prisma.EventClanRankingScalarFieldEnum = {
+  event: 'event',
+  season: 'season',
+  clanId: 'clanId',
+  clanName: 'clanName',
+  rank: 'rank',
+  score: 'score'
 };
 
 exports.Prisma.ServerStateScalarFieldEnum = {
@@ -888,6 +926,11 @@ exports.Prisma.SortOrder = {
   desc: 'desc'
 };
 
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
+};
+
 exports.Prisma.JsonNullValueInput = {
   JsonNull: Prisma.JsonNull
 };
@@ -928,6 +971,7 @@ exports.NewsType = exports.$Enums.NewsType = {
   war_mana: 'war_mana',
   championship: 'championship',
   tid_start: 'tid_start',
+  tid_vote: 'tid_vote',
   tid_end: 'tid_end',
   event_christmas: 'event_christmas',
   story: 'story',
@@ -1178,10 +1222,14 @@ exports.Prisma.ModelName = {
   FightArchive: 'FightArchive',
   FightWatched: 'FightWatched',
   Tournament: 'Tournament',
+  DojoQualifPool: 'DojoQualifPool',
   TournamentTeam: 'TournamentTeam',
   FBTournament: 'FBTournament',
   GameDinoz: 'GameDinoz',
   Events: 'Events',
+  EventClanContribution: 'EventClanContribution',
+  EventClosure: 'EventClosure',
+  EventClanRanking: 'EventClanRanking',
   ServerState: 'ServerState',
   DungeonRun: 'DungeonRun',
   Dungeon: 'Dungeon'

@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { makeRequest } from '../helpers/req.js';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
@@ -7,6 +7,7 @@ import { STANDARD_PVP_RULES } from '@drpg/core/models/fight/FightConfiguration';
 import { groupXpMultiplier } from '@drpg/core/constants';
 import type { DinozToGetFighter } from '@drpg/core/models/fight/FightConfiguration';
 import { UnavailableReason } from '@drpg/prisma';
+import { GameEvent } from '@drpg/core/models/event/Events';
 
 vi.mock('../../context.js', () => ({
 	LOGGER: { error: vi.fn(), log: vi.fn(), warn: vi.fn() },
@@ -26,6 +27,7 @@ vi.mock('../../dao/trackingDao.js', () => ({ setSpecificStat: vi.fn() }));
 vi.mock('../../dao/playerItemDao.js', () => ({ increaseItemQuantity: vi.fn() }));
 vi.mock('../../dao/eventsDao.js', () => ({
 	getPlayerEventProgression: vi.fn(),
+	increaseClanEventContribution: vi.fn(),
 	increasePlayerEventProgression: vi.fn()
 }));
 vi.mock('../../dao/archiveDao.js', () => ({
@@ -43,7 +45,13 @@ import { FightOutcome } from '@drpg/core/models/fight/FightResult';
 import { createCatch, removeCatch, updateCatch } from '../../dao/dinozCatchDao.js';
 import * as dinozDao from '../../dao/dinozDao.js';
 import * as playerDao from '../../dao/playerDao.js';
-import { getPlayerEventProgression } from '../../dao/eventsDao.js';
+import { increaseItemQuantity } from '../../dao/playerItemDao.js';
+import { Item } from '@drpg/core/models/item/ItemList';
+import {
+	getPlayerEventProgression,
+	increaseClanEventContribution,
+	increasePlayerEventProgression
+} from '../../dao/eventsDao.js';
 import {
 	getArchivedFightRequest,
 	getClanChampionshipFightParticipants,
@@ -95,6 +103,10 @@ beforeEach(() => {
 	vi.clearAllMocks();
 	vi.mocked(playerDao.auth).mockResolvedValue({ id: 'p1' } as never);
 	vi.mocked(getPlayerEventProgression).mockResolvedValue({ dailyProgression: 0 } as never);
+});
+
+afterEach(() => {
+	vi.useRealTimers();
 });
 
 describe('calculateFightVsMonsters', () => {
@@ -194,6 +206,112 @@ describe('rewardFightVsMonsters', () => {
 		expect(createCatch).toHaveBeenCalled();
 		expect(updateCatch).toHaveBeenCalled();
 		expect(removeCatch).toHaveBeenCalled();
+	});
+});
+
+describe('seasonal event progression', () => {
+	const victoryAgainst = (monster: Monster) => ({
+		outcome: FightOutcome.AttackerWin,
+		attackers: [{ dinozId: 1, hpLost: 0, statusGained: [], itemsUsed: [], goldLost: 0, playerId: 'p1' }],
+		defenders: [],
+		fighters: [],
+		catches: [],
+		steps: [],
+		monster
+	});
+
+	it('counts an event monster victory in the current season', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 11, 10, 12));
+		const team = [{ id: 1, level: 20, experience: 0, life: 120, placeId: PLACE, status: [], skills: [], items: [] }];
+		const monsters = [{ ...monsterList[Monster.PIGLOUNOU] }];
+		await rewardFightVsMonsters(team as never, monsters, victoryAgainst(Monster.PIGLOUNOU) as never, PLACE, {
+			id: 'p1',
+			teacher: false
+		});
+		expect(increasePlayerEventProgression).toHaveBeenCalledWith('p1', GameEvent.CHRISTMAS, 2026);
+	});
+
+	it('credits the event monsters killed to the player clan once per fight', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 11, 10, 12));
+		const team = [{ id: 1, level: 20, experience: 0, life: 120, placeId: PLACE, status: [], skills: [], items: [] }];
+		const monsters = [
+			{ ...monsterList[Monster.PIGLOUNOU] },
+			{ ...monsterList[Monster.PIGLOUNOU] },
+			{ ...monsterList[Monster.GOBLIN] }
+		];
+		await rewardFightVsMonsters(team as never, monsters, victoryAgainst(Monster.PIGLOUNOU) as never, PLACE, {
+			id: 'p1',
+			teacher: false
+		});
+		// Personal progression still counts each kill (daily soft cap, personal total)
+		expect(increasePlayerEventProgression).toHaveBeenCalledTimes(2);
+		expect(increaseClanEventContribution).toHaveBeenCalledTimes(1);
+		expect(increaseClanEventContribution).toHaveBeenCalledWith('p1', GameEvent.CHRISTMAS, 2026, 2);
+	});
+
+	it('credits nothing to the clan on a defeat or without event monster', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 11, 10, 12));
+		const team = [{ id: 1, level: 20, experience: 0, life: 120, placeId: PLACE, status: [], skills: [], items: [] }];
+		const player = { id: 'p1', teacher: false };
+		await rewardFightVsMonsters(
+			team as never,
+			[{ ...monsterList[Monster.PIGLOUNOU] }],
+			{ ...victoryAgainst(Monster.PIGLOUNOU), outcome: FightOutcome.DefenderWin } as never,
+			PLACE,
+			player
+		);
+		await rewardFightVsMonsters(
+			team as never,
+			[{ ...monsterList[Monster.GOBLIN] }],
+			victoryAgainst(Monster.GOBLIN) as never,
+			PLACE,
+			player
+		);
+		expect(increasePlayerEventProgression).not.toHaveBeenCalled();
+		expect(increaseClanEventContribution).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		{ roll: 0.0499, granted: true },
+		{ roll: 0.05, granted: false }
+	])('drops a Christmas ticket 5 % of the time (roll $roll)', async ({ roll, granted }) => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 11, 10, 12));
+		const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(roll);
+		try {
+			const team = [{ id: 1, level: 20, experience: 0, life: 120, placeId: PLACE, status: [], skills: [], items: [] }];
+			await rewardFightVsMonsters(
+				team as never,
+				[{ ...monsterList[Monster.PIGLOUNOU] }],
+				victoryAgainst(Monster.PIGLOUNOU) as never,
+				PLACE,
+				{ id: 'p1', teacher: false }
+			);
+		} finally {
+			randomSpy.mockRestore();
+		}
+		if (granted) {
+			expect(increaseItemQuantity).toHaveBeenCalledWith('p1', Item.CHRISTMAS_TICKET, 1);
+		} else {
+			expect(increaseItemQuantity).not.toHaveBeenCalledWith('p1', Item.CHRISTMAS_TICKET, 1);
+		}
+	});
+
+	it('reads the daily progression of the current season', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 11, 10, 12));
+		await generateMonsterList([{ level: 20, placeId: PLACE, playerId: 'p1', missions: [] }] as never, PLACE);
+		expect(getPlayerEventProgression).toHaveBeenCalledWith('p1', GameEvent.CHRISTMAS, 2026);
+	});
+
+	it('does not read any progression outside an event', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 6, 14, 12));
+		await generateMonsterList([{ level: 20, placeId: PLACE, playerId: 'p1', missions: [] }] as never, PLACE);
+		expect(getPlayerEventProgression).not.toHaveBeenCalled();
 	});
 });
 

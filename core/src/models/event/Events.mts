@@ -43,32 +43,59 @@ export const Events: Record<GameEvent, EventDetails> = {
 	}
 };
 
-export const currentEvents = () => {
-	const now = new Date();
-	const month = now.getMonth() + 1;
-	const day = now.getDate();
+/** An active event occurrence, tagged with the season (year) it started in. */
+export type ActiveEvent = EventDetails & { season: number };
 
-	return Object.values(Events).filter(event => {
-		const start = event.start;
-		const end = event.end;
+const monthDay = (month: number, day: number) => month * 100 + day;
 
-		if (month > start.month && month < end.month) {
-			return true;
-		}
+const resolveEvent = (event: GameEvent | EventDetails): EventDetails =>
+	typeof event === 'string' ? Events[event] : event;
 
-		if (month === start.month && month === end.month) {
-			return day >= start.day && day <= end.day;
-		}
+/** True when the event window goes past December 31st (e.g. Dec 20 → Jan 5). */
+const crossesYear = (event: EventDetails) =>
+	monthDay(event.end.month, event.end.day) < monthDay(event.start.month, event.start.day);
 
-		if (month === start.month) {
-			return day >= start.day;
-		}
+/**
+ * Season of an event occurrence: the year in which the occurrence containing (or, for a window inside a
+ * single year, the occurrence of the year of) `date` started. For a window crossing the year, a date in
+ * January belongs to the season that started the previous December.
+ * Uses the server local time, like `currentEvents`.
+ */
+export function getEventSeason(event: GameEvent | EventDetails, date: Date = new Date()): number {
+	const details = resolveEvent(event);
+	const year = date.getFullYear();
+	if (!crossesYear(details)) {
+		return year;
+	}
+	const today = monthDay(date.getMonth() + 1, date.getDate());
+	return today >= monthDay(details.start.month, details.start.day) ? year : year - 1;
+}
 
-		if (month === end.month) {
-			return day <= end.day;
-		}
+/** True when `date` (server local time) is inside the event window, bounds included. */
+export function isEventActive(event: GameEvent | EventDetails, date: Date = new Date()): boolean {
+	const details = resolveEvent(event);
+	const today = monthDay(date.getMonth() + 1, date.getDate());
+	const start = monthDay(details.start.month, details.start.day);
+	const end = monthDay(details.end.month, details.end.day);
+	if (crossesYear(details)) {
+		return today >= start || today <= end;
+	}
+	return today >= start && today <= end;
+}
 
-		return false;
-	});
-	// .map(event => event.name);
-};
+/** Events active at `date` (server local time), each with the season of its current occurrence. */
+export const currentEvents = (date: Date = new Date()): ActiveEvent[] =>
+	Object.values(Events)
+		.filter(event => isEventActive(event, date))
+		.map(event => ({ ...event, season: getEventSeason(event, date) }));
+
+/**
+ * First instant after the occurrence of `season`: midnight (server local time) of the day following the
+ * last day of the window, e.g. Dec 27 00:00 for the Christmas occurrence of that year.
+ */
+export function getEventClosureDate(event: GameEvent | EventDetails, season: number): Date {
+	const details = resolveEvent(event);
+	const endYear = crossesYear(details) ? season + 1 : season;
+	// Date rolls the day over to the next month/year when needed
+	return new Date(endYear, details.end.month - 1, details.end.day + 1);
+}

@@ -2,7 +2,7 @@ import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { ConditionEnum } from '@drpg/core/models/enums/Parser';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
 import { StatTracking } from '@drpg/core/models/enums/statTracking';
-import { currentEvents, EventDetails, GameEvent } from '@drpg/core/models/event/Events';
+import { currentEvents, EventDetails, GameEvent, getEventSeason } from '@drpg/core/models/event/Events';
 import { bossList } from '@drpg/core/models/fight/BossList';
 import {
 	DinozToGetFighter,
@@ -49,12 +49,19 @@ import dayjs from 'dayjs';
 import seedrandom from 'seedrandom';
 import { FighterType } from '@drpg/core/models/fight/DetailedFighter';
 import { DinozItems } from '@drpg/core/models/item/DinozItems';
-import { getPlayerEventProgression, increasePlayerEventProgression } from '../dao/eventsDao.js';
+import {
+	getPlayerEventProgression,
+	increaseClanEventContribution,
+	increasePlayerEventProgression
+} from '../dao/eventsDao.js';
 import { ItemType } from '@drpg/core/models/enums/ItemType';
 import { getArchivedFightRequest, viewFight } from '../dao/archiveDao.js';
 import { assertCanReadArchive, isClanChampionshipArchive } from '../utils/archiveAccess.js';
 import { FightStep } from '@drpg/core/models/fight/FightStep';
 import { gameConfig } from '../utils/gameConfig.js';
+
+/** Chance (in %) that an event monster killed during Christmas drops a Christmas ticket */
+export const CHRISTMAS_TICKET_DROP_PERCENT = 5;
 
 /**
  * @summary Process a fight
@@ -454,13 +461,16 @@ export async function rewardFightVsMonsters(
 	// Check events monsters
 	const eventMonsters = monsters.filter(m => m.events && m.events.length > 0);
 	let itemWon = undefined;
+	// Event monsters killed per event, credited to the player's clan once per fight below
+	const clanEventPoints = new Map<GameEvent, number>();
 
 	for (const m of eventMonsters) {
 		if (m.events && m.events.length > 0 && victory) {
-			await increasePlayerEventProgression(playerId, m.events[0]);
+			await increasePlayerEventProgression(playerId, m.events[0], getEventSeason(m.events[0]));
+			clanEventPoints.set(m.events[0], (clanEventPoints.get(m.events[0]) ?? 0) + 1);
 			switch (m.events[0]) {
 				case GameEvent.CHRISTMAS:
-					if (Math.floor(Math.random() * 100) <= 5) {
+					if (Math.floor(Math.random() * 100) < CHRISTMAS_TICKET_DROP_PERCENT) {
 						itemWon = Item.CHRISTMAS_TICKET;
 						await increaseItemQuantity(playerId, Item.CHRISTMAS_TICKET, 1);
 						await createLog(LogType.ItemFound, playerId, fightResult.attackers[0].dinozId, Item.CHRISTMAS_TICKET);
@@ -476,6 +486,9 @@ export async function rewardFightVsMonsters(
 					break;
 			}
 		}
+	}
+	for (const [event, points] of clanEventPoints) {
+		await increaseClanEventContribution(playerId, event, getEventSeason(event), points);
 	}
 
 	// If attackers won
@@ -668,7 +681,7 @@ export async function generateMonsterList(
 	const events = currentEvents();
 	let eventMonsterKilled = 0;
 	if (events.length > 0) {
-		const playerEvent = await getPlayerEventProgression(team[0].playerId, events[0].name);
+		const playerEvent = await getPlayerEventProgression(team[0].playerId, events[0].name, events[0].season);
 		eventMonsterKilled = playerEvent?.dailyProgression ?? 0;
 	}
 	const monsters = Object.values(monsterList)
