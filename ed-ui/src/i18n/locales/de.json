@@ -4774,7 +4774,8 @@
 			},
 			"gain": {
 				"title": "Gewonnener Ruf",
-				"base": "Sieg und Herausforderung",
+				"win": "Sieg",
+				"challenge": "Herausforderung geschafft",
 				"levelBonus": "Bonus für Stufenunterschied",
 				"featured": "Bonus der Rasse des Tages",
 				"total": "Gesamt",
@@ -5650,6 +5651,7 @@
 		"matchFinished": "Partie beendet",
 		"scoreLine": "Punktelinie: {line}",
 		"quota": "Quote: {used}/{max}",
+		"alive": "Lebend auf dem Feld: {count}",
 		"timeLeft": "Restzeit: {time}",
 		"nextTick": "Nächster Tick in {time}",
 		"timeline": {
@@ -5693,7 +5695,9 @@
 		"noSelection": "Kein Dinoz ausgewählt.",
 		"won": "Sieg",
 		"lost": "Niederlage",
-		"journalEntry": "{clan} greift an. Resultat: {outcome}. {count} Teilnehmer, {dead} Tote",
+		"journalAttack": "Unser Angriff auf {clan}: {outcome}",
+		"journalDefence": "{clan} greift uns an: {outcome}",
+		"journalSide": "{clan}: {count} Dinoz, {dead} Tote",
 		"replay": "Ansehen",
 		"noFights": "Derzeit noch keine Kämpfe.",
 		"moreFights": "Mehr anzeigen",
