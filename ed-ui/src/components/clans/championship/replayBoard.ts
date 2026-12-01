@@ -57,7 +57,9 @@ export function frameToBoard(replay: MatchReplayDTO, frame: ReplayFrameDTO, read
 		name: clan.name,
 		score: west === replay.westIsHome ? frame.homeScore : frame.awayScore,
 		scoreLine: west ? frame.westScoreLine : frame.eastScoreLine,
-		quotaUsed: frame.pieces.filter(p => isWestClanOf(replay, p[1]) === west).length
+		quotaUsed: frame.pieces.filter(p => isWestClanOf(replay, p[1]) === west).length,
+		alive: frame.pieces.filter(p => p[2] === ReplayPieceStateCode.ON_BOARD && isWestClanOf(replay, p[1]) === west)
+			.length
 	});
 	const ended = frame.events.some(e => e.type === 'end');
 	return {

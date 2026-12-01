@@ -5650,6 +5650,7 @@
 		"matchFinished": "Batalla terminada",
 		"scoreLine": "Línea de puntuación: {line}",
 		"quota": "Capacidad: {used}/{max}",
+		"alive": "Vivos en el campo: {count}",
 		"timeLeft": "Tiempo restante: {time}",
 		"nextTick": "Próximo tick en {time}",
 		"timeline": {

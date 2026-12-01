@@ -809,7 +809,8 @@ export async function getMyMatchBoard(authed: Auth): Promise<MatchBoardDTO | nul
 			name: isHome ? match.homeClanName : match.awayClanName,
 			score: isHome ? match.homeScore : match.awayScore,
 			scoreLine: scoreLine(which, pieces, enemies),
-			quotaUsed: all.filter(p => p.clanId === id).length
+			quotaUsed: all.filter(p => p.clanId === id).length,
+			alive: pieces.length
 		};
 	};
 

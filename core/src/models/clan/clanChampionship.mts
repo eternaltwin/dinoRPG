@@ -102,6 +102,8 @@ export interface BoardSideDTO {
 	score: number;
 	scoreLine: number;
 	quotaUsed: number;
+	/** Dinoz of the clan still on the board (neither dead nor left). */
+	alive: number;
 }
 
 export interface FightJournalEntryDTO {

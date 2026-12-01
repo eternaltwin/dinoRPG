@@ -5650,6 +5650,7 @@
 		"matchFinished": "Partie beendet",
 		"scoreLine": "Punktelinie: {line}",
 		"quota": "Quote: {used}/{max}",
+		"alive": "Lebend auf dem Feld: {count}",
 		"timeLeft": "Restzeit: {time}",
 		"nextTick": "Nächster Tick in {time}",
 		"timeline": {

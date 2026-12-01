@@ -5640,6 +5640,7 @@
 		"matchFinished": "Match finished",
 		"scoreLine": "Score line: {line}",
 		"quota": "Quota: {used}/{max}",
+		"alive": "Alive on the field: {count}",
 		"timeLeft": "Time left: {time}",
 		"nextTick": "Next tick in {time}",
 		"timeline": {

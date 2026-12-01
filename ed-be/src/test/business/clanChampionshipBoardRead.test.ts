@@ -139,7 +139,7 @@ describe('getMyMatchBoard', () => {
 		expect(enemy).not.toHaveProperty('items');
 	});
 
-	it('maps west/east, scores, score lines and quota', async () => {
+	it('maps west/east, scores, score lines, quota and dinoz alive', async () => {
 		p.clanChampionshipPiece.findMany.mockResolvedValue([
 			piece(1, HOME, ME, { x: 4, y: 0 }),
 			piece(2, HOME, ME, { state: 'left', x: null, y: null }),
@@ -152,8 +152,8 @@ describe('getMyMatchBoard', () => {
 			status: 'live',
 			ticksApplied: 4,
 			obstacles: [5],
-			west: { clanId: HOME, name: 'Home', score: 7, quotaUsed: 2 },
-			east: { clanId: AWAY, name: 'Away', score: 3, quotaUsed: 2 },
+			west: { clanId: HOME, name: 'Home', score: 7, quotaUsed: 2, alive: 1 },
+			east: { clanId: AWAY, name: 'Away', score: 3, quotaUsed: 2, alive: 1 },
 			deadDinozIds: [4]
 		});
 		expect(board!.pieces).toHaveLength(2);
@@ -181,7 +181,7 @@ describe('getMyMatchBoard', () => {
 		p.clanChampionshipMatch.findFirst.mockResolvedValueOnce(null).mockResolvedValueOnce(match({ status: 'finished' }));
 		p.clanChampionshipPiece.findMany.mockResolvedValue([piece(1, HOME, ME, { state: 'left', x: null, y: null })]);
 		const board = await getMyMatchBoard(await auth(makeRequest()));
-		expect(board).toMatchObject({ status: 'finished', pieces: [], west: { quotaUsed: 1 } });
+		expect(board).toMatchObject({ status: 'finished', pieces: [], west: { quotaUsed: 1, alive: 0 } });
 		expect(p.clanChampionshipMatch.findFirst).toHaveBeenLastCalledWith(
 			expect.objectContaining({ where: expect.objectContaining({ status: 'finished' }) })
 		);

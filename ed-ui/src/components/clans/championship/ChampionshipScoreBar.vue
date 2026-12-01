@@ -5,6 +5,7 @@
 			<span class="score">{{ west.score }}</span>
 			<span class="detail">{{ $t('clanChampionship.scoreLine', { line: west.scoreLine }) }}</span>
 			<span class="detail">{{ $t('clanChampionship.quota', { used: west.quotaUsed, max: QUOTA }) }}</span>
+			<span class="detail" data-testid="alive">{{ $t('clanChampionship.alive', { count: west.alive }) }}</span>
 		</div>
 		<div v-if="status" class="center">
 			<span class="status">{{ $t(`clanChampionship.status.${status}`) }}</span>
@@ -20,6 +21,7 @@
 			<span class="score">{{ east.score }}</span>
 			<span class="detail">{{ $t('clanChampionship.scoreLine', { line: east.scoreLine }) }}</span>
 			<span class="detail">{{ $t('clanChampionship.quota', { used: east.quotaUsed, max: QUOTA }) }}</span>
+			<span class="detail" data-testid="alive">{{ $t('clanChampionship.alive', { count: east.alive }) }}</span>
 		</div>
 	</div>
 </template>
