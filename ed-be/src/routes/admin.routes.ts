@@ -4,7 +4,9 @@ import {
 	openChampionshipRegistrations,
 	runChampionshipJob,
 	startChampionshipMatches,
-	startClanChampionship
+	startClanChampionship,
+	updateChampionshipEpicRewards,
+	updateChampionshipItemRewards
 } from '../business/clanChampionshipService.js';
 import { championshipTick } from '../business/clanChampionshipMatchService.js';
 import { body, param, validationResult } from 'express-validator';
@@ -890,6 +892,46 @@ routes.put(
 
 		try {
 			const response = await startClanChampionship(req);
+			return res.status(200).send(response);
+		} catch (err) {
+			sendError(res, err);
+		}
+	}
+);
+
+routes.put(
+	`${commonPath}/championship/rewards`,
+	checkRole([AdminRole.ADMIN]),
+	[
+		body('winner').optional({ nullable: true }).isInt(),
+		body('top5').optional({ nullable: true }).isInt(),
+		body('participant').optional({ nullable: true }).isInt()
+	],
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
+
+		try {
+			const response = await updateChampionshipEpicRewards(req);
+			return res.status(200).send(response);
+		} catch (err) {
+			sendError(res, err);
+		}
+	}
+);
+
+routes.put(
+	`${commonPath}/championship/item-rewards`,
+	checkRole([AdminRole.ADMIN]),
+	[body('tiers').isArray()],
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
+
+		try {
+			const response = await updateChampionshipItemRewards(req);
 			return res.status(200).send(response);
 		} catch (err) {
 			sendError(res, err);

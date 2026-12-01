@@ -1,5 +1,7 @@
 import { FightOutcome } from '../fight/FightResult.mjs';
 import { ChampionshipPhase } from './clanEventConfig.mjs';
+import type { ChampionshipEpicRewards } from './clanChampionshipRewards.mjs';
+import type { RankRewardTier } from '../reward/rankRewards.mjs';
 
 export const CHAMPIONSHIP_REGISTRATION_WEEKS = 1;
 export const CHAMPIONSHIP_MATCH_UTC_HOUR = 18;
@@ -67,6 +69,10 @@ export interface ClanChampionshipDTO {
 	standings: ClanChampionshipStandingDTO[];
 	myClanRegistered: boolean;
 	canManageRegistration: boolean;
+	/** Epic rewards set by an admin, added up (the winner also gets the top 5 and participant ones) */
+	epicRewards: ChampionshipEpicRewards;
+	/** Items by rank or range of ranks (exclusive tiers), paid to each member when the championship finishes */
+	itemRewards: RankRewardTier[];
 }
 
 export interface BoardPieceDTO {

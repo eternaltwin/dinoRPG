@@ -10,6 +10,8 @@ import { Jobs } from '@drpg/core/models/admin/jobs';
 import { ServerEventsMonitoring } from '@drpg/core/models/admin/ServerEventsMonitoring';
 import { IPList, suspectedPlayer } from '@drpg/core/models/admin/IPList';
 import { ChampionshipForm } from '@drpg/core/models/clan/clanChampionship';
+import { ChampionshipEpicRewards } from '@drpg/core/models/clan/clanChampionshipRewards';
+import { RankRewardTier } from '@drpg/core/models/reward/rankRewards';
 import { EventForm, OngoingEvent } from '@drpg/core/models/clan/clanEventConfig';
 import { DungeonGrid } from '@drpg/core/models/dungeon/DungeonEditor';
 
@@ -245,6 +247,14 @@ export const AdminService = {
 	},
 	async startClanChampionship(form: ChampionshipForm): Promise<{ id: string }> {
 		const res = await http().put(`/admin/championship/start`, form);
+		return res.data;
+	},
+	async updateChampionshipEpicRewards(rewards: ChampionshipEpicRewards): Promise<ChampionshipEpicRewards> {
+		const res = await http().put(`/admin/championship/rewards`, rewards);
+		return res.data;
+	},
+	async updateChampionshipItemRewards(tiers: RankRewardTier[]): Promise<RankRewardTier[]> {
+		const res = await http().put(`/admin/championship/item-rewards`, { tiers });
 		return res.data;
 	},
 	async openChampionshipRegistrations(): Promise<void> {

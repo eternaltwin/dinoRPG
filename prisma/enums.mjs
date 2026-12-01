@@ -187,6 +187,10 @@ export const EventType = {
   VALENTINE: 'VALENTINE'
 };
 
+export const RankRewardScope = {
+  clanChampionship: 'clanChampionship'
+};
+
 export const ServerAction = {
   checkBans: 'checkBans',
   healRestingDinoz: 'healRestingDinoz',
@@ -222,6 +226,7 @@ export const $Enums = {
   NotificationSeverity,
   GameDinozUsage,
   EventType,
+  RankRewardScope,
   ServerAction,
   DungeonType
 };

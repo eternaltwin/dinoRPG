@@ -402,6 +402,16 @@ export namespace EventType {
 
 export type EventType = typeof EventType[keyof typeof EventType];
 
+export const RankRewardScope: {
+  readonly clanChampionship: 'clanChampionship'
+};
+
+export namespace RankRewardScope {
+  export type clanChampionship = 'clanChampionship'
+}
+
+export type RankRewardScope = typeof RankRewardScope[keyof typeof RankRewardScope];
+
 export const ServerAction: {
   readonly checkBans: 'checkBans';
   readonly healRestingDinoz: 'healRestingDinoz';
@@ -460,6 +470,7 @@ export const $Enums: {
   readonly NotificationSeverity: typeof NotificationSeverity;
   readonly GameDinozUsage: typeof GameDinozUsage;
   readonly EventType: typeof EventType;
+  readonly RankRewardScope: typeof RankRewardScope;
   readonly ServerAction: typeof ServerAction;
   readonly DungeonType: typeof DungeonType
 };

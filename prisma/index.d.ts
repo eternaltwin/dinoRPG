@@ -397,6 +397,12 @@ export type EventClosure = $Result.DefaultSelection<Prisma.$EventClosurePayload>
  */
 export type EventClanRanking = $Result.DefaultSelection<Prisma.$EventClanRankingPayload>
 /**
+ * Model RankRewardTier
+ * One tier of a rank reward grid: ranks [fromRank, toRank] (toRank null = every rank from fromRank on) get
+ * `rewards` ([{ item, quantity }]). Tiers of a grid never overlap (checked by the application).
+ */
+export type RankRewardTier = $Result.DefaultSelection<Prisma.$RankRewardTierPayload>
+/**
  * Model ServerState
  * 
  */
@@ -416,7 +422,14 @@ export type Dungeon = $Result.DefaultSelection<Prisma.$DungeonPayload>
  * Enums
  */
 export namespace $Enums {
-  export const ServerAction: {
+  export const RankRewardScope: {
+  clanChampionship: 'clanChampionship'
+};
+
+export type RankRewardScope = (typeof RankRewardScope)[keyof typeof RankRewardScope]
+
+
+export const ServerAction: {
   checkBans: 'checkBans',
   healRestingDinoz: 'healRestingDinoz',
   itinerantMerchant: 'itinerantMerchant',
@@ -671,6 +684,10 @@ export const ClanChampionshipPieceState: {
 export type ClanChampionshipPieceState = (typeof ClanChampionshipPieceState)[keyof typeof ClanChampionshipPieceState]
 
 }
+
+export type RankRewardScope = $Enums.RankRewardScope
+
+export const RankRewardScope: typeof $Enums.RankRewardScope
 
 export type ServerAction = $Enums.ServerAction
 
@@ -1612,6 +1629,16 @@ export class PrismaClient<
   get eventClanRanking(): Prisma.EventClanRankingDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.rankRewardTier`: Exposes CRUD operations for the **RankRewardTier** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RankRewardTiers
+    * const rankRewardTiers = await prisma.rankRewardTier.findMany()
+    * ```
+    */
+  get rankRewardTier(): Prisma.RankRewardTierDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.serverState`: Exposes CRUD operations for the **ServerState** model.
     * Example usage:
     * ```ts
@@ -2162,6 +2189,7 @@ export namespace Prisma {
     EventClanContribution: 'EventClanContribution',
     EventClosure: 'EventClosure',
     EventClanRanking: 'EventClanRanking',
+    RankRewardTier: 'RankRewardTier',
     ServerState: 'ServerState',
     DungeonRun: 'DungeonRun',
     Dungeon: 'Dungeon'
@@ -2180,7 +2208,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "eventClosure" | "eventClanRanking" | "serverState" | "dungeonRun" | "dungeon"
+      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "eventClosure" | "eventClanRanking" | "rankRewardTier" | "serverState" | "dungeonRun" | "dungeon"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7734,6 +7762,80 @@ export namespace Prisma {
           }
         }
       }
+      RankRewardTier: {
+        payload: Prisma.$RankRewardTierPayload<ExtArgs>
+        fields: Prisma.RankRewardTierFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RankRewardTierFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RankRewardTierFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload>
+          }
+          findFirst: {
+            args: Prisma.RankRewardTierFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RankRewardTierFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload>
+          }
+          findMany: {
+            args: Prisma.RankRewardTierFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload>[]
+          }
+          create: {
+            args: Prisma.RankRewardTierCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload>
+          }
+          createMany: {
+            args: Prisma.RankRewardTierCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RankRewardTierCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload>[]
+          }
+          delete: {
+            args: Prisma.RankRewardTierDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload>
+          }
+          update: {
+            args: Prisma.RankRewardTierUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload>
+          }
+          deleteMany: {
+            args: Prisma.RankRewardTierDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RankRewardTierUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RankRewardTierUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload>[]
+          }
+          upsert: {
+            args: Prisma.RankRewardTierUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RankRewardTierPayload>
+          }
+          aggregate: {
+            args: Prisma.RankRewardTierAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRankRewardTier>
+          }
+          groupBy: {
+            args: Prisma.RankRewardTierGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RankRewardTierGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RankRewardTierCountArgs<ExtArgs>
+            result: $Utils.Optional<RankRewardTierCountAggregateOutputType> | number
+          }
+        }
+      }
       ServerState: {
         payload: Prisma.$ServerStatePayload<ExtArgs>
         fields: Prisma.ServerStateFieldRefs
@@ -8154,6 +8256,7 @@ export namespace Prisma {
     eventClanContribution?: EventClanContributionOmit
     eventClosure?: EventClosureOmit
     eventClanRanking?: EventClanRankingOmit
+    rankRewardTier?: RankRewardTierOmit
     serverState?: ServerStateOmit
     dungeonRun?: DungeonRunOmit
     dungeon?: DungeonOmit
@@ -99949,6 +100052,1066 @@ export namespace Prisma {
 
 
   /**
+   * Model RankRewardTier
+   */
+
+  export type AggregateRankRewardTier = {
+    _count: RankRewardTierCountAggregateOutputType | null
+    _avg: RankRewardTierAvgAggregateOutputType | null
+    _sum: RankRewardTierSumAggregateOutputType | null
+    _min: RankRewardTierMinAggregateOutputType | null
+    _max: RankRewardTierMaxAggregateOutputType | null
+  }
+
+  export type RankRewardTierAvgAggregateOutputType = {
+    id: number | null
+    fromRank: number | null
+    toRank: number | null
+  }
+
+  export type RankRewardTierSumAggregateOutputType = {
+    id: number | null
+    fromRank: number | null
+    toRank: number | null
+  }
+
+  export type RankRewardTierMinAggregateOutputType = {
+    id: number | null
+    scope: $Enums.RankRewardScope | null
+    ownerId: string | null
+    fromRank: number | null
+    toRank: number | null
+  }
+
+  export type RankRewardTierMaxAggregateOutputType = {
+    id: number | null
+    scope: $Enums.RankRewardScope | null
+    ownerId: string | null
+    fromRank: number | null
+    toRank: number | null
+  }
+
+  export type RankRewardTierCountAggregateOutputType = {
+    id: number
+    scope: number
+    ownerId: number
+    fromRank: number
+    toRank: number
+    rewards: number
+    _all: number
+  }
+
+
+  export type RankRewardTierAvgAggregateInputType = {
+    id?: true
+    fromRank?: true
+    toRank?: true
+  }
+
+  export type RankRewardTierSumAggregateInputType = {
+    id?: true
+    fromRank?: true
+    toRank?: true
+  }
+
+  export type RankRewardTierMinAggregateInputType = {
+    id?: true
+    scope?: true
+    ownerId?: true
+    fromRank?: true
+    toRank?: true
+  }
+
+  export type RankRewardTierMaxAggregateInputType = {
+    id?: true
+    scope?: true
+    ownerId?: true
+    fromRank?: true
+    toRank?: true
+  }
+
+  export type RankRewardTierCountAggregateInputType = {
+    id?: true
+    scope?: true
+    ownerId?: true
+    fromRank?: true
+    toRank?: true
+    rewards?: true
+    _all?: true
+  }
+
+  export type RankRewardTierAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RankRewardTier to aggregate.
+     */
+    where?: RankRewardTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RankRewardTiers to fetch.
+     */
+    orderBy?: RankRewardTierOrderByWithRelationInput | RankRewardTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RankRewardTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RankRewardTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RankRewardTiers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RankRewardTiers
+    **/
+    _count?: true | RankRewardTierCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RankRewardTierAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RankRewardTierSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RankRewardTierMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RankRewardTierMaxAggregateInputType
+  }
+
+  export type GetRankRewardTierAggregateType<T extends RankRewardTierAggregateArgs> = {
+        [P in keyof T & keyof AggregateRankRewardTier]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRankRewardTier[P]>
+      : GetScalarType<T[P], AggregateRankRewardTier[P]>
+  }
+
+
+
+
+  export type RankRewardTierGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RankRewardTierWhereInput
+    orderBy?: RankRewardTierOrderByWithAggregationInput | RankRewardTierOrderByWithAggregationInput[]
+    by: RankRewardTierScalarFieldEnum[] | RankRewardTierScalarFieldEnum
+    having?: RankRewardTierScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RankRewardTierCountAggregateInputType | true
+    _avg?: RankRewardTierAvgAggregateInputType
+    _sum?: RankRewardTierSumAggregateInputType
+    _min?: RankRewardTierMinAggregateInputType
+    _max?: RankRewardTierMaxAggregateInputType
+  }
+
+  export type RankRewardTierGroupByOutputType = {
+    id: number
+    scope: $Enums.RankRewardScope
+    ownerId: string
+    fromRank: number
+    toRank: number | null
+    rewards: JsonValue
+    _count: RankRewardTierCountAggregateOutputType | null
+    _avg: RankRewardTierAvgAggregateOutputType | null
+    _sum: RankRewardTierSumAggregateOutputType | null
+    _min: RankRewardTierMinAggregateOutputType | null
+    _max: RankRewardTierMaxAggregateOutputType | null
+  }
+
+  type GetRankRewardTierGroupByPayload<T extends RankRewardTierGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RankRewardTierGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RankRewardTierGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RankRewardTierGroupByOutputType[P]>
+            : GetScalarType<T[P], RankRewardTierGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RankRewardTierSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    scope?: boolean
+    ownerId?: boolean
+    fromRank?: boolean
+    toRank?: boolean
+    rewards?: boolean
+  }, ExtArgs["result"]["rankRewardTier"]>
+
+  export type RankRewardTierSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    scope?: boolean
+    ownerId?: boolean
+    fromRank?: boolean
+    toRank?: boolean
+    rewards?: boolean
+  }, ExtArgs["result"]["rankRewardTier"]>
+
+  export type RankRewardTierSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    scope?: boolean
+    ownerId?: boolean
+    fromRank?: boolean
+    toRank?: boolean
+    rewards?: boolean
+  }, ExtArgs["result"]["rankRewardTier"]>
+
+  export type RankRewardTierSelectScalar = {
+    id?: boolean
+    scope?: boolean
+    ownerId?: boolean
+    fromRank?: boolean
+    toRank?: boolean
+    rewards?: boolean
+  }
+
+  export type RankRewardTierOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "scope" | "ownerId" | "fromRank" | "toRank" | "rewards", ExtArgs["result"]["rankRewardTier"]>
+
+  export type $RankRewardTierPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RankRewardTier"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      scope: $Enums.RankRewardScope
+      ownerId: string
+      fromRank: number
+      toRank: number | null
+      rewards: Prisma.JsonValue
+    }, ExtArgs["result"]["rankRewardTier"]>
+    composites: {}
+  }
+
+  type RankRewardTierGetPayload<S extends boolean | null | undefined | RankRewardTierDefaultArgs> = $Result.GetResult<Prisma.$RankRewardTierPayload, S>
+
+  type RankRewardTierCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RankRewardTierFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: RankRewardTierCountAggregateInputType | true
+    }
+
+  export interface RankRewardTierDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RankRewardTier'], meta: { name: 'RankRewardTier' } }
+    /**
+     * Find zero or one RankRewardTier that matches the filter.
+     * @param {RankRewardTierFindUniqueArgs} args - Arguments to find a RankRewardTier
+     * @example
+     * // Get one RankRewardTier
+     * const rankRewardTier = await prisma.rankRewardTier.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RankRewardTierFindUniqueArgs>(args: SelectSubset<T, RankRewardTierFindUniqueArgs<ExtArgs>>): Prisma__RankRewardTierClient<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one RankRewardTier that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RankRewardTierFindUniqueOrThrowArgs} args - Arguments to find a RankRewardTier
+     * @example
+     * // Get one RankRewardTier
+     * const rankRewardTier = await prisma.rankRewardTier.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RankRewardTierFindUniqueOrThrowArgs>(args: SelectSubset<T, RankRewardTierFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RankRewardTierClient<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RankRewardTier that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RankRewardTierFindFirstArgs} args - Arguments to find a RankRewardTier
+     * @example
+     * // Get one RankRewardTier
+     * const rankRewardTier = await prisma.rankRewardTier.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RankRewardTierFindFirstArgs>(args?: SelectSubset<T, RankRewardTierFindFirstArgs<ExtArgs>>): Prisma__RankRewardTierClient<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first RankRewardTier that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RankRewardTierFindFirstOrThrowArgs} args - Arguments to find a RankRewardTier
+     * @example
+     * // Get one RankRewardTier
+     * const rankRewardTier = await prisma.rankRewardTier.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RankRewardTierFindFirstOrThrowArgs>(args?: SelectSubset<T, RankRewardTierFindFirstOrThrowArgs<ExtArgs>>): Prisma__RankRewardTierClient<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more RankRewardTiers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RankRewardTierFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RankRewardTiers
+     * const rankRewardTiers = await prisma.rankRewardTier.findMany()
+     * 
+     * // Get first 10 RankRewardTiers
+     * const rankRewardTiers = await prisma.rankRewardTier.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const rankRewardTierWithIdOnly = await prisma.rankRewardTier.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RankRewardTierFindManyArgs>(args?: SelectSubset<T, RankRewardTierFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a RankRewardTier.
+     * @param {RankRewardTierCreateArgs} args - Arguments to create a RankRewardTier.
+     * @example
+     * // Create one RankRewardTier
+     * const RankRewardTier = await prisma.rankRewardTier.create({
+     *   data: {
+     *     // ... data to create a RankRewardTier
+     *   }
+     * })
+     * 
+     */
+    create<T extends RankRewardTierCreateArgs>(args: SelectSubset<T, RankRewardTierCreateArgs<ExtArgs>>): Prisma__RankRewardTierClient<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many RankRewardTiers.
+     * @param {RankRewardTierCreateManyArgs} args - Arguments to create many RankRewardTiers.
+     * @example
+     * // Create many RankRewardTiers
+     * const rankRewardTier = await prisma.rankRewardTier.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RankRewardTierCreateManyArgs>(args?: SelectSubset<T, RankRewardTierCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RankRewardTiers and returns the data saved in the database.
+     * @param {RankRewardTierCreateManyAndReturnArgs} args - Arguments to create many RankRewardTiers.
+     * @example
+     * // Create many RankRewardTiers
+     * const rankRewardTier = await prisma.rankRewardTier.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RankRewardTiers and only return the `id`
+     * const rankRewardTierWithIdOnly = await prisma.rankRewardTier.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RankRewardTierCreateManyAndReturnArgs>(args?: SelectSubset<T, RankRewardTierCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a RankRewardTier.
+     * @param {RankRewardTierDeleteArgs} args - Arguments to delete one RankRewardTier.
+     * @example
+     * // Delete one RankRewardTier
+     * const RankRewardTier = await prisma.rankRewardTier.delete({
+     *   where: {
+     *     // ... filter to delete one RankRewardTier
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RankRewardTierDeleteArgs>(args: SelectSubset<T, RankRewardTierDeleteArgs<ExtArgs>>): Prisma__RankRewardTierClient<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one RankRewardTier.
+     * @param {RankRewardTierUpdateArgs} args - Arguments to update one RankRewardTier.
+     * @example
+     * // Update one RankRewardTier
+     * const rankRewardTier = await prisma.rankRewardTier.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RankRewardTierUpdateArgs>(args: SelectSubset<T, RankRewardTierUpdateArgs<ExtArgs>>): Prisma__RankRewardTierClient<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more RankRewardTiers.
+     * @param {RankRewardTierDeleteManyArgs} args - Arguments to filter RankRewardTiers to delete.
+     * @example
+     * // Delete a few RankRewardTiers
+     * const { count } = await prisma.rankRewardTier.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RankRewardTierDeleteManyArgs>(args?: SelectSubset<T, RankRewardTierDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RankRewardTiers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RankRewardTierUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RankRewardTiers
+     * const rankRewardTier = await prisma.rankRewardTier.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RankRewardTierUpdateManyArgs>(args: SelectSubset<T, RankRewardTierUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RankRewardTiers and returns the data updated in the database.
+     * @param {RankRewardTierUpdateManyAndReturnArgs} args - Arguments to update many RankRewardTiers.
+     * @example
+     * // Update many RankRewardTiers
+     * const rankRewardTier = await prisma.rankRewardTier.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more RankRewardTiers and only return the `id`
+     * const rankRewardTierWithIdOnly = await prisma.rankRewardTier.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RankRewardTierUpdateManyAndReturnArgs>(args: SelectSubset<T, RankRewardTierUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one RankRewardTier.
+     * @param {RankRewardTierUpsertArgs} args - Arguments to update or create a RankRewardTier.
+     * @example
+     * // Update or create a RankRewardTier
+     * const rankRewardTier = await prisma.rankRewardTier.upsert({
+     *   create: {
+     *     // ... data to create a RankRewardTier
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RankRewardTier we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RankRewardTierUpsertArgs>(args: SelectSubset<T, RankRewardTierUpsertArgs<ExtArgs>>): Prisma__RankRewardTierClient<$Result.GetResult<Prisma.$RankRewardTierPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of RankRewardTiers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RankRewardTierCountArgs} args - Arguments to filter RankRewardTiers to count.
+     * @example
+     * // Count the number of RankRewardTiers
+     * const count = await prisma.rankRewardTier.count({
+     *   where: {
+     *     // ... the filter for the RankRewardTiers we want to count
+     *   }
+     * })
+    **/
+    count<T extends RankRewardTierCountArgs>(
+      args?: Subset<T, RankRewardTierCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RankRewardTierCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RankRewardTier.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RankRewardTierAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RankRewardTierAggregateArgs>(args: Subset<T, RankRewardTierAggregateArgs>): Prisma.PrismaPromise<GetRankRewardTierAggregateType<T>>
+
+    /**
+     * Group by RankRewardTier.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RankRewardTierGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RankRewardTierGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RankRewardTierGroupByArgs['orderBy'] }
+        : { orderBy?: RankRewardTierGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RankRewardTierGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRankRewardTierGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RankRewardTier model
+   */
+  readonly fields: RankRewardTierFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RankRewardTier.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RankRewardTierClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RankRewardTier model
+   */
+  interface RankRewardTierFieldRefs {
+    readonly id: FieldRef<"RankRewardTier", 'Int'>
+    readonly scope: FieldRef<"RankRewardTier", 'RankRewardScope'>
+    readonly ownerId: FieldRef<"RankRewardTier", 'String'>
+    readonly fromRank: FieldRef<"RankRewardTier", 'Int'>
+    readonly toRank: FieldRef<"RankRewardTier", 'Int'>
+    readonly rewards: FieldRef<"RankRewardTier", 'Json'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RankRewardTier findUnique
+   */
+  export type RankRewardTierFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * Filter, which RankRewardTier to fetch.
+     */
+    where: RankRewardTierWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * RankRewardTier findUniqueOrThrow
+   */
+  export type RankRewardTierFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * Filter, which RankRewardTier to fetch.
+     */
+    where: RankRewardTierWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * RankRewardTier findFirst
+   */
+  export type RankRewardTierFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * Filter, which RankRewardTier to fetch.
+     */
+    where?: RankRewardTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RankRewardTiers to fetch.
+     */
+    orderBy?: RankRewardTierOrderByWithRelationInput | RankRewardTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RankRewardTiers.
+     */
+    cursor?: RankRewardTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RankRewardTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RankRewardTiers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RankRewardTiers.
+     */
+    distinct?: RankRewardTierScalarFieldEnum | RankRewardTierScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * RankRewardTier findFirstOrThrow
+   */
+  export type RankRewardTierFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * Filter, which RankRewardTier to fetch.
+     */
+    where?: RankRewardTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RankRewardTiers to fetch.
+     */
+    orderBy?: RankRewardTierOrderByWithRelationInput | RankRewardTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RankRewardTiers.
+     */
+    cursor?: RankRewardTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RankRewardTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RankRewardTiers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RankRewardTiers.
+     */
+    distinct?: RankRewardTierScalarFieldEnum | RankRewardTierScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * RankRewardTier findMany
+   */
+  export type RankRewardTierFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * Filter, which RankRewardTiers to fetch.
+     */
+    where?: RankRewardTierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RankRewardTiers to fetch.
+     */
+    orderBy?: RankRewardTierOrderByWithRelationInput | RankRewardTierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RankRewardTiers.
+     */
+    cursor?: RankRewardTierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RankRewardTiers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RankRewardTiers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RankRewardTiers.
+     */
+    distinct?: RankRewardTierScalarFieldEnum | RankRewardTierScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * RankRewardTier create
+   */
+  export type RankRewardTierCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * The data needed to create a RankRewardTier.
+     */
+    data: XOR<RankRewardTierCreateInput, RankRewardTierUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * RankRewardTier createMany
+   */
+  export type RankRewardTierCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RankRewardTiers.
+     */
+    data: RankRewardTierCreateManyInput | RankRewardTierCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RankRewardTier createManyAndReturn
+   */
+  export type RankRewardTierCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * The data used to create many RankRewardTiers.
+     */
+    data: RankRewardTierCreateManyInput | RankRewardTierCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RankRewardTier update
+   */
+  export type RankRewardTierUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * The data needed to update a RankRewardTier.
+     */
+    data: XOR<RankRewardTierUpdateInput, RankRewardTierUncheckedUpdateInput>
+    /**
+     * Choose, which RankRewardTier to update.
+     */
+    where: RankRewardTierWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * RankRewardTier updateMany
+   */
+  export type RankRewardTierUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RankRewardTiers.
+     */
+    data: XOR<RankRewardTierUpdateManyMutationInput, RankRewardTierUncheckedUpdateManyInput>
+    /**
+     * Filter which RankRewardTiers to update
+     */
+    where?: RankRewardTierWhereInput
+    /**
+     * Limit how many RankRewardTiers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RankRewardTier updateManyAndReturn
+   */
+  export type RankRewardTierUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * The data used to update RankRewardTiers.
+     */
+    data: XOR<RankRewardTierUpdateManyMutationInput, RankRewardTierUncheckedUpdateManyInput>
+    /**
+     * Filter which RankRewardTiers to update
+     */
+    where?: RankRewardTierWhereInput
+    /**
+     * Limit how many RankRewardTiers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * RankRewardTier upsert
+   */
+  export type RankRewardTierUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * The filter to search for the RankRewardTier to update in case it exists.
+     */
+    where: RankRewardTierWhereUniqueInput
+    /**
+     * In case the RankRewardTier found by the `where` argument doesn't exist, create a new RankRewardTier with this data.
+     */
+    create: XOR<RankRewardTierCreateInput, RankRewardTierUncheckedCreateInput>
+    /**
+     * In case the RankRewardTier was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RankRewardTierUpdateInput, RankRewardTierUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * RankRewardTier delete
+   */
+  export type RankRewardTierDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+    /**
+     * Filter which RankRewardTier to delete.
+     */
+    where: RankRewardTierWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * RankRewardTier deleteMany
+   */
+  export type RankRewardTierDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RankRewardTiers to delete
+     */
+    where?: RankRewardTierWhereInput
+    /**
+     * Limit how many RankRewardTiers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * RankRewardTier without action
+   */
+  export type RankRewardTierDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RankRewardTier
+     */
+    select?: RankRewardTierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the RankRewardTier
+     */
+    omit?: RankRewardTierOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model ServerState
    */
 
@@ -104471,6 +105634,18 @@ export namespace Prisma {
   export type EventClanRankingScalarFieldEnum = (typeof EventClanRankingScalarFieldEnum)[keyof typeof EventClanRankingScalarFieldEnum]
 
 
+  export const RankRewardTierScalarFieldEnum: {
+    id: 'id',
+    scope: 'scope',
+    ownerId: 'ownerId',
+    fromRank: 'fromRank',
+    toRank: 'toRank',
+    rewards: 'rewards'
+  };
+
+  export type RankRewardTierScalarFieldEnum = (typeof RankRewardTierScalarFieldEnum)[keyof typeof RankRewardTierScalarFieldEnum]
+
+
   export const ServerStateScalarFieldEnum: {
     action: 'action',
     nextCheck: 'nextCheck'
@@ -104887,6 +106062,20 @@ export namespace Prisma {
    * Reference to a field of type 'EventType[]'
    */
   export type ListEnumEventTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EventType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'RankRewardScope'
+   */
+  export type EnumRankRewardScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RankRewardScope'>
+    
+
+
+  /**
+   * Reference to a field of type 'RankRewardScope[]'
+   */
+  export type ListEnumRankRewardScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RankRewardScope[]'>
     
 
 
@@ -110479,6 +111668,66 @@ export namespace Prisma {
     clanName?: StringWithAggregatesFilter<"EventClanRanking"> | string
     rank?: IntWithAggregatesFilter<"EventClanRanking"> | number
     score?: IntWithAggregatesFilter<"EventClanRanking"> | number
+  }
+
+  export type RankRewardTierWhereInput = {
+    AND?: RankRewardTierWhereInput | RankRewardTierWhereInput[]
+    OR?: RankRewardTierWhereInput[]
+    NOT?: RankRewardTierWhereInput | RankRewardTierWhereInput[]
+    id?: IntFilter<"RankRewardTier"> | number
+    scope?: EnumRankRewardScopeFilter<"RankRewardTier"> | $Enums.RankRewardScope
+    ownerId?: StringFilter<"RankRewardTier"> | string
+    fromRank?: IntFilter<"RankRewardTier"> | number
+    toRank?: IntNullableFilter<"RankRewardTier"> | number | null
+    rewards?: JsonFilter<"RankRewardTier">
+  }
+
+  export type RankRewardTierOrderByWithRelationInput = {
+    id?: SortOrder
+    scope?: SortOrder
+    ownerId?: SortOrder
+    fromRank?: SortOrder
+    toRank?: SortOrderInput | SortOrder
+    rewards?: SortOrder
+  }
+
+  export type RankRewardTierWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    scope_ownerId_fromRank?: RankRewardTierScopeOwnerIdFromRankCompoundUniqueInput
+    AND?: RankRewardTierWhereInput | RankRewardTierWhereInput[]
+    OR?: RankRewardTierWhereInput[]
+    NOT?: RankRewardTierWhereInput | RankRewardTierWhereInput[]
+    scope?: EnumRankRewardScopeFilter<"RankRewardTier"> | $Enums.RankRewardScope
+    ownerId?: StringFilter<"RankRewardTier"> | string
+    fromRank?: IntFilter<"RankRewardTier"> | number
+    toRank?: IntNullableFilter<"RankRewardTier"> | number | null
+    rewards?: JsonFilter<"RankRewardTier">
+  }, "id" | "scope_ownerId_fromRank">
+
+  export type RankRewardTierOrderByWithAggregationInput = {
+    id?: SortOrder
+    scope?: SortOrder
+    ownerId?: SortOrder
+    fromRank?: SortOrder
+    toRank?: SortOrderInput | SortOrder
+    rewards?: SortOrder
+    _count?: RankRewardTierCountOrderByAggregateInput
+    _avg?: RankRewardTierAvgOrderByAggregateInput
+    _max?: RankRewardTierMaxOrderByAggregateInput
+    _min?: RankRewardTierMinOrderByAggregateInput
+    _sum?: RankRewardTierSumOrderByAggregateInput
+  }
+
+  export type RankRewardTierScalarWhereWithAggregatesInput = {
+    AND?: RankRewardTierScalarWhereWithAggregatesInput | RankRewardTierScalarWhereWithAggregatesInput[]
+    OR?: RankRewardTierScalarWhereWithAggregatesInput[]
+    NOT?: RankRewardTierScalarWhereWithAggregatesInput | RankRewardTierScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RankRewardTier"> | number
+    scope?: EnumRankRewardScopeWithAggregatesFilter<"RankRewardTier"> | $Enums.RankRewardScope
+    ownerId?: StringWithAggregatesFilter<"RankRewardTier"> | string
+    fromRank?: IntWithAggregatesFilter<"RankRewardTier"> | number
+    toRank?: IntNullableWithAggregatesFilter<"RankRewardTier"> | number | null
+    rewards?: JsonWithAggregatesFilter<"RankRewardTier">
   }
 
   export type ServerStateWhereInput = {
@@ -116241,6 +117490,66 @@ export namespace Prisma {
     score?: IntFieldUpdateOperationsInput | number
   }
 
+  export type RankRewardTierCreateInput = {
+    scope: $Enums.RankRewardScope
+    ownerId: string
+    fromRank: number
+    toRank?: number | null
+    rewards: JsonNullValueInput | InputJsonValue
+  }
+
+  export type RankRewardTierUncheckedCreateInput = {
+    id?: number
+    scope: $Enums.RankRewardScope
+    ownerId: string
+    fromRank: number
+    toRank?: number | null
+    rewards: JsonNullValueInput | InputJsonValue
+  }
+
+  export type RankRewardTierUpdateInput = {
+    scope?: EnumRankRewardScopeFieldUpdateOperationsInput | $Enums.RankRewardScope
+    ownerId?: StringFieldUpdateOperationsInput | string
+    fromRank?: IntFieldUpdateOperationsInput | number
+    toRank?: NullableIntFieldUpdateOperationsInput | number | null
+    rewards?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type RankRewardTierUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    scope?: EnumRankRewardScopeFieldUpdateOperationsInput | $Enums.RankRewardScope
+    ownerId?: StringFieldUpdateOperationsInput | string
+    fromRank?: IntFieldUpdateOperationsInput | number
+    toRank?: NullableIntFieldUpdateOperationsInput | number | null
+    rewards?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type RankRewardTierCreateManyInput = {
+    id?: number
+    scope: $Enums.RankRewardScope
+    ownerId: string
+    fromRank: number
+    toRank?: number | null
+    rewards: JsonNullValueInput | InputJsonValue
+  }
+
+  export type RankRewardTierUpdateManyMutationInput = {
+    scope?: EnumRankRewardScopeFieldUpdateOperationsInput | $Enums.RankRewardScope
+    ownerId?: StringFieldUpdateOperationsInput | string
+    fromRank?: IntFieldUpdateOperationsInput | number
+    toRank?: NullableIntFieldUpdateOperationsInput | number | null
+    rewards?: JsonNullValueInput | InputJsonValue
+  }
+
+  export type RankRewardTierUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    scope?: EnumRankRewardScopeFieldUpdateOperationsInput | $Enums.RankRewardScope
+    ownerId?: StringFieldUpdateOperationsInput | string
+    fromRank?: IntFieldUpdateOperationsInput | number
+    toRank?: NullableIntFieldUpdateOperationsInput | number | null
+    rewards?: JsonNullValueInput | InputJsonValue
+  }
+
   export type ServerStateCreateInput = {
     action: $Enums.ServerAction
     nextCheck: Date | string
@@ -121344,6 +122653,66 @@ export namespace Prisma {
     clanId?: SortOrder
     rank?: SortOrder
     score?: SortOrder
+  }
+
+  export type EnumRankRewardScopeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RankRewardScope | EnumRankRewardScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.RankRewardScope[] | ListEnumRankRewardScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RankRewardScope[] | ListEnumRankRewardScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRankRewardScopeFilter<$PrismaModel> | $Enums.RankRewardScope
+  }
+
+  export type RankRewardTierScopeOwnerIdFromRankCompoundUniqueInput = {
+    scope: $Enums.RankRewardScope
+    ownerId: string
+    fromRank: number
+  }
+
+  export type RankRewardTierCountOrderByAggregateInput = {
+    id?: SortOrder
+    scope?: SortOrder
+    ownerId?: SortOrder
+    fromRank?: SortOrder
+    toRank?: SortOrder
+    rewards?: SortOrder
+  }
+
+  export type RankRewardTierAvgOrderByAggregateInput = {
+    id?: SortOrder
+    fromRank?: SortOrder
+    toRank?: SortOrder
+  }
+
+  export type RankRewardTierMaxOrderByAggregateInput = {
+    id?: SortOrder
+    scope?: SortOrder
+    ownerId?: SortOrder
+    fromRank?: SortOrder
+    toRank?: SortOrder
+  }
+
+  export type RankRewardTierMinOrderByAggregateInput = {
+    id?: SortOrder
+    scope?: SortOrder
+    ownerId?: SortOrder
+    fromRank?: SortOrder
+    toRank?: SortOrder
+  }
+
+  export type RankRewardTierSumOrderByAggregateInput = {
+    id?: SortOrder
+    fromRank?: SortOrder
+    toRank?: SortOrder
+  }
+
+  export type EnumRankRewardScopeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RankRewardScope | EnumRankRewardScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.RankRewardScope[] | ListEnumRankRewardScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RankRewardScope[] | ListEnumRankRewardScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRankRewardScopeWithAggregatesFilter<$PrismaModel> | $Enums.RankRewardScope
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRankRewardScopeFilter<$PrismaModel>
+    _max?: NestedEnumRankRewardScopeFilter<$PrismaModel>
   }
 
   export type EnumServerActionFilter<$PrismaModel = never> = {
@@ -128564,6 +129933,10 @@ export namespace Prisma {
     update?: XOR<XOR<EventClosureUpdateToOneWithWhereWithoutRankingInput, EventClosureUpdateWithoutRankingInput>, EventClosureUncheckedUpdateWithoutRankingInput>
   }
 
+  export type EnumRankRewardScopeFieldUpdateOperationsInput = {
+    set?: $Enums.RankRewardScope
+  }
+
   export type EnumServerActionFieldUpdateOperationsInput = {
     set?: $Enums.ServerAction
   }
@@ -129285,6 +130658,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumEventTypeFilter<$PrismaModel>
     _max?: NestedEnumEventTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRankRewardScopeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RankRewardScope | EnumRankRewardScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.RankRewardScope[] | ListEnumRankRewardScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RankRewardScope[] | ListEnumRankRewardScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRankRewardScopeFilter<$PrismaModel> | $Enums.RankRewardScope
+  }
+
+  export type NestedEnumRankRewardScopeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RankRewardScope | EnumRankRewardScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.RankRewardScope[] | ListEnumRankRewardScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RankRewardScope[] | ListEnumRankRewardScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRankRewardScopeWithAggregatesFilter<$PrismaModel> | $Enums.RankRewardScope
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRankRewardScopeFilter<$PrismaModel>
+    _max?: NestedEnumRankRewardScopeFilter<$PrismaModel>
   }
 
   export type NestedEnumServerActionFilter<$PrismaModel = never> = {

@@ -9,6 +9,12 @@ vi.mock('../../dao/clansDao.js', () => ({ playerHasRightRequest: vi.fn() }));
 vi.mock('../../context.js', () => ({ DISCORD: { sendError: vi.fn() }, LOGGER: { error: vi.fn() } }));
 vi.mock('node-schedule', () => ({ scheduleJob: vi.fn(), scheduledJobs: {} }));
 vi.mock('../../utils/server/translate.js', () => ({ default: (k: string) => k }));
+vi.mock('../../dao/logDao.js', () => ({ createLog: vi.fn() }));
+vi.mock('../../dao/rankRewardDao.js', () => ({ getRankRewardTiers: vi.fn(), replaceRankRewardTiers: vi.fn() }));
+vi.mock('../../business/clanChampionshipRewardService.js', () => ({
+	payChampionshipRewards: vi.fn(),
+	announceChampionshipRewards: vi.fn()
+}));
 vi.mock('../../prisma.js', () => ({
 	prisma: {
 		$transaction: vi.fn(),
@@ -36,6 +42,12 @@ import { scheduleJob } from 'node-schedule';
 import { prisma } from '../../prisma.js';
 import { auth } from '../../dao/playerDao.js';
 import { playerHasRightRequest } from '../../dao/clansDao.js';
+import { announceChampionshipRewards, payChampionshipRewards } from '../../business/clanChampionshipRewardService.js';
+import { createLog } from '../../dao/logDao.js';
+import { getRankRewardTiers, replaceRankRewardTiers } from '../../dao/rankRewardDao.js';
+import { DEFAULT_CHAMPIONSHIP_ITEM_TIERS } from '@drpg/core/models/clan/clanChampionshipRewards';
+import { Item } from '@drpg/core/models/item/ItemList';
+import { Reward } from '@drpg/core/models/reward/RewardList';
 import {
 	closeRegistrations,
 	finishChampionship,
@@ -49,7 +61,9 @@ import {
 	getCurrentChampionship,
 	registerClan,
 	startClanChampionship,
-	unregisterClan
+	unregisterClan,
+	updateChampionshipEpicRewards,
+	updateChampionshipItemRewards
 } from '../../business/clanChampionshipService.js';
 
 const p = prisma as any;
@@ -80,6 +94,7 @@ beforeEach(() => {
 	p.clanEvent.findFirst.mockResolvedValue(null);
 	p.clanEvent.findUnique.mockResolvedValue(activeEvent());
 	p.clanChampionshipMatch.findMany.mockResolvedValue([]);
+	vi.mocked(getRankRewardTiers).mockResolvedValue(DEFAULT_CHAMPIONSHIP_ITEM_TIERS);
 });
 
 afterEach(() => {
@@ -151,6 +166,8 @@ describe('startClanChampionship', () => {
 			phase: 'registration'
 		});
 		expect(scheduleJob).toHaveBeenCalledWith('championshipClose_ev-1', closesAt, expect.any(Function));
+		// The default item grid is copied for this championship, in the creating transaction
+		expect(replaceRankRewardTiers).toHaveBeenCalledWith('clanChampionship', 'ev-1', DEFAULT_CHAMPIONSHIP_ITEM_TIERS, p);
 	});
 });
 
@@ -319,8 +336,11 @@ describe('getCurrentChampionship', () => {
 			registrations: [{ clanId: 7, clanName: 'Seven' }],
 			matches: [],
 			myClanRegistered: true,
-			canManageRegistration: true
+			canManageRegistration: true,
+			epicRewards: { winner: null, top5: null, participant: null },
+			itemRewards: DEFAULT_CHAMPIONSHIP_ITEM_TIERS
 		});
+		expect(getRankRewardTiers).toHaveBeenCalledWith('clanChampionship', 'ev-1');
 	});
 
 	it('maps a match whose clan was deleted to a null id with the snapshot name', async () => {
@@ -627,11 +647,22 @@ describe('generateNextRound', () => {
 		expect(playing.sort()).toEqual([1, 2, 3, 4]);
 	});
 
-	it('finishes the championship after its last round', async () => {
+	it('finishes the championship after its last round and pays the rewards in the same transaction', async () => {
 		existing = [played(0, 1, 2, 1, 0), played(1, 1, 3, 1, 0), played(2, 1, 4, 1, 0)];
+		const payout = { notifications: [], epics: [] };
+		vi.mocked(payChampionshipRewards).mockResolvedValue(payout);
 		await generateNextRound('ev-1');
 		expect(p.clanChampionshipMatch.createMany).not.toHaveBeenCalled();
 		expect(JSON.parse(p.clanEvent.update.mock.calls[0][0].data.config).phase).toBe('finished');
+		const [tx, eventId, config, registrations, matches] = vi.mocked(payChampionshipRewards).mock.calls[0];
+		expect([tx, eventId, config.phase, registrations.length, matches]).toEqual([p, 'ev-1', 'running', 4, existing]);
+		expect(announceChampionshipRewards).toHaveBeenCalledWith(payout);
+	});
+
+	it('pays no reward when it only draws the next round', async () => {
+		await generateNextRound('ev-1');
+		expect(payChampionshipRewards).not.toHaveBeenCalled();
+		expect(announceChampionshipRewards).toHaveBeenCalledWith(null);
 	});
 
 	it('finishes early when fewer than 2 clans are left', async () => {
@@ -938,5 +969,95 @@ describe('scheduled job error handling', () => {
 		p.$transaction.mockRejectedValue(new Error('db down'));
 		await expect(scheduleClanChampionship()).resolves.toBeUndefined();
 		expect(DISCORD.sendError).toHaveBeenCalled();
+	});
+});
+
+describe('finishChampionship', () => {
+	it('finishes a running championship and pays its rewards', async () => {
+		p.clanEvent.findUnique.mockResolvedValue(
+			activeEvent({ config: JSON.stringify({ eventType: 'championship', places: [], phase: 'running' }) })
+		);
+		p.clanChampionshipRegistration.findMany.mockResolvedValue([{ clanId: 1, clanName: 'A', byeRounds: [] }]);
+		await finishChampionship('ev-1');
+		expect(JSON.parse(p.clanEvent.update.mock.calls[0][0].data.config).phase).toBe('finished');
+		expect(payChampionshipRewards).toHaveBeenCalledTimes(1);
+	});
+
+	it('pays nothing twice: no-op once finished', async () => {
+		p.clanEvent.findUnique.mockResolvedValue(
+			activeEvent({ config: JSON.stringify({ eventType: 'championship', places: [], phase: 'finished' }) })
+		);
+		await finishChampionship('ev-1');
+		expect(p.clanEvent.update).not.toHaveBeenCalled();
+		expect(payChampionshipRewards).not.toHaveBeenCalled();
+	});
+});
+
+describe('updateChampionshipEpicRewards', () => {
+	const body = { winner: Reward.CH1X1A, top5: Reward.CH1X1B, participant: null };
+
+	it('stores the sanitized epic rewards in the config of the active championship', async () => {
+		p.clanEvent.findFirst.mockResolvedValue(activeEvent());
+		const result = await updateChampionshipEpicRewards(makeRequest({ body: { ...body, participant: 424242 } }) as any);
+		expect(result).toEqual(body);
+		const config = JSON.parse(p.clanEvent.update.mock.calls[0][0].data.config);
+		expect(config.epicRewards).toEqual(body);
+		expect(config.phase).toBe('registration');
+		expect(createLog).toHaveBeenCalled();
+	});
+
+	it('rejects without active championship', async () => {
+		await expect(updateChampionshipEpicRewards(makeRequest({ body }) as any)).rejects.toThrow(
+			'clanChampionship.noActive'
+		);
+		expect(p.clanEvent.update).not.toHaveBeenCalled();
+	});
+
+	it('rejects when the championship finished meanwhile', async () => {
+		p.clanEvent.findFirst.mockResolvedValue(activeEvent());
+		p.clanEvent.findUnique.mockResolvedValue(
+			activeEvent({ config: JSON.stringify({ eventType: 'championship', places: [], phase: 'finished' }) })
+		);
+		await expect(updateChampionshipEpicRewards(makeRequest({ body }) as any)).rejects.toThrow(
+			'clanChampionship.noActive'
+		);
+		expect(p.clanEvent.update).not.toHaveBeenCalled();
+	});
+});
+
+describe('updateChampionshipItemRewards', () => {
+	const tiers = [
+		{ fromRank: 4, toRank: 5, rewards: [{ item: Item.GOLDEN_NAPODINO, quantity: 2 }] },
+		{ fromRank: 1, toRank: 1, rewards: [{ item: Item.GOLDEN_NAPODINO, quantity: 3 }] },
+		{ fromRank: 6, toRank: null, rewards: [] }
+	];
+
+	it('validates, sorts and replaces the grid of the active championship', async () => {
+		p.clanEvent.findFirst.mockResolvedValue(activeEvent());
+		const result = await updateChampionshipItemRewards(makeRequest({ body: { tiers } }) as any);
+		const sorted = [tiers[1], tiers[0], tiers[2]];
+		expect(result).toEqual(sorted);
+		expect(replaceRankRewardTiers).toHaveBeenCalledWith('clanChampionship', 'ev-1', sorted, p);
+		expect(createLog).toHaveBeenCalled();
+	});
+
+	it('refuses an invalid grid with the translated reason, before touching the database', async () => {
+		p.clanEvent.findFirst.mockResolvedValue(activeEvent());
+		const overlapping = [tiers[0], { fromRank: 5, toRank: 7, rewards: [] }];
+		await expect(updateChampionshipItemRewards(makeRequest({ body: { tiers: overlapping } }) as any)).rejects.toThrow(
+			'rankRewards.overlap'
+		);
+		expect(p.$transaction).not.toHaveBeenCalled();
+	});
+
+	it('rejects when the championship is finished', async () => {
+		p.clanEvent.findFirst.mockResolvedValue(activeEvent());
+		p.clanEvent.findUnique.mockResolvedValue(
+			activeEvent({ config: JSON.stringify({ eventType: 'championship', places: [], phase: 'finished' }) })
+		);
+		await expect(updateChampionshipItemRewards(makeRequest({ body: { tiers } }) as any)).rejects.toThrow(
+			'clanChampionship.noActive'
+		);
+		expect(replaceRankRewardTiers).not.toHaveBeenCalled();
 	});
 });

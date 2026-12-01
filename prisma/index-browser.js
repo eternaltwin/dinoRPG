@@ -879,6 +879,15 @@ exports.Prisma.EventClanRankingScalarFieldEnum = {
   score: 'score'
 };
 
+exports.Prisma.RankRewardTierScalarFieldEnum = {
+  id: 'id',
+  scope: 'scope',
+  ownerId: 'ownerId',
+  fromRank: 'fromRank',
+  toRank: 'toRank',
+  rewards: 'rewards'
+};
+
 exports.Prisma.ServerStateScalarFieldEnum = {
   action: 'action',
   nextCheck: 'nextCheck'
@@ -1135,6 +1144,10 @@ exports.EventType = exports.$Enums.EventType = {
   VALENTINE: 'VALENTINE'
 };
 
+exports.RankRewardScope = exports.$Enums.RankRewardScope = {
+  clanChampionship: 'clanChampionship'
+};
+
 exports.ServerAction = exports.$Enums.ServerAction = {
   checkBans: 'checkBans',
   healRestingDinoz: 'healRestingDinoz',
@@ -1230,6 +1243,7 @@ exports.Prisma.ModelName = {
   EventClanContribution: 'EventClanContribution',
   EventClosure: 'EventClosure',
   EventClanRanking: 'EventClanRanking',
+  RankRewardTier: 'RankRewardTier',
   ServerState: 'ServerState',
   DungeonRun: 'DungeonRun',
   Dungeon: 'Dungeon'

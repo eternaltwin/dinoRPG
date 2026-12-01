@@ -3,7 +3,7 @@ import { ClanChampionshipEventConfig } from '@drpg/core/models/clan/clanEventCon
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
 import { ClanMemberRight } from '@drpg/core/models/enums/ClanMemberRight';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
-import { ClanEventType, Prisma } from '@drpg/prisma';
+import { ClanEventType, LogType, Prisma, RankRewardScope } from '@drpg/prisma';
 import { Request } from 'express';
 import { DISCORD, LOGGER } from '../context.js';
 import { scheduleJob } from '../utils/server/safeSchedule.js';
@@ -29,6 +29,23 @@ import {
 	lockClanEventCreation,
 	parseEventConfig
 } from './clanEventService.js';
+import {
+	announceChampionshipRewards,
+	ChampionshipRewardPayout,
+	payChampionshipRewards
+} from './clanChampionshipRewardService.js';
+import {
+	ChampionshipEpicRewards,
+	DEFAULT_CHAMPIONSHIP_ITEM_TIERS,
+	sanitizeEpicRewards
+} from '@drpg/core/models/clan/clanChampionshipRewards';
+import {
+	RankRewardTier,
+	RankRewardValidationError,
+	validateRankRewardTiers
+} from '@drpg/core/models/reward/rankRewards';
+import { getRankRewardTiers, replaceRankRewardTiers } from '../dao/rankRewardDao.js';
+import { createLog } from '../dao/logDao.js';
 
 /** Wraps a scheduled job so a failure is reported instead of becoming an unhandled rejection. */
 export function runChampionshipJob(name: string, fn: () => Promise<void>): () => Promise<void> {
@@ -42,6 +59,9 @@ export function runChampionshipJob(name: string, fn: () => Promise<void>): () =>
 		}
 	};
 }
+
+/** The closing transaction also pays every rewarded player. */
+const CLOSURE_TRANSACTION_OPTIONS = { timeout: 5 * 60 * 1000, maxWait: 60_000 };
 
 function serializeConfig(config: ClanChampionshipEventConfig, phase: ClanChampionshipEventConfig['phase']): string {
 	return JSON.stringify({ ...config, phase });
@@ -130,6 +150,7 @@ async function createCalendar(
  * slot (server down) is shifted to start now, and the following rounds with it.
  */
 export async function generateNextRound(eventId: string, now: Date = new Date()): Promise<void> {
+	let payout: ChampionshipRewardPayout | null = null;
 	const changed = await prisma.$transaction(async tx => {
 		await tx.$queryRaw`SELECT id FROM "ClanEvent" WHERE id = ${eventId}::uuid FOR UPDATE`;
 		const event = await tx.clanEvent.findUnique({ where: { id: eventId } });
@@ -155,6 +176,7 @@ export async function generateNextRound(eventId: string, now: Date = new Date())
 				where: { id: eventId },
 				data: { config: serializeConfig(config, 'finished'), endDate }
 			});
+			payout = await payChampionshipRewards(tx, eventId, config, registrations, matches);
 			return true;
 		}
 
@@ -188,8 +210,9 @@ export async function generateNextRound(eventId: string, now: Date = new Date())
 
 		await createSwissRound(tx, eventId, config.places, nextRound, slots[nextRound], clanNames, ranked, history);
 		return true;
-	});
+	}, CLOSURE_TRANSACTION_OPTIONS);
 	if (changed) publishChampionshipChanged();
+	await announceChampionshipRewards(payout);
 }
 
 /**
@@ -222,15 +245,83 @@ export async function closeRegistrations(eventId: string): Promise<void> {
 
 /** running -> finished (called by the tick once every match of a round-robin championship is finished). */
 export async function finishChampionship(eventId: string): Promise<void> {
-	await prisma.$transaction(async tx => {
+	const payout = await prisma.$transaction(async tx => {
 		await tx.$queryRaw`SELECT id FROM "ClanEvent" WHERE id = ${eventId}::uuid FOR UPDATE`;
 		const event = await tx.clanEvent.findUnique({ where: { id: eventId } });
-		if (!event) return;
+		if (!event) return null;
 		const config = parseEventConfig(event) as ClanChampionshipEventConfig;
-		if (config.phase !== 'running') return;
+		if (config.phase !== 'running') return null;
 		await tx.clanEvent.update({ where: { id: eventId }, data: { config: serializeConfig(config, 'finished') } });
-	});
+		const [registrations, matches] = await Promise.all([
+			tx.clanChampionshipRegistration.findMany({ where: { eventId } }),
+			tx.clanChampionshipMatch.findMany({ where: { eventId } })
+		]);
+		return payChampionshipRewards(tx, eventId, config, registrations, matches);
+	}, CLOSURE_TRANSACTION_OPTIONS);
 	publishChampionshipChanged();
+	await announceChampionshipRewards(payout);
+}
+
+/** Locks the championship whose rewards may still change (registration or running), else throws noActive. */
+async function lockEditableChampionship(tx: LocalTransactionClient, authed: Auth) {
+	const event = await findActiveChampionshipEvent(tx);
+	if (!event) throw new ExpectedError(translate('clanChampionship.noActive', authed));
+	await tx.$queryRaw`SELECT id FROM "ClanEvent" WHERE id = ${event.id}::uuid FOR UPDATE`;
+	// Re-read under the lock: the phase may have changed meanwhile
+	const locked = await tx.clanEvent.findUnique({ where: { id: event.id } });
+	const config = locked ? (parseEventConfig(locked) as ClanChampionshipEventConfig) : null;
+	if (!config || (config.phase !== 'registration' && config.phase !== 'running')) {
+		throw new ExpectedError(translate('clanChampionship.noActive', authed));
+	}
+	return { id: event.id, config };
+}
+
+/**
+ * Admin: sets the epic rewards of the active (registration or running) championship, paid when it finishes.
+ * A null reward removes it.
+ */
+export async function updateChampionshipEpicRewards(req: Request): Promise<ChampionshipEpicRewards> {
+	const authed = await auth(req);
+	const epicRewards = sanitizeEpicRewards(req.body);
+	await prisma.$transaction(async tx => {
+		const { id, config } = await lockEditableChampionship(tx, authed);
+		await tx.clanEvent.update({
+			where: { id },
+			data: { config: JSON.stringify({ ...config, epicRewards } satisfies ClanChampionshipEventConfig) }
+		});
+	});
+	await createLog(
+		LogType.AdminUpdateClan,
+		authed.id,
+		undefined,
+		`Championship epic rewards: ${JSON.stringify(epicRewards)}`
+	);
+	publishChampionshipChanged();
+	return epicRewards;
+}
+
+/**
+ * Admin: replaces the item grid of the active (registration or running) championship, paid when it finishes.
+ * Exclusive tiers by rank or range of ranks, `toRank: null` for every rank from `fromRank` on.
+ */
+export async function updateChampionshipItemRewards(req: Request): Promise<RankRewardTier[]> {
+	const authed = await auth(req);
+	let tiers: RankRewardTier[];
+	try {
+		tiers = validateRankRewardTiers(req.body?.tiers);
+	} catch (error) {
+		if (!(error instanceof RankRewardValidationError)) throw error;
+		throw new ExpectedError(
+			translate(`rankRewards.${error.code}`, authed, { tier: error.tierIndex === null ? '' : error.tierIndex + 1 })
+		);
+	}
+	await prisma.$transaction(async tx => {
+		const { id } = await lockEditableChampionship(tx, authed);
+		await replaceRankRewardTiers(RankRewardScope.clanChampionship, id, tiers, tx);
+	});
+	await createLog(LogType.AdminUpdateClan, authed.id, undefined, `Championship item rewards: ${JSON.stringify(tiers)}`);
+	publishChampionshipChanged();
+	return tiers;
 }
 
 /** Boot: re-arm (or run now if overdue) the close job of the active championship. */
@@ -331,7 +422,7 @@ export async function startClanChampionship(req: Request): Promise<{ id: string 
 	const event = await prisma.$transaction(async tx => {
 		await lockClanEventCreation(tx);
 		await assertNoClanEventOverlap(registrationStart, tx);
-		return tx.clanEvent.create({
+		const created = await tx.clanEvent.create({
 			data: {
 				eventType: ClanEventType.championship,
 				startDate: registrationStart,
@@ -339,6 +430,9 @@ export async function startClanChampionship(req: Request): Promise<{ id: string 
 				config: JSON.stringify(config)
 			}
 		});
+		// Default item grid, then adjusted by the admins for this championship
+		await replaceRankRewardTiers(RankRewardScope.clanChampionship, created.id, DEFAULT_CHAMPIONSHIP_ITEM_TIERS, tx);
+		return created;
 	});
 
 	scheduleJob(
@@ -487,7 +581,7 @@ export async function getCurrentChampionship(req: Request): Promise<ClanChampion
 	if (!event) return null;
 
 	const config = parseEventConfig(event) as ClanChampionshipEventConfig;
-	const [registrations, matches] = await Promise.all([
+	const [registrations, matches, itemRewards] = await Promise.all([
 		prisma.clanChampionshipRegistration.findMany({
 			where: { eventId: event.id },
 			orderBy: { registeredAt: 'asc' }
@@ -502,7 +596,8 @@ export async function getCurrentChampionship(req: Request): Promise<ClanChampion
 				{ awayClanId: { sort: 'asc', nulls: 'last' } },
 				{ id: 'asc' }
 			]
-		})
+		}),
+		getRankRewardTiers(RankRewardScope.clanChampionship, event.id)
 	]);
 
 	const canManageRegistration = authed.clanId
@@ -537,6 +632,8 @@ export async function getCurrentChampionship(req: Request): Promise<ClanChampion
 		byes: byesOf(registrations).sort((a, b) => a.round - b.round),
 		standings: computeStandings(matches, byesOf(registrations)),
 		myClanRegistered: !!authed.clanId && registrations.some(r => r.clanId === authed.clanId),
-		canManageRegistration
+		canManageRegistration,
+		epicRewards: sanitizeEpicRewards(config.epicRewards),
+		itemRewards
 	};
 }

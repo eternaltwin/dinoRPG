@@ -1,6 +1,7 @@
 import { Reward } from '../reward/RewardList.mjs';
 import { PlaceEnum } from '../enums/PlaceEnum.mjs';
 import { ClanEventType } from '@drpg/prisma/enums';
+import type { ChampionshipEpicRewards } from './clanChampionshipRewards.mjs';
 
 export type ClanWarEventConfig = {
 	eventType: ClanEventType.war | ClanEventType.mana_war;
@@ -21,6 +22,8 @@ export type ClanChampionshipEventConfig = {
 	rounds?: number;
 	/** ISO UTC start of round 0: anchor of the slots of the rounds drawn later. */
 	firstRoundStart?: string;
+	/** Epic rewards set by an admin, paid with the item rewards when the championship finishes. */
+	epicRewards?: ChampionshipEpicRewards;
 };
 
 export type ClanEventConfig = ClanWarEventConfig | ClanChampionshipEventConfig;

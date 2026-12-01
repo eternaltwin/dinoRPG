@@ -13,6 +13,10 @@ vi.mock('../../business/serverEventService.js', () => ({
 	kickPlayerFromWsChannels: vi.fn()
 }));
 vi.mock('../../dao/clanChampionshipFrameDao.js', () => ({ recordFrame: vi.fn() }));
+vi.mock('../../business/clanChampionshipRewardService.js', () => ({
+	payChampionshipRewards: vi.fn(),
+	announceChampionshipRewards: vi.fn()
+}));
 vi.mock('../../prisma.js', () => ({
 	prisma: {
 		$transaction: vi.fn(),

@@ -1,5 +1,6 @@
 import { Item } from '../item/ItemList.mjs';
 import { GameEvent, getEventClosureDate } from './Events.mjs';
+import { findRankTier } from '../reward/rankRewards.mjs';
 
 /** Christmas Smog egg handed out by the Christmas clan ranking: switch to `Item.SMOG_EGG_CHRISTMAS_BLUE` if needed. */
 export const CHRISTMAS_SMOG_EGG: Item = Item.SMOG_EGG_CHRISTMAS_GREEN;
@@ -146,7 +147,7 @@ export function computeEventRewards(
 
 	const clanRewards = new Map<number, EventRewardItem[]>();
 	for (const clan of ranking) {
-		const rankReward = grid.clanRanks.find(r => clan.rank >= r.fromRank && clan.rank <= r.toRank)?.rewards ?? [];
+		const rankReward = findRankTier(grid.clanRanks, clan.rank)?.rewards ?? [];
 		const participation =
 			grid.clanParticipation && clan.score >= grid.clanParticipation.minScore ? grid.clanParticipation.rewards : [];
 		clanRewards.set(clan.clanId, [...rankReward, ...participation]);

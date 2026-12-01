@@ -8,6 +8,7 @@ import {
 	rankEventClans
 } from '@drpg/core/models/event/eventRewards';
 import { RewardEnum } from '@drpg/core/models/enums/Parser';
+import { findRankTier } from '@drpg/core/models/reward/rankRewards';
 import { Rewarder } from '@drpg/core/models/reward/Rewarder';
 import { SseChannel } from '@drpg/core/models/serverEvents/SseChannel';
 import { SseDataEnum } from '@drpg/core/models/serverEvents/SseData';
@@ -164,7 +165,7 @@ export async function runEventClosure(tx: TxClient, event: GameEvent, season: nu
 	const rewardedClanIds = ranking
 		.filter(
 			clan =>
-				grid.clanRanks.some(r => clan.rank >= r.fromRank && clan.rank <= r.toRank) ||
+				findRankTier(grid.clanRanks, clan.rank) !== undefined ||
 				(grid.clanParticipation !== null && clan.score >= grid.clanParticipation.minScore)
 		)
 		.map(clan => clan.clanId);

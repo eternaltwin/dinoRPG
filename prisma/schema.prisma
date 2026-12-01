@@ -1235,6 +1235,25 @@ model EventClanRanking {
   @@index([event, season, rank])
 }
 
+/// What a rank reward grid belongs to: `ownerId` is the id of the owner in its own table (a ClanEvent uuid for a
+/// clan championship). Generic on purpose: any ranked event can store its grid here.
+enum RankRewardScope {
+  clanChampionship
+}
+
+/// One tier of a rank reward grid: ranks [fromRank, toRank] (toRank null = every rank from fromRank on) get
+/// `rewards` ([{ item, quantity }]). Tiers of a grid never overlap (checked by the application).
+model RankRewardTier {
+  id       Int             @id @default(autoincrement())
+  scope    RankRewardScope
+  ownerId  String
+  fromRank Int
+  toRank   Int?
+  rewards  Json
+
+  @@unique([scope, ownerId, fromRank])
+}
+
 model ServerState {
   action    ServerAction @id @unique
   nextCheck DateTime

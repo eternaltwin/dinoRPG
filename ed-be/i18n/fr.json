@@ -743,5 +743,14 @@
 		"tierFrom": "- À partir de {{min}} points : {{rewards}}",
 		"tierRange": "- De {{min}} à {{max}} points : {{rewards}}",
 		"none": "- Aucune"
+	},
+	"rankRewards": {
+		"tooManyTiers": "Trop de tranches de récompenses.",
+		"invalidRange": "Tranche {{tier}} : rangs invalides (le premier rang commence à 1, le dernier rang est vide ou supérieur ou égal au premier).",
+		"overlap": "Tranche {{tier}} : elle chevauche une autre tranche.",
+		"tooManyItems": "Tranche {{tier}} : trop d'objets.",
+		"unknownItem": "Tranche {{tier}} : objet inconnu.",
+		"invalidQuantity": "Tranche {{tier}} : quantité invalide.",
+		"duplicateItem": "Tranche {{tier}} : le même objet est présent deux fois."
 	}
 }
