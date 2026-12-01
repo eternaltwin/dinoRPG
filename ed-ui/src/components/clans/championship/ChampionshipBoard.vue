@@ -438,10 +438,14 @@ $coords-width: 14px;
 		background-color: color-mix(in srgb, var(--cdc-enemy) 55%, transparent);
 		box-shadow: 0 0 0 1.5px var(--cdc-enemy);
 	}
-	&.own::before,
 	&.ally::before {
 		background-color: color-mix(in srgb, var(--cdc-mine) 55%, transparent);
 		box-shadow: 0 0 0 1.5px var(--cdc-mine);
+	}
+	// The player's own dinoz stand out from their clan mates'
+	&.own::before {
+		background-color: color-mix(in srgb, var(--cdc-own) 55%, transparent);
+		box-shadow: 0 0 0 1.5px var(--cdc-own);
 	}
 	&.own,
 	&.ally {

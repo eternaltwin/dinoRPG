@@ -100,6 +100,8 @@ const rootStyle = computed(() => {
 	return {
 		'--cdc-mine': mine,
 		'--cdc-enemy': enemy,
+		// The reader's own dinoz, within its clan's side
+		'--cdc-own': '#c77dff',
 		'--cdc-west': readerIsWest.value ? mine : enemy,
 		'--cdc-east': readerIsWest.value ? enemy : mine,
 		// Original score bar colours, darker so they read on its beige background
