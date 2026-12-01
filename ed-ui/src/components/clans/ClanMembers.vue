@@ -130,7 +130,7 @@ import { CLAN_MAX_MEMBERS_AMOUNT } from '@drpg/core/constants';
 import { JoinRequestListResponse } from '@drpg/core/models/clan/clanJoinRequest';
 import { ClanMember } from '@drpg/core/models/clan/clanMember';
 import { ClanMemberRight } from '@drpg/core/models/enums/ClanMemberRight';
-import { currentEvents } from '@drpg/core/models/event/Events';
+import { useSeasonalEventStore } from '../../store/seasonalEventStore.js';
 import { ClanService } from '../../services/ClanService.js';
 import { playerStore } from '../../store';
 import { errorHandler } from '../../utils/index.js';
@@ -144,6 +144,7 @@ export default defineComponent({
 	components: { DZUser, DZButton },
 	data() {
 		return {
+			seasonalEventStore: useSeasonalEventStore(),
 			clanMembersList: [] as ClanMember[],
 			joinRequestsList: [] as JoinRequestListResponse,
 			playerStore: playerStore(),
@@ -285,9 +286,12 @@ export default defineComponent({
 		}
 	},
 	computed: {
-		eventInProgress() {
-			return currentEvents().length > 0;
+		eventInProgress(): boolean {
+			return this.seasonalEventStore.eventInProgress;
 		}
+	},
+	created() {
+		void this.seasonalEventStore.load();
 	},
 	async mounted(): Promise<void> {
 		await this.getClanMembersList();

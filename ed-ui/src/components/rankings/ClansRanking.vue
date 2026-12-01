@@ -170,7 +170,7 @@ import DZDisclaimer from '../common/DZDisclaimer.vue';
 import SearchEntity from '../data/SearchEntity.vue';
 import Flags from '../common/Flags.vue';
 import { ClanRankingType } from '@drpg/core/models/rankings/clanRanking';
-import { currentEvents } from '@drpg/core/models/event/Events';
+import { useSeasonalEventStore } from '../../store/seasonalEventStore.js';
 import { SelectOption } from '../common/DZSelect.vue';
 import { clanStore } from '../../store/clanStore';
 import { formatNumber } from '@drpg/core/utils/string';
@@ -198,6 +198,7 @@ export default defineComponent({
 	},
 	data() {
 		return {
+			seasonalEventStore: useSeasonalEventStore(),
 			clansList: [] as Array<ClanLite>,
 			witness: false as boolean,
 			championship: null as ClanChampionshipDTO | null,
@@ -205,6 +206,9 @@ export default defineComponent({
 			liveView: false,
 			liveRefresh: null as ReturnType<typeof setInterval> | null
 		};
+	},
+	created() {
+		void this.seasonalEventStore.load();
 	},
 	watch: {
 		page: {
@@ -286,8 +290,8 @@ export default defineComponent({
 		ClanRankingType() {
 			return ClanRankingType;
 		},
-		eventInProgress() {
-			return currentEvents().length > 0;
+		eventInProgress(): boolean {
+			return this.seasonalEventStore.eventInProgress;
 		},
 		warInProgress() {
 			return !!clanStore().clanEvent;

@@ -242,6 +242,30 @@ paths:
             text/plain:
               schema:
                 type: string
+  /api/v1/events/seasonal:
+    get:
+      summary: List the seasonal events active right now
+      description: >
+        Returns the seasonal events (Christmas, Valentine...) active according
+        to the server clock. Public; the front uses it instead of the browser
+        clock so every player sees the same events whatever their timezone.
+      tags:
+        - Events
+      responses:
+        '200':
+          description: Active seasonal events (empty array outside event periods).
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SeasonalEvent'
+        '500':
+          description: Unexpected server error. The response body is a plain-text error message.
+          content:
+            text/plain:
+              schema:
+                type: string
   /api/v1/events/tournament/{phase}/{id}/{pool}:
     get:
       summary: List a tournament pool's fights
@@ -526,6 +550,31 @@ components:
               type: integer
             air:
               type: integer
+    SeasonalEvent:
+      type: object
+      description: A seasonal event definition from core (Events.mts).
+      properties:
+        name:
+          type: string
+          enum: [CHRISTMAS, VALENTINE]
+        start:
+          $ref: '#/components/schemas/MonthDay'
+        end:
+          $ref: '#/components/schemas/MonthDay'
+        softCap:
+          type: integer
+      additionalProperties: true
+    MonthDay:
+      type: object
+      properties:
+        month:
+          type: integer
+          minimum: 1
+          maximum: 12
+        day:
+          type: integer
+          minimum: 1
+          maximum: 31
     EventSummary:
       type: object
       description: Raw SQL projection of an FBTournament row.

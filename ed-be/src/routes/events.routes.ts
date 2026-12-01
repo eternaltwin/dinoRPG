@@ -10,6 +10,7 @@ import {
 	getFBTournamentFights,
 	readAllFightFromEventPool
 } from '../business/forceBruteService.js';
+import { getSeasonalEvents, SeasonalEvents } from '../business/seasonalEventService.js';
 import { getLearnableAndUnlockableSkills, learnSkill } from '../business/skillService.js';
 import { apiRoutes } from '../constants/index.js';
 import { allValuesAreNumber } from '../utils/helpers/ValidatorHelper.js';
@@ -118,6 +119,15 @@ routes.get(`${commonPath}/list`, async (req: Request, res: Response) => {
 	try {
 		const response = await getCurrentEvents();
 		return res.status(200).send(response);
+	} catch (err) {
+		sendError(res, err);
+	}
+});
+
+// Seasonal events (Christmas, Valentine...) active according to the server clock, not the browser's
+routes.get(`${commonPath}/seasonal`, (_req: Request, res: Response<SeasonalEvents>) => {
+	try {
+		return res.status(200).send(getSeasonalEvents());
 	} catch (err) {
 		sendError(res, err);
 	}
