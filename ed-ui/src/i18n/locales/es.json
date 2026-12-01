@@ -4774,7 +4774,8 @@
 			},
 			"gain": {
 				"title": "Reputación ganada",
-				"base": "Victoria y desafío",
+				"win": "Victoria",
+				"challenge": "Desafío superado",
 				"levelBonus": "Bonificación por diferencia de nivel",
 				"featured": "Bonificación de la raza del día",
 				"total": "Total",
@@ -5650,6 +5651,7 @@
 		"matchFinished": "Batalla terminada",
 		"scoreLine": "Línea de puntuación: {line}",
 		"quota": "Capacidad: {used}/{max}",
+		"alive": "Vivos en el campo: {count}",
 		"timeLeft": "Tiempo restante: {time}",
 		"nextTick": "Próximo tick en {time}",
 		"timeline": {
@@ -5693,7 +5695,9 @@
 		"noSelection": "Ningún Dino seleccionado.",
 		"won": "victoria",
 		"lost": "derrota",
-		"journalEntry": "{clan} ataca: {outcome}, {count} participantes, {dead} muertos",
+		"journalAttack": "Nuestro ataque contra {clan}: {outcome}",
+		"journalDefence": "{clan} nos ataca: {outcome}",
+		"journalSide": "{clan}: {count} dinoz, {dead} muertos",
 		"replay": "Ver de nuevo",
 		"noFights": "Aún no hay combates.",
 		"moreFights": "Ver más",
