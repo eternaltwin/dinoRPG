@@ -88,3 +88,14 @@ export const currentEvents = (date: Date = new Date()): ActiveEvent[] =>
 	Object.values(Events)
 		.filter(event => isEventActive(event, date))
 		.map(event => ({ ...event, season: getEventSeason(event, date) }));
+
+/**
+ * First instant after the occurrence of `season`: midnight (server local time) of the day following the
+ * last day of the window, e.g. Dec 27 00:00 for the Christmas occurrence of that year.
+ */
+export function getEventClosureDate(event: GameEvent | EventDetails, season: number): Date {
+	const details = resolveEvent(event);
+	const endYear = crossesYear(details) ? season + 1 : season;
+	// Date rolls the day over to the next month/year when needed
+	return new Date(endYear, details.end.month - 1, details.end.day + 1);
+}

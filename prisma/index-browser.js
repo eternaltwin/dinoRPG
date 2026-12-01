@@ -864,6 +864,21 @@ exports.Prisma.EventClanContributionScalarFieldEnum = {
   points: 'points'
 };
 
+exports.Prisma.EventClosureScalarFieldEnum = {
+  event: 'event',
+  season: 'season',
+  closedAt: 'closedAt'
+};
+
+exports.Prisma.EventClanRankingScalarFieldEnum = {
+  event: 'event',
+  season: 'season',
+  clanId: 'clanId',
+  clanName: 'clanName',
+  rank: 'rank',
+  score: 'score'
+};
+
 exports.Prisma.ServerStateScalarFieldEnum = {
   action: 'action',
   nextCheck: 'nextCheck'
@@ -1213,6 +1228,8 @@ exports.Prisma.ModelName = {
   GameDinoz: 'GameDinoz',
   Events: 'Events',
   EventClanContribution: 'EventClanContribution',
+  EventClosure: 'EventClosure',
+  EventClanRanking: 'EventClanRanking',
   ServerState: 'ServerState',
   DungeonRun: 'DungeonRun',
   Dungeon: 'Dungeon'

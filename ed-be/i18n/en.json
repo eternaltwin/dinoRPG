@@ -353,7 +353,17 @@
 			"toufufu_baby_rare": "Rare Baby Tofufu | Rare Tofufu Babies",
 			"golden_napodino": "Golden Napodino | Golden Napodinos",
 			"box_epic": "Epic Box | Epic Boxes",
-			"box_legendary": "Legendary Box | Legendary Boxes"
+			"box_legendary": "Legendary Box | Legendary Boxes",
+			"feross_egg_christmas": "Christmas Feross Egg",
+			"smog_egg_christmas_green": "Green Christmas Smog Egg",
+			"smog_egg_christmas_blue": "Blue Christmas Smog Egg",
+			"triceragnon_baby_rare": "Rare baby Triceragnon",
+			"triceragnon_baby": "Baby Triceragnon",
+			"christmas_egg": "Christmas egg | Christmas eggs",
+			"treasure_coupon": "Treasury Note | Treasury Notes",
+			"mahamuti_egg": "Baby Mahamuti",
+			"mahamuti_egg_rare": "Rare Baby Mahamuti",
+			"santaz_egg_rare": "Rare Santaz Egg"
 		}
 	},
 	"reward": {
@@ -717,5 +727,21 @@
 	"fb_tournament": {
 		"noOpponent": "There is no one to fight at the moment"
 	},
-	"ongoingDojoTournament": "You are participating in an ongoing Dojo Tournament"
+	"ongoingDojoTournament": "You are participating in an ongoing Dojo Tournament",
+	"eventClosure": {
+		"newsTitle": "End of the {{event}} event {{season}}",
+		"name": {
+			"CHRISTMAS": "Christmas",
+			"VALENTINE": "Valentine's Day"
+		},
+		"newsCorpus": "# Final clan ranking\n{{ranking}}\n\n# Rewards\nThe rewards have been delivered automatically to your inventories.\n## Clan rewards\nEach member of the clan at the end of the event receives:\n{{rankRewards}}{{participation}}\n## Individual rewards\nBased on your personal points, with or without a clan, on top of the clan rewards:\n{{individualRewards}}\n\nThank you all for taking part!",
+		"rankingLine": "- **#{{rank}}** {{name}}: {{score}} points",
+		"noRanking": "No clan scored any points.",
+		"rankSingle": "- Clan ranked #{{rank}}: {{rewards}}",
+		"rankRange": "- Clans ranked #{{from}} to #{{to}}: {{rewards}}",
+		"participation": "- Every clan with at least {{minScore}} points, on top of its rank: {{rewards}}",
+		"tierFrom": "- From {{min}} points: {{rewards}}",
+		"tierRange": "- From {{min}} to {{max}} points: {{rewards}}",
+		"none": "- None"
+	}
 }

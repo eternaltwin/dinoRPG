@@ -353,7 +353,17 @@
 			"toufufu_baby_rare": "Bebé Tufufu raro | Bebés Tufufu raros",
 			"golden_napodino": "Napodino de oro | Napodinos de oro",
 			"box_epic": "Caja épica | Cajas épicas",
-			"box_legendary": "Caja legendaria | Cajas legendarias"
+			"box_legendary": "Caja legendaria | Cajas legendarias",
+			"feross_egg_christmas": "Huevo de Feros de Navidad",
+			"smog_egg_christmas_green": "Huevo de Smog Verde Navideño",
+			"smog_egg_christmas_blue": "Huevo de Smog Azul Navideño",
+			"triceragnon_baby_rare": "Bebé Tricerithumps raro",
+			"triceragnon_baby": "Bebé Tricerithumps",
+			"christmas_egg": "Huevo de Navidad | Huevos de Navidad",
+			"treasure_coupon": "Bonos del Tesoro | Bono del Tesoro | Bonos del Tesoro",
+			"mahamuti_egg": "Bebé Mahamuti",
+			"mahamuti_egg_rare": "Bebé de Mahamuti Raro",
+			"santaz_egg_rare": "Huevo raro de Polvorón"
 		}
 	},
 	"reward": {
@@ -717,5 +727,21 @@
 	"fb_tournament": {
 		"noOpponent": "Ya no queda nadie con quien combatir por el momento."
 	},
-	"ongoingDojoTournament": "Estás participando en un Torneo Inter-Dojo activo"
+	"ongoingDojoTournament": "Estás participando en un Torneo Inter-Dojo activo",
+	"eventClosure": {
+		"newsTitle": "Fin del evento {{event}} {{season}}",
+		"name": {
+			"CHRISTMAS": "de Navidad",
+			"VALENTINE": "de San Valentín"
+		},
+		"newsCorpus": "# Clasificación final de los clanes\n{{ranking}}\n\n# Recompensas\nLas recompensas se han entregado automáticamente en vuestros inventarios.\n## Recompensas de clan\nCada miembro del clan en el momento del cierre recibe:\n{{rankRewards}}{{participation}}\n## Recompensas individuales\nSegún tus puntos personales, con o sin clan, además de las recompensas de clan:\n{{individualRewards}}\n\n¡Gracias a todos por participar!",
+		"rankingLine": "- **#{{rank}}** {{name}}: {{score}} puntos",
+		"noRanking": "Ningún clan ha marcado puntos.",
+		"rankSingle": "- Clan en el puesto #{{rank}}: {{rewards}}",
+		"rankRange": "- Clanes en los puestos #{{from}} a #{{to}}: {{rewards}}",
+		"participation": "- Cada clan con al menos {{minScore}} puntos, además de su puesto: {{rewards}}",
+		"tierFrom": "- A partir de {{min}} puntos: {{rewards}}",
+		"tierRange": "- De {{min}} a {{max}} puntos: {{rewards}}",
+		"none": "- Ninguna"
+	}
 }

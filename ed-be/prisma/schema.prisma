@@ -1209,6 +1209,32 @@ model EventClanContribution {
   @@index([event, season, clanId])
 }
 
+/// Closure of an event occurrence: written once, in the same transaction as the ranking archive and the
+/// rewards, so its primary key keeps a second run (restart, other instance) from paying twice.
+model EventClosure {
+  event    EventType
+  season   Int
+  closedAt DateTime           @default(now()) @db.Timestamp(6)
+  ranking  EventClanRanking[]
+
+  @@id([event, season])
+}
+
+/// Final clan ranking of a closed event occurrence (competition ranking: tied clans share a rank). No foreign
+/// key to Clan: the archive outlives the clan, whose name is copied.
+model EventClanRanking {
+  event    EventType
+  season   Int
+  clanId   Int
+  clanName String
+  rank     Int
+  score    Int
+  closure  EventClosure @relation(fields: [event, season], references: [event, season], onDelete: Cascade)
+
+  @@id([event, season, clanId])
+  @@index([event, season, rank])
+}
+
 model ServerState {
   action    ServerAction @id @unique
   nextCheck DateTime

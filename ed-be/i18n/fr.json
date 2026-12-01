@@ -353,7 +353,17 @@
 			"toufufu_baby_rare": "Bébé Toufufu Rare | Bébés Toufufu Rares",
 			"golden_napodino": "Napodino d'or | Napodinos d'or",
 			"box_epic": "Boîte épique | Boîtes épiques",
-			"box_legendary": "Boîte légendaire | Boîtes légendaires"
+			"box_legendary": "Boîte légendaire | Boîtes légendaires",
+			"feross_egg_christmas": "Œuf de Feross de Noël",
+			"smog_egg_christmas_green": "Œuf de Smog de Noël Vert",
+			"smog_egg_christmas_blue": "Œuf de Smog de Noël Bleu",
+			"triceragnon_baby_rare": "Bébé Tricéragnon Rare",
+			"triceragnon_baby": "Bébé Tricéragnon",
+			"christmas_egg": "Œuf de Noël | Œufs de Noël",
+			"treasure_coupon": "Bon du Trésor | Bon du Trésor | Bons du Trésor",
+			"mahamuti_egg": "Bébé Mahamuti",
+			"mahamuti_egg_rare": "Bébé Mahamuti Rare",
+			"santaz_egg_rare": "Œuf de Santaz Rare"
 		}
 	},
 	"reward": {
@@ -717,5 +727,21 @@
 	"fb_tournament": {
 		"noOpponent": "Il n'y a plus personne à combattre pour le moment."
 	},
-	"ongoingDojoTournament": "Vous participez à un Tournoi Inter-Dojo actif"
+	"ongoingDojoTournament": "Vous participez à un Tournoi Inter-Dojo actif",
+	"eventClosure": {
+		"newsTitle": "Fin de l'événement {{event}} {{season}}",
+		"name": {
+			"CHRISTMAS": "de Noël",
+			"VALENTINE": "de la Saint-Valentin"
+		},
+		"newsCorpus": "# Classement final des clans\n{{ranking}}\n\n# Récompenses\nLes récompenses ont été distribuées automatiquement dans vos inventaires.\n## Récompenses de clan\nChaque membre du clan au moment de la clôture reçoit :\n{{rankRewards}}{{participation}}\n## Récompenses individuelles\nSelon vos points personnels, avec ou sans clan, en plus des récompenses de clan :\n{{individualRewards}}\n\nMerci à tous pour votre participation !",
+		"rankingLine": "- **#{{rank}}** {{name}} : {{score}} points",
+		"noRanking": "Aucun clan n'a marqué de points.",
+		"rankSingle": "- Clan classé #{{rank}} : {{rewards}}",
+		"rankRange": "- Clans classés #{{from}} à #{{to}} : {{rewards}}",
+		"participation": "- Chaque clan ayant marqué au moins {{minScore}} points, en plus de son rang : {{rewards}}",
+		"tierFrom": "- À partir de {{min}} points : {{rewards}}",
+		"tierRange": "- De {{min}} à {{max}} points : {{rewards}}",
+		"none": "- Aucune"
+	}
 }

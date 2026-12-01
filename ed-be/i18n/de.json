@@ -353,7 +353,17 @@
 			"toufufu_baby_rare": "Seltenes Tofufu-Junges | Seltene Tofufu-Jungen",
 			"golden_napodino": "Gold-Napodino | Gold-Napodinos",
 			"box_epic": "Epische Geschenkbox | Epische Geschenkboxen",
-			"box_legendary": "Legendäre Geschenkbox | Legendäre Geschenkboxen"
+			"box_legendary": "Legendäre Geschenkbox | Legendäre Geschenkboxen",
+			"feross_egg_christmas": "Weihnachtliches Feross-Ei",
+			"smog_egg_christmas_green": "Smog-Ei der Grünen Weihnacht",
+			"smog_egg_christmas_blue": "Smog-Ei der Blauen Weihnacht",
+			"triceragnon_baby_rare": "Seltenes Triceragon-Junges",
+			"triceragnon_baby": "Triceragon-Junges",
+			"christmas_egg": "Weihnachtliches Ei",
+			"treasure_coupon": "Schatzbrief | Schatzbriefe",
+			"mahamuti_egg": "Mahamuti-Ei",
+			"mahamuti_egg_rare": "Seltenes Mahamuti-Ei",
+			"santaz_egg_rare": "Seltenes Santas-Ei"
 		}
 	},
 	"reward": {
@@ -717,5 +727,21 @@
 	"fb_tournament": {
 		"noOpponent": "Es gibt derzeit keine Gegner mehr, gegen die du kämpfen könntest."
 	},
-	"ongoingDojoTournament": "Du nimmst an einem laufenden Turnier teil"
+	"ongoingDojoTournament": "Du nimmst an einem laufenden Turnier teil",
+	"eventClosure": {
+		"newsTitle": "Ende des {{event}} {{season}}",
+		"name": {
+			"CHRISTMAS": "Weihnachtsevents",
+			"VALENTINE": "Valentinstag-Events"
+		},
+		"newsCorpus": "# Endgültige Clan-Rangliste\n{{ranking}}\n\n# Belohnungen\nDie Belohnungen wurden automatisch in eure Inventare gelegt.\n## Clan-Belohnungen\nJedes Mitglied des Clans zum Zeitpunkt des Abschlusses erhält:\n{{rankRewards}}{{participation}}\n## Persönliche Belohnungen\nJe nach deinen persönlichen Punkten, mit oder ohne Clan, zusätzlich zu den Clan-Belohnungen:\n{{individualRewards}}\n\nDanke an alle für eure Teilnahme!",
+		"rankingLine": "- **#{{rank}}** {{name}}: {{score}} Punkte",
+		"noRanking": "Kein Clan hat Punkte erzielt.",
+		"rankSingle": "- Clan auf Platz #{{rank}}: {{rewards}}",
+		"rankRange": "- Clans auf Platz #{{from}} bis #{{to}}: {{rewards}}",
+		"participation": "- Jeder Clan mit mindestens {{minScore}} Punkten, zusätzlich zu seinem Rang: {{rewards}}",
+		"tierFrom": "- Ab {{min}} Punkten: {{rewards}}",
+		"tierRange": "- Von {{min}} bis {{max}} Punkten: {{rewards}}",
+		"none": "- Keine"
+	}
 }

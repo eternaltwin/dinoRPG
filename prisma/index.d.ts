@@ -385,6 +385,18 @@ export type Events = $Result.DefaultSelection<Prisma.$EventsPayload>
  */
 export type EventClanContribution = $Result.DefaultSelection<Prisma.$EventClanContributionPayload>
 /**
+ * Model EventClosure
+ * Closure of an event occurrence: written once, in the same transaction as the ranking archive and the
+ * rewards, so its primary key keeps a second run (restart, other instance) from paying twice.
+ */
+export type EventClosure = $Result.DefaultSelection<Prisma.$EventClosurePayload>
+/**
+ * Model EventClanRanking
+ * Final clan ranking of a closed event occurrence (competition ranking: tied clans share a rank). No foreign
+ * key to Clan: the archive outlives the clan, whose name is copied.
+ */
+export type EventClanRanking = $Result.DefaultSelection<Prisma.$EventClanRankingPayload>
+/**
  * Model ServerState
  * 
  */
@@ -1580,6 +1592,26 @@ export class PrismaClient<
   get eventClanContribution(): Prisma.EventClanContributionDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.eventClosure`: Exposes CRUD operations for the **EventClosure** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EventClosures
+    * const eventClosures = await prisma.eventClosure.findMany()
+    * ```
+    */
+  get eventClosure(): Prisma.EventClosureDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.eventClanRanking`: Exposes CRUD operations for the **EventClanRanking** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EventClanRankings
+    * const eventClanRankings = await prisma.eventClanRanking.findMany()
+    * ```
+    */
+  get eventClanRanking(): Prisma.EventClanRankingDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.serverState`: Exposes CRUD operations for the **ServerState** model.
     * Example usage:
     * ```ts
@@ -2128,6 +2160,8 @@ export namespace Prisma {
     GameDinoz: 'GameDinoz',
     Events: 'Events',
     EventClanContribution: 'EventClanContribution',
+    EventClosure: 'EventClosure',
+    EventClanRanking: 'EventClanRanking',
     ServerState: 'ServerState',
     DungeonRun: 'DungeonRun',
     Dungeon: 'Dungeon'
@@ -2146,7 +2180,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "serverState" | "dungeonRun" | "dungeon"
+      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "eventClosure" | "eventClanRanking" | "serverState" | "dungeonRun" | "dungeon"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7552,6 +7586,154 @@ export namespace Prisma {
           }
         }
       }
+      EventClosure: {
+        payload: Prisma.$EventClosurePayload<ExtArgs>
+        fields: Prisma.EventClosureFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EventClosureFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EventClosureFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          findFirst: {
+            args: Prisma.EventClosureFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EventClosureFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          findMany: {
+            args: Prisma.EventClosureFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>[]
+          }
+          create: {
+            args: Prisma.EventClosureCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          createMany: {
+            args: Prisma.EventClosureCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EventClosureCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>[]
+          }
+          delete: {
+            args: Prisma.EventClosureDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          update: {
+            args: Prisma.EventClosureUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          deleteMany: {
+            args: Prisma.EventClosureDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EventClosureUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EventClosureUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>[]
+          }
+          upsert: {
+            args: Prisma.EventClosureUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClosurePayload>
+          }
+          aggregate: {
+            args: Prisma.EventClosureAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEventClosure>
+          }
+          groupBy: {
+            args: Prisma.EventClosureGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EventClosureGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EventClosureCountArgs<ExtArgs>
+            result: $Utils.Optional<EventClosureCountAggregateOutputType> | number
+          }
+        }
+      }
+      EventClanRanking: {
+        payload: Prisma.$EventClanRankingPayload<ExtArgs>
+        fields: Prisma.EventClanRankingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EventClanRankingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EventClanRankingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          findFirst: {
+            args: Prisma.EventClanRankingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EventClanRankingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          findMany: {
+            args: Prisma.EventClanRankingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>[]
+          }
+          create: {
+            args: Prisma.EventClanRankingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          createMany: {
+            args: Prisma.EventClanRankingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EventClanRankingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>[]
+          }
+          delete: {
+            args: Prisma.EventClanRankingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          update: {
+            args: Prisma.EventClanRankingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          deleteMany: {
+            args: Prisma.EventClanRankingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EventClanRankingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EventClanRankingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>[]
+          }
+          upsert: {
+            args: Prisma.EventClanRankingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanRankingPayload>
+          }
+          aggregate: {
+            args: Prisma.EventClanRankingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEventClanRanking>
+          }
+          groupBy: {
+            args: Prisma.EventClanRankingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EventClanRankingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EventClanRankingCountArgs<ExtArgs>
+            result: $Utils.Optional<EventClanRankingCountAggregateOutputType> | number
+          }
+        }
+      }
       ServerState: {
         payload: Prisma.$ServerStatePayload<ExtArgs>
         fields: Prisma.ServerStateFieldRefs
@@ -7970,6 +8152,8 @@ export namespace Prisma {
     gameDinoz?: GameDinozOmit
     events?: EventsOmit
     eventClanContribution?: EventClanContributionOmit
+    eventClosure?: EventClosureOmit
+    eventClanRanking?: EventClanRankingOmit
     serverState?: ServerStateOmit
     dungeonRun?: DungeonRunOmit
     dungeon?: DungeonOmit
@@ -9488,6 +9672,37 @@ export namespace Prisma {
    */
   export type GameDinozCountOutputTypeCountFightArchiveRightArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: FightArchiveWhereInput
+  }
+
+
+  /**
+   * Count Type EventClosureCountOutputType
+   */
+
+  export type EventClosureCountOutputType = {
+    ranking: number
+  }
+
+  export type EventClosureCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    ranking?: boolean | EventClosureCountOutputTypeCountRankingArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * EventClosureCountOutputType without action
+   */
+  export type EventClosureCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosureCountOutputType
+     */
+    select?: EventClosureCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * EventClosureCountOutputType without action
+   */
+  export type EventClosureCountOutputTypeCountRankingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClanRankingWhereInput
   }
 
 
@@ -97511,6 +97726,2229 @@ export namespace Prisma {
 
 
   /**
+   * Model EventClosure
+   */
+
+  export type AggregateEventClosure = {
+    _count: EventClosureCountAggregateOutputType | null
+    _avg: EventClosureAvgAggregateOutputType | null
+    _sum: EventClosureSumAggregateOutputType | null
+    _min: EventClosureMinAggregateOutputType | null
+    _max: EventClosureMaxAggregateOutputType | null
+  }
+
+  export type EventClosureAvgAggregateOutputType = {
+    season: number | null
+  }
+
+  export type EventClosureSumAggregateOutputType = {
+    season: number | null
+  }
+
+  export type EventClosureMinAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    closedAt: Date | null
+  }
+
+  export type EventClosureMaxAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    closedAt: Date | null
+  }
+
+  export type EventClosureCountAggregateOutputType = {
+    event: number
+    season: number
+    closedAt: number
+    _all: number
+  }
+
+
+  export type EventClosureAvgAggregateInputType = {
+    season?: true
+  }
+
+  export type EventClosureSumAggregateInputType = {
+    season?: true
+  }
+
+  export type EventClosureMinAggregateInputType = {
+    event?: true
+    season?: true
+    closedAt?: true
+  }
+
+  export type EventClosureMaxAggregateInputType = {
+    event?: true
+    season?: true
+    closedAt?: true
+  }
+
+  export type EventClosureCountAggregateInputType = {
+    event?: true
+    season?: true
+    closedAt?: true
+    _all?: true
+  }
+
+  export type EventClosureAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClosure to aggregate.
+     */
+    where?: EventClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClosures to fetch.
+     */
+    orderBy?: EventClosureOrderByWithRelationInput | EventClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EventClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EventClosures
+    **/
+    _count?: true | EventClosureCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EventClosureAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EventClosureSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EventClosureMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EventClosureMaxAggregateInputType
+  }
+
+  export type GetEventClosureAggregateType<T extends EventClosureAggregateArgs> = {
+        [P in keyof T & keyof AggregateEventClosure]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEventClosure[P]>
+      : GetScalarType<T[P], AggregateEventClosure[P]>
+  }
+
+
+
+
+  export type EventClosureGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClosureWhereInput
+    orderBy?: EventClosureOrderByWithAggregationInput | EventClosureOrderByWithAggregationInput[]
+    by: EventClosureScalarFieldEnum[] | EventClosureScalarFieldEnum
+    having?: EventClosureScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EventClosureCountAggregateInputType | true
+    _avg?: EventClosureAvgAggregateInputType
+    _sum?: EventClosureSumAggregateInputType
+    _min?: EventClosureMinAggregateInputType
+    _max?: EventClosureMaxAggregateInputType
+  }
+
+  export type EventClosureGroupByOutputType = {
+    event: $Enums.EventType
+    season: number
+    closedAt: Date
+    _count: EventClosureCountAggregateOutputType | null
+    _avg: EventClosureAvgAggregateOutputType | null
+    _sum: EventClosureSumAggregateOutputType | null
+    _min: EventClosureMinAggregateOutputType | null
+    _max: EventClosureMaxAggregateOutputType | null
+  }
+
+  type GetEventClosureGroupByPayload<T extends EventClosureGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EventClosureGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EventClosureGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EventClosureGroupByOutputType[P]>
+            : GetScalarType<T[P], EventClosureGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EventClosureSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    closedAt?: boolean
+    ranking?: boolean | EventClosure$rankingArgs<ExtArgs>
+    _count?: boolean | EventClosureCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClosure"]>
+
+  export type EventClosureSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    closedAt?: boolean
+  }, ExtArgs["result"]["eventClosure"]>
+
+  export type EventClosureSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    closedAt?: boolean
+  }, ExtArgs["result"]["eventClosure"]>
+
+  export type EventClosureSelectScalar = {
+    event?: boolean
+    season?: boolean
+    closedAt?: boolean
+  }
+
+  export type EventClosureOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"event" | "season" | "closedAt", ExtArgs["result"]["eventClosure"]>
+  export type EventClosureInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    ranking?: boolean | EventClosure$rankingArgs<ExtArgs>
+    _count?: boolean | EventClosureCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type EventClosureIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type EventClosureIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $EventClosurePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EventClosure"
+    objects: {
+      ranking: Prisma.$EventClanRankingPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      event: $Enums.EventType
+      season: number
+      closedAt: Date
+    }, ExtArgs["result"]["eventClosure"]>
+    composites: {}
+  }
+
+  type EventClosureGetPayload<S extends boolean | null | undefined | EventClosureDefaultArgs> = $Result.GetResult<Prisma.$EventClosurePayload, S>
+
+  type EventClosureCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EventClosureFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: EventClosureCountAggregateInputType | true
+    }
+
+  export interface EventClosureDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EventClosure'], meta: { name: 'EventClosure' } }
+    /**
+     * Find zero or one EventClosure that matches the filter.
+     * @param {EventClosureFindUniqueArgs} args - Arguments to find a EventClosure
+     * @example
+     * // Get one EventClosure
+     * const eventClosure = await prisma.eventClosure.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EventClosureFindUniqueArgs>(args: SelectSubset<T, EventClosureFindUniqueArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EventClosure that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EventClosureFindUniqueOrThrowArgs} args - Arguments to find a EventClosure
+     * @example
+     * // Get one EventClosure
+     * const eventClosure = await prisma.eventClosure.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EventClosureFindUniqueOrThrowArgs>(args: SelectSubset<T, EventClosureFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClosure that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureFindFirstArgs} args - Arguments to find a EventClosure
+     * @example
+     * // Get one EventClosure
+     * const eventClosure = await prisma.eventClosure.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EventClosureFindFirstArgs>(args?: SelectSubset<T, EventClosureFindFirstArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClosure that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureFindFirstOrThrowArgs} args - Arguments to find a EventClosure
+     * @example
+     * // Get one EventClosure
+     * const eventClosure = await prisma.eventClosure.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EventClosureFindFirstOrThrowArgs>(args?: SelectSubset<T, EventClosureFindFirstOrThrowArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EventClosures that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EventClosures
+     * const eventClosures = await prisma.eventClosure.findMany()
+     * 
+     * // Get first 10 EventClosures
+     * const eventClosures = await prisma.eventClosure.findMany({ take: 10 })
+     * 
+     * // Only select the `season`
+     * const eventClosureWithSeasonOnly = await prisma.eventClosure.findMany({ select: { season: true } })
+     * 
+     */
+    findMany<T extends EventClosureFindManyArgs>(args?: SelectSubset<T, EventClosureFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EventClosure.
+     * @param {EventClosureCreateArgs} args - Arguments to create a EventClosure.
+     * @example
+     * // Create one EventClosure
+     * const EventClosure = await prisma.eventClosure.create({
+     *   data: {
+     *     // ... data to create a EventClosure
+     *   }
+     * })
+     * 
+     */
+    create<T extends EventClosureCreateArgs>(args: SelectSubset<T, EventClosureCreateArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EventClosures.
+     * @param {EventClosureCreateManyArgs} args - Arguments to create many EventClosures.
+     * @example
+     * // Create many EventClosures
+     * const eventClosure = await prisma.eventClosure.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EventClosureCreateManyArgs>(args?: SelectSubset<T, EventClosureCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EventClosures and returns the data saved in the database.
+     * @param {EventClosureCreateManyAndReturnArgs} args - Arguments to create many EventClosures.
+     * @example
+     * // Create many EventClosures
+     * const eventClosure = await prisma.eventClosure.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EventClosures and only return the `season`
+     * const eventClosureWithSeasonOnly = await prisma.eventClosure.createManyAndReturn({
+     *   select: { season: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EventClosureCreateManyAndReturnArgs>(args?: SelectSubset<T, EventClosureCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EventClosure.
+     * @param {EventClosureDeleteArgs} args - Arguments to delete one EventClosure.
+     * @example
+     * // Delete one EventClosure
+     * const EventClosure = await prisma.eventClosure.delete({
+     *   where: {
+     *     // ... filter to delete one EventClosure
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EventClosureDeleteArgs>(args: SelectSubset<T, EventClosureDeleteArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EventClosure.
+     * @param {EventClosureUpdateArgs} args - Arguments to update one EventClosure.
+     * @example
+     * // Update one EventClosure
+     * const eventClosure = await prisma.eventClosure.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EventClosureUpdateArgs>(args: SelectSubset<T, EventClosureUpdateArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EventClosures.
+     * @param {EventClosureDeleteManyArgs} args - Arguments to filter EventClosures to delete.
+     * @example
+     * // Delete a few EventClosures
+     * const { count } = await prisma.eventClosure.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EventClosureDeleteManyArgs>(args?: SelectSubset<T, EventClosureDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClosures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EventClosures
+     * const eventClosure = await prisma.eventClosure.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EventClosureUpdateManyArgs>(args: SelectSubset<T, EventClosureUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClosures and returns the data updated in the database.
+     * @param {EventClosureUpdateManyAndReturnArgs} args - Arguments to update many EventClosures.
+     * @example
+     * // Update many EventClosures
+     * const eventClosure = await prisma.eventClosure.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EventClosures and only return the `season`
+     * const eventClosureWithSeasonOnly = await prisma.eventClosure.updateManyAndReturn({
+     *   select: { season: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EventClosureUpdateManyAndReturnArgs>(args: SelectSubset<T, EventClosureUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EventClosure.
+     * @param {EventClosureUpsertArgs} args - Arguments to update or create a EventClosure.
+     * @example
+     * // Update or create a EventClosure
+     * const eventClosure = await prisma.eventClosure.upsert({
+     *   create: {
+     *     // ... data to create a EventClosure
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EventClosure we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EventClosureUpsertArgs>(args: SelectSubset<T, EventClosureUpsertArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EventClosures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureCountArgs} args - Arguments to filter EventClosures to count.
+     * @example
+     * // Count the number of EventClosures
+     * const count = await prisma.eventClosure.count({
+     *   where: {
+     *     // ... the filter for the EventClosures we want to count
+     *   }
+     * })
+    **/
+    count<T extends EventClosureCountArgs>(
+      args?: Subset<T, EventClosureCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EventClosureCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EventClosure.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EventClosureAggregateArgs>(args: Subset<T, EventClosureAggregateArgs>): Prisma.PrismaPromise<GetEventClosureAggregateType<T>>
+
+    /**
+     * Group by EventClosure.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClosureGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EventClosureGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EventClosureGroupByArgs['orderBy'] }
+        : { orderBy?: EventClosureGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EventClosureGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEventClosureGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EventClosure model
+   */
+  readonly fields: EventClosureFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EventClosure.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EventClosureClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    ranking<T extends EventClosure$rankingArgs<ExtArgs> = {}>(args?: Subset<T, EventClosure$rankingArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EventClosure model
+   */
+  interface EventClosureFieldRefs {
+    readonly event: FieldRef<"EventClosure", 'EventType'>
+    readonly season: FieldRef<"EventClosure", 'Int'>
+    readonly closedAt: FieldRef<"EventClosure", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EventClosure findUnique
+   */
+  export type EventClosureFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClosure to fetch.
+     */
+    where: EventClosureWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure findUniqueOrThrow
+   */
+  export type EventClosureFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClosure to fetch.
+     */
+    where: EventClosureWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure findFirst
+   */
+  export type EventClosureFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClosure to fetch.
+     */
+    where?: EventClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClosures to fetch.
+     */
+    orderBy?: EventClosureOrderByWithRelationInput | EventClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClosures.
+     */
+    cursor?: EventClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClosures.
+     */
+    distinct?: EventClosureScalarFieldEnum | EventClosureScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure findFirstOrThrow
+   */
+  export type EventClosureFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClosure to fetch.
+     */
+    where?: EventClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClosures to fetch.
+     */
+    orderBy?: EventClosureOrderByWithRelationInput | EventClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClosures.
+     */
+    cursor?: EventClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClosures.
+     */
+    distinct?: EventClosureScalarFieldEnum | EventClosureScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure findMany
+   */
+  export type EventClosureFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClosures to fetch.
+     */
+    where?: EventClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClosures to fetch.
+     */
+    orderBy?: EventClosureOrderByWithRelationInput | EventClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EventClosures.
+     */
+    cursor?: EventClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClosures.
+     */
+    distinct?: EventClosureScalarFieldEnum | EventClosureScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure create
+   */
+  export type EventClosureCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EventClosure.
+     */
+    data: XOR<EventClosureCreateInput, EventClosureUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure createMany
+   */
+  export type EventClosureCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EventClosures.
+     */
+    data: EventClosureCreateManyInput | EventClosureCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EventClosure createManyAndReturn
+   */
+  export type EventClosureCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * The data used to create many EventClosures.
+     */
+    data: EventClosureCreateManyInput | EventClosureCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EventClosure update
+   */
+  export type EventClosureUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EventClosure.
+     */
+    data: XOR<EventClosureUpdateInput, EventClosureUncheckedUpdateInput>
+    /**
+     * Choose, which EventClosure to update.
+     */
+    where: EventClosureWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure updateMany
+   */
+  export type EventClosureUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EventClosures.
+     */
+    data: XOR<EventClosureUpdateManyMutationInput, EventClosureUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClosures to update
+     */
+    where?: EventClosureWhereInput
+    /**
+     * Limit how many EventClosures to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClosure updateManyAndReturn
+   */
+  export type EventClosureUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * The data used to update EventClosures.
+     */
+    data: XOR<EventClosureUpdateManyMutationInput, EventClosureUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClosures to update
+     */
+    where?: EventClosureWhereInput
+    /**
+     * Limit how many EventClosures to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClosure upsert
+   */
+  export type EventClosureUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EventClosure to update in case it exists.
+     */
+    where: EventClosureWhereUniqueInput
+    /**
+     * In case the EventClosure found by the `where` argument doesn't exist, create a new EventClosure with this data.
+     */
+    create: XOR<EventClosureCreateInput, EventClosureUncheckedCreateInput>
+    /**
+     * In case the EventClosure was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EventClosureUpdateInput, EventClosureUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure delete
+   */
+  export type EventClosureDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+    /**
+     * Filter which EventClosure to delete.
+     */
+    where: EventClosureWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClosure deleteMany
+   */
+  export type EventClosureDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClosures to delete
+     */
+    where?: EventClosureWhereInput
+    /**
+     * Limit how many EventClosures to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClosure.ranking
+   */
+  export type EventClosure$rankingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    where?: EventClanRankingWhereInput
+    orderBy?: EventClanRankingOrderByWithRelationInput | EventClanRankingOrderByWithRelationInput[]
+    cursor?: EventClanRankingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EventClanRankingScalarFieldEnum | EventClanRankingScalarFieldEnum[]
+  }
+
+  /**
+   * EventClosure without action
+   */
+  export type EventClosureDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClosure
+     */
+    select?: EventClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClosure
+     */
+    omit?: EventClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClosureInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model EventClanRanking
+   */
+
+  export type AggregateEventClanRanking = {
+    _count: EventClanRankingCountAggregateOutputType | null
+    _avg: EventClanRankingAvgAggregateOutputType | null
+    _sum: EventClanRankingSumAggregateOutputType | null
+    _min: EventClanRankingMinAggregateOutputType | null
+    _max: EventClanRankingMaxAggregateOutputType | null
+  }
+
+  export type EventClanRankingAvgAggregateOutputType = {
+    season: number | null
+    clanId: number | null
+    rank: number | null
+    score: number | null
+  }
+
+  export type EventClanRankingSumAggregateOutputType = {
+    season: number | null
+    clanId: number | null
+    rank: number | null
+    score: number | null
+  }
+
+  export type EventClanRankingMinAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    clanId: number | null
+    clanName: string | null
+    rank: number | null
+    score: number | null
+  }
+
+  export type EventClanRankingMaxAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    clanId: number | null
+    clanName: string | null
+    rank: number | null
+    score: number | null
+  }
+
+  export type EventClanRankingCountAggregateOutputType = {
+    event: number
+    season: number
+    clanId: number
+    clanName: number
+    rank: number
+    score: number
+    _all: number
+  }
+
+
+  export type EventClanRankingAvgAggregateInputType = {
+    season?: true
+    clanId?: true
+    rank?: true
+    score?: true
+  }
+
+  export type EventClanRankingSumAggregateInputType = {
+    season?: true
+    clanId?: true
+    rank?: true
+    score?: true
+  }
+
+  export type EventClanRankingMinAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    clanName?: true
+    rank?: true
+    score?: true
+  }
+
+  export type EventClanRankingMaxAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    clanName?: true
+    rank?: true
+    score?: true
+  }
+
+  export type EventClanRankingCountAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    clanName?: true
+    rank?: true
+    score?: true
+    _all?: true
+  }
+
+  export type EventClanRankingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClanRanking to aggregate.
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanRankings to fetch.
+     */
+    orderBy?: EventClanRankingOrderByWithRelationInput | EventClanRankingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EventClanRankingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanRankings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanRankings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EventClanRankings
+    **/
+    _count?: true | EventClanRankingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EventClanRankingAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EventClanRankingSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EventClanRankingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EventClanRankingMaxAggregateInputType
+  }
+
+  export type GetEventClanRankingAggregateType<T extends EventClanRankingAggregateArgs> = {
+        [P in keyof T & keyof AggregateEventClanRanking]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEventClanRanking[P]>
+      : GetScalarType<T[P], AggregateEventClanRanking[P]>
+  }
+
+
+
+
+  export type EventClanRankingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClanRankingWhereInput
+    orderBy?: EventClanRankingOrderByWithAggregationInput | EventClanRankingOrderByWithAggregationInput[]
+    by: EventClanRankingScalarFieldEnum[] | EventClanRankingScalarFieldEnum
+    having?: EventClanRankingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EventClanRankingCountAggregateInputType | true
+    _avg?: EventClanRankingAvgAggregateInputType
+    _sum?: EventClanRankingSumAggregateInputType
+    _min?: EventClanRankingMinAggregateInputType
+    _max?: EventClanRankingMaxAggregateInputType
+  }
+
+  export type EventClanRankingGroupByOutputType = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+    _count: EventClanRankingCountAggregateOutputType | null
+    _avg: EventClanRankingAvgAggregateOutputType | null
+    _sum: EventClanRankingSumAggregateOutputType | null
+    _min: EventClanRankingMinAggregateOutputType | null
+    _max: EventClanRankingMaxAggregateOutputType | null
+  }
+
+  type GetEventClanRankingGroupByPayload<T extends EventClanRankingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EventClanRankingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EventClanRankingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EventClanRankingGroupByOutputType[P]>
+            : GetScalarType<T[P], EventClanRankingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EventClanRankingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    clanName?: boolean
+    rank?: boolean
+    score?: boolean
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanRanking"]>
+
+  export type EventClanRankingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    clanName?: boolean
+    rank?: boolean
+    score?: boolean
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanRanking"]>
+
+  export type EventClanRankingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    clanName?: boolean
+    rank?: boolean
+    score?: boolean
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanRanking"]>
+
+  export type EventClanRankingSelectScalar = {
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    clanName?: boolean
+    rank?: boolean
+    score?: boolean
+  }
+
+  export type EventClanRankingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"event" | "season" | "clanId" | "clanName" | "rank" | "score", ExtArgs["result"]["eventClanRanking"]>
+  export type EventClanRankingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }
+  export type EventClanRankingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }
+  export type EventClanRankingIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    closure?: boolean | EventClosureDefaultArgs<ExtArgs>
+  }
+
+  export type $EventClanRankingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EventClanRanking"
+    objects: {
+      closure: Prisma.$EventClosurePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      event: $Enums.EventType
+      season: number
+      clanId: number
+      clanName: string
+      rank: number
+      score: number
+    }, ExtArgs["result"]["eventClanRanking"]>
+    composites: {}
+  }
+
+  type EventClanRankingGetPayload<S extends boolean | null | undefined | EventClanRankingDefaultArgs> = $Result.GetResult<Prisma.$EventClanRankingPayload, S>
+
+  type EventClanRankingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EventClanRankingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: EventClanRankingCountAggregateInputType | true
+    }
+
+  export interface EventClanRankingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EventClanRanking'], meta: { name: 'EventClanRanking' } }
+    /**
+     * Find zero or one EventClanRanking that matches the filter.
+     * @param {EventClanRankingFindUniqueArgs} args - Arguments to find a EventClanRanking
+     * @example
+     * // Get one EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EventClanRankingFindUniqueArgs>(args: SelectSubset<T, EventClanRankingFindUniqueArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EventClanRanking that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EventClanRankingFindUniqueOrThrowArgs} args - Arguments to find a EventClanRanking
+     * @example
+     * // Get one EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EventClanRankingFindUniqueOrThrowArgs>(args: SelectSubset<T, EventClanRankingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClanRanking that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingFindFirstArgs} args - Arguments to find a EventClanRanking
+     * @example
+     * // Get one EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EventClanRankingFindFirstArgs>(args?: SelectSubset<T, EventClanRankingFindFirstArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClanRanking that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingFindFirstOrThrowArgs} args - Arguments to find a EventClanRanking
+     * @example
+     * // Get one EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EventClanRankingFindFirstOrThrowArgs>(args?: SelectSubset<T, EventClanRankingFindFirstOrThrowArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EventClanRankings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EventClanRankings
+     * const eventClanRankings = await prisma.eventClanRanking.findMany()
+     * 
+     * // Get first 10 EventClanRankings
+     * const eventClanRankings = await prisma.eventClanRanking.findMany({ take: 10 })
+     * 
+     * // Only select the `season`
+     * const eventClanRankingWithSeasonOnly = await prisma.eventClanRanking.findMany({ select: { season: true } })
+     * 
+     */
+    findMany<T extends EventClanRankingFindManyArgs>(args?: SelectSubset<T, EventClanRankingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EventClanRanking.
+     * @param {EventClanRankingCreateArgs} args - Arguments to create a EventClanRanking.
+     * @example
+     * // Create one EventClanRanking
+     * const EventClanRanking = await prisma.eventClanRanking.create({
+     *   data: {
+     *     // ... data to create a EventClanRanking
+     *   }
+     * })
+     * 
+     */
+    create<T extends EventClanRankingCreateArgs>(args: SelectSubset<T, EventClanRankingCreateArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EventClanRankings.
+     * @param {EventClanRankingCreateManyArgs} args - Arguments to create many EventClanRankings.
+     * @example
+     * // Create many EventClanRankings
+     * const eventClanRanking = await prisma.eventClanRanking.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EventClanRankingCreateManyArgs>(args?: SelectSubset<T, EventClanRankingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EventClanRankings and returns the data saved in the database.
+     * @param {EventClanRankingCreateManyAndReturnArgs} args - Arguments to create many EventClanRankings.
+     * @example
+     * // Create many EventClanRankings
+     * const eventClanRanking = await prisma.eventClanRanking.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EventClanRankings and only return the `season`
+     * const eventClanRankingWithSeasonOnly = await prisma.eventClanRanking.createManyAndReturn({
+     *   select: { season: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EventClanRankingCreateManyAndReturnArgs>(args?: SelectSubset<T, EventClanRankingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EventClanRanking.
+     * @param {EventClanRankingDeleteArgs} args - Arguments to delete one EventClanRanking.
+     * @example
+     * // Delete one EventClanRanking
+     * const EventClanRanking = await prisma.eventClanRanking.delete({
+     *   where: {
+     *     // ... filter to delete one EventClanRanking
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EventClanRankingDeleteArgs>(args: SelectSubset<T, EventClanRankingDeleteArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EventClanRanking.
+     * @param {EventClanRankingUpdateArgs} args - Arguments to update one EventClanRanking.
+     * @example
+     * // Update one EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EventClanRankingUpdateArgs>(args: SelectSubset<T, EventClanRankingUpdateArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EventClanRankings.
+     * @param {EventClanRankingDeleteManyArgs} args - Arguments to filter EventClanRankings to delete.
+     * @example
+     * // Delete a few EventClanRankings
+     * const { count } = await prisma.eventClanRanking.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EventClanRankingDeleteManyArgs>(args?: SelectSubset<T, EventClanRankingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClanRankings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EventClanRankings
+     * const eventClanRanking = await prisma.eventClanRanking.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EventClanRankingUpdateManyArgs>(args: SelectSubset<T, EventClanRankingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClanRankings and returns the data updated in the database.
+     * @param {EventClanRankingUpdateManyAndReturnArgs} args - Arguments to update many EventClanRankings.
+     * @example
+     * // Update many EventClanRankings
+     * const eventClanRanking = await prisma.eventClanRanking.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EventClanRankings and only return the `season`
+     * const eventClanRankingWithSeasonOnly = await prisma.eventClanRanking.updateManyAndReturn({
+     *   select: { season: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EventClanRankingUpdateManyAndReturnArgs>(args: SelectSubset<T, EventClanRankingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EventClanRanking.
+     * @param {EventClanRankingUpsertArgs} args - Arguments to update or create a EventClanRanking.
+     * @example
+     * // Update or create a EventClanRanking
+     * const eventClanRanking = await prisma.eventClanRanking.upsert({
+     *   create: {
+     *     // ... data to create a EventClanRanking
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EventClanRanking we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EventClanRankingUpsertArgs>(args: SelectSubset<T, EventClanRankingUpsertArgs<ExtArgs>>): Prisma__EventClanRankingClient<$Result.GetResult<Prisma.$EventClanRankingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EventClanRankings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingCountArgs} args - Arguments to filter EventClanRankings to count.
+     * @example
+     * // Count the number of EventClanRankings
+     * const count = await prisma.eventClanRanking.count({
+     *   where: {
+     *     // ... the filter for the EventClanRankings we want to count
+     *   }
+     * })
+    **/
+    count<T extends EventClanRankingCountArgs>(
+      args?: Subset<T, EventClanRankingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EventClanRankingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EventClanRanking.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EventClanRankingAggregateArgs>(args: Subset<T, EventClanRankingAggregateArgs>): Prisma.PrismaPromise<GetEventClanRankingAggregateType<T>>
+
+    /**
+     * Group by EventClanRanking.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanRankingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EventClanRankingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EventClanRankingGroupByArgs['orderBy'] }
+        : { orderBy?: EventClanRankingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EventClanRankingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEventClanRankingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EventClanRanking model
+   */
+  readonly fields: EventClanRankingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EventClanRanking.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EventClanRankingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    closure<T extends EventClosureDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EventClosureDefaultArgs<ExtArgs>>): Prisma__EventClosureClient<$Result.GetResult<Prisma.$EventClosurePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EventClanRanking model
+   */
+  interface EventClanRankingFieldRefs {
+    readonly event: FieldRef<"EventClanRanking", 'EventType'>
+    readonly season: FieldRef<"EventClanRanking", 'Int'>
+    readonly clanId: FieldRef<"EventClanRanking", 'Int'>
+    readonly clanName: FieldRef<"EventClanRanking", 'String'>
+    readonly rank: FieldRef<"EventClanRanking", 'Int'>
+    readonly score: FieldRef<"EventClanRanking", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EventClanRanking findUnique
+   */
+  export type EventClanRankingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanRanking to fetch.
+     */
+    where: EventClanRankingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking findUniqueOrThrow
+   */
+  export type EventClanRankingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanRanking to fetch.
+     */
+    where: EventClanRankingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking findFirst
+   */
+  export type EventClanRankingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanRanking to fetch.
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanRankings to fetch.
+     */
+    orderBy?: EventClanRankingOrderByWithRelationInput | EventClanRankingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClanRankings.
+     */
+    cursor?: EventClanRankingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanRankings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanRankings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanRankings.
+     */
+    distinct?: EventClanRankingScalarFieldEnum | EventClanRankingScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking findFirstOrThrow
+   */
+  export type EventClanRankingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanRanking to fetch.
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanRankings to fetch.
+     */
+    orderBy?: EventClanRankingOrderByWithRelationInput | EventClanRankingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClanRankings.
+     */
+    cursor?: EventClanRankingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanRankings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanRankings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanRankings.
+     */
+    distinct?: EventClanRankingScalarFieldEnum | EventClanRankingScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking findMany
+   */
+  export type EventClanRankingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanRankings to fetch.
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanRankings to fetch.
+     */
+    orderBy?: EventClanRankingOrderByWithRelationInput | EventClanRankingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EventClanRankings.
+     */
+    cursor?: EventClanRankingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanRankings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanRankings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanRankings.
+     */
+    distinct?: EventClanRankingScalarFieldEnum | EventClanRankingScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking create
+   */
+  export type EventClanRankingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EventClanRanking.
+     */
+    data: XOR<EventClanRankingCreateInput, EventClanRankingUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking createMany
+   */
+  export type EventClanRankingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EventClanRankings.
+     */
+    data: EventClanRankingCreateManyInput | EventClanRankingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EventClanRanking createManyAndReturn
+   */
+  export type EventClanRankingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * The data used to create many EventClanRankings.
+     */
+    data: EventClanRankingCreateManyInput | EventClanRankingCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EventClanRanking update
+   */
+  export type EventClanRankingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EventClanRanking.
+     */
+    data: XOR<EventClanRankingUpdateInput, EventClanRankingUncheckedUpdateInput>
+    /**
+     * Choose, which EventClanRanking to update.
+     */
+    where: EventClanRankingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking updateMany
+   */
+  export type EventClanRankingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EventClanRankings.
+     */
+    data: XOR<EventClanRankingUpdateManyMutationInput, EventClanRankingUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClanRankings to update
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * Limit how many EventClanRankings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClanRanking updateManyAndReturn
+   */
+  export type EventClanRankingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * The data used to update EventClanRankings.
+     */
+    data: XOR<EventClanRankingUpdateManyMutationInput, EventClanRankingUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClanRankings to update
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * Limit how many EventClanRankings to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EventClanRanking upsert
+   */
+  export type EventClanRankingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EventClanRanking to update in case it exists.
+     */
+    where: EventClanRankingWhereUniqueInput
+    /**
+     * In case the EventClanRanking found by the `where` argument doesn't exist, create a new EventClanRanking with this data.
+     */
+    create: XOR<EventClanRankingCreateInput, EventClanRankingUncheckedCreateInput>
+    /**
+     * In case the EventClanRanking was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EventClanRankingUpdateInput, EventClanRankingUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking delete
+   */
+  export type EventClanRankingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+    /**
+     * Filter which EventClanRanking to delete.
+     */
+    where: EventClanRankingWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanRanking deleteMany
+   */
+  export type EventClanRankingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClanRankings to delete
+     */
+    where?: EventClanRankingWhereInput
+    /**
+     * Limit how many EventClanRankings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClanRanking without action
+   */
+  export type EventClanRankingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanRanking
+     */
+    select?: EventClanRankingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanRanking
+     */
+    omit?: EventClanRankingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanRankingInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model ServerState
    */
 
@@ -102010,6 +104448,27 @@ export namespace Prisma {
   };
 
   export type EventClanContributionScalarFieldEnum = (typeof EventClanContributionScalarFieldEnum)[keyof typeof EventClanContributionScalarFieldEnum]
+
+
+  export const EventClosureScalarFieldEnum: {
+    event: 'event',
+    season: 'season',
+    closedAt: 'closedAt'
+  };
+
+  export type EventClosureScalarFieldEnum = (typeof EventClosureScalarFieldEnum)[keyof typeof EventClosureScalarFieldEnum]
+
+
+  export const EventClanRankingScalarFieldEnum: {
+    event: 'event',
+    season: 'season',
+    clanId: 'clanId',
+    clanName: 'clanName',
+    rank: 'rank',
+    score: 'score'
+  };
+
+  export type EventClanRankingScalarFieldEnum = (typeof EventClanRankingScalarFieldEnum)[keyof typeof EventClanRankingScalarFieldEnum]
 
 
   export const ServerStateScalarFieldEnum: {
@@ -107911,6 +110370,117 @@ export namespace Prisma {
     points?: IntWithAggregatesFilter<"EventClanContribution"> | number
   }
 
+  export type EventClosureWhereInput = {
+    AND?: EventClosureWhereInput | EventClosureWhereInput[]
+    OR?: EventClosureWhereInput[]
+    NOT?: EventClosureWhereInput | EventClosureWhereInput[]
+    event?: EnumEventTypeFilter<"EventClosure"> | $Enums.EventType
+    season?: IntFilter<"EventClosure"> | number
+    closedAt?: DateTimeFilter<"EventClosure"> | Date | string
+    ranking?: EventClanRankingListRelationFilter
+  }
+
+  export type EventClosureOrderByWithRelationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    closedAt?: SortOrder
+    ranking?: EventClanRankingOrderByRelationAggregateInput
+  }
+
+  export type EventClosureWhereUniqueInput = Prisma.AtLeast<{
+    event_season?: EventClosureEventSeasonCompoundUniqueInput
+    AND?: EventClosureWhereInput | EventClosureWhereInput[]
+    OR?: EventClosureWhereInput[]
+    NOT?: EventClosureWhereInput | EventClosureWhereInput[]
+    event?: EnumEventTypeFilter<"EventClosure"> | $Enums.EventType
+    season?: IntFilter<"EventClosure"> | number
+    closedAt?: DateTimeFilter<"EventClosure"> | Date | string
+    ranking?: EventClanRankingListRelationFilter
+  }, "event_season">
+
+  export type EventClosureOrderByWithAggregationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    closedAt?: SortOrder
+    _count?: EventClosureCountOrderByAggregateInput
+    _avg?: EventClosureAvgOrderByAggregateInput
+    _max?: EventClosureMaxOrderByAggregateInput
+    _min?: EventClosureMinOrderByAggregateInput
+    _sum?: EventClosureSumOrderByAggregateInput
+  }
+
+  export type EventClosureScalarWhereWithAggregatesInput = {
+    AND?: EventClosureScalarWhereWithAggregatesInput | EventClosureScalarWhereWithAggregatesInput[]
+    OR?: EventClosureScalarWhereWithAggregatesInput[]
+    NOT?: EventClosureScalarWhereWithAggregatesInput | EventClosureScalarWhereWithAggregatesInput[]
+    event?: EnumEventTypeWithAggregatesFilter<"EventClosure"> | $Enums.EventType
+    season?: IntWithAggregatesFilter<"EventClosure"> | number
+    closedAt?: DateTimeWithAggregatesFilter<"EventClosure"> | Date | string
+  }
+
+  export type EventClanRankingWhereInput = {
+    AND?: EventClanRankingWhereInput | EventClanRankingWhereInput[]
+    OR?: EventClanRankingWhereInput[]
+    NOT?: EventClanRankingWhereInput | EventClanRankingWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanRanking"> | $Enums.EventType
+    season?: IntFilter<"EventClanRanking"> | number
+    clanId?: IntFilter<"EventClanRanking"> | number
+    clanName?: StringFilter<"EventClanRanking"> | string
+    rank?: IntFilter<"EventClanRanking"> | number
+    score?: IntFilter<"EventClanRanking"> | number
+    closure?: XOR<EventClosureScalarRelationFilter, EventClosureWhereInput>
+  }
+
+  export type EventClanRankingOrderByWithRelationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    clanName?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+    closure?: EventClosureOrderByWithRelationInput
+  }
+
+  export type EventClanRankingWhereUniqueInput = Prisma.AtLeast<{
+    event_season_clanId?: EventClanRankingEventSeasonClanIdCompoundUniqueInput
+    AND?: EventClanRankingWhereInput | EventClanRankingWhereInput[]
+    OR?: EventClanRankingWhereInput[]
+    NOT?: EventClanRankingWhereInput | EventClanRankingWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanRanking"> | $Enums.EventType
+    season?: IntFilter<"EventClanRanking"> | number
+    clanId?: IntFilter<"EventClanRanking"> | number
+    clanName?: StringFilter<"EventClanRanking"> | string
+    rank?: IntFilter<"EventClanRanking"> | number
+    score?: IntFilter<"EventClanRanking"> | number
+    closure?: XOR<EventClosureScalarRelationFilter, EventClosureWhereInput>
+  }, "event_season_clanId">
+
+  export type EventClanRankingOrderByWithAggregationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    clanName?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+    _count?: EventClanRankingCountOrderByAggregateInput
+    _avg?: EventClanRankingAvgOrderByAggregateInput
+    _max?: EventClanRankingMaxOrderByAggregateInput
+    _min?: EventClanRankingMinOrderByAggregateInput
+    _sum?: EventClanRankingSumOrderByAggregateInput
+  }
+
+  export type EventClanRankingScalarWhereWithAggregatesInput = {
+    AND?: EventClanRankingScalarWhereWithAggregatesInput | EventClanRankingScalarWhereWithAggregatesInput[]
+    OR?: EventClanRankingScalarWhereWithAggregatesInput[]
+    NOT?: EventClanRankingScalarWhereWithAggregatesInput | EventClanRankingScalarWhereWithAggregatesInput[]
+    event?: EnumEventTypeWithAggregatesFilter<"EventClanRanking"> | $Enums.EventType
+    season?: IntWithAggregatesFilter<"EventClanRanking"> | number
+    clanId?: IntWithAggregatesFilter<"EventClanRanking"> | number
+    clanName?: StringWithAggregatesFilter<"EventClanRanking"> | string
+    rank?: IntWithAggregatesFilter<"EventClanRanking"> | number
+    score?: IntWithAggregatesFilter<"EventClanRanking"> | number
+  }
+
   export type ServerStateWhereInput = {
     AND?: ServerStateWhereInput | ServerStateWhereInput[]
     OR?: ServerStateWhereInput[]
@@ -113566,6 +116136,111 @@ export namespace Prisma {
     points?: IntFieldUpdateOperationsInput | number
   }
 
+  export type EventClosureCreateInput = {
+    event: $Enums.EventType
+    season: number
+    closedAt?: Date | string
+    ranking?: EventClanRankingCreateNestedManyWithoutClosureInput
+  }
+
+  export type EventClosureUncheckedCreateInput = {
+    event: $Enums.EventType
+    season: number
+    closedAt?: Date | string
+    ranking?: EventClanRankingUncheckedCreateNestedManyWithoutClosureInput
+  }
+
+  export type EventClosureUpdateInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ranking?: EventClanRankingUpdateManyWithoutClosureNestedInput
+  }
+
+  export type EventClosureUncheckedUpdateInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    ranking?: EventClanRankingUncheckedUpdateManyWithoutClosureNestedInput
+  }
+
+  export type EventClosureCreateManyInput = {
+    event: $Enums.EventType
+    season: number
+    closedAt?: Date | string
+  }
+
+  export type EventClosureUpdateManyMutationInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EventClosureUncheckedUpdateManyInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EventClanRankingCreateInput = {
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+    closure: EventClosureCreateNestedOneWithoutRankingInput
+  }
+
+  export type EventClanRankingUncheckedCreateInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+  }
+
+  export type EventClanRankingUpdateInput = {
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+    closure?: EventClosureUpdateOneRequiredWithoutRankingNestedInput
+  }
+
+  export type EventClanRankingUncheckedUpdateInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanRankingCreateManyInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+  }
+
+  export type EventClanRankingUpdateManyMutationInput = {
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanRankingUncheckedUpdateManyInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+  }
+
   export type ServerStateCreateInput = {
     action: $Enums.ServerAction
     nextCheck: Date | string
@@ -118576,6 +121251,99 @@ export namespace Prisma {
     season?: SortOrder
     clanId?: SortOrder
     points?: SortOrder
+  }
+
+  export type EventClanRankingListRelationFilter = {
+    every?: EventClanRankingWhereInput
+    some?: EventClanRankingWhereInput
+    none?: EventClanRankingWhereInput
+  }
+
+  export type EventClanRankingOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EventClosureEventSeasonCompoundUniqueInput = {
+    event: $Enums.EventType
+    season: number
+  }
+
+  export type EventClosureCountOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type EventClosureAvgOrderByAggregateInput = {
+    season?: SortOrder
+  }
+
+  export type EventClosureMaxOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type EventClosureMinOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    closedAt?: SortOrder
+  }
+
+  export type EventClosureSumOrderByAggregateInput = {
+    season?: SortOrder
+  }
+
+  export type EventClosureScalarRelationFilter = {
+    is?: EventClosureWhereInput
+    isNot?: EventClosureWhereInput
+  }
+
+  export type EventClanRankingEventSeasonClanIdCompoundUniqueInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+  }
+
+  export type EventClanRankingCountOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    clanName?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+  }
+
+  export type EventClanRankingAvgOrderByAggregateInput = {
+    season?: SortOrder
+    clanId?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+  }
+
+  export type EventClanRankingMaxOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    clanName?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+  }
+
+  export type EventClanRankingMinOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    clanName?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
+  }
+
+  export type EventClanRankingSumOrderByAggregateInput = {
+    season?: SortOrder
+    clanId?: SortOrder
+    rank?: SortOrder
+    score?: SortOrder
   }
 
   export type EnumServerActionFilter<$PrismaModel = never> = {
@@ -125738,6 +128506,62 @@ export namespace Prisma {
     upsert?: PlayerUpsertWithoutEventClanContributionsInput
     connect?: PlayerWhereUniqueInput
     update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutEventClanContributionsInput, PlayerUpdateWithoutEventClanContributionsInput>, PlayerUncheckedUpdateWithoutEventClanContributionsInput>
+  }
+
+  export type EventClanRankingCreateNestedManyWithoutClosureInput = {
+    create?: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput> | EventClanRankingCreateWithoutClosureInput[] | EventClanRankingUncheckedCreateWithoutClosureInput[]
+    connectOrCreate?: EventClanRankingCreateOrConnectWithoutClosureInput | EventClanRankingCreateOrConnectWithoutClosureInput[]
+    createMany?: EventClanRankingCreateManyClosureInputEnvelope
+    connect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+  }
+
+  export type EventClanRankingUncheckedCreateNestedManyWithoutClosureInput = {
+    create?: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput> | EventClanRankingCreateWithoutClosureInput[] | EventClanRankingUncheckedCreateWithoutClosureInput[]
+    connectOrCreate?: EventClanRankingCreateOrConnectWithoutClosureInput | EventClanRankingCreateOrConnectWithoutClosureInput[]
+    createMany?: EventClanRankingCreateManyClosureInputEnvelope
+    connect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+  }
+
+  export type EventClanRankingUpdateManyWithoutClosureNestedInput = {
+    create?: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput> | EventClanRankingCreateWithoutClosureInput[] | EventClanRankingUncheckedCreateWithoutClosureInput[]
+    connectOrCreate?: EventClanRankingCreateOrConnectWithoutClosureInput | EventClanRankingCreateOrConnectWithoutClosureInput[]
+    upsert?: EventClanRankingUpsertWithWhereUniqueWithoutClosureInput | EventClanRankingUpsertWithWhereUniqueWithoutClosureInput[]
+    createMany?: EventClanRankingCreateManyClosureInputEnvelope
+    set?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    disconnect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    delete?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    connect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    update?: EventClanRankingUpdateWithWhereUniqueWithoutClosureInput | EventClanRankingUpdateWithWhereUniqueWithoutClosureInput[]
+    updateMany?: EventClanRankingUpdateManyWithWhereWithoutClosureInput | EventClanRankingUpdateManyWithWhereWithoutClosureInput[]
+    deleteMany?: EventClanRankingScalarWhereInput | EventClanRankingScalarWhereInput[]
+  }
+
+  export type EventClanRankingUncheckedUpdateManyWithoutClosureNestedInput = {
+    create?: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput> | EventClanRankingCreateWithoutClosureInput[] | EventClanRankingUncheckedCreateWithoutClosureInput[]
+    connectOrCreate?: EventClanRankingCreateOrConnectWithoutClosureInput | EventClanRankingCreateOrConnectWithoutClosureInput[]
+    upsert?: EventClanRankingUpsertWithWhereUniqueWithoutClosureInput | EventClanRankingUpsertWithWhereUniqueWithoutClosureInput[]
+    createMany?: EventClanRankingCreateManyClosureInputEnvelope
+    set?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    disconnect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    delete?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    connect?: EventClanRankingWhereUniqueInput | EventClanRankingWhereUniqueInput[]
+    update?: EventClanRankingUpdateWithWhereUniqueWithoutClosureInput | EventClanRankingUpdateWithWhereUniqueWithoutClosureInput[]
+    updateMany?: EventClanRankingUpdateManyWithWhereWithoutClosureInput | EventClanRankingUpdateManyWithWhereWithoutClosureInput[]
+    deleteMany?: EventClanRankingScalarWhereInput | EventClanRankingScalarWhereInput[]
+  }
+
+  export type EventClosureCreateNestedOneWithoutRankingInput = {
+    create?: XOR<EventClosureCreateWithoutRankingInput, EventClosureUncheckedCreateWithoutRankingInput>
+    connectOrCreate?: EventClosureCreateOrConnectWithoutRankingInput
+    connect?: EventClosureWhereUniqueInput
+  }
+
+  export type EventClosureUpdateOneRequiredWithoutRankingNestedInput = {
+    create?: XOR<EventClosureCreateWithoutRankingInput, EventClosureUncheckedCreateWithoutRankingInput>
+    connectOrCreate?: EventClosureCreateOrConnectWithoutRankingInput
+    upsert?: EventClosureUpsertWithoutRankingInput
+    connect?: EventClosureWhereUniqueInput
+    update?: XOR<XOR<EventClosureUpdateToOneWithWhereWithoutRankingInput, EventClosureUpdateWithoutRankingInput>, EventClosureUncheckedUpdateWithoutRankingInput>
   }
 
   export type EnumServerActionFieldUpdateOperationsInput = {
@@ -155782,6 +158606,98 @@ export namespace Prisma {
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
   }
 
+  export type EventClanRankingCreateWithoutClosureInput = {
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+  }
+
+  export type EventClanRankingUncheckedCreateWithoutClosureInput = {
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+  }
+
+  export type EventClanRankingCreateOrConnectWithoutClosureInput = {
+    where: EventClanRankingWhereUniqueInput
+    create: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput>
+  }
+
+  export type EventClanRankingCreateManyClosureInputEnvelope = {
+    data: EventClanRankingCreateManyClosureInput | EventClanRankingCreateManyClosureInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type EventClanRankingUpsertWithWhereUniqueWithoutClosureInput = {
+    where: EventClanRankingWhereUniqueInput
+    update: XOR<EventClanRankingUpdateWithoutClosureInput, EventClanRankingUncheckedUpdateWithoutClosureInput>
+    create: XOR<EventClanRankingCreateWithoutClosureInput, EventClanRankingUncheckedCreateWithoutClosureInput>
+  }
+
+  export type EventClanRankingUpdateWithWhereUniqueWithoutClosureInput = {
+    where: EventClanRankingWhereUniqueInput
+    data: XOR<EventClanRankingUpdateWithoutClosureInput, EventClanRankingUncheckedUpdateWithoutClosureInput>
+  }
+
+  export type EventClanRankingUpdateManyWithWhereWithoutClosureInput = {
+    where: EventClanRankingScalarWhereInput
+    data: XOR<EventClanRankingUpdateManyMutationInput, EventClanRankingUncheckedUpdateManyWithoutClosureInput>
+  }
+
+  export type EventClanRankingScalarWhereInput = {
+    AND?: EventClanRankingScalarWhereInput | EventClanRankingScalarWhereInput[]
+    OR?: EventClanRankingScalarWhereInput[]
+    NOT?: EventClanRankingScalarWhereInput | EventClanRankingScalarWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanRanking"> | $Enums.EventType
+    season?: IntFilter<"EventClanRanking"> | number
+    clanId?: IntFilter<"EventClanRanking"> | number
+    clanName?: StringFilter<"EventClanRanking"> | string
+    rank?: IntFilter<"EventClanRanking"> | number
+    score?: IntFilter<"EventClanRanking"> | number
+  }
+
+  export type EventClosureCreateWithoutRankingInput = {
+    event: $Enums.EventType
+    season: number
+    closedAt?: Date | string
+  }
+
+  export type EventClosureUncheckedCreateWithoutRankingInput = {
+    event: $Enums.EventType
+    season: number
+    closedAt?: Date | string
+  }
+
+  export type EventClosureCreateOrConnectWithoutRankingInput = {
+    where: EventClosureWhereUniqueInput
+    create: XOR<EventClosureCreateWithoutRankingInput, EventClosureUncheckedCreateWithoutRankingInput>
+  }
+
+  export type EventClosureUpsertWithoutRankingInput = {
+    update: XOR<EventClosureUpdateWithoutRankingInput, EventClosureUncheckedUpdateWithoutRankingInput>
+    create: XOR<EventClosureCreateWithoutRankingInput, EventClosureUncheckedCreateWithoutRankingInput>
+    where?: EventClosureWhereInput
+  }
+
+  export type EventClosureUpdateToOneWithWhereWithoutRankingInput = {
+    where?: EventClosureWhereInput
+    data: XOR<EventClosureUpdateWithoutRankingInput, EventClosureUncheckedUpdateWithoutRankingInput>
+  }
+
+  export type EventClosureUpdateWithoutRankingInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EventClosureUncheckedUpdateWithoutRankingInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    closedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PlayerCreateWithoutDungeonRunsInput = {
     customText?: string | null
     name: string
@@ -161737,6 +164653,34 @@ export namespace Prisma {
     metadata?: NullableStringFieldUpdateOperationsInput | string | null
     FBTournamentId?: NullableStringFieldUpdateOperationsInput | string | null
     FBTournamentLeftId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EventClanRankingCreateManyClosureInput = {
+    clanId: number
+    clanName: string
+    rank: number
+    score: number
+  }
+
+  export type EventClanRankingUpdateWithoutClosureInput = {
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanRankingUncheckedUpdateWithoutClosureInput = {
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanRankingUncheckedUpdateManyWithoutClosureInput = {
+    clanId?: IntFieldUpdateOperationsInput | number
+    clanName?: StringFieldUpdateOperationsInput | string
+    rank?: IntFieldUpdateOperationsInput | number
+    score?: IntFieldUpdateOperationsInput | number
   }
 
   export type DungeonRunCreateManyDungeonInput = {
