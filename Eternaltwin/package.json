@@ -1,6 +1,6 @@
 {
   "name": "eternal-twin",
-  "version": "0.20.10",
+  "version": "0.21.0",
   "private": true,
   "scripts": {
     "etwin": "yarn eternaltwin start",
