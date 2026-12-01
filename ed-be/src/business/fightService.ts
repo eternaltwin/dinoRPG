@@ -60,6 +60,9 @@ import { assertCanReadArchive, isClanChampionshipArchive } from '../utils/archiv
 import { FightStep } from '@drpg/core/models/fight/FightStep';
 import { gameConfig } from '../utils/gameConfig.js';
 
+/** Chance (in %) that an event monster killed during Christmas drops a Christmas ticket */
+export const CHRISTMAS_TICKET_DROP_PERCENT = 5;
+
 /**
  * @summary Process a fight
  * @param req
@@ -467,7 +470,7 @@ export async function rewardFightVsMonsters(
 			clanEventPoints.set(m.events[0], (clanEventPoints.get(m.events[0]) ?? 0) + 1);
 			switch (m.events[0]) {
 				case GameEvent.CHRISTMAS:
-					if (Math.floor(Math.random() * 100) <= 5) {
+					if (Math.floor(Math.random() * 100) < CHRISTMAS_TICKET_DROP_PERCENT) {
 						itemWon = Item.CHRISTMAS_TICKET;
 						await increaseItemQuantity(playerId, Item.CHRISTMAS_TICKET, 1);
 						await createLog(LogType.ItemFound, playerId, fightResult.attackers[0].dinozId, Item.CHRISTMAS_TICKET);

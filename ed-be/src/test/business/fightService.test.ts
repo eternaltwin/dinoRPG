@@ -45,6 +45,8 @@ import { FightOutcome } from '@drpg/core/models/fight/FightResult';
 import { createCatch, removeCatch, updateCatch } from '../../dao/dinozCatchDao.js';
 import * as dinozDao from '../../dao/dinozDao.js';
 import * as playerDao from '../../dao/playerDao.js';
+import { increaseItemQuantity } from '../../dao/playerItemDao.js';
+import { Item } from '@drpg/core/models/item/ItemList';
 import {
 	getPlayerEventProgression,
 	increaseClanEventContribution,
@@ -270,6 +272,32 @@ describe('seasonal event progression', () => {
 		);
 		expect(increasePlayerEventProgression).not.toHaveBeenCalled();
 		expect(increaseClanEventContribution).not.toHaveBeenCalled();
+	});
+
+	it.each([
+		{ roll: 0.0499, granted: true },
+		{ roll: 0.05, granted: false }
+	])('drops a Christmas ticket 5 % of the time (roll $roll)', async ({ roll, granted }) => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 11, 10, 12));
+		const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(roll);
+		try {
+			const team = [{ id: 1, level: 20, experience: 0, life: 120, placeId: PLACE, status: [], skills: [], items: [] }];
+			await rewardFightVsMonsters(
+				team as never,
+				[{ ...monsterList[Monster.PIGLOUNOU] }],
+				victoryAgainst(Monster.PIGLOUNOU) as never,
+				PLACE,
+				{ id: 'p1', teacher: false }
+			);
+		} finally {
+			randomSpy.mockRestore();
+		}
+		if (granted) {
+			expect(increaseItemQuantity).toHaveBeenCalledWith('p1', Item.CHRISTMAS_TICKET, 1);
+		} else {
+			expect(increaseItemQuantity).not.toHaveBeenCalledWith('p1', Item.CHRISTMAS_TICKET, 1);
+		}
 	});
 
 	it('reads the daily progression of the current season', async () => {
