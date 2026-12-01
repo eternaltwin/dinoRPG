@@ -743,5 +743,14 @@
 		"tierFrom": "- From {{min}} points: {{rewards}}",
 		"tierRange": "- From {{min}} to {{max}} points: {{rewards}}",
 		"none": "- None"
+	},
+	"rankRewards": {
+		"tooManyTiers": "Too many reward tiers.",
+		"invalidRange": "Tier {{tier}}: invalid ranks (the first rank starts at 1, the last rank is empty or greater than or equal to the first).",
+		"overlap": "Tier {{tier}}: it overlaps another tier.",
+		"tooManyItems": "Tier {{tier}}: too many items.",
+		"unknownItem": "Tier {{tier}}: unknown item.",
+		"invalidQuantity": "Tier {{tier}}: invalid quantity.",
+		"duplicateItem": "Tier {{tier}}: the same item is listed twice."
 	}
 }
