@@ -120,7 +120,7 @@ export async function getRankingWarClansRequest(page: number) {
 	});
 }
 
-export async function getEventRankingClansRequest(page: number, event: EventType) {
+export async function getEventRankingClansRequest(page: number, event: EventType, season: number) {
 	return withSpan(getEventRankingClansRequest.name, async () => {
 		const topClans: {
 			id: number;
@@ -138,7 +138,7 @@ export async function getEventRankingClansRequest(page: number, event: EventType
     FROM "Clan" c
     INNER JOIN "ClanMember" cm ON c.id = cm."clanId"
     INNER JOIN "Events" e ON cm."playerId" = e."playerId"
-    WHERE e.event = ${event}::"EventType"
+    WHERE e.event = ${event}::"EventType" AND e.season = ${season}
     GROUP BY c.id, c.name
     ORDER BY "totalScore" DESC
     LIMIT 20
@@ -467,7 +467,8 @@ export async function getClanMembersListRequest(clanId: number) {
 								totalProgression: true
 							},
 							where: {
-								event: event?.name
+								event: event?.name,
+								season: event?.season
 							}
 						}
 					}
@@ -539,6 +540,7 @@ export async function acceptPlayerJoinRequest(requestId: number, acceptorId: str
 			}
 		});
 
+		const currentEvent = currentEvents()[0];
 		const [clanMember] = await prisma.$transaction([
 			prisma.clanMember.create({
 				data: {
@@ -557,7 +559,10 @@ export async function acceptPlayerJoinRequest(requestId: number, acceptorId: str
 							name: true,
 							lastLogin: true,
 							leaderOf: { select: { id: true } },
-							Events: { select: { totalProgression: true } }
+							Events: {
+								select: { totalProgression: true },
+								where: { event: currentEvent?.name, season: currentEvent?.season }
+							}
 						}
 					},
 					clan: { select: { id: true, name: true } }

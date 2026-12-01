@@ -1181,12 +1181,14 @@ model GameDinoz {
 
 model Events {
   event            EventType
+  /// Year the event occurrence started; rows of past seasons are kept as an archive.
+  season           Int
   playerId         String    @db.Uuid
   player           Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
   totalProgression Int
   dailyProgression Int
 
-  @@id([event, playerId])
+  @@id([event, season, playerId])
 }
 
 model ServerState {

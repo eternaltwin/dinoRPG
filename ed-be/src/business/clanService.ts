@@ -95,7 +95,7 @@ export async function getRankingClans(req: Request) {
 		return await getRankingClansRequest(page);
 	} else if (req.params.type === ClanRankingType.EVENT) {
 		const event = currentEvents();
-		return await getEventRankingClansRequest(page, event[0].name);
+		return await getEventRankingClansRequest(page, event[0].name, event[0].season);
 	} else if (req.params.type === ClanRankingType.WAR) {
 		return await getRankingWarClansRequest(page);
 	}

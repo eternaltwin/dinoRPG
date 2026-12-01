@@ -850,6 +850,7 @@ exports.Prisma.GameDinozScalarFieldEnum = {
 
 exports.Prisma.EventsScalarFieldEnum = {
   event: 'event',
+  season: 'season',
   playerId: 'playerId',
   totalProgression: 'totalProgression',
   dailyProgression: 'dailyProgression'

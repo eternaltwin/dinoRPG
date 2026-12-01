@@ -1,19 +1,19 @@
 import { GameEvent } from '@drpg/core/models/event/Events';
 import { prisma } from '../prisma.js';
 
-export async function getPlayerEventProgression(playerId: string, event: GameEvent) {
+export async function getPlayerEventProgression(playerId: string, event: GameEvent, season: number) {
 	const informations = await prisma.events.findUnique({
 		where: {
-			event_playerId: { playerId, event }
+			event_season_playerId: { playerId, event, season }
 		}
 	});
 	return informations;
 }
 
-export async function increasePlayerEventProgression(playerId: string, event: GameEvent) {
+export async function increasePlayerEventProgression(playerId: string, event: GameEvent, season: number) {
 	await prisma.events.upsert({
 		where: {
-			event_playerId: { playerId, event }
+			event_season_playerId: { playerId, event, season }
 		},
 		update: {
 			totalProgression: { increment: 1 },
@@ -23,6 +23,7 @@ export async function increasePlayerEventProgression(playerId: string, event: Ga
 			totalProgression: 1,
 			dailyProgression: 1,
 			event: event,
+			season: season,
 			playerId: playerId
 		}
 	});

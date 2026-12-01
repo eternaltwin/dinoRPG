@@ -2,7 +2,7 @@ import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { ConditionEnum } from '@drpg/core/models/enums/Parser';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
 import { StatTracking } from '@drpg/core/models/enums/statTracking';
-import { currentEvents, EventDetails, GameEvent } from '@drpg/core/models/event/Events';
+import { currentEvents, EventDetails, GameEvent, getEventSeason } from '@drpg/core/models/event/Events';
 import { bossList } from '@drpg/core/models/fight/BossList';
 import {
 	DinozToGetFighter,
@@ -457,7 +457,7 @@ export async function rewardFightVsMonsters(
 
 	for (const m of eventMonsters) {
 		if (m.events && m.events.length > 0 && victory) {
-			await increasePlayerEventProgression(playerId, m.events[0]);
+			await increasePlayerEventProgression(playerId, m.events[0], getEventSeason(m.events[0]));
 			switch (m.events[0]) {
 				case GameEvent.CHRISTMAS:
 					if (Math.floor(Math.random() * 100) <= 5) {
@@ -668,7 +668,7 @@ export async function generateMonsterList(
 	const events = currentEvents();
 	let eventMonsterKilled = 0;
 	if (events.length > 0) {
-		const playerEvent = await getPlayerEventProgression(team[0].playerId, events[0].name);
+		const playerEvent = await getPlayerEventProgression(team[0].playerId, events[0].name, events[0].season);
 		eventMonsterKilled = playerEvent?.dailyProgression ?? 0;
 	}
 	const monsters = Object.values(monsterList)

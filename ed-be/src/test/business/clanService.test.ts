@@ -77,7 +77,7 @@ vi.mock('../../prisma.js', () => ({
 }));
 vi.mock('../../business/clanChampionshipMatchService.js', () => ({ removePlayerFromBoards: vi.fn() }));
 vi.mock('../../business/serverEventService.js', () => ({ kickPlayerFromWsChannels: vi.fn() }));
-vi.mock('@drpg/core/models/event/Events', () => ({ currentEvents: () => [{ name: 'evt' }] }));
+vi.mock('@drpg/core/models/event/Events', () => ({ currentEvents: () => [{ name: 'evt', season: 2026 }] }));
 
 import { kickPlayerFromWsChannels } from '../../business/serverEventService.js';
 import * as clansDao from '../../dao/clansDao.js';
@@ -113,6 +113,7 @@ describe('listing & search', () => {
 		vi.mocked(clansDao.getRankingWarClansRequest).mockResolvedValue(['w'] as never);
 		expect(await svc.getRankingClans(req({ page: '1', type: ClanRankingType.TREASURE }))).toEqual(['t']);
 		expect(await svc.getRankingClans(req({ page: '1', type: ClanRankingType.EVENT }))).toEqual(['e']);
+		expect(clansDao.getEventRankingClansRequest).toHaveBeenCalledWith(1, 'evt', 2026);
 		expect(await svc.getRankingClans(req({ page: '1', type: ClanRankingType.WAR }))).toEqual(['w']);
 		expect(await svc.getRankingClans(req({ page: '1', type: 'other' }))).toEqual(['t']);
 	});

@@ -95115,17 +95115,20 @@ export namespace Prisma {
   }
 
   export type EventsAvgAggregateOutputType = {
+    season: number | null
     totalProgression: number | null
     dailyProgression: number | null
   }
 
   export type EventsSumAggregateOutputType = {
+    season: number | null
     totalProgression: number | null
     dailyProgression: number | null
   }
 
   export type EventsMinAggregateOutputType = {
     event: $Enums.EventType | null
+    season: number | null
     playerId: string | null
     totalProgression: number | null
     dailyProgression: number | null
@@ -95133,6 +95136,7 @@ export namespace Prisma {
 
   export type EventsMaxAggregateOutputType = {
     event: $Enums.EventType | null
+    season: number | null
     playerId: string | null
     totalProgression: number | null
     dailyProgression: number | null
@@ -95140,6 +95144,7 @@ export namespace Prisma {
 
   export type EventsCountAggregateOutputType = {
     event: number
+    season: number
     playerId: number
     totalProgression: number
     dailyProgression: number
@@ -95148,17 +95153,20 @@ export namespace Prisma {
 
 
   export type EventsAvgAggregateInputType = {
+    season?: true
     totalProgression?: true
     dailyProgression?: true
   }
 
   export type EventsSumAggregateInputType = {
+    season?: true
     totalProgression?: true
     dailyProgression?: true
   }
 
   export type EventsMinAggregateInputType = {
     event?: true
+    season?: true
     playerId?: true
     totalProgression?: true
     dailyProgression?: true
@@ -95166,6 +95174,7 @@ export namespace Prisma {
 
   export type EventsMaxAggregateInputType = {
     event?: true
+    season?: true
     playerId?: true
     totalProgression?: true
     dailyProgression?: true
@@ -95173,6 +95182,7 @@ export namespace Prisma {
 
   export type EventsCountAggregateInputType = {
     event?: true
+    season?: true
     playerId?: true
     totalProgression?: true
     dailyProgression?: true
@@ -95267,6 +95277,7 @@ export namespace Prisma {
 
   export type EventsGroupByOutputType = {
     event: $Enums.EventType
+    season: number
     playerId: string
     totalProgression: number
     dailyProgression: number
@@ -95293,6 +95304,7 @@ export namespace Prisma {
 
   export type EventsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     event?: boolean
+    season?: boolean
     playerId?: boolean
     totalProgression?: boolean
     dailyProgression?: boolean
@@ -95301,6 +95313,7 @@ export namespace Prisma {
 
   export type EventsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     event?: boolean
+    season?: boolean
     playerId?: boolean
     totalProgression?: boolean
     dailyProgression?: boolean
@@ -95309,6 +95322,7 @@ export namespace Prisma {
 
   export type EventsSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     event?: boolean
+    season?: boolean
     playerId?: boolean
     totalProgression?: boolean
     dailyProgression?: boolean
@@ -95317,12 +95331,13 @@ export namespace Prisma {
 
   export type EventsSelectScalar = {
     event?: boolean
+    season?: boolean
     playerId?: boolean
     totalProgression?: boolean
     dailyProgression?: boolean
   }
 
-  export type EventsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"event" | "playerId" | "totalProgression" | "dailyProgression", ExtArgs["result"]["events"]>
+  export type EventsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"event" | "season" | "playerId" | "totalProgression" | "dailyProgression", ExtArgs["result"]["events"]>
   export type EventsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     player?: boolean | PlayerDefaultArgs<ExtArgs>
   }
@@ -95340,6 +95355,10 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       event: $Enums.EventType
+      /**
+       * Year the event occurrence started; rows of past seasons are kept as an archive.
+       */
+      season: number
       playerId: string
       totalProgression: number
       dailyProgression: number
@@ -95426,8 +95445,8 @@ export namespace Prisma {
      * // Get first 10 Events
      * const events = await prisma.events.findMany({ take: 10 })
      * 
-     * // Only select the `playerId`
-     * const eventsWithPlayerIdOnly = await prisma.events.findMany({ select: { playerId: true } })
+     * // Only select the `season`
+     * const eventsWithSeasonOnly = await prisma.events.findMany({ select: { season: true } })
      * 
      */
     findMany<T extends EventsFindManyArgs>(args?: SelectSubset<T, EventsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -95471,9 +95490,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many Events and only return the `playerId`
-     * const eventsWithPlayerIdOnly = await prisma.events.createManyAndReturn({
-     *   select: { playerId: true },
+     * // Create many Events and only return the `season`
+     * const eventsWithSeasonOnly = await prisma.events.createManyAndReturn({
+     *   select: { season: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -95562,9 +95581,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Events and only return the `playerId`
-     * const eventsWithPlayerIdOnly = await prisma.events.updateManyAndReturn({
-     *   select: { playerId: true },
+     * // Update zero or more Events and only return the `season`
+     * const eventsWithSeasonOnly = await prisma.events.updateManyAndReturn({
+     *   select: { season: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -95768,6 +95787,7 @@ export namespace Prisma {
    */
   interface EventsFieldRefs {
     readonly event: FieldRef<"Events", 'EventType'>
+    readonly season: FieldRef<"Events", 'Int'>
     readonly playerId: FieldRef<"Events", 'String'>
     readonly totalProgression: FieldRef<"Events", 'Int'>
     readonly dailyProgression: FieldRef<"Events", 'Int'>
@@ -100681,6 +100701,7 @@ export namespace Prisma {
 
   export const EventsScalarFieldEnum: {
     event: 'event',
+    season: 'season',
     playerId: 'playerId',
     totalProgression: 'totalProgression',
     dailyProgression: 'dailyProgression'
@@ -106468,6 +106489,7 @@ export namespace Prisma {
     OR?: EventsWhereInput[]
     NOT?: EventsWhereInput | EventsWhereInput[]
     event?: EnumEventTypeFilter<"Events"> | $Enums.EventType
+    season?: IntFilter<"Events"> | number
     playerId?: UuidFilter<"Events"> | string
     totalProgression?: IntFilter<"Events"> | number
     dailyProgression?: IntFilter<"Events"> | number
@@ -106476,6 +106498,7 @@ export namespace Prisma {
 
   export type EventsOrderByWithRelationInput = {
     event?: SortOrder
+    season?: SortOrder
     playerId?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
@@ -106483,19 +106506,21 @@ export namespace Prisma {
   }
 
   export type EventsWhereUniqueInput = Prisma.AtLeast<{
-    event_playerId?: EventsEventPlayerIdCompoundUniqueInput
+    event_season_playerId?: EventsEventSeasonPlayerIdCompoundUniqueInput
     AND?: EventsWhereInput | EventsWhereInput[]
     OR?: EventsWhereInput[]
     NOT?: EventsWhereInput | EventsWhereInput[]
     event?: EnumEventTypeFilter<"Events"> | $Enums.EventType
+    season?: IntFilter<"Events"> | number
     playerId?: UuidFilter<"Events"> | string
     totalProgression?: IntFilter<"Events"> | number
     dailyProgression?: IntFilter<"Events"> | number
     player?: XOR<PlayerScalarRelationFilter, PlayerWhereInput>
-  }, "event_playerId">
+  }, "event_season_playerId">
 
   export type EventsOrderByWithAggregationInput = {
     event?: SortOrder
+    season?: SortOrder
     playerId?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
@@ -106511,6 +106536,7 @@ export namespace Prisma {
     OR?: EventsScalarWhereWithAggregatesInput[]
     NOT?: EventsScalarWhereWithAggregatesInput | EventsScalarWhereWithAggregatesInput[]
     event?: EnumEventTypeWithAggregatesFilter<"Events"> | $Enums.EventType
+    season?: IntWithAggregatesFilter<"Events"> | number
     playerId?: UuidWithAggregatesFilter<"Events"> | string
     totalProgression?: IntWithAggregatesFilter<"Events"> | number
     dailyProgression?: IntWithAggregatesFilter<"Events"> | number
@@ -112056,6 +112082,7 @@ export namespace Prisma {
 
   export type EventsCreateInput = {
     event: $Enums.EventType
+    season: number
     totalProgression: number
     dailyProgression: number
     player: PlayerCreateNestedOneWithoutEventsInput
@@ -112063,6 +112090,7 @@ export namespace Prisma {
 
   export type EventsUncheckedCreateInput = {
     event: $Enums.EventType
+    season: number
     playerId: string
     totalProgression: number
     dailyProgression: number
@@ -112070,6 +112098,7 @@ export namespace Prisma {
 
   export type EventsUpdateInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
     player?: PlayerUpdateOneRequiredWithoutEventsNestedInput
@@ -112077,6 +112106,7 @@ export namespace Prisma {
 
   export type EventsUncheckedUpdateInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     playerId?: StringFieldUpdateOperationsInput | string
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
@@ -112084,6 +112114,7 @@ export namespace Prisma {
 
   export type EventsCreateManyInput = {
     event: $Enums.EventType
+    season: number
     playerId: string
     totalProgression: number
     dailyProgression: number
@@ -112091,12 +112122,14 @@ export namespace Prisma {
 
   export type EventsUpdateManyMutationInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
   }
 
   export type EventsUncheckedUpdateManyInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     playerId?: StringFieldUpdateOperationsInput | string
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
@@ -117009,25 +117042,29 @@ export namespace Prisma {
     not?: NestedEnumEventTypeFilter<$PrismaModel> | $Enums.EventType
   }
 
-  export type EventsEventPlayerIdCompoundUniqueInput = {
+  export type EventsEventSeasonPlayerIdCompoundUniqueInput = {
     event: $Enums.EventType
+    season: number
     playerId: string
   }
 
   export type EventsCountOrderByAggregateInput = {
     event?: SortOrder
+    season?: SortOrder
     playerId?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
   }
 
   export type EventsAvgOrderByAggregateInput = {
+    season?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
   }
 
   export type EventsMaxOrderByAggregateInput = {
     event?: SortOrder
+    season?: SortOrder
     playerId?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
@@ -117035,12 +117072,14 @@ export namespace Prisma {
 
   export type EventsMinOrderByAggregateInput = {
     event?: SortOrder
+    season?: SortOrder
     playerId?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
   }
 
   export type EventsSumOrderByAggregateInput = {
+    season?: SortOrder
     totalProgression?: SortOrder
     dailyProgression?: SortOrder
   }
@@ -131726,12 +131765,14 @@ export namespace Prisma {
 
   export type EventsCreateWithoutPlayerInput = {
     event: $Enums.EventType
+    season: number
     totalProgression: number
     dailyProgression: number
   }
 
   export type EventsUncheckedCreateWithoutPlayerInput = {
     event: $Enums.EventType
+    season: number
     totalProgression: number
     dailyProgression: number
   }
@@ -132863,6 +132904,7 @@ export namespace Prisma {
     OR?: EventsScalarWhereInput[]
     NOT?: EventsScalarWhereInput | EventsScalarWhereInput[]
     event?: EnumEventTypeFilter<"Events"> | $Enums.EventType
+    season?: IntFilter<"Events"> | number
     playerId?: UuidFilter<"Events"> | string
     totalProgression?: IntFilter<"Events"> | number
     dailyProgression?: IntFilter<"Events"> | number
@@ -155569,6 +155611,7 @@ export namespace Prisma {
 
   export type EventsCreateManyPlayerInput = {
     event: $Enums.EventType
+    season: number
     totalProgression: number
     dailyProgression: number
   }
@@ -156620,18 +156663,21 @@ export namespace Prisma {
 
   export type EventsUpdateWithoutPlayerInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
   }
 
   export type EventsUncheckedUpdateWithoutPlayerInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
   }
 
   export type EventsUncheckedUpdateManyWithoutPlayerInput = {
     event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
     totalProgression?: IntFieldUpdateOperationsInput | number
     dailyProgression?: IntFieldUpdateOperationsInput | number
   }
