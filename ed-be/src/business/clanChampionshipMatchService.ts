@@ -354,14 +354,8 @@ export async function resolveBoardAttack(
 			where: { matchId: match.id, state: ClanChampionshipPieceState.onBoard }
 		});
 		const zone = fightZone(attacker as { x: number; y: number }, defender as { x: number; y: number });
-		// A dinoz on its own entry column is out of reach: it is not dragged into the fight (except the attacker)
-		pieces = onBoard.filter(
-			p =>
-				p.x !== null &&
-				p.y !== null &&
-				zone.has(cellIndex(p.x, p.y)) &&
-				(p.id === attacker.id || p.x !== entryColumn(sideOf(match, p.clanId)))
-		);
+		// Dinoz on their own entry column cannot be targeted directly but still join the zone fight
+		pieces = onBoard.filter(p => p.x !== null && p.y !== null && zone.has(cellIndex(p.x, p.y)));
 		for (const own of [attacker, defender]) {
 			if (!pieces.some(p => p.id === own.id)) pieces.push(own);
 		}
