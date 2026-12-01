@@ -18,8 +18,10 @@ export type QualifGainInput = {
 };
 
 export type QualifGain = {
-	/** Points of the victory and of the challenge */
-	base: number;
+	/** Points of the victory */
+	win: number;
+	/** Points of the challenge, 0 when it was failed */
+	challenge: number;
 	/** Extra points earned by beating a stronger dinoz */
 	levelBonus: number;
 	/** Multiplier from the race of the day: 1, 1.5 or 2 */
@@ -34,9 +36,10 @@ export type QualifGain = {
  */
 export function computeQualifGain(input: QualifGainInput): QualifGain {
 	if (!input.victory) {
-		return { base: 0, levelBonus: 0, featuredMultiplier: 1, total: 0 };
+		return { win: 0, challenge: 0, levelBonus: 0, featuredMultiplier: 1, total: 0 };
 	}
-	const base = DOJO_REPUTATION_WIN + (input.challengeWon ? DOJO_REPUTATION_CHALLENGE : 0);
+	const win = DOJO_REPUTATION_WIN;
+	const challenge = input.challengeWon ? DOJO_REPUTATION_CHALLENGE : 0;
 	const levelBonus = Math.max(0, Math.floor((input.targetLevel - input.attackerLevel) / DOJO_LEVEL_GAP_STEP));
 	let featuredMultiplier = 1;
 	if (input.featuredRace !== null) {
@@ -44,10 +47,11 @@ export function computeQualifGain(input: QualifGainInput): QualifGain {
 		if (input.targetRaceId === input.featuredRace) featuredMultiplier += DOJO_FEATURED_BONUS;
 	}
 	return {
-		base,
+		win,
+		challenge,
 		levelBonus,
 		featuredMultiplier,
-		total: Math.round((base + levelBonus) * featuredMultiplier)
+		total: Math.round((win + challenge + levelBonus) * featuredMultiplier)
 	};
 }
 

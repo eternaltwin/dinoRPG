@@ -4774,7 +4774,8 @@
 			},
 			"gain": {
 				"title": "Gewonnener Ruf",
-				"base": "Sieg und Herausforderung",
+				"win": "Sieg",
+				"challenge": "Herausforderung geschafft",
 				"levelBonus": "Bonus für Stufenunterschied",
 				"featured": "Bonus der Rasse des Tages",
 				"total": "Gesamt",

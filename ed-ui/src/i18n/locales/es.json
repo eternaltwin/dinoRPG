@@ -4774,7 +4774,8 @@
 			},
 			"gain": {
 				"title": "Reputación ganada",
-				"base": "Victoria y desafío",
+				"win": "Victoria",
+				"challenge": "Desafío superado",
 				"levelBonus": "Bonificación por diferencia de nivel",
 				"featured": "Bonificación de la raza del día",
 				"total": "Total",

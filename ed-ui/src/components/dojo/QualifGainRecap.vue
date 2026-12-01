@@ -3,8 +3,12 @@
 		<p class="title">{{ $t('dojo.ui.gain.title') }}</p>
 		<template v-if="gain.total > 0">
 			<p class="line">
-				<span>{{ $t('dojo.ui.gain.base') }}</span>
-				<span>{{ gain.base }}</span>
+				<span>{{ $t('dojo.ui.gain.win') }}</span>
+				<span>{{ gain.win }}</span>
+			</p>
+			<p class="line" v-if="gain.challenge > 0">
+				<span>{{ $t('dojo.ui.gain.challenge') }}</span>
+				<span>+{{ gain.challenge }}</span>
 			</p>
 			<p class="line" v-if="gain.levelBonus > 0">
 				<span>{{ $t('dojo.ui.gain.levelBonus') }}</span>

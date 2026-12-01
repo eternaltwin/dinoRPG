@@ -563,7 +563,7 @@ describe('fightChallenge', () => {
 		expect(result.fight).toEqual({ id: 'arch', result: true });
 		// The mocked fight also wins the challenge: 4 + 4
 		expect(result.challengeWon).toBe(true);
-		expect(result.gain).toEqual({ base: 8, levelBonus: 0, featuredMultiplier: 1, total: 8 });
+		expect(result.gain).toEqual({ win: 4, challenge: 4, levelBonus: 0, featuredMultiplier: 1, total: 8 });
 		expect(reputationIncrement()).toBe(8);
 	});
 	it('multiplies the gain by 1.5 when the attacker is of the race of the day', async () => {

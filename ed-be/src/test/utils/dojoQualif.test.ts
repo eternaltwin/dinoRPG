@@ -14,10 +14,13 @@ const win = (input: Partial<QualifGainInput> = {}): QualifGainInput => ({
 
 describe('computeQualifGain', () => {
 	it('gives the victory points against a dinoz of the same level', () => {
-		expect(computeQualifGain(win())).toEqual({ base: 4, levelBonus: 0, featuredMultiplier: 1, total: 4 });
+		expect(computeQualifGain(win())).toEqual({ win: 4, challenge: 0, levelBonus: 0, featuredMultiplier: 1, total: 4 });
 	});
 	it('adds the challenge points', () => {
-		expect(computeQualifGain(win({ challengeWon: true })).total).toBe(8);
+		const gain = computeQualifGain(win({ challengeWon: true }));
+		expect(gain.win).toBe(4);
+		expect(gain.challenge).toBe(4);
+		expect(gain.total).toBe(8);
 	});
 	it('gives no level bonus under 5 levels of gap', () => {
 		expect(computeQualifGain(win({ targetLevel: 24 })).levelBonus).toBe(0);
@@ -45,7 +48,7 @@ describe('computeQualifGain', () => {
 	it('gives nothing on a defeat', () => {
 		expect(
 			computeQualifGain(win({ victory: false, challengeWon: true, targetLevel: 40, featuredRace: 1, targetRaceId: 1 }))
-		).toEqual({ base: 0, levelBonus: 0, featuredMultiplier: 1, total: 0 });
+		).toEqual({ win: 0, challenge: 0, levelBonus: 0, featuredMultiplier: 1, total: 0 });
 	});
 });
 

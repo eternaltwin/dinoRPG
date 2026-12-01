@@ -4774,7 +4774,8 @@
 			},
 			"gain": {
 				"title": "Réputation gagnée",
-				"base": "Victoire et défi",
+				"win": "Victoire",
+				"challenge": "Défi réussi",
 				"levelBonus": "Bonus d'écart de niveau",
 				"featured": "Bonus de la race du jour",
 				"total": "Total",
