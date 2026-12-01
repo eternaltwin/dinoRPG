@@ -120,18 +120,20 @@
 
 		<div v-else-if="tab === 'journal'" class="tab-body">
 			<ul v-if="journal.length" class="list">
-				<li v-for="f in journal" :key="f.id" class="fight">
-					<span class="muted">{{ formatDate(f.createdAt) }}</span>
-					<span>{{
-						$t('clanChampionship.journalEntry', {
-							clan: clanName(f.attackerClanId),
-							outcome: $t(f.attackerWon ? 'clanChampionship.won' : 'clanChampionship.lost'),
-							count: f.participantCount,
-							dead: f.deadDinozIds.length
+				<li v-for="line in journalLines" :key="line.fight.id" class="fight" :class="line.won ? 'won' : 'lost'">
+					<span class="muted">{{ formatDate(line.fight.createdAt) }}</span>
+					<span class="outcome" data-testid="journal-outcome">{{
+						$t(line.attacked ? 'clanChampionship.journalAttack' : 'clanChampionship.journalDefence', {
+							clan: line.enemy,
+							outcome: $t(line.won ? 'clanChampionship.won' : 'clanChampionship.lost')
 						})
 					}}</span>
+					<span class="muted" data-testid="journal-sides"
+						>{{ $t('clanChampionship.journalSide', line.ours) }} ·
+						{{ $t('clanChampionship.journalSide', line.theirs) }}</span
+					>
 					<RouterLink
-						:to="{ name: 'ReplayFight', params: { archive: f.archiveId }, query: { back: route.fullPath } }"
+						:to="{ name: 'ReplayFight', params: { archive: line.fight.archiveId }, query: { back: route.fullPath } }"
 						>{{ $t('clanChampionship.replay') }}</RouterLink
 					>
 				</li>
@@ -226,6 +228,25 @@ watch(
 );
 
 const journal = computed(() => mergeFightJournal(props.board.fights, older.value));
+
+/** Journal lines told from the reader's clan: its outcome, then its side before the enemy's. */
+const journalLines = computed(() => {
+	const { west, east } = props.board;
+	const ours = player.clanId === east.clanId ? east : west;
+	const enemy = ours === west ? east : west;
+	return journal.value.map(fight => {
+		const attacked = fight.attackerClanId === ours.clanId;
+		const [our, their] = attacked ? [fight.attackers, fight.defenders] : [fight.defenders, fight.attackers];
+		return {
+			fight,
+			attacked,
+			won: attacked === fight.attackerWon,
+			enemy: enemy.name,
+			ours: { clan: ours.name, count: our.participants, dead: our.dead },
+			theirs: { clan: enemy.name, count: their.participants, dead: their.dead }
+		};
+	});
+});
 const canLoadMore = computed(
 	() => journal.value.length > 0 && !exhausted.value && props.board.fights.length === JOURNAL_PAGE_SIZE
 );
@@ -288,11 +309,6 @@ const canLeave = computed(() => {
 	if (!s || !s.mine || finished.value) return false;
 	return s.x === (s.clanId === props.board.west.clanId ? 0 : BOARD_SIZE - 1);
 });
-
-function clanName(clanId: number): string {
-	const { west, east } = props.board;
-	return west.clanId === clanId ? west.name : east.clanId === clanId ? east.name : '?';
-}
 
 function formatDate(d: Date | string): string {
 	return new Date(d).toLocaleString(locale.value, { dateStyle: 'short', timeStyle: 'short' });
@@ -377,6 +393,14 @@ function formatDate(d: Date | string): string {
 .stat {
 	font-size: 0.9em;
 	white-space: nowrap;
+}
+.fight.won .outcome {
+	color: #2e7d32;
+	font-weight: bold;
+}
+.fight.lost .outcome {
+	color: #b71c1c;
+	font-weight: bold;
 }
 .muted {
 	opacity: 0.75;

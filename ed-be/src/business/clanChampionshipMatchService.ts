@@ -734,14 +734,27 @@ type JournalRow = {
 	archiveId: string;
 };
 
-/** A journal line; both clans of the match may replay any of its fights (see `assertCanReadArchive`). */
-function toJournalEntry(f: JournalRow): FightJournalEntryDTO {
+/**
+ * A journal line; both clans of the match may replay any of its fights (see `assertCanReadArchive`).
+ * `clanOf` maps a dinoz of the match to its clan (one piece per dinoz and match): a participant not of the
+ * attacking clan defended.
+ */
+function toJournalEntry(f: JournalRow, clanOf: Map<number, number>): FightJournalEntryDTO {
+	const dead = new Set(f.deadDinozIds);
+	const attackers = { participants: 0, dead: 0 };
+	const defenders = { participants: 0, dead: 0 };
+	for (const dinozId of f.participantDinozIds) {
+		const side = clanOf.get(dinozId) === f.attackerClanId ? attackers : defenders;
+		side.participants++;
+		if (dead.has(dinozId)) side.dead++;
+	}
 	return {
 		id: f.id,
 		createdAt: f.createdAt,
 		attackerClanId: f.attackerClanId,
 		attackerWon: f.attackerWon,
-		participantCount: f.participantDinozIds.length,
+		attackers,
+		defenders,
 		deadDinozIds: f.deadDinozIds,
 		archiveId: f.archiveId
 	};
@@ -762,7 +775,12 @@ export async function getMatchFights(authed: Auth, matchId: string, before: numb
 		orderBy: { id: 'desc' },
 		take: JOURNAL_PAGE_SIZE
 	});
-	return journal.map(f => toJournalEntry(f));
+	const pieces = await prisma.clanChampionshipPiece.findMany({
+		where: { matchId, dinozId: { in: [...new Set(journal.flatMap(f => f.participantDinozIds))] } },
+		select: { dinozId: true, clanId: true }
+	});
+	const clanOf = new Map(pieces.map(piece => [piece.dinozId, piece.clanId]));
+	return journal.map(f => toJournalEntry(f, clanOf));
 }
 
 /** The reader's clan board: its live match, else its latest finished match of the active championship. */
@@ -845,7 +863,8 @@ export async function getMyMatchBoard(authed: Auth): Promise<MatchBoardDTO | nul
 		orderBy: { id: 'desc' },
 		take: JOURNAL_PAGE_SIZE
 	});
-	const fights = journal.map(f => toJournalEntry(f));
+	const clanOf = new Map(all.map(piece => [piece.dinozId, piece.clanId]));
+	const fights = journal.map(f => toJournalEntry(f, clanOf));
 
 	return {
 		matchId: match.id,

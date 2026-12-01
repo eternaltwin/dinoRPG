@@ -221,7 +221,11 @@ describe('getMyMatchBoard', () => {
 	});
 
 	it('exposes the journal: archiveId of every fight, newest first, capped at 50', async () => {
-		p.clanChampionshipPiece.findMany.mockResolvedValue([]);
+		p.clanChampionshipPiece.findMany.mockResolvedValue([
+			piece(1, AWAY, 'foe'),
+			piece(2, HOME, ME, { state: 'dead', x: null, y: null }),
+			piece(3, HOME, 'mate')
+		]);
 		const row = (id: number, players: string[]) => ({
 			id,
 			createdAt: new Date(2026, 10, 24, 10, id),
@@ -243,11 +247,12 @@ describe('getMyMatchBoard', () => {
 				createdAt: row(2, []).createdAt,
 				attackerClanId: AWAY,
 				attackerWon: true,
-				participantCount: 3,
+				attackers: { participants: 1, dead: 0 },
+				defenders: { participants: 2, dead: 1 },
 				deadDinozIds: [2],
 				archiveId: 'arch-2'
 			},
-			expect.objectContaining({ id: 1, archiveId: 'arch-1', participantCount: 3 })
+			expect.objectContaining({ id: 1, archiveId: 'arch-1', defenders: { participants: 2, dead: 1 } })
 		]);
 	});
 });
@@ -267,6 +272,23 @@ describe('getMatchFights', () => {
 
 	beforeEach(() => {
 		p.clanChampionshipMatch.findUnique.mockResolvedValue(match());
+		p.clanChampionshipPiece.findMany.mockResolvedValue([
+			{ dinozId: 1, clanId: HOME },
+			{ dinozId: 2, clanId: AWAY }
+		]);
+	});
+
+	it('counts the participants and the dead of each side from the pieces of the match', async () => {
+		p.clanChampionshipFight.findMany.mockResolvedValue([row(119, [ME])]);
+		const [fight] = await getMatchFights(await auth(makeRequest()), MATCH_ID, 120);
+		expect(p.clanChampionshipPiece.findMany).toHaveBeenCalledWith(
+			expect.objectContaining({ where: { matchId: MATCH_ID, dinozId: { in: [1, 2] } } })
+		);
+		expect(fight).toMatchObject({
+			attackerClanId: AWAY,
+			attackers: { participants: 1, dead: 1 },
+			defenders: { participants: 1, dead: 0 }
+		});
 	});
 
 	it('returns the page before the cursor with ids', async () => {

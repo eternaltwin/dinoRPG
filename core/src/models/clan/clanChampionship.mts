@@ -106,12 +106,19 @@ export interface BoardSideDTO {
 	alive: number;
 }
 
+export interface FightSideCountDTO {
+	participants: number;
+	dead: number;
+}
+
 export interface FightJournalEntryDTO {
 	id: number;
 	createdAt: Date;
 	attackerClanId: number;
 	attackerWon: boolean;
-	participantCount: number;
+	/** Dinoz of each side in the fight, and how many of them died in it. */
+	attackers: FightSideCountDTO;
+	defenders: FightSideCountDTO;
 	deadDinozIds: number[];
 	/** The journal is read by the two clans only, who may replay any fight of their match. */
 	archiveId: string;

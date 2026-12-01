@@ -13,7 +13,8 @@ function range(from: number, to: number): FightJournalEntryDTO[] {
 			createdAt: new Date(),
 			attackerClanId: 1,
 			attackerWon: true,
-			participantCount: 2,
+			attackers: { participants: 1, dead: 0 },
+			defenders: { participants: 1, dead: 0 },
 			deadDinozIds: [],
 			archiveId: null
 		});
