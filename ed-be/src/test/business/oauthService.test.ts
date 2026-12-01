@@ -45,10 +45,16 @@ vi.mock('@drpg/core/utils/DinozUtils', () => ({
 	orderDinozList: (l: unknown) => l,
 	toDinozFiche: (_p: unknown, id: number) => ({ id, actions: [] })
 }));
-vi.mock('@drpg/core/models/event/Events', () => ({ currentEvents: () => [], GameEvent: { CHRISTMAS: 'christmas' } }));
+const events = vi.hoisted(() => ({ active: [] as { name: string }[] }));
+vi.mock('@drpg/core/models/event/Events', () => ({
+	currentEvents: () => events.active,
+	GameEvent: { CHRISTMAS: 'CHRISTMAS' }
+}));
 
 import { createPlayer, getCommonDataRequest, grantDailyLoginBonus } from '../../dao/playerDao.js';
 import { addPlayerInRanking } from '../../dao/rankingDao.js';
+import { increaseItemQuantity } from '../../dao/playerItemDao.js';
+import { Item } from '@drpg/core/models/item/ItemList';
 import { upsertToken } from '../../dao/eternaltwinTokenDao.js';
 import { createState } from '../../utils/server/oauthState.js';
 import sendError from '../../utils/server/sendErrors.js';
@@ -85,7 +91,10 @@ function errorMessage(): string {
 	return (error as Error).message;
 }
 
-beforeEach(() => vi.clearAllMocks());
+beforeEach(() => {
+	vi.clearAllMocks();
+	events.active = [];
+});
 
 describe('OAuth', () => {
 	it('redirect asks for the configured scope and a fresh state', () => {
@@ -144,6 +153,38 @@ describe('OAuth', () => {
 		expect(addPlayerInRanking).toHaveBeenCalled();
 		expect(upsertToken).toHaveBeenCalledWith('u1', 'tok', 'forum:write', expect.any(Date));
 		expect((res as { send: ReturnType<typeof vi.fn> }).send).toHaveBeenCalled();
+	});
+
+	describe('Christmas ticket at account creation', () => {
+		async function createAccount() {
+			oauthClientInstance.getAccessToken.mockResolvedValue({ accessToken: 'tok', expiresIn: 3600 });
+			etwinClientInstance.getAuthSelf.mockResolvedValue({
+				type: AuthType.AccessToken,
+				user: { id: 'u1', displayName: { current: { value: 'Bob' } } }
+			});
+			vi.mocked(getCommonDataRequest).mockResolvedValue(null as never);
+			vi.mocked(createPlayer).mockResolvedValue({ id: 'u1', connexionToken: 'ct', name: 'Bob' } as never);
+			const req = {
+				query: validCallbackQuery(),
+				headers: { 'user-agent': 'jest' },
+				socket: { remoteAddress: '1.2.3.4' }
+			} as never;
+			await new OAuth(config, {} as never).token(req, makeRes());
+		}
+
+		it('grants a Christmas ticket while the Christmas event is active', async () => {
+			events.active = [{ name: 'CHRISTMAS' }];
+			await createAccount();
+			expect(increaseItemQuantity).toHaveBeenCalledWith('u1', Item.DAILY_TICKET, 1);
+			expect(increaseItemQuantity).toHaveBeenCalledWith('u1', Item.CHRISTMAS_TICKET, 1);
+		});
+
+		it('grants no Christmas ticket when no event is active (e.g. December 28)', async () => {
+			events.active = [];
+			await createAccount();
+			expect(increaseItemQuantity).toHaveBeenCalledWith('u1', Item.DAILY_TICKET, 1);
+			expect(increaseItemQuantity).not.toHaveBeenCalledWith('u1', Item.CHRISTMAS_TICKET, expect.anything());
+		});
 	});
 
 	it('token handles an existing player daily login', async () => {
