@@ -27,6 +27,7 @@ vi.mock('../../dao/trackingDao.js', () => ({ setSpecificStat: vi.fn() }));
 vi.mock('../../dao/playerItemDao.js', () => ({ increaseItemQuantity: vi.fn() }));
 vi.mock('../../dao/eventsDao.js', () => ({
 	getPlayerEventProgression: vi.fn(),
+	increaseClanEventContribution: vi.fn(),
 	increasePlayerEventProgression: vi.fn()
 }));
 vi.mock('../../dao/archiveDao.js', () => ({
@@ -44,7 +45,11 @@ import { FightOutcome } from '@drpg/core/models/fight/FightResult';
 import { createCatch, removeCatch, updateCatch } from '../../dao/dinozCatchDao.js';
 import * as dinozDao from '../../dao/dinozDao.js';
 import * as playerDao from '../../dao/playerDao.js';
-import { getPlayerEventProgression, increasePlayerEventProgression } from '../../dao/eventsDao.js';
+import {
+	getPlayerEventProgression,
+	increaseClanEventContribution,
+	increasePlayerEventProgression
+} from '../../dao/eventsDao.js';
 import {
 	getArchivedFightRequest,
 	getClanChampionshipFightParticipants,
@@ -223,6 +228,48 @@ describe('seasonal event progression', () => {
 			teacher: false
 		});
 		expect(increasePlayerEventProgression).toHaveBeenCalledWith('p1', GameEvent.CHRISTMAS, 2026);
+	});
+
+	it('credits the event monsters killed to the player clan once per fight', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 11, 10, 12));
+		const team = [{ id: 1, level: 20, experience: 0, life: 120, placeId: PLACE, status: [], skills: [], items: [] }];
+		const monsters = [
+			{ ...monsterList[Monster.PIGLOUNOU] },
+			{ ...monsterList[Monster.PIGLOUNOU] },
+			{ ...monsterList[Monster.GOBLIN] }
+		];
+		await rewardFightVsMonsters(team as never, monsters, victoryAgainst(Monster.PIGLOUNOU) as never, PLACE, {
+			id: 'p1',
+			teacher: false
+		});
+		// Personal progression still counts each kill (daily soft cap, personal total)
+		expect(increasePlayerEventProgression).toHaveBeenCalledTimes(2);
+		expect(increaseClanEventContribution).toHaveBeenCalledTimes(1);
+		expect(increaseClanEventContribution).toHaveBeenCalledWith('p1', GameEvent.CHRISTMAS, 2026, 2);
+	});
+
+	it('credits nothing to the clan on a defeat or without event monster', async () => {
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 11, 10, 12));
+		const team = [{ id: 1, level: 20, experience: 0, life: 120, placeId: PLACE, status: [], skills: [], items: [] }];
+		const player = { id: 'p1', teacher: false };
+		await rewardFightVsMonsters(
+			team as never,
+			[{ ...monsterList[Monster.PIGLOUNOU] }],
+			{ ...victoryAgainst(Monster.PIGLOUNOU), outcome: FightOutcome.DefenderWin } as never,
+			PLACE,
+			player
+		);
+		await rewardFightVsMonsters(
+			team as never,
+			[{ ...monsterList[Monster.GOBLIN] }],
+			victoryAgainst(Monster.GOBLIN) as never,
+			PLACE,
+			player
+		);
+		expect(increasePlayerEventProgression).not.toHaveBeenCalled();
+		expect(increaseClanEventContribution).not.toHaveBeenCalled();
 	});
 
 	it('reads the daily progression of the current season', async () => {

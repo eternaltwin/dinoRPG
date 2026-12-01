@@ -49,7 +49,11 @@ import dayjs from 'dayjs';
 import seedrandom from 'seedrandom';
 import { FighterType } from '@drpg/core/models/fight/DetailedFighter';
 import { DinozItems } from '@drpg/core/models/item/DinozItems';
-import { getPlayerEventProgression, increasePlayerEventProgression } from '../dao/eventsDao.js';
+import {
+	getPlayerEventProgression,
+	increaseClanEventContribution,
+	increasePlayerEventProgression
+} from '../dao/eventsDao.js';
 import { ItemType } from '@drpg/core/models/enums/ItemType';
 import { getArchivedFightRequest, viewFight } from '../dao/archiveDao.js';
 import { assertCanReadArchive, isClanChampionshipArchive } from '../utils/archiveAccess.js';
@@ -454,10 +458,13 @@ export async function rewardFightVsMonsters(
 	// Check events monsters
 	const eventMonsters = monsters.filter(m => m.events && m.events.length > 0);
 	let itemWon = undefined;
+	// Event monsters killed per event, credited to the player's clan once per fight below
+	const clanEventPoints = new Map<GameEvent, number>();
 
 	for (const m of eventMonsters) {
 		if (m.events && m.events.length > 0 && victory) {
 			await increasePlayerEventProgression(playerId, m.events[0], getEventSeason(m.events[0]));
+			clanEventPoints.set(m.events[0], (clanEventPoints.get(m.events[0]) ?? 0) + 1);
 			switch (m.events[0]) {
 				case GameEvent.CHRISTMAS:
 					if (Math.floor(Math.random() * 100) <= 5) {
@@ -476,6 +483,9 @@ export async function rewardFightVsMonsters(
 					break;
 			}
 		}
+	}
+	for (const [event, points] of clanEventPoints) {
+		await increaseClanEventContribution(playerId, event, getEventSeason(event), points);
 	}
 
 	// If attackers won

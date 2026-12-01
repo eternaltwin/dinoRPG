@@ -134,11 +134,10 @@ export async function getEventRankingClansRequest(page: number, event: EventType
       c.name,
       c."treasureValue",
       c.langs,
-      SUM(e."totalProgression") as "totalScore"
+      SUM(ecc.points) as "totalScore"
     FROM "Clan" c
-    INNER JOIN "ClanMember" cm ON c.id = cm."clanId"
-    INNER JOIN "Events" e ON cm."playerId" = e."playerId"
-    WHERE e.event = ${event}::"EventType" AND e.season = ${season}
+    INNER JOIN "EventClanContribution" ecc ON c.id = ecc."clanId"
+    WHERE ecc.event = ${event}::"EventType" AND ecc.season = ${season}
     GROUP BY c.id, c.name
     ORDER BY "totalScore" DESC
     LIMIT 20
@@ -462,11 +461,13 @@ export async function getClanMembersListRequest(clanId: number) {
 							}
 						},
 						lastLogin: true,
-						Events: {
+						// Points this member scored for this clan during the current event
+						eventClanContributions: {
 							select: {
-								totalProgression: true
+								points: true
 							},
 							where: {
+								clanId,
 								event: event?.name,
 								season: event?.season
 							}
@@ -559,9 +560,9 @@ export async function acceptPlayerJoinRequest(requestId: number, acceptorId: str
 							name: true,
 							lastLogin: true,
 							leaderOf: { select: { id: true } },
-							Events: {
-								select: { totalProgression: true },
-								where: { event: currentEvent?.name, season: currentEvent?.season }
+							eventClanContributions: {
+								select: { points: true },
+								where: { clanId: joinRequest.clanId, event: currentEvent?.name, season: currentEvent?.season }
 							}
 						}
 					},

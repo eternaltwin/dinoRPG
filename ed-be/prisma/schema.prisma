@@ -338,6 +338,7 @@ model Player {
   ips                    PlayerIp[]
   pollVotes              PollVote[]
   Events                 Events[]
+  eventClanContributions EventClanContribution[]
   dinozBuilds            DinozBuild[]
   dungeonRuns            DungeonRun[]
   eternaltwinToken       PlayerEternaltwinToken?
@@ -682,6 +683,7 @@ model Clan {
   championshipRegistrations ClanChampionshipRegistration[]
   championshipHomeMatches   ClanChampionshipMatch[]        @relation("championshipHome")
   championshipAwayMatches   ClanChampionshipMatch[]        @relation("championshipAway")
+  eventContributions        EventClanContribution[]
 }
 
 model ClanCastle {
@@ -1189,6 +1191,22 @@ model Events {
   dailyProgression Int
 
   @@id([event, season, playerId])
+}
+
+/// Event points a player scored for a clan: the clan ranking sums them, so they stay with the clan
+/// the player belonged to when he scored them, whatever clan he joins afterwards.
+model EventClanContribution {
+  event    EventType
+  /// Same season as Events.season.
+  season   Int
+  clanId   Int
+  clan     Clan      @relation(fields: [clanId], references: [id], onDelete: Cascade)
+  playerId String    @db.Uuid
+  player   Player    @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  points   Int       @default(0)
+
+  @@id([event, season, clanId, playerId])
+  @@index([event, season, clanId])
 }
 
 model ServerState {

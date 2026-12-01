@@ -379,6 +379,12 @@ export type GameDinoz = $Result.DefaultSelection<Prisma.$GameDinozPayload>
  */
 export type Events = $Result.DefaultSelection<Prisma.$EventsPayload>
 /**
+ * Model EventClanContribution
+ * Event points a player scored for a clan: the clan ranking sums them, so they stay with the clan
+ * the player belonged to when he scored them, whatever clan he joins afterwards.
+ */
+export type EventClanContribution = $Result.DefaultSelection<Prisma.$EventClanContributionPayload>
+/**
  * Model ServerState
  * 
  */
@@ -1564,6 +1570,16 @@ export class PrismaClient<
   get events(): Prisma.EventsDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.eventClanContribution`: Exposes CRUD operations for the **EventClanContribution** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more EventClanContributions
+    * const eventClanContributions = await prisma.eventClanContribution.findMany()
+    * ```
+    */
+  get eventClanContribution(): Prisma.EventClanContributionDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.serverState`: Exposes CRUD operations for the **ServerState** model.
     * Example usage:
     * ```ts
@@ -2111,6 +2127,7 @@ export namespace Prisma {
     FBTournament: 'FBTournament',
     GameDinoz: 'GameDinoz',
     Events: 'Events',
+    EventClanContribution: 'EventClanContribution',
     ServerState: 'ServerState',
     DungeonRun: 'DungeonRun',
     Dungeon: 'Dungeon'
@@ -2129,7 +2146,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "serverState" | "dungeonRun" | "dungeon"
+      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "serverState" | "dungeonRun" | "dungeon"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -7461,6 +7478,80 @@ export namespace Prisma {
           }
         }
       }
+      EventClanContribution: {
+        payload: Prisma.$EventClanContributionPayload<ExtArgs>
+        fields: Prisma.EventClanContributionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EventClanContributionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EventClanContributionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          findFirst: {
+            args: Prisma.EventClanContributionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EventClanContributionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          findMany: {
+            args: Prisma.EventClanContributionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>[]
+          }
+          create: {
+            args: Prisma.EventClanContributionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          createMany: {
+            args: Prisma.EventClanContributionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EventClanContributionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>[]
+          }
+          delete: {
+            args: Prisma.EventClanContributionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          update: {
+            args: Prisma.EventClanContributionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          deleteMany: {
+            args: Prisma.EventClanContributionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EventClanContributionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EventClanContributionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>[]
+          }
+          upsert: {
+            args: Prisma.EventClanContributionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EventClanContributionPayload>
+          }
+          aggregate: {
+            args: Prisma.EventClanContributionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEventClanContribution>
+          }
+          groupBy: {
+            args: Prisma.EventClanContributionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EventClanContributionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EventClanContributionCountArgs<ExtArgs>
+            result: $Utils.Optional<EventClanContributionCountAggregateOutputType> | number
+          }
+        }
+      }
       ServerState: {
         payload: Prisma.$ServerStatePayload<ExtArgs>
         fields: Prisma.ServerStateFieldRefs
@@ -7878,6 +7969,7 @@ export namespace Prisma {
     fBTournament?: FBTournamentOmit
     gameDinoz?: GameDinozOmit
     events?: EventsOmit
+    eventClanContribution?: EventClanContributionOmit
     serverState?: ServerStateOmit
     dungeonRun?: DungeonRunOmit
     dungeon?: DungeonOmit
@@ -8371,6 +8463,7 @@ export namespace Prisma {
     ips: number
     pollVotes: number
     Events: number
+    eventClanContributions: number
     dinozBuilds: number
     dungeonRuns: number
   }
@@ -8407,6 +8500,7 @@ export namespace Prisma {
     ips?: boolean | PlayerCountOutputTypeCountIpsArgs
     pollVotes?: boolean | PlayerCountOutputTypeCountPollVotesArgs
     Events?: boolean | PlayerCountOutputTypeCountEventsArgs
+    eventClanContributions?: boolean | PlayerCountOutputTypeCountEventClanContributionsArgs
     dinozBuilds?: boolean | PlayerCountOutputTypeCountDinozBuildsArgs
     dungeonRuns?: boolean | PlayerCountOutputTypeCountDungeonRunsArgs
   }
@@ -8642,6 +8736,13 @@ export namespace Prisma {
   /**
    * PlayerCountOutputType without action
    */
+  export type PlayerCountOutputTypeCountEventClanContributionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClanContributionWhereInput
+  }
+
+  /**
+   * PlayerCountOutputType without action
+   */
   export type PlayerCountOutputTypeCountDinozBuildsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DinozBuildWhereInput
   }
@@ -8803,6 +8904,7 @@ export namespace Prisma {
     championshipRegistrations: number
     championshipHomeMatches: number
     championshipAwayMatches: number
+    eventContributions: number
   }
 
   export type ClanCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8821,6 +8923,7 @@ export namespace Prisma {
     championshipRegistrations?: boolean | ClanCountOutputTypeCountChampionshipRegistrationsArgs
     championshipHomeMatches?: boolean | ClanCountOutputTypeCountChampionshipHomeMatchesArgs
     championshipAwayMatches?: boolean | ClanCountOutputTypeCountChampionshipAwayMatchesArgs
+    eventContributions?: boolean | ClanCountOutputTypeCountEventContributionsArgs
   }
 
   // Custom InputTypes
@@ -8937,6 +9040,13 @@ export namespace Prisma {
    */
   export type ClanCountOutputTypeCountChampionshipAwayMatchesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClanChampionshipMatchWhereInput
+  }
+
+  /**
+   * ClanCountOutputType without action
+   */
+  export type ClanCountOutputTypeCountEventContributionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClanContributionWhereInput
   }
 
 
@@ -29133,6 +29243,7 @@ export namespace Prisma {
     ips?: boolean | Player$ipsArgs<ExtArgs>
     pollVotes?: boolean | Player$pollVotesArgs<ExtArgs>
     Events?: boolean | Player$EventsArgs<ExtArgs>
+    eventClanContributions?: boolean | Player$eventClanContributionsArgs<ExtArgs>
     dinozBuilds?: boolean | Player$dinozBuildsArgs<ExtArgs>
     dungeonRuns?: boolean | Player$dungeonRunsArgs<ExtArgs>
     eternaltwinToken?: boolean | Player$eternaltwinTokenArgs<ExtArgs>
@@ -29294,6 +29405,7 @@ export namespace Prisma {
     ips?: boolean | Player$ipsArgs<ExtArgs>
     pollVotes?: boolean | Player$pollVotesArgs<ExtArgs>
     Events?: boolean | Player$EventsArgs<ExtArgs>
+    eventClanContributions?: boolean | Player$eventClanContributionsArgs<ExtArgs>
     dinozBuilds?: boolean | Player$dinozBuildsArgs<ExtArgs>
     dungeonRuns?: boolean | Player$dungeonRunsArgs<ExtArgs>
     eternaltwinToken?: boolean | Player$eternaltwinTokenArgs<ExtArgs>
@@ -29349,6 +29461,7 @@ export namespace Prisma {
       ips: Prisma.$PlayerIpPayload<ExtArgs>[]
       pollVotes: Prisma.$PollVotePayload<ExtArgs>[]
       Events: Prisma.$EventsPayload<ExtArgs>[]
+      eventClanContributions: Prisma.$EventClanContributionPayload<ExtArgs>[]
       dinozBuilds: Prisma.$DinozBuildPayload<ExtArgs>[]
       dungeonRuns: Prisma.$DungeonRunPayload<ExtArgs>[]
       eternaltwinToken: Prisma.$PlayerEternaltwinTokenPayload<ExtArgs> | null
@@ -29820,6 +29933,7 @@ export namespace Prisma {
     ips<T extends Player$ipsArgs<ExtArgs> = {}>(args?: Subset<T, Player$ipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlayerIpPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pollVotes<T extends Player$pollVotesArgs<ExtArgs> = {}>(args?: Subset<T, Player$pollVotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PollVotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     Events<T extends Player$EventsArgs<ExtArgs> = {}>(args?: Subset<T, Player$EventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    eventClanContributions<T extends Player$eventClanContributionsArgs<ExtArgs> = {}>(args?: Subset<T, Player$eventClanContributionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     dinozBuilds<T extends Player$dinozBuildsArgs<ExtArgs> = {}>(args?: Subset<T, Player$dinozBuildsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DinozBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     dungeonRuns<T extends Player$dungeonRunsArgs<ExtArgs> = {}>(args?: Subset<T, Player$dungeonRunsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DungeonRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     eternaltwinToken<T extends Player$eternaltwinTokenArgs<ExtArgs> = {}>(args?: Subset<T, Player$eternaltwinTokenArgs<ExtArgs>>): Prisma__PlayerEternaltwinTokenClient<$Result.GetResult<Prisma.$PlayerEternaltwinTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -31170,6 +31284,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EventsScalarFieldEnum | EventsScalarFieldEnum[]
+  }
+
+  /**
+   * Player.eventClanContributions
+   */
+  export type Player$eventClanContributionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    where?: EventClanContributionWhereInput
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    cursor?: EventClanContributionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EventClanContributionScalarFieldEnum | EventClanContributionScalarFieldEnum[]
   }
 
   /**
@@ -59813,6 +59951,7 @@ export namespace Prisma {
     championshipRegistrations?: boolean | Clan$championshipRegistrationsArgs<ExtArgs>
     championshipHomeMatches?: boolean | Clan$championshipHomeMatchesArgs<ExtArgs>
     championshipAwayMatches?: boolean | Clan$championshipAwayMatchesArgs<ExtArgs>
+    eventContributions?: boolean | Clan$eventContributionsArgs<ExtArgs>
     _count?: boolean | ClanCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clan"]>
 
@@ -59867,6 +60006,7 @@ export namespace Prisma {
     championshipRegistrations?: boolean | Clan$championshipRegistrationsArgs<ExtArgs>
     championshipHomeMatches?: boolean | Clan$championshipHomeMatchesArgs<ExtArgs>
     championshipAwayMatches?: boolean | Clan$championshipAwayMatchesArgs<ExtArgs>
+    eventContributions?: boolean | Clan$eventContributionsArgs<ExtArgs>
     _count?: boolean | ClanCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClanIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -59896,6 +60036,7 @@ export namespace Prisma {
       championshipRegistrations: Prisma.$ClanChampionshipRegistrationPayload<ExtArgs>[]
       championshipHomeMatches: Prisma.$ClanChampionshipMatchPayload<ExtArgs>[]
       championshipAwayMatches: Prisma.$ClanChampionshipMatchPayload<ExtArgs>[]
+      eventContributions: Prisma.$EventClanContributionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -60316,6 +60457,7 @@ export namespace Prisma {
     championshipRegistrations<T extends Clan$championshipRegistrationsArgs<ExtArgs> = {}>(args?: Subset<T, Clan$championshipRegistrationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanChampionshipRegistrationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     championshipHomeMatches<T extends Clan$championshipHomeMatchesArgs<ExtArgs> = {}>(args?: Subset<T, Clan$championshipHomeMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanChampionshipMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     championshipAwayMatches<T extends Clan$championshipAwayMatchesArgs<ExtArgs> = {}>(args?: Subset<T, Clan$championshipAwayMatchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanChampionshipMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    eventContributions<T extends Clan$eventContributionsArgs<ExtArgs> = {}>(args?: Subset<T, Clan$eventContributionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -61138,6 +61280,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ClanChampionshipMatchScalarFieldEnum | ClanChampionshipMatchScalarFieldEnum[]
+  }
+
+  /**
+   * Clan.eventContributions
+   */
+  export type Clan$eventContributionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    where?: EventClanContributionWhereInput
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    cursor?: EventClanContributionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: EventClanContributionScalarFieldEnum | EventClanContributionScalarFieldEnum[]
   }
 
   /**
@@ -96220,6 +96386,1131 @@ export namespace Prisma {
 
 
   /**
+   * Model EventClanContribution
+   */
+
+  export type AggregateEventClanContribution = {
+    _count: EventClanContributionCountAggregateOutputType | null
+    _avg: EventClanContributionAvgAggregateOutputType | null
+    _sum: EventClanContributionSumAggregateOutputType | null
+    _min: EventClanContributionMinAggregateOutputType | null
+    _max: EventClanContributionMaxAggregateOutputType | null
+  }
+
+  export type EventClanContributionAvgAggregateOutputType = {
+    season: number | null
+    clanId: number | null
+    points: number | null
+  }
+
+  export type EventClanContributionSumAggregateOutputType = {
+    season: number | null
+    clanId: number | null
+    points: number | null
+  }
+
+  export type EventClanContributionMinAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    clanId: number | null
+    playerId: string | null
+    points: number | null
+  }
+
+  export type EventClanContributionMaxAggregateOutputType = {
+    event: $Enums.EventType | null
+    season: number | null
+    clanId: number | null
+    playerId: string | null
+    points: number | null
+  }
+
+  export type EventClanContributionCountAggregateOutputType = {
+    event: number
+    season: number
+    clanId: number
+    playerId: number
+    points: number
+    _all: number
+  }
+
+
+  export type EventClanContributionAvgAggregateInputType = {
+    season?: true
+    clanId?: true
+    points?: true
+  }
+
+  export type EventClanContributionSumAggregateInputType = {
+    season?: true
+    clanId?: true
+    points?: true
+  }
+
+  export type EventClanContributionMinAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    playerId?: true
+    points?: true
+  }
+
+  export type EventClanContributionMaxAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    playerId?: true
+    points?: true
+  }
+
+  export type EventClanContributionCountAggregateInputType = {
+    event?: true
+    season?: true
+    clanId?: true
+    playerId?: true
+    points?: true
+    _all?: true
+  }
+
+  export type EventClanContributionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClanContribution to aggregate.
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanContributions to fetch.
+     */
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EventClanContributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanContributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanContributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned EventClanContributions
+    **/
+    _count?: true | EventClanContributionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EventClanContributionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EventClanContributionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EventClanContributionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EventClanContributionMaxAggregateInputType
+  }
+
+  export type GetEventClanContributionAggregateType<T extends EventClanContributionAggregateArgs> = {
+        [P in keyof T & keyof AggregateEventClanContribution]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEventClanContribution[P]>
+      : GetScalarType<T[P], AggregateEventClanContribution[P]>
+  }
+
+
+
+
+  export type EventClanContributionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EventClanContributionWhereInput
+    orderBy?: EventClanContributionOrderByWithAggregationInput | EventClanContributionOrderByWithAggregationInput[]
+    by: EventClanContributionScalarFieldEnum[] | EventClanContributionScalarFieldEnum
+    having?: EventClanContributionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EventClanContributionCountAggregateInputType | true
+    _avg?: EventClanContributionAvgAggregateInputType
+    _sum?: EventClanContributionSumAggregateInputType
+    _min?: EventClanContributionMinAggregateInputType
+    _max?: EventClanContributionMaxAggregateInputType
+  }
+
+  export type EventClanContributionGroupByOutputType = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    playerId: string
+    points: number
+    _count: EventClanContributionCountAggregateOutputType | null
+    _avg: EventClanContributionAvgAggregateOutputType | null
+    _sum: EventClanContributionSumAggregateOutputType | null
+    _min: EventClanContributionMinAggregateOutputType | null
+    _max: EventClanContributionMaxAggregateOutputType | null
+  }
+
+  type GetEventClanContributionGroupByPayload<T extends EventClanContributionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EventClanContributionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EventClanContributionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EventClanContributionGroupByOutputType[P]>
+            : GetScalarType<T[P], EventClanContributionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EventClanContributionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    playerId?: boolean
+    points?: boolean
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanContribution"]>
+
+  export type EventClanContributionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    playerId?: boolean
+    points?: boolean
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanContribution"]>
+
+  export type EventClanContributionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    playerId?: boolean
+    points?: boolean
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["eventClanContribution"]>
+
+  export type EventClanContributionSelectScalar = {
+    event?: boolean
+    season?: boolean
+    clanId?: boolean
+    playerId?: boolean
+    points?: boolean
+  }
+
+  export type EventClanContributionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"event" | "season" | "clanId" | "playerId" | "points", ExtArgs["result"]["eventClanContribution"]>
+  export type EventClanContributionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }
+  export type EventClanContributionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }
+  export type EventClanContributionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    clan?: boolean | ClanDefaultArgs<ExtArgs>
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }
+
+  export type $EventClanContributionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "EventClanContribution"
+    objects: {
+      clan: Prisma.$ClanPayload<ExtArgs>
+      player: Prisma.$PlayerPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      event: $Enums.EventType
+      /**
+       * Same season as Events.season.
+       */
+      season: number
+      clanId: number
+      playerId: string
+      points: number
+    }, ExtArgs["result"]["eventClanContribution"]>
+    composites: {}
+  }
+
+  type EventClanContributionGetPayload<S extends boolean | null | undefined | EventClanContributionDefaultArgs> = $Result.GetResult<Prisma.$EventClanContributionPayload, S>
+
+  type EventClanContributionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EventClanContributionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: EventClanContributionCountAggregateInputType | true
+    }
+
+  export interface EventClanContributionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['EventClanContribution'], meta: { name: 'EventClanContribution' } }
+    /**
+     * Find zero or one EventClanContribution that matches the filter.
+     * @param {EventClanContributionFindUniqueArgs} args - Arguments to find a EventClanContribution
+     * @example
+     * // Get one EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EventClanContributionFindUniqueArgs>(args: SelectSubset<T, EventClanContributionFindUniqueArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one EventClanContribution that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EventClanContributionFindUniqueOrThrowArgs} args - Arguments to find a EventClanContribution
+     * @example
+     * // Get one EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EventClanContributionFindUniqueOrThrowArgs>(args: SelectSubset<T, EventClanContributionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClanContribution that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionFindFirstArgs} args - Arguments to find a EventClanContribution
+     * @example
+     * // Get one EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EventClanContributionFindFirstArgs>(args?: SelectSubset<T, EventClanContributionFindFirstArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first EventClanContribution that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionFindFirstOrThrowArgs} args - Arguments to find a EventClanContribution
+     * @example
+     * // Get one EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EventClanContributionFindFirstOrThrowArgs>(args?: SelectSubset<T, EventClanContributionFindFirstOrThrowArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more EventClanContributions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all EventClanContributions
+     * const eventClanContributions = await prisma.eventClanContribution.findMany()
+     * 
+     * // Get first 10 EventClanContributions
+     * const eventClanContributions = await prisma.eventClanContribution.findMany({ take: 10 })
+     * 
+     * // Only select the `season`
+     * const eventClanContributionWithSeasonOnly = await prisma.eventClanContribution.findMany({ select: { season: true } })
+     * 
+     */
+    findMany<T extends EventClanContributionFindManyArgs>(args?: SelectSubset<T, EventClanContributionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a EventClanContribution.
+     * @param {EventClanContributionCreateArgs} args - Arguments to create a EventClanContribution.
+     * @example
+     * // Create one EventClanContribution
+     * const EventClanContribution = await prisma.eventClanContribution.create({
+     *   data: {
+     *     // ... data to create a EventClanContribution
+     *   }
+     * })
+     * 
+     */
+    create<T extends EventClanContributionCreateArgs>(args: SelectSubset<T, EventClanContributionCreateArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many EventClanContributions.
+     * @param {EventClanContributionCreateManyArgs} args - Arguments to create many EventClanContributions.
+     * @example
+     * // Create many EventClanContributions
+     * const eventClanContribution = await prisma.eventClanContribution.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EventClanContributionCreateManyArgs>(args?: SelectSubset<T, EventClanContributionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many EventClanContributions and returns the data saved in the database.
+     * @param {EventClanContributionCreateManyAndReturnArgs} args - Arguments to create many EventClanContributions.
+     * @example
+     * // Create many EventClanContributions
+     * const eventClanContribution = await prisma.eventClanContribution.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many EventClanContributions and only return the `season`
+     * const eventClanContributionWithSeasonOnly = await prisma.eventClanContribution.createManyAndReturn({
+     *   select: { season: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EventClanContributionCreateManyAndReturnArgs>(args?: SelectSubset<T, EventClanContributionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a EventClanContribution.
+     * @param {EventClanContributionDeleteArgs} args - Arguments to delete one EventClanContribution.
+     * @example
+     * // Delete one EventClanContribution
+     * const EventClanContribution = await prisma.eventClanContribution.delete({
+     *   where: {
+     *     // ... filter to delete one EventClanContribution
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EventClanContributionDeleteArgs>(args: SelectSubset<T, EventClanContributionDeleteArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one EventClanContribution.
+     * @param {EventClanContributionUpdateArgs} args - Arguments to update one EventClanContribution.
+     * @example
+     * // Update one EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EventClanContributionUpdateArgs>(args: SelectSubset<T, EventClanContributionUpdateArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more EventClanContributions.
+     * @param {EventClanContributionDeleteManyArgs} args - Arguments to filter EventClanContributions to delete.
+     * @example
+     * // Delete a few EventClanContributions
+     * const { count } = await prisma.eventClanContribution.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EventClanContributionDeleteManyArgs>(args?: SelectSubset<T, EventClanContributionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClanContributions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many EventClanContributions
+     * const eventClanContribution = await prisma.eventClanContribution.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EventClanContributionUpdateManyArgs>(args: SelectSubset<T, EventClanContributionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more EventClanContributions and returns the data updated in the database.
+     * @param {EventClanContributionUpdateManyAndReturnArgs} args - Arguments to update many EventClanContributions.
+     * @example
+     * // Update many EventClanContributions
+     * const eventClanContribution = await prisma.eventClanContribution.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more EventClanContributions and only return the `season`
+     * const eventClanContributionWithSeasonOnly = await prisma.eventClanContribution.updateManyAndReturn({
+     *   select: { season: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EventClanContributionUpdateManyAndReturnArgs>(args: SelectSubset<T, EventClanContributionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one EventClanContribution.
+     * @param {EventClanContributionUpsertArgs} args - Arguments to update or create a EventClanContribution.
+     * @example
+     * // Update or create a EventClanContribution
+     * const eventClanContribution = await prisma.eventClanContribution.upsert({
+     *   create: {
+     *     // ... data to create a EventClanContribution
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the EventClanContribution we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EventClanContributionUpsertArgs>(args: SelectSubset<T, EventClanContributionUpsertArgs<ExtArgs>>): Prisma__EventClanContributionClient<$Result.GetResult<Prisma.$EventClanContributionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of EventClanContributions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionCountArgs} args - Arguments to filter EventClanContributions to count.
+     * @example
+     * // Count the number of EventClanContributions
+     * const count = await prisma.eventClanContribution.count({
+     *   where: {
+     *     // ... the filter for the EventClanContributions we want to count
+     *   }
+     * })
+    **/
+    count<T extends EventClanContributionCountArgs>(
+      args?: Subset<T, EventClanContributionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EventClanContributionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a EventClanContribution.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EventClanContributionAggregateArgs>(args: Subset<T, EventClanContributionAggregateArgs>): Prisma.PrismaPromise<GetEventClanContributionAggregateType<T>>
+
+    /**
+     * Group by EventClanContribution.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EventClanContributionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EventClanContributionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EventClanContributionGroupByArgs['orderBy'] }
+        : { orderBy?: EventClanContributionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EventClanContributionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEventClanContributionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the EventClanContribution model
+   */
+  readonly fields: EventClanContributionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for EventClanContribution.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EventClanContributionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    clan<T extends ClanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClanDefaultArgs<ExtArgs>>): Prisma__ClanClient<$Result.GetResult<Prisma.$ClanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    player<T extends PlayerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlayerDefaultArgs<ExtArgs>>): Prisma__PlayerClient<$Result.GetResult<Prisma.$PlayerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the EventClanContribution model
+   */
+  interface EventClanContributionFieldRefs {
+    readonly event: FieldRef<"EventClanContribution", 'EventType'>
+    readonly season: FieldRef<"EventClanContribution", 'Int'>
+    readonly clanId: FieldRef<"EventClanContribution", 'Int'>
+    readonly playerId: FieldRef<"EventClanContribution", 'String'>
+    readonly points: FieldRef<"EventClanContribution", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * EventClanContribution findUnique
+   */
+  export type EventClanContributionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanContribution to fetch.
+     */
+    where: EventClanContributionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution findUniqueOrThrow
+   */
+  export type EventClanContributionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanContribution to fetch.
+     */
+    where: EventClanContributionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution findFirst
+   */
+  export type EventClanContributionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanContribution to fetch.
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanContributions to fetch.
+     */
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClanContributions.
+     */
+    cursor?: EventClanContributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanContributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanContributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanContributions.
+     */
+    distinct?: EventClanContributionScalarFieldEnum | EventClanContributionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution findFirstOrThrow
+   */
+  export type EventClanContributionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanContribution to fetch.
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanContributions to fetch.
+     */
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for EventClanContributions.
+     */
+    cursor?: EventClanContributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanContributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanContributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanContributions.
+     */
+    distinct?: EventClanContributionScalarFieldEnum | EventClanContributionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution findMany
+   */
+  export type EventClanContributionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter, which EventClanContributions to fetch.
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of EventClanContributions to fetch.
+     */
+    orderBy?: EventClanContributionOrderByWithRelationInput | EventClanContributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing EventClanContributions.
+     */
+    cursor?: EventClanContributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` EventClanContributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` EventClanContributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of EventClanContributions.
+     */
+    distinct?: EventClanContributionScalarFieldEnum | EventClanContributionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution create
+   */
+  export type EventClanContributionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a EventClanContribution.
+     */
+    data: XOR<EventClanContributionCreateInput, EventClanContributionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution createMany
+   */
+  export type EventClanContributionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many EventClanContributions.
+     */
+    data: EventClanContributionCreateManyInput | EventClanContributionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * EventClanContribution createManyAndReturn
+   */
+  export type EventClanContributionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * The data used to create many EventClanContributions.
+     */
+    data: EventClanContributionCreateManyInput | EventClanContributionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EventClanContribution update
+   */
+  export type EventClanContributionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a EventClanContribution.
+     */
+    data: XOR<EventClanContributionUpdateInput, EventClanContributionUncheckedUpdateInput>
+    /**
+     * Choose, which EventClanContribution to update.
+     */
+    where: EventClanContributionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution updateMany
+   */
+  export type EventClanContributionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update EventClanContributions.
+     */
+    data: XOR<EventClanContributionUpdateManyMutationInput, EventClanContributionUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClanContributions to update
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * Limit how many EventClanContributions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClanContribution updateManyAndReturn
+   */
+  export type EventClanContributionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * The data used to update EventClanContributions.
+     */
+    data: XOR<EventClanContributionUpdateManyMutationInput, EventClanContributionUncheckedUpdateManyInput>
+    /**
+     * Filter which EventClanContributions to update
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * Limit how many EventClanContributions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * EventClanContribution upsert
+   */
+  export type EventClanContributionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the EventClanContribution to update in case it exists.
+     */
+    where: EventClanContributionWhereUniqueInput
+    /**
+     * In case the EventClanContribution found by the `where` argument doesn't exist, create a new EventClanContribution with this data.
+     */
+    create: XOR<EventClanContributionCreateInput, EventClanContributionUncheckedCreateInput>
+    /**
+     * In case the EventClanContribution was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EventClanContributionUpdateInput, EventClanContributionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution delete
+   */
+  export type EventClanContributionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+    /**
+     * Filter which EventClanContribution to delete.
+     */
+    where: EventClanContributionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * EventClanContribution deleteMany
+   */
+  export type EventClanContributionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which EventClanContributions to delete
+     */
+    where?: EventClanContributionWhereInput
+    /**
+     * Limit how many EventClanContributions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * EventClanContribution without action
+   */
+  export type EventClanContributionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EventClanContribution
+     */
+    select?: EventClanContributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the EventClanContribution
+     */
+    omit?: EventClanContributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EventClanContributionInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model ServerState
    */
 
@@ -100710,6 +102001,17 @@ export namespace Prisma {
   export type EventsScalarFieldEnum = (typeof EventsScalarFieldEnum)[keyof typeof EventsScalarFieldEnum]
 
 
+  export const EventClanContributionScalarFieldEnum: {
+    event: 'event',
+    season: 'season',
+    clanId: 'clanId',
+    playerId: 'playerId',
+    points: 'points'
+  };
+
+  export type EventClanContributionScalarFieldEnum = (typeof EventClanContributionScalarFieldEnum)[keyof typeof EventClanContributionScalarFieldEnum]
+
+
   export const ServerStateScalarFieldEnum: {
     action: 'action',
     nextCheck: 'nextCheck'
@@ -102383,6 +103685,7 @@ export namespace Prisma {
     ips?: PlayerIpListRelationFilter
     pollVotes?: PollVoteListRelationFilter
     Events?: EventsListRelationFilter
+    eventClanContributions?: EventClanContributionListRelationFilter
     dinozBuilds?: DinozBuildListRelationFilter
     dungeonRuns?: DungeonRunListRelationFilter
     eternaltwinToken?: XOR<PlayerEternaltwinTokenNullableScalarRelationFilter, PlayerEternaltwinTokenWhereInput> | null
@@ -102461,6 +103764,7 @@ export namespace Prisma {
     ips?: PlayerIpOrderByRelationAggregateInput
     pollVotes?: PollVoteOrderByRelationAggregateInput
     Events?: EventsOrderByRelationAggregateInput
+    eventClanContributions?: EventClanContributionOrderByRelationAggregateInput
     dinozBuilds?: DinozBuildOrderByRelationAggregateInput
     dungeonRuns?: DungeonRunOrderByRelationAggregateInput
     eternaltwinToken?: PlayerEternaltwinTokenOrderByWithRelationInput
@@ -102542,6 +103846,7 @@ export namespace Prisma {
     ips?: PlayerIpListRelationFilter
     pollVotes?: PollVoteListRelationFilter
     Events?: EventsListRelationFilter
+    eventClanContributions?: EventClanContributionListRelationFilter
     dinozBuilds?: DinozBuildListRelationFilter
     dungeonRuns?: DungeonRunListRelationFilter
     eternaltwinToken?: XOR<PlayerEternaltwinTokenNullableScalarRelationFilter, PlayerEternaltwinTokenWhereInput> | null
@@ -104147,6 +105452,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationListRelationFilter
     championshipHomeMatches?: ClanChampionshipMatchListRelationFilter
     championshipAwayMatches?: ClanChampionshipMatchListRelationFilter
+    eventContributions?: EventClanContributionListRelationFilter
   }
 
   export type ClanOrderByWithRelationInput = {
@@ -104174,6 +105480,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationOrderByRelationAggregateInput
     championshipHomeMatches?: ClanChampionshipMatchOrderByRelationAggregateInput
     championshipAwayMatches?: ClanChampionshipMatchOrderByRelationAggregateInput
+    eventContributions?: EventClanContributionOrderByRelationAggregateInput
   }
 
   export type ClanWhereUniqueInput = Prisma.AtLeast<{
@@ -104204,6 +105511,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationListRelationFilter
     championshipHomeMatches?: ClanChampionshipMatchListRelationFilter
     championshipAwayMatches?: ClanChampionshipMatchListRelationFilter
+    eventContributions?: EventClanContributionListRelationFilter
   }, "id" | "name" | "leaderId">
 
   export type ClanOrderByWithAggregationInput = {
@@ -106542,6 +107850,67 @@ export namespace Prisma {
     dailyProgression?: IntWithAggregatesFilter<"Events"> | number
   }
 
+  export type EventClanContributionWhereInput = {
+    AND?: EventClanContributionWhereInput | EventClanContributionWhereInput[]
+    OR?: EventClanContributionWhereInput[]
+    NOT?: EventClanContributionWhereInput | EventClanContributionWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanContribution"> | $Enums.EventType
+    season?: IntFilter<"EventClanContribution"> | number
+    clanId?: IntFilter<"EventClanContribution"> | number
+    playerId?: UuidFilter<"EventClanContribution"> | string
+    points?: IntFilter<"EventClanContribution"> | number
+    clan?: XOR<ClanScalarRelationFilter, ClanWhereInput>
+    player?: XOR<PlayerScalarRelationFilter, PlayerWhereInput>
+  }
+
+  export type EventClanContributionOrderByWithRelationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    playerId?: SortOrder
+    points?: SortOrder
+    clan?: ClanOrderByWithRelationInput
+    player?: PlayerOrderByWithRelationInput
+  }
+
+  export type EventClanContributionWhereUniqueInput = Prisma.AtLeast<{
+    event_season_clanId_playerId?: EventClanContributionEventSeasonClanIdPlayerIdCompoundUniqueInput
+    AND?: EventClanContributionWhereInput | EventClanContributionWhereInput[]
+    OR?: EventClanContributionWhereInput[]
+    NOT?: EventClanContributionWhereInput | EventClanContributionWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanContribution"> | $Enums.EventType
+    season?: IntFilter<"EventClanContribution"> | number
+    clanId?: IntFilter<"EventClanContribution"> | number
+    playerId?: UuidFilter<"EventClanContribution"> | string
+    points?: IntFilter<"EventClanContribution"> | number
+    clan?: XOR<ClanScalarRelationFilter, ClanWhereInput>
+    player?: XOR<PlayerScalarRelationFilter, PlayerWhereInput>
+  }, "event_season_clanId_playerId">
+
+  export type EventClanContributionOrderByWithAggregationInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    playerId?: SortOrder
+    points?: SortOrder
+    _count?: EventClanContributionCountOrderByAggregateInput
+    _avg?: EventClanContributionAvgOrderByAggregateInput
+    _max?: EventClanContributionMaxOrderByAggregateInput
+    _min?: EventClanContributionMinOrderByAggregateInput
+    _sum?: EventClanContributionSumOrderByAggregateInput
+  }
+
+  export type EventClanContributionScalarWhereWithAggregatesInput = {
+    AND?: EventClanContributionScalarWhereWithAggregatesInput | EventClanContributionScalarWhereWithAggregatesInput[]
+    OR?: EventClanContributionScalarWhereWithAggregatesInput[]
+    NOT?: EventClanContributionScalarWhereWithAggregatesInput | EventClanContributionScalarWhereWithAggregatesInput[]
+    event?: EnumEventTypeWithAggregatesFilter<"EventClanContribution"> | $Enums.EventType
+    season?: IntWithAggregatesFilter<"EventClanContribution"> | number
+    clanId?: IntWithAggregatesFilter<"EventClanContribution"> | number
+    playerId?: UuidWithAggregatesFilter<"EventClanContribution"> | string
+    points?: IntWithAggregatesFilter<"EventClanContribution"> | number
+  }
+
   export type ServerStateWhereInput = {
     AND?: ServerStateWhereInput | ServerStateWhereInput[]
     OR?: ServerStateWhereInput[]
@@ -107986,6 +109355,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -108062,6 +109432,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -108138,6 +109509,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -108214,6 +109586,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -109719,6 +111092,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateInput = {
@@ -109745,6 +111119,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanUpdateInput = {
@@ -109770,6 +111145,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateInput = {
@@ -109796,6 +111172,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanCreateManyInput = {
@@ -112135,6 +113512,60 @@ export namespace Prisma {
     dailyProgression?: IntFieldUpdateOperationsInput | number
   }
 
+  export type EventClanContributionCreateInput = {
+    event: $Enums.EventType
+    season: number
+    points?: number
+    clan: ClanCreateNestedOneWithoutEventContributionsInput
+    player: PlayerCreateNestedOneWithoutEventClanContributionsInput
+  }
+
+  export type EventClanContributionUncheckedCreateInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    playerId: string
+    points?: number
+  }
+
+  export type EventClanContributionUpdateInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+    clan?: ClanUpdateOneRequiredWithoutEventContributionsNestedInput
+    player?: PlayerUpdateOneRequiredWithoutEventClanContributionsNestedInput
+  }
+
+  export type EventClanContributionUncheckedUpdateInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    playerId?: StringFieldUpdateOperationsInput | string
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanContributionCreateManyInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    playerId: string
+    points?: number
+  }
+
+  export type EventClanContributionUpdateManyMutationInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanContributionUncheckedUpdateManyInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    playerId?: StringFieldUpdateOperationsInput | string
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
   export type ServerStateCreateInput = {
     action: $Enums.ServerAction
     nextCheck: Date | string
@@ -113970,6 +115401,12 @@ export namespace Prisma {
     none?: EventsWhereInput
   }
 
+  export type EventClanContributionListRelationFilter = {
+    every?: EventClanContributionWhereInput
+    some?: EventClanContributionWhereInput
+    none?: EventClanContributionWhereInput
+  }
+
   export type DinozBuildListRelationFilter = {
     every?: DinozBuildWhereInput
     some?: DinozBuildWhereInput
@@ -114068,6 +115505,10 @@ export namespace Prisma {
   }
 
   export type EventsOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EventClanContributionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -117094,6 +118535,49 @@ export namespace Prisma {
     _max?: NestedEnumEventTypeFilter<$PrismaModel>
   }
 
+  export type EventClanContributionEventSeasonClanIdPlayerIdCompoundUniqueInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    playerId: string
+  }
+
+  export type EventClanContributionCountOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    playerId?: SortOrder
+    points?: SortOrder
+  }
+
+  export type EventClanContributionAvgOrderByAggregateInput = {
+    season?: SortOrder
+    clanId?: SortOrder
+    points?: SortOrder
+  }
+
+  export type EventClanContributionMaxOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    playerId?: SortOrder
+    points?: SortOrder
+  }
+
+  export type EventClanContributionMinOrderByAggregateInput = {
+    event?: SortOrder
+    season?: SortOrder
+    clanId?: SortOrder
+    playerId?: SortOrder
+    points?: SortOrder
+  }
+
+  export type EventClanContributionSumOrderByAggregateInput = {
+    season?: SortOrder
+    clanId?: SortOrder
+    points?: SortOrder
+  }
+
   export type EnumServerActionFilter<$PrismaModel = never> = {
     equals?: $Enums.ServerAction | EnumServerActionFieldRefInput<$PrismaModel>
     in?: $Enums.ServerAction[] | ListEnumServerActionFieldRefInput<$PrismaModel>
@@ -119129,6 +120613,13 @@ export namespace Prisma {
     connect?: EventsWhereUniqueInput | EventsWhereUniqueInput[]
   }
 
+  export type EventClanContributionCreateNestedManyWithoutPlayerInput = {
+    create?: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput> | EventClanContributionCreateWithoutPlayerInput[] | EventClanContributionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutPlayerInput | EventClanContributionCreateOrConnectWithoutPlayerInput[]
+    createMany?: EventClanContributionCreateManyPlayerInputEnvelope
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+  }
+
   export type DinozBuildCreateNestedManyWithoutPlayerInput = {
     create?: XOR<DinozBuildCreateWithoutPlayerInput, DinozBuildUncheckedCreateWithoutPlayerInput> | DinozBuildCreateWithoutPlayerInput[] | DinozBuildUncheckedCreateWithoutPlayerInput[]
     connectOrCreate?: DinozBuildCreateOrConnectWithoutPlayerInput | DinozBuildCreateOrConnectWithoutPlayerInput[]
@@ -119394,6 +120885,13 @@ export namespace Prisma {
     connectOrCreate?: EventsCreateOrConnectWithoutPlayerInput | EventsCreateOrConnectWithoutPlayerInput[]
     createMany?: EventsCreateManyPlayerInputEnvelope
     connect?: EventsWhereUniqueInput | EventsWhereUniqueInput[]
+  }
+
+  export type EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput = {
+    create?: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput> | EventClanContributionCreateWithoutPlayerInput[] | EventClanContributionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutPlayerInput | EventClanContributionCreateOrConnectWithoutPlayerInput[]
+    createMany?: EventClanContributionCreateManyPlayerInputEnvelope
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
   }
 
   export type DinozBuildUncheckedCreateNestedManyWithoutPlayerInput = {
@@ -119933,6 +121431,20 @@ export namespace Prisma {
     deleteMany?: EventsScalarWhereInput | EventsScalarWhereInput[]
   }
 
+  export type EventClanContributionUpdateManyWithoutPlayerNestedInput = {
+    create?: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput> | EventClanContributionCreateWithoutPlayerInput[] | EventClanContributionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutPlayerInput | EventClanContributionCreateOrConnectWithoutPlayerInput[]
+    upsert?: EventClanContributionUpsertWithWhereUniqueWithoutPlayerInput | EventClanContributionUpsertWithWhereUniqueWithoutPlayerInput[]
+    createMany?: EventClanContributionCreateManyPlayerInputEnvelope
+    set?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    disconnect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    delete?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    update?: EventClanContributionUpdateWithWhereUniqueWithoutPlayerInput | EventClanContributionUpdateWithWhereUniqueWithoutPlayerInput[]
+    updateMany?: EventClanContributionUpdateManyWithWhereWithoutPlayerInput | EventClanContributionUpdateManyWithWhereWithoutPlayerInput[]
+    deleteMany?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
+  }
+
   export type DinozBuildUpdateManyWithoutPlayerNestedInput = {
     create?: XOR<DinozBuildCreateWithoutPlayerInput, DinozBuildUncheckedCreateWithoutPlayerInput> | DinozBuildCreateWithoutPlayerInput[] | DinozBuildUncheckedCreateWithoutPlayerInput[]
     connectOrCreate?: DinozBuildCreateOrConnectWithoutPlayerInput | DinozBuildCreateOrConnectWithoutPlayerInput[]
@@ -120453,6 +121965,20 @@ export namespace Prisma {
     update?: EventsUpdateWithWhereUniqueWithoutPlayerInput | EventsUpdateWithWhereUniqueWithoutPlayerInput[]
     updateMany?: EventsUpdateManyWithWhereWithoutPlayerInput | EventsUpdateManyWithWhereWithoutPlayerInput[]
     deleteMany?: EventsScalarWhereInput | EventsScalarWhereInput[]
+  }
+
+  export type EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput = {
+    create?: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput> | EventClanContributionCreateWithoutPlayerInput[] | EventClanContributionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutPlayerInput | EventClanContributionCreateOrConnectWithoutPlayerInput[]
+    upsert?: EventClanContributionUpsertWithWhereUniqueWithoutPlayerInput | EventClanContributionUpsertWithWhereUniqueWithoutPlayerInput[]
+    createMany?: EventClanContributionCreateManyPlayerInputEnvelope
+    set?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    disconnect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    delete?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    update?: EventClanContributionUpdateWithWhereUniqueWithoutPlayerInput | EventClanContributionUpdateWithWhereUniqueWithoutPlayerInput[]
+    updateMany?: EventClanContributionUpdateManyWithWhereWithoutPlayerInput | EventClanContributionUpdateManyWithWhereWithoutPlayerInput[]
+    deleteMany?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
   }
 
   export type DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput = {
@@ -121406,6 +122932,13 @@ export namespace Prisma {
     connect?: ClanChampionshipMatchWhereUniqueInput | ClanChampionshipMatchWhereUniqueInput[]
   }
 
+  export type EventClanContributionCreateNestedManyWithoutClanInput = {
+    create?: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput> | EventClanContributionCreateWithoutClanInput[] | EventClanContributionUncheckedCreateWithoutClanInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutClanInput | EventClanContributionCreateOrConnectWithoutClanInput[]
+    createMany?: EventClanContributionCreateManyClanInputEnvelope
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+  }
+
   export type ClanCastleUncheckedCreateNestedOneWithoutClanInput = {
     create?: XOR<ClanCastleCreateWithoutClanInput, ClanCastleUncheckedCreateWithoutClanInput>
     connectOrCreate?: ClanCastleCreateOrConnectWithoutClanInput
@@ -121515,6 +123048,13 @@ export namespace Prisma {
     connectOrCreate?: ClanChampionshipMatchCreateOrConnectWithoutAwayClanInput | ClanChampionshipMatchCreateOrConnectWithoutAwayClanInput[]
     createMany?: ClanChampionshipMatchCreateManyAwayClanInputEnvelope
     connect?: ClanChampionshipMatchWhereUniqueInput | ClanChampionshipMatchWhereUniqueInput[]
+  }
+
+  export type EventClanContributionUncheckedCreateNestedManyWithoutClanInput = {
+    create?: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput> | EventClanContributionCreateWithoutClanInput[] | EventClanContributionUncheckedCreateWithoutClanInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutClanInput | EventClanContributionCreateOrConnectWithoutClanInput[]
+    createMany?: EventClanContributionCreateManyClanInputEnvelope
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
   }
 
   export type ClanUpdatelangsInput = {
@@ -121750,6 +123290,20 @@ export namespace Prisma {
     deleteMany?: ClanChampionshipMatchScalarWhereInput | ClanChampionshipMatchScalarWhereInput[]
   }
 
+  export type EventClanContributionUpdateManyWithoutClanNestedInput = {
+    create?: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput> | EventClanContributionCreateWithoutClanInput[] | EventClanContributionUncheckedCreateWithoutClanInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutClanInput | EventClanContributionCreateOrConnectWithoutClanInput[]
+    upsert?: EventClanContributionUpsertWithWhereUniqueWithoutClanInput | EventClanContributionUpsertWithWhereUniqueWithoutClanInput[]
+    createMany?: EventClanContributionCreateManyClanInputEnvelope
+    set?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    disconnect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    delete?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    update?: EventClanContributionUpdateWithWhereUniqueWithoutClanInput | EventClanContributionUpdateWithWhereUniqueWithoutClanInput[]
+    updateMany?: EventClanContributionUpdateManyWithWhereWithoutClanInput | EventClanContributionUpdateManyWithWhereWithoutClanInput[]
+    deleteMany?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
+  }
+
   export type ClanCastleUncheckedUpdateOneWithoutClanNestedInput = {
     create?: XOR<ClanCastleCreateWithoutClanInput, ClanCastleUncheckedCreateWithoutClanInput>
     connectOrCreate?: ClanCastleCreateOrConnectWithoutClanInput
@@ -121968,6 +123522,20 @@ export namespace Prisma {
     update?: ClanChampionshipMatchUpdateWithWhereUniqueWithoutAwayClanInput | ClanChampionshipMatchUpdateWithWhereUniqueWithoutAwayClanInput[]
     updateMany?: ClanChampionshipMatchUpdateManyWithWhereWithoutAwayClanInput | ClanChampionshipMatchUpdateManyWithWhereWithoutAwayClanInput[]
     deleteMany?: ClanChampionshipMatchScalarWhereInput | ClanChampionshipMatchScalarWhereInput[]
+  }
+
+  export type EventClanContributionUncheckedUpdateManyWithoutClanNestedInput = {
+    create?: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput> | EventClanContributionCreateWithoutClanInput[] | EventClanContributionUncheckedCreateWithoutClanInput[]
+    connectOrCreate?: EventClanContributionCreateOrConnectWithoutClanInput | EventClanContributionCreateOrConnectWithoutClanInput[]
+    upsert?: EventClanContributionUpsertWithWhereUniqueWithoutClanInput | EventClanContributionUpsertWithWhereUniqueWithoutClanInput[]
+    createMany?: EventClanContributionCreateManyClanInputEnvelope
+    set?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    disconnect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    delete?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    connect?: EventClanContributionWhereUniqueInput | EventClanContributionWhereUniqueInput[]
+    update?: EventClanContributionUpdateWithWhereUniqueWithoutClanInput | EventClanContributionUpdateWithWhereUniqueWithoutClanInput[]
+    updateMany?: EventClanContributionUpdateManyWithWhereWithoutClanInput | EventClanContributionUpdateManyWithWhereWithoutClanInput[]
+    deleteMany?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
   }
 
   export type ClanCastleCreatedefenseOrderInput = {
@@ -124144,6 +125712,34 @@ export namespace Prisma {
     update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutEventsInput, PlayerUpdateWithoutEventsInput>, PlayerUncheckedUpdateWithoutEventsInput>
   }
 
+  export type ClanCreateNestedOneWithoutEventContributionsInput = {
+    create?: XOR<ClanCreateWithoutEventContributionsInput, ClanUncheckedCreateWithoutEventContributionsInput>
+    connectOrCreate?: ClanCreateOrConnectWithoutEventContributionsInput
+    connect?: ClanWhereUniqueInput
+  }
+
+  export type PlayerCreateNestedOneWithoutEventClanContributionsInput = {
+    create?: XOR<PlayerCreateWithoutEventClanContributionsInput, PlayerUncheckedCreateWithoutEventClanContributionsInput>
+    connectOrCreate?: PlayerCreateOrConnectWithoutEventClanContributionsInput
+    connect?: PlayerWhereUniqueInput
+  }
+
+  export type ClanUpdateOneRequiredWithoutEventContributionsNestedInput = {
+    create?: XOR<ClanCreateWithoutEventContributionsInput, ClanUncheckedCreateWithoutEventContributionsInput>
+    connectOrCreate?: ClanCreateOrConnectWithoutEventContributionsInput
+    upsert?: ClanUpsertWithoutEventContributionsInput
+    connect?: ClanWhereUniqueInput
+    update?: XOR<XOR<ClanUpdateToOneWithWhereWithoutEventContributionsInput, ClanUpdateWithoutEventContributionsInput>, ClanUncheckedUpdateWithoutEventContributionsInput>
+  }
+
+  export type PlayerUpdateOneRequiredWithoutEventClanContributionsNestedInput = {
+    create?: XOR<PlayerCreateWithoutEventClanContributionsInput, PlayerUncheckedCreateWithoutEventClanContributionsInput>
+    connectOrCreate?: PlayerCreateOrConnectWithoutEventClanContributionsInput
+    upsert?: PlayerUpsertWithoutEventClanContributionsInput
+    connect?: PlayerWhereUniqueInput
+    update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutEventClanContributionsInput, PlayerUpdateWithoutEventClanContributionsInput>, PlayerUncheckedUpdateWithoutEventClanContributionsInput>
+  }
+
   export type EnumServerActionFieldUpdateOperationsInput = {
     set?: $Enums.ServerAction
   }
@@ -125423,6 +127019,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -125498,6 +127095,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -126360,6 +127958,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -126435,6 +128034,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -129056,6 +130656,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
   }
@@ -129131,6 +130732,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
   }
@@ -129337,6 +130939,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
   }
@@ -129412,6 +131015,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
   }
@@ -129921,6 +131525,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozCreateNestedManyWithoutPlayerInput
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -129996,6 +131601,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedCreateNestedManyWithoutPlayerInput
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -130143,6 +131749,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUpdateManyWithoutPlayerNestedInput
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -130218,6 +131825,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedUpdateManyWithoutPlayerNestedInput
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -130557,6 +132165,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutPlayersInput = {
@@ -130582,6 +132191,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutPlayersInput = {
@@ -130611,6 +132221,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutLeaderInput = {
@@ -130636,6 +132247,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutLeaderInput = {
@@ -131787,6 +133399,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EventClanContributionCreateWithoutPlayerInput = {
+    event: $Enums.EventType
+    season: number
+    points?: number
+    clan: ClanCreateNestedOneWithoutEventContributionsInput
+  }
+
+  export type EventClanContributionUncheckedCreateWithoutPlayerInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    points?: number
+  }
+
+  export type EventClanContributionCreateOrConnectWithoutPlayerInput = {
+    where: EventClanContributionWhereUniqueInput
+    create: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput>
+  }
+
+  export type EventClanContributionCreateManyPlayerInputEnvelope = {
+    data: EventClanContributionCreateManyPlayerInput | EventClanContributionCreateManyPlayerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type DinozBuildCreateWithoutPlayerInput = {
     id?: string
     skills?: DinozBuildCreateskillsInput | number[]
@@ -131911,6 +133547,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutPlayersInput = {
@@ -131936,6 +133573,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUpsertWithoutLeaderInput = {
@@ -131971,6 +133609,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutLeaderInput = {
@@ -131996,6 +133635,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanHistoryUpsertWithWhereUniqueWithoutAuthorInput = {
@@ -132910,6 +134550,33 @@ export namespace Prisma {
     dailyProgression?: IntFilter<"Events"> | number
   }
 
+  export type EventClanContributionUpsertWithWhereUniqueWithoutPlayerInput = {
+    where: EventClanContributionWhereUniqueInput
+    update: XOR<EventClanContributionUpdateWithoutPlayerInput, EventClanContributionUncheckedUpdateWithoutPlayerInput>
+    create: XOR<EventClanContributionCreateWithoutPlayerInput, EventClanContributionUncheckedCreateWithoutPlayerInput>
+  }
+
+  export type EventClanContributionUpdateWithWhereUniqueWithoutPlayerInput = {
+    where: EventClanContributionWhereUniqueInput
+    data: XOR<EventClanContributionUpdateWithoutPlayerInput, EventClanContributionUncheckedUpdateWithoutPlayerInput>
+  }
+
+  export type EventClanContributionUpdateManyWithWhereWithoutPlayerInput = {
+    where: EventClanContributionScalarWhereInput
+    data: XOR<EventClanContributionUpdateManyMutationInput, EventClanContributionUncheckedUpdateManyWithoutPlayerInput>
+  }
+
+  export type EventClanContributionScalarWhereInput = {
+    AND?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
+    OR?: EventClanContributionScalarWhereInput[]
+    NOT?: EventClanContributionScalarWhereInput | EventClanContributionScalarWhereInput[]
+    event?: EnumEventTypeFilter<"EventClanContribution"> | $Enums.EventType
+    season?: IntFilter<"EventClanContribution"> | number
+    clanId?: IntFilter<"EventClanContribution"> | number
+    playerId?: UuidFilter<"EventClanContribution"> | string
+    points?: IntFilter<"EventClanContribution"> | number
+  }
+
   export type DinozBuildUpsertWithWhereUniqueWithoutPlayerInput = {
     where: DinozBuildWhereUniqueInput
     update: XOR<DinozBuildUpdateWithoutPlayerInput, DinozBuildUncheckedUpdateWithoutPlayerInput>
@@ -133071,6 +134738,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
   }
@@ -133146,6 +134814,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
   }
@@ -133237,6 +134906,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
   }
@@ -133312,6 +134982,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
   }
@@ -133386,6 +135057,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -133461,6 +135133,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -133552,6 +135225,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -133627,6 +135301,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -133702,6 +135377,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -133777,6 +135453,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -133969,6 +135646,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -134044,6 +135722,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -134856,6 +136535,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -134931,6 +136611,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -135022,6 +136703,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -135097,6 +136779,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -135172,6 +136855,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -135247,6 +136931,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -135338,6 +137023,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -135413,6 +137099,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -135526,6 +137213,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -135601,6 +137289,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -135742,6 +137431,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -135817,6 +137507,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -136048,6 +137739,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -136123,6 +137815,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -136214,6 +137907,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -136289,6 +137983,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -136364,6 +138059,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -136439,6 +138135,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -136530,6 +138227,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -136605,6 +138303,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -136680,6 +138379,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -136755,6 +138455,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -136846,6 +138547,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -136921,6 +138623,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -136996,6 +138699,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -137071,6 +138775,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -137162,6 +138867,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -137237,6 +138943,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -137312,6 +139019,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -137387,6 +139095,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -137478,6 +139187,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -137553,6 +139263,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -137628,6 +139339,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -137703,6 +139415,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -137794,6 +139507,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -137869,6 +139583,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -138040,6 +139755,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -138115,6 +139831,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -138242,6 +139959,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -138317,6 +140035,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -138502,6 +140221,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -138577,6 +140297,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -138830,6 +140551,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -138905,6 +140627,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -139133,6 +140856,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -139208,6 +140932,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -139415,6 +141140,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -139490,6 +141216,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -139791,6 +141518,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -139866,6 +141594,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -139957,6 +141686,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -140032,6 +141762,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -140217,6 +141948,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -140292,6 +142024,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -140499,6 +142232,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -140574,6 +142308,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -140673,6 +142408,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -140748,6 +142484,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -141067,6 +142804,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -141142,6 +142880,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -141363,6 +143102,30 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type EventClanContributionCreateWithoutClanInput = {
+    event: $Enums.EventType
+    season: number
+    points?: number
+    player: PlayerCreateNestedOneWithoutEventClanContributionsInput
+  }
+
+  export type EventClanContributionUncheckedCreateWithoutClanInput = {
+    event: $Enums.EventType
+    season: number
+    playerId: string
+    points?: number
+  }
+
+  export type EventClanContributionCreateOrConnectWithoutClanInput = {
+    where: EventClanContributionWhereUniqueInput
+    create: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput>
+  }
+
+  export type EventClanContributionCreateManyClanInputEnvelope = {
+    data: EventClanContributionCreateManyClanInput | EventClanContributionCreateManyClanInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ClanCastleUpsertWithoutClanInput = {
     update: XOR<ClanCastleUpdateWithoutClanInput, ClanCastleUncheckedUpdateWithoutClanInput>
     create: XOR<ClanCastleCreateWithoutClanInput, ClanCastleUncheckedCreateWithoutClanInput>
@@ -141474,6 +143237,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -141549,6 +143313,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -141947,6 +143712,22 @@ export namespace Prisma {
     data: XOR<ClanChampionshipMatchUpdateManyMutationInput, ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanInput>
   }
 
+  export type EventClanContributionUpsertWithWhereUniqueWithoutClanInput = {
+    where: EventClanContributionWhereUniqueInput
+    update: XOR<EventClanContributionUpdateWithoutClanInput, EventClanContributionUncheckedUpdateWithoutClanInput>
+    create: XOR<EventClanContributionCreateWithoutClanInput, EventClanContributionUncheckedCreateWithoutClanInput>
+  }
+
+  export type EventClanContributionUpdateWithWhereUniqueWithoutClanInput = {
+    where: EventClanContributionWhereUniqueInput
+    data: XOR<EventClanContributionUpdateWithoutClanInput, EventClanContributionUncheckedUpdateWithoutClanInput>
+  }
+
+  export type EventClanContributionUpdateManyWithWhereWithoutClanInput = {
+    where: EventClanContributionScalarWhereInput
+    data: XOR<EventClanContributionUpdateManyMutationInput, EventClanContributionUncheckedUpdateManyWithoutClanInput>
+  }
+
   export type ClanCreateWithoutCastleInput = {
     name: string
     treasureValue?: number
@@ -141969,6 +143750,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutCastleInput = {
@@ -141994,6 +143776,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutCastleInput = {
@@ -142178,6 +143961,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutCastleInput = {
@@ -142203,6 +143987,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type DinozUpsertWithWhereUniqueWithoutCastleInput = {
@@ -142327,6 +144112,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutJoinRequestsInput = {
@@ -142352,6 +144138,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutJoinRequestsInput = {
@@ -142429,6 +144216,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -142504,6 +144292,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -142547,6 +144336,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutJoinRequestsInput = {
@@ -142572,6 +144362,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type PlayerUpsertWithoutClanJoinRequestInput = {
@@ -142655,6 +144446,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -142730,6 +144522,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -142784,6 +144577,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutAttackingWarsInput = {
@@ -142809,6 +144603,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutAttackingWarsInput = {
@@ -142838,6 +144633,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutDefendingWarsInput = {
@@ -142863,6 +144659,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutDefendingWarsInput = {
@@ -142892,6 +144689,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutWarWonInput = {
@@ -142917,6 +144715,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutWarWonInput = {
@@ -142990,6 +144789,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutAttackingWarsInput = {
@@ -143015,6 +144815,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUpsertWithoutDefendingWarsInput = {
@@ -143050,6 +144851,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutDefendingWarsInput = {
@@ -143075,6 +144877,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUpsertWithoutWarWonInput = {
@@ -143110,6 +144913,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutWarWonInput = {
@@ -143135,6 +144939,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanCreateWithoutClanWarRankingInput = {
@@ -143159,6 +144964,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutClanWarRankingInput = {
@@ -143184,6 +144990,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutClanWarRankingInput = {
@@ -143251,6 +145058,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutClanWarRankingInput = {
@@ -143276,6 +145084,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanEventUpsertWithoutClanWarRankingsInput = {
@@ -143572,6 +145381,7 @@ export namespace Prisma {
     warWon?: ClanWarCreateNestedManyWithoutWinnerInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutChampionshipRegistrationsInput = {
@@ -143597,6 +145407,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedCreateNestedManyWithoutWinnerInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutChampionshipRegistrationsInput = {
@@ -143670,6 +145481,7 @@ export namespace Prisma {
     warWon?: ClanWarUpdateManyWithoutWinnerNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutChampionshipRegistrationsInput = {
@@ -143695,6 +145507,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedUpdateManyWithoutWinnerNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanEventCreateWithoutChampionshipMatchesInput = {
@@ -143746,6 +145559,7 @@ export namespace Prisma {
     warWon?: ClanWarCreateNestedManyWithoutWinnerInput
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutChampionshipHomeMatchesInput = {
@@ -143771,6 +145585,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedCreateNestedManyWithoutWinnerInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutChampionshipHomeMatchesInput = {
@@ -143800,6 +145615,7 @@ export namespace Prisma {
     warWon?: ClanWarCreateNestedManyWithoutWinnerInput
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutChampionshipAwayMatchesInput = {
@@ -143825,6 +145641,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedCreateNestedManyWithoutWinnerInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutChampionshipAwayMatchesInput = {
@@ -143991,6 +145808,7 @@ export namespace Prisma {
     warWon?: ClanWarUpdateManyWithoutWinnerNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutChampionshipHomeMatchesInput = {
@@ -144016,6 +145834,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedUpdateManyWithoutWinnerNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUpsertWithoutChampionshipAwayMatchesInput = {
@@ -144051,6 +145870,7 @@ export namespace Prisma {
     warWon?: ClanWarUpdateManyWithoutWinnerNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutChampionshipAwayMatchesInput = {
@@ -144076,6 +145896,7 @@ export namespace Prisma {
     warWon?: ClanWarUncheckedUpdateManyWithoutWinnerNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanChampionshipPieceUpsertWithWhereUniqueWithoutMatchInput = {
@@ -144728,6 +146549,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutIngredientsInput = {
@@ -144753,6 +146575,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutIngredientsInput = {
@@ -144793,6 +146616,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutIngredientsInput = {
@@ -144818,6 +146642,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type PlayerCreateWithoutClanMessageInput = {
@@ -144890,6 +146715,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -144965,6 +146791,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -144997,6 +146824,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutDiscussionInput = {
@@ -145022,6 +146850,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutDiscussionInput = {
@@ -145110,6 +146939,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -145185,6 +147015,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -145223,6 +147054,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutDiscussionInput = {
@@ -145248,6 +147080,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type PlayerCreateWithoutClanHistoryInput = {
@@ -145320,6 +147153,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -145395,6 +147229,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -145427,6 +147262,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutHistoryInput = {
@@ -145452,6 +147288,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutHistoryInput = {
@@ -145540,6 +147377,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -145615,6 +147453,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -145653,6 +147492,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutHistoryInput = {
@@ -145678,6 +147518,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type ClanCreateWithoutMembersInput = {
@@ -145702,6 +147543,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutMembersInput = {
@@ -145727,6 +147569,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutMembersInput = {
@@ -145804,6 +147647,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -145879,6 +147723,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -145922,6 +147767,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutMembersInput = {
@@ -145947,6 +147793,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type PlayerUpsertWithoutClanMemberInput = {
@@ -146030,6 +147877,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -146105,6 +147953,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -146132,6 +147981,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutPagesInput = {
@@ -146157,6 +148007,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutPagesInput = {
@@ -146197,6 +148048,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutPagesInput = {
@@ -146222,6 +148074,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type DinozCreateWithoutModerationInput = {
@@ -146404,6 +148257,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -146479,6 +148333,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -146559,6 +148414,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -146634,6 +148490,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -146714,6 +148571,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -146789,6 +148647,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -146821,6 +148680,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionCreateNestedManyWithoutClanInput
   }
 
   export type ClanUncheckedCreateWithoutTargetedCasesInput = {
@@ -146846,6 +148706,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+    eventContributions?: EventClanContributionUncheckedCreateNestedManyWithoutClanInput
   }
 
   export type ClanCreateOrConnectWithoutTargetedCasesInput = {
@@ -147050,6 +148911,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -147125,6 +148987,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -147211,6 +149074,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -147286,6 +149150,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -147372,6 +149237,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -147447,6 +149313,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -147485,6 +149352,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUpdateManyWithoutClanNestedInput
   }
 
   export type ClanUncheckedUpdateWithoutTargetedCasesInput = {
@@ -147510,6 +149378,7 @@ export namespace Prisma {
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+    eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
   export type PlayerCreateWithoutCreatedConversationsInput = {
@@ -147582,6 +149451,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -147657,6 +149527,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -147759,6 +149630,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -147834,6 +149706,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -147975,6 +149848,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -148050,6 +149924,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -148164,6 +150039,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -148239,6 +150115,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -148375,6 +150252,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -148450,6 +150328,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -148576,6 +150455,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -148651,6 +150531,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -148784,6 +150665,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -148859,6 +150741,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -149020,6 +150903,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -149095,6 +150979,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -149170,6 +151055,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -149245,6 +151131,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -149336,6 +151223,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -149411,6 +151299,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -149486,6 +151375,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -149561,6 +151451,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -149641,6 +151532,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -149716,6 +151608,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -149796,6 +151689,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -149871,6 +151765,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -150238,6 +152133,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -150313,6 +152209,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -150399,6 +152296,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -150474,6 +152372,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -150560,6 +152459,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -150635,6 +152535,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -151061,6 +152962,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -151136,6 +153038,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -151280,6 +153183,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -151355,6 +153259,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -152481,6 +154386,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -152556,6 +154462,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -152888,6 +154795,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -152963,6 +154871,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -153185,6 +155094,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozCreateNestedManyWithoutPlayerInput
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
@@ -153260,6 +155170,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedCreateNestedManyWithoutPlayerInput
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
@@ -153351,6 +155262,7 @@ export namespace Prisma {
     GameDinoz?: GameDinozUpdateManyWithoutPlayerNestedInput
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -153426,6 +155338,445 @@ export namespace Prisma {
     GameDinoz?: GameDinozUncheckedUpdateManyWithoutPlayerNestedInput
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
+    dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
+    dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
+    eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+  }
+
+  export type ClanCreateWithoutEventContributionsInput = {
+    name: string
+    treasureValue?: number
+    creationDate?: Date | string
+    banner?: Bytes | null
+    langs?: ClanCreatelangsInput | $Enums.Lang[]
+    castle?: ClanCastleCreateNestedOneWithoutClanInput
+    leader: PlayerCreateNestedOneWithoutLeaderOfInput
+    history?: ClanHistoryCreateNestedManyWithoutClanInput
+    joinRequests?: ClanJoinRequestCreateNestedManyWithoutClanInput
+    members?: ClanMemberCreateNestedManyWithoutClanInput
+    pages?: ClanPageCreateNestedManyWithoutClanInput
+    ingredients?: ClanIngredientCreateNestedManyWithoutClanInput
+    discussion?: ClanMessageCreateNestedManyWithoutClanInput
+    attackingWars?: ClanWarCreateNestedManyWithoutAttackerInput
+    defendingWars?: ClanWarCreateNestedManyWithoutDefenderInput
+    clanWarRanking?: ClanWarRankingCreateNestedManyWithoutClanInput
+    players?: PlayerCreateNestedManyWithoutClanInput
+    targetedCases?: ModerationCreateNestedManyWithoutTargetClanInput
+    warWon?: ClanWarCreateNestedManyWithoutWinnerInput
+    championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutClanInput
+    championshipHomeMatches?: ClanChampionshipMatchCreateNestedManyWithoutHomeClanInput
+    championshipAwayMatches?: ClanChampionshipMatchCreateNestedManyWithoutAwayClanInput
+  }
+
+  export type ClanUncheckedCreateWithoutEventContributionsInput = {
+    id?: number
+    name: string
+    treasureValue?: number
+    creationDate?: Date | string
+    banner?: Bytes | null
+    leaderId: string
+    langs?: ClanCreatelangsInput | $Enums.Lang[]
+    castle?: ClanCastleUncheckedCreateNestedOneWithoutClanInput
+    history?: ClanHistoryUncheckedCreateNestedManyWithoutClanInput
+    joinRequests?: ClanJoinRequestUncheckedCreateNestedManyWithoutClanInput
+    members?: ClanMemberUncheckedCreateNestedManyWithoutClanInput
+    pages?: ClanPageUncheckedCreateNestedManyWithoutClanInput
+    ingredients?: ClanIngredientUncheckedCreateNestedManyWithoutClanInput
+    discussion?: ClanMessageUncheckedCreateNestedManyWithoutClanInput
+    attackingWars?: ClanWarUncheckedCreateNestedManyWithoutAttackerInput
+    defendingWars?: ClanWarUncheckedCreateNestedManyWithoutDefenderInput
+    clanWarRanking?: ClanWarRankingUncheckedCreateNestedManyWithoutClanInput
+    players?: PlayerUncheckedCreateNestedManyWithoutClanInput
+    targetedCases?: ModerationUncheckedCreateNestedManyWithoutTargetClanInput
+    warWon?: ClanWarUncheckedCreateNestedManyWithoutWinnerInput
+    championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutClanInput
+    championshipHomeMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutHomeClanInput
+    championshipAwayMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutAwayClanInput
+  }
+
+  export type ClanCreateOrConnectWithoutEventContributionsInput = {
+    where: ClanWhereUniqueInput
+    create: XOR<ClanCreateWithoutEventContributionsInput, ClanUncheckedCreateWithoutEventContributionsInput>
+  }
+
+  export type PlayerCreateWithoutEventClanContributionsInput = {
+    customText?: string | null
+    name: string
+    connexionToken?: string
+    money: number
+    quetzuBought: number
+    leader?: boolean
+    engineer?: boolean
+    cooker?: boolean
+    shopKeeper?: boolean
+    merchant?: boolean
+    priest?: boolean
+    teacher?: boolean
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    lastLogin?: Date | string
+    matelasseur?: boolean
+    messie?: boolean
+    labruteDone?: boolean
+    role?: $Enums.AdminRole
+    lang?: $Enums.Lang
+    dailyGridRewards?: number
+    skipFight?: boolean
+    skipLevel?: boolean
+    autoReequipItems?: boolean
+    bypassGatheringGrid?: boolean
+    shareArchivedData?: boolean
+    archivedSiteId?: number | null
+    displayedNotifications?: number
+    discoveredSkills?: PlayerCreatediscoveredSkillsInput | number[]
+    lastVersionSeen?: string
+    tosAccepted?: boolean
+    id: string
+    clan?: ClanCreateNestedOneWithoutPlayersInput
+    leaderOf?: ClanCreateNestedOneWithoutLeaderInput
+    ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
+    ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
+    ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
+    Conversation?: ConversationCreateNestedManyWithoutPlayerInput
+    logs?: LogCreateNestedManyWithoutPlayerInput
+    messages?: MessageCreateNestedManyWithoutSenderInput
+    reportedCases?: ModerationCreateNestedManyWithoutReporterInput
+    targetedCases?: ModerationCreateNestedManyWithoutTargetInput
+    notifications?: NotificationCreateNestedManyWithoutPlayerInput
+    offers?: OfferCreateNestedManyWithoutSellerInput
+    bids?: OfferBidCreateNestedManyWithoutUserInput
+    Pantheon?: PantheonCreateNestedManyWithoutPlayerInput
+    conversations?: ParticipantsCreateNestedManyWithoutPlayerInput
+    usernameHistory?: UsernameHistoryCreateNestedManyWithoutPlayerInput
+    ClanMessage?: ClanMessageCreateNestedManyWithoutAuthorInput
+    dinoz?: DinozCreateNestedManyWithoutPlayerInput
+    banCase?: ModerationCreateNestedOneWithoutBannedUserInput
+    playerTracking?: PlayerTrackingCreateNestedManyWithoutPlayerInput
+    dinozShop?: PlayerDinozShopCreateNestedManyWithoutPlayerInput
+    demonShop?: PlayerDemonShopCreateNestedManyWithoutPlayerInput
+    gathers?: PlayerGatherCreateNestedManyWithoutPlayerInput
+    ingredients?: PlayerIngredientCreateNestedManyWithoutPlayerInput
+    items?: PlayerItemCreateNestedManyWithoutPlayerInput
+    quests?: PlayerQuestCreateNestedManyWithoutPlayerInput
+    rewards?: PlayerRewardCreateNestedManyWithoutPlayerInput
+    ranking?: RankingCreateNestedOneWithoutPlayerInput
+    Dojo?: DojoCreateNestedOneWithoutPlayerInput
+    FightArchive?: FightArchiveCreateNestedManyWithoutPlayerInput
+    LeftFightArchives?: FightArchiveCreateNestedManyWithoutLeftPlayerInput
+    RightFightArchives?: FightArchiveCreateNestedManyWithoutRightPlayerInput
+    FightWatched?: FightWatchedCreateNestedManyWithoutPlayerInput
+    GameDinoz?: GameDinozCreateNestedManyWithoutPlayerInput
+    ips?: PlayerIpCreateNestedManyWithoutPlayerInput
+    pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
+    Events?: EventsCreateNestedManyWithoutPlayerInput
+    dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
+    dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
+    eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+  }
+
+  export type PlayerUncheckedCreateWithoutEventClanContributionsInput = {
+    customText?: string | null
+    name: string
+    connexionToken?: string
+    money: number
+    quetzuBought: number
+    leader?: boolean
+    engineer?: boolean
+    cooker?: boolean
+    shopKeeper?: boolean
+    merchant?: boolean
+    priest?: boolean
+    teacher?: boolean
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    lastLogin?: Date | string
+    clanId?: number | null
+    matelasseur?: boolean
+    messie?: boolean
+    labruteDone?: boolean
+    role?: $Enums.AdminRole
+    lang?: $Enums.Lang
+    dailyGridRewards?: number
+    skipFight?: boolean
+    skipLevel?: boolean
+    autoReequipItems?: boolean
+    bypassGatheringGrid?: boolean
+    shareArchivedData?: boolean
+    archivedSiteId?: number | null
+    displayedNotifications?: number
+    banCaseId?: number | null
+    discoveredSkills?: PlayerCreatediscoveredSkillsInput | number[]
+    lastVersionSeen?: string
+    tosAccepted?: boolean
+    id: string
+    leaderOf?: ClanUncheckedCreateNestedOneWithoutLeaderInput
+    ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
+    ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
+    ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+    Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
+    logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
+    messages?: MessageUncheckedCreateNestedManyWithoutSenderInput
+    reportedCases?: ModerationUncheckedCreateNestedManyWithoutReporterInput
+    targetedCases?: ModerationUncheckedCreateNestedManyWithoutTargetInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutPlayerInput
+    offers?: OfferUncheckedCreateNestedManyWithoutSellerInput
+    bids?: OfferBidUncheckedCreateNestedManyWithoutUserInput
+    Pantheon?: PantheonUncheckedCreateNestedManyWithoutPlayerInput
+    conversations?: ParticipantsUncheckedCreateNestedManyWithoutPlayerInput
+    usernameHistory?: UsernameHistoryUncheckedCreateNestedManyWithoutPlayerInput
+    ClanMessage?: ClanMessageUncheckedCreateNestedManyWithoutAuthorInput
+    dinoz?: DinozUncheckedCreateNestedManyWithoutPlayerInput
+    playerTracking?: PlayerTrackingUncheckedCreateNestedManyWithoutPlayerInput
+    dinozShop?: PlayerDinozShopUncheckedCreateNestedManyWithoutPlayerInput
+    demonShop?: PlayerDemonShopUncheckedCreateNestedManyWithoutPlayerInput
+    gathers?: PlayerGatherUncheckedCreateNestedManyWithoutPlayerInput
+    ingredients?: PlayerIngredientUncheckedCreateNestedManyWithoutPlayerInput
+    items?: PlayerItemUncheckedCreateNestedManyWithoutPlayerInput
+    quests?: PlayerQuestUncheckedCreateNestedManyWithoutPlayerInput
+    rewards?: PlayerRewardUncheckedCreateNestedManyWithoutPlayerInput
+    ranking?: RankingUncheckedCreateNestedOneWithoutPlayerInput
+    Dojo?: DojoUncheckedCreateNestedOneWithoutPlayerInput
+    FightArchive?: FightArchiveUncheckedCreateNestedManyWithoutPlayerInput
+    LeftFightArchives?: FightArchiveUncheckedCreateNestedManyWithoutLeftPlayerInput
+    RightFightArchives?: FightArchiveUncheckedCreateNestedManyWithoutRightPlayerInput
+    FightWatched?: FightWatchedUncheckedCreateNestedManyWithoutPlayerInput
+    GameDinoz?: GameDinozUncheckedCreateNestedManyWithoutPlayerInput
+    ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
+    pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
+    Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
+    dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
+    eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+  }
+
+  export type PlayerCreateOrConnectWithoutEventClanContributionsInput = {
+    where: PlayerWhereUniqueInput
+    create: XOR<PlayerCreateWithoutEventClanContributionsInput, PlayerUncheckedCreateWithoutEventClanContributionsInput>
+  }
+
+  export type ClanUpsertWithoutEventContributionsInput = {
+    update: XOR<ClanUpdateWithoutEventContributionsInput, ClanUncheckedUpdateWithoutEventContributionsInput>
+    create: XOR<ClanCreateWithoutEventContributionsInput, ClanUncheckedCreateWithoutEventContributionsInput>
+    where?: ClanWhereInput
+  }
+
+  export type ClanUpdateToOneWithWhereWithoutEventContributionsInput = {
+    where?: ClanWhereInput
+    data: XOR<ClanUpdateWithoutEventContributionsInput, ClanUncheckedUpdateWithoutEventContributionsInput>
+  }
+
+  export type ClanUpdateWithoutEventContributionsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    treasureValue?: IntFieldUpdateOperationsInput | number
+    creationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    banner?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    langs?: ClanUpdatelangsInput | $Enums.Lang[]
+    castle?: ClanCastleUpdateOneWithoutClanNestedInput
+    leader?: PlayerUpdateOneRequiredWithoutLeaderOfNestedInput
+    history?: ClanHistoryUpdateManyWithoutClanNestedInput
+    joinRequests?: ClanJoinRequestUpdateManyWithoutClanNestedInput
+    members?: ClanMemberUpdateManyWithoutClanNestedInput
+    pages?: ClanPageUpdateManyWithoutClanNestedInput
+    ingredients?: ClanIngredientUpdateManyWithoutClanNestedInput
+    discussion?: ClanMessageUpdateManyWithoutClanNestedInput
+    attackingWars?: ClanWarUpdateManyWithoutAttackerNestedInput
+    defendingWars?: ClanWarUpdateManyWithoutDefenderNestedInput
+    clanWarRanking?: ClanWarRankingUpdateManyWithoutClanNestedInput
+    players?: PlayerUpdateManyWithoutClanNestedInput
+    targetedCases?: ModerationUpdateManyWithoutTargetClanNestedInput
+    warWon?: ClanWarUpdateManyWithoutWinnerNestedInput
+    championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutClanNestedInput
+    championshipHomeMatches?: ClanChampionshipMatchUpdateManyWithoutHomeClanNestedInput
+    championshipAwayMatches?: ClanChampionshipMatchUpdateManyWithoutAwayClanNestedInput
+  }
+
+  export type ClanUncheckedUpdateWithoutEventContributionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    treasureValue?: IntFieldUpdateOperationsInput | number
+    creationDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    banner?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    leaderId?: StringFieldUpdateOperationsInput | string
+    langs?: ClanUpdatelangsInput | $Enums.Lang[]
+    castle?: ClanCastleUncheckedUpdateOneWithoutClanNestedInput
+    history?: ClanHistoryUncheckedUpdateManyWithoutClanNestedInput
+    joinRequests?: ClanJoinRequestUncheckedUpdateManyWithoutClanNestedInput
+    members?: ClanMemberUncheckedUpdateManyWithoutClanNestedInput
+    pages?: ClanPageUncheckedUpdateManyWithoutClanNestedInput
+    ingredients?: ClanIngredientUncheckedUpdateManyWithoutClanNestedInput
+    discussion?: ClanMessageUncheckedUpdateManyWithoutClanNestedInput
+    attackingWars?: ClanWarUncheckedUpdateManyWithoutAttackerNestedInput
+    defendingWars?: ClanWarUncheckedUpdateManyWithoutDefenderNestedInput
+    clanWarRanking?: ClanWarRankingUncheckedUpdateManyWithoutClanNestedInput
+    players?: PlayerUncheckedUpdateManyWithoutClanNestedInput
+    targetedCases?: ModerationUncheckedUpdateManyWithoutTargetClanNestedInput
+    warWon?: ClanWarUncheckedUpdateManyWithoutWinnerNestedInput
+    championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutClanNestedInput
+    championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
+    championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
+  }
+
+  export type PlayerUpsertWithoutEventClanContributionsInput = {
+    update: XOR<PlayerUpdateWithoutEventClanContributionsInput, PlayerUncheckedUpdateWithoutEventClanContributionsInput>
+    create: XOR<PlayerCreateWithoutEventClanContributionsInput, PlayerUncheckedCreateWithoutEventClanContributionsInput>
+    where?: PlayerWhereInput
+  }
+
+  export type PlayerUpdateToOneWithWhereWithoutEventClanContributionsInput = {
+    where?: PlayerWhereInput
+    data: XOR<PlayerUpdateWithoutEventClanContributionsInput, PlayerUncheckedUpdateWithoutEventClanContributionsInput>
+  }
+
+  export type PlayerUpdateWithoutEventClanContributionsInput = {
+    customText?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    connexionToken?: StringFieldUpdateOperationsInput | string
+    money?: IntFieldUpdateOperationsInput | number
+    quetzuBought?: IntFieldUpdateOperationsInput | number
+    leader?: BoolFieldUpdateOperationsInput | boolean
+    engineer?: BoolFieldUpdateOperationsInput | boolean
+    cooker?: BoolFieldUpdateOperationsInput | boolean
+    shopKeeper?: BoolFieldUpdateOperationsInput | boolean
+    merchant?: BoolFieldUpdateOperationsInput | boolean
+    priest?: BoolFieldUpdateOperationsInput | boolean
+    teacher?: BoolFieldUpdateOperationsInput | boolean
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    matelasseur?: BoolFieldUpdateOperationsInput | boolean
+    messie?: BoolFieldUpdateOperationsInput | boolean
+    labruteDone?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    dailyGridRewards?: IntFieldUpdateOperationsInput | number
+    skipFight?: BoolFieldUpdateOperationsInput | boolean
+    skipLevel?: BoolFieldUpdateOperationsInput | boolean
+    autoReequipItems?: BoolFieldUpdateOperationsInput | boolean
+    bypassGatheringGrid?: BoolFieldUpdateOperationsInput | boolean
+    shareArchivedData?: BoolFieldUpdateOperationsInput | boolean
+    archivedSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    displayedNotifications?: IntFieldUpdateOperationsInput | number
+    discoveredSkills?: PlayerUpdatediscoveredSkillsInput | number[]
+    lastVersionSeen?: StringFieldUpdateOperationsInput | string
+    tosAccepted?: BoolFieldUpdateOperationsInput | boolean
+    id?: StringFieldUpdateOperationsInput | string
+    clan?: ClanUpdateOneWithoutPlayersNestedInput
+    leaderOf?: ClanUpdateOneWithoutLeaderNestedInput
+    ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
+    ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
+    ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
+    Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
+    logs?: LogUpdateManyWithoutPlayerNestedInput
+    messages?: MessageUpdateManyWithoutSenderNestedInput
+    reportedCases?: ModerationUpdateManyWithoutReporterNestedInput
+    targetedCases?: ModerationUpdateManyWithoutTargetNestedInput
+    notifications?: NotificationUpdateManyWithoutPlayerNestedInput
+    offers?: OfferUpdateManyWithoutSellerNestedInput
+    bids?: OfferBidUpdateManyWithoutUserNestedInput
+    Pantheon?: PantheonUpdateManyWithoutPlayerNestedInput
+    conversations?: ParticipantsUpdateManyWithoutPlayerNestedInput
+    usernameHistory?: UsernameHistoryUpdateManyWithoutPlayerNestedInput
+    ClanMessage?: ClanMessageUpdateManyWithoutAuthorNestedInput
+    dinoz?: DinozUpdateManyWithoutPlayerNestedInput
+    banCase?: ModerationUpdateOneWithoutBannedUserNestedInput
+    playerTracking?: PlayerTrackingUpdateManyWithoutPlayerNestedInput
+    dinozShop?: PlayerDinozShopUpdateManyWithoutPlayerNestedInput
+    demonShop?: PlayerDemonShopUpdateManyWithoutPlayerNestedInput
+    gathers?: PlayerGatherUpdateManyWithoutPlayerNestedInput
+    ingredients?: PlayerIngredientUpdateManyWithoutPlayerNestedInput
+    items?: PlayerItemUpdateManyWithoutPlayerNestedInput
+    quests?: PlayerQuestUpdateManyWithoutPlayerNestedInput
+    rewards?: PlayerRewardUpdateManyWithoutPlayerNestedInput
+    ranking?: RankingUpdateOneWithoutPlayerNestedInput
+    Dojo?: DojoUpdateOneWithoutPlayerNestedInput
+    FightArchive?: FightArchiveUpdateManyWithoutPlayerNestedInput
+    LeftFightArchives?: FightArchiveUpdateManyWithoutLeftPlayerNestedInput
+    RightFightArchives?: FightArchiveUpdateManyWithoutRightPlayerNestedInput
+    FightWatched?: FightWatchedUpdateManyWithoutPlayerNestedInput
+    GameDinoz?: GameDinozUpdateManyWithoutPlayerNestedInput
+    ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
+    pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
+    Events?: EventsUpdateManyWithoutPlayerNestedInput
+    dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
+    dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
+    eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+  }
+
+  export type PlayerUncheckedUpdateWithoutEventClanContributionsInput = {
+    customText?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    connexionToken?: StringFieldUpdateOperationsInput | string
+    money?: IntFieldUpdateOperationsInput | number
+    quetzuBought?: IntFieldUpdateOperationsInput | number
+    leader?: BoolFieldUpdateOperationsInput | boolean
+    engineer?: BoolFieldUpdateOperationsInput | boolean
+    cooker?: BoolFieldUpdateOperationsInput | boolean
+    shopKeeper?: BoolFieldUpdateOperationsInput | boolean
+    merchant?: BoolFieldUpdateOperationsInput | boolean
+    priest?: BoolFieldUpdateOperationsInput | boolean
+    teacher?: BoolFieldUpdateOperationsInput | boolean
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    clanId?: NullableIntFieldUpdateOperationsInput | number | null
+    matelasseur?: BoolFieldUpdateOperationsInput | boolean
+    messie?: BoolFieldUpdateOperationsInput | boolean
+    labruteDone?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    dailyGridRewards?: IntFieldUpdateOperationsInput | number
+    skipFight?: BoolFieldUpdateOperationsInput | boolean
+    skipLevel?: BoolFieldUpdateOperationsInput | boolean
+    autoReequipItems?: BoolFieldUpdateOperationsInput | boolean
+    bypassGatheringGrid?: BoolFieldUpdateOperationsInput | boolean
+    shareArchivedData?: BoolFieldUpdateOperationsInput | boolean
+    archivedSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    displayedNotifications?: IntFieldUpdateOperationsInput | number
+    banCaseId?: NullableIntFieldUpdateOperationsInput | number | null
+    discoveredSkills?: PlayerUpdatediscoveredSkillsInput | number[]
+    lastVersionSeen?: StringFieldUpdateOperationsInput | string
+    tosAccepted?: BoolFieldUpdateOperationsInput | boolean
+    id?: StringFieldUpdateOperationsInput | string
+    leaderOf?: ClanUncheckedUpdateOneWithoutLeaderNestedInput
+    ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
+    ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
+    ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+    Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
+    logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutSenderNestedInput
+    reportedCases?: ModerationUncheckedUpdateManyWithoutReporterNestedInput
+    targetedCases?: ModerationUncheckedUpdateManyWithoutTargetNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutPlayerNestedInput
+    offers?: OfferUncheckedUpdateManyWithoutSellerNestedInput
+    bids?: OfferBidUncheckedUpdateManyWithoutUserNestedInput
+    Pantheon?: PantheonUncheckedUpdateManyWithoutPlayerNestedInput
+    conversations?: ParticipantsUncheckedUpdateManyWithoutPlayerNestedInput
+    usernameHistory?: UsernameHistoryUncheckedUpdateManyWithoutPlayerNestedInput
+    ClanMessage?: ClanMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    dinoz?: DinozUncheckedUpdateManyWithoutPlayerNestedInput
+    playerTracking?: PlayerTrackingUncheckedUpdateManyWithoutPlayerNestedInput
+    dinozShop?: PlayerDinozShopUncheckedUpdateManyWithoutPlayerNestedInput
+    demonShop?: PlayerDemonShopUncheckedUpdateManyWithoutPlayerNestedInput
+    gathers?: PlayerGatherUncheckedUpdateManyWithoutPlayerNestedInput
+    ingredients?: PlayerIngredientUncheckedUpdateManyWithoutPlayerNestedInput
+    items?: PlayerItemUncheckedUpdateManyWithoutPlayerNestedInput
+    quests?: PlayerQuestUncheckedUpdateManyWithoutPlayerNestedInput
+    rewards?: PlayerRewardUncheckedUpdateManyWithoutPlayerNestedInput
+    ranking?: RankingUncheckedUpdateOneWithoutPlayerNestedInput
+    Dojo?: DojoUncheckedUpdateOneWithoutPlayerNestedInput
+    FightArchive?: FightArchiveUncheckedUpdateManyWithoutPlayerNestedInput
+    LeftFightArchives?: FightArchiveUncheckedUpdateManyWithoutLeftPlayerNestedInput
+    RightFightArchives?: FightArchiveUncheckedUpdateManyWithoutRightPlayerNestedInput
+    FightWatched?: FightWatchedUncheckedUpdateManyWithoutPlayerNestedInput
+    GameDinoz?: GameDinozUncheckedUpdateManyWithoutPlayerNestedInput
+    ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
+    pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
+    Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -153502,6 +155853,7 @@ export namespace Prisma {
     ips?: PlayerIpCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
     Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
   }
@@ -153577,6 +155929,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
     pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
     Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
   }
@@ -153819,6 +156172,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
   }
@@ -153894,6 +156248,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
   }
@@ -155616,6 +157971,13 @@ export namespace Prisma {
     dailyProgression: number
   }
 
+  export type EventClanContributionCreateManyPlayerInput = {
+    event: $Enums.EventType
+    season: number
+    clanId: number
+    points?: number
+  }
+
   export type DinozBuildCreateManyPlayerInput = {
     id?: string
     skills?: DinozBuildCreateskillsInput | number[]
@@ -156682,6 +159044,27 @@ export namespace Prisma {
     dailyProgression?: IntFieldUpdateOperationsInput | number
   }
 
+  export type EventClanContributionUpdateWithoutPlayerInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+    clan?: ClanUpdateOneRequiredWithoutEventContributionsNestedInput
+  }
+
+  export type EventClanContributionUncheckedUpdateWithoutPlayerInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanContributionUncheckedUpdateManyWithoutPlayerInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    clanId?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
   export type DinozBuildUpdateWithoutPlayerInput = {
     id?: StringFieldUpdateOperationsInput | string
     skills?: DinozBuildUpdateskillsInput | number[]
@@ -157129,6 +159512,13 @@ export namespace Prisma {
     winnerClanId?: number | null
   }
 
+  export type EventClanContributionCreateManyClanInput = {
+    event: $Enums.EventType
+    season: number
+    playerId: string
+    points?: number
+  }
+
   export type ClanHistoryUpdateWithoutClanInput = {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     type?: StringFieldUpdateOperationsInput | string
@@ -157426,6 +159816,7 @@ export namespace Prisma {
     ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
     Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
@@ -157501,6 +159892,7 @@ export namespace Prisma {
     ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
     pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
     Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
@@ -157768,6 +160160,27 @@ export namespace Prisma {
     version?: IntFieldUpdateOperationsInput | number
     status?: EnumClanChampionshipMatchStatusFieldUpdateOperationsInput | $Enums.ClanChampionshipMatchStatus
     winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type EventClanContributionUpdateWithoutClanInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    points?: IntFieldUpdateOperationsInput | number
+    player?: PlayerUpdateOneRequiredWithoutEventClanContributionsNestedInput
+  }
+
+  export type EventClanContributionUncheckedUpdateWithoutClanInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    playerId?: StringFieldUpdateOperationsInput | string
+    points?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type EventClanContributionUncheckedUpdateManyWithoutClanInput = {
+    event?: EnumEventTypeFieldUpdateOperationsInput | $Enums.EventType
+    season?: IntFieldUpdateOperationsInput | number
+    playerId?: StringFieldUpdateOperationsInput | string
+    points?: IntFieldUpdateOperationsInput | number
   }
 
   export type DinozCreateManyCastleInput = {

@@ -57,7 +57,7 @@
 						</div>
 					</td>
 					<td v-if="eventInProgress" class="event other">
-						{{ member.player.Events[0]?.totalProgression ?? 0 }}
+						{{ member.player.eventClanContributions[0]?.points ?? 0 }}
 					</td>
 					<td class="donations other">
 						{{ moneyLint(member.donation) }}

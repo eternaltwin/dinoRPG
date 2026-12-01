@@ -856,6 +856,14 @@ exports.Prisma.EventsScalarFieldEnum = {
   dailyProgression: 'dailyProgression'
 };
 
+exports.Prisma.EventClanContributionScalarFieldEnum = {
+  event: 'event',
+  season: 'season',
+  clanId: 'clanId',
+  playerId: 'playerId',
+  points: 'points'
+};
+
 exports.Prisma.ServerStateScalarFieldEnum = {
   action: 'action',
   nextCheck: 'nextCheck'
@@ -1204,6 +1212,7 @@ exports.Prisma.ModelName = {
   FBTournament: 'FBTournament',
   GameDinoz: 'GameDinoz',
   Events: 'Events',
+  EventClanContribution: 'EventClanContribution',
   ServerState: 'ServerState',
   DungeonRun: 'DungeonRun',
   Dungeon: 'Dungeon'
