@@ -15,7 +15,6 @@ vi.mock('../../dao/archiveDao.js', () => ({
 vi.mock('../../dao/dinozDao.js', () => ({
 	getDinozForDojoFight: vi.fn(),
 	getRandomDinozFromLevel: vi.fn(),
-	getRandomDinozOfRaceFromLevel: vi.fn(),
 	getRandomPoolDinoz: vi.fn()
 }));
 vi.mock('../../dao/dojoDao.js', () => ({
@@ -66,12 +65,7 @@ import { prisma } from '../../prisma.js';
 import * as playerDao from '../../dao/playerDao.js';
 import * as dojoDao from '../../dao/dojoDao.js';
 import * as archiveDao from '../../dao/archiveDao.js';
-import {
-	getDinozForDojoFight,
-	getRandomDinozFromLevel,
-	getRandomDinozOfRaceFromLevel,
-	getRandomPoolDinoz
-} from '../../dao/dinozDao.js';
+import { getDinozForDojoFight, getRandomDinozFromLevel, getRandomPoolDinoz } from '../../dao/dinozDao.js';
 import { getPlayerPositionDojoDAO } from '../../dao/rankingDao.js';
 import { getLatestTournament } from '../../dao/tournamentDao.js';
 import TournamentManager from '../../utils/tournamentManager.js';
@@ -117,7 +111,6 @@ beforeEach(() => {
 	});
 	vi.mocked(dojoDao.getRecentTournamentIds).mockResolvedValue(['tt', 'prev']);
 	vi.mocked(getRandomPoolDinoz).mockResolvedValue(null);
-	vi.mocked(getRandomDinozOfRaceFromLevel).mockResolvedValue(null);
 });
 
 describe('getDojo', () => {
@@ -249,7 +242,7 @@ describe('opponent picking', () => {
 		vi.mocked(dojoDao.replaceMyTeamDao).mockResolvedValue({ id: 'team' } as never);
 	});
 	const pickedOpponents = () => [...vi.mocked(dojoDao.replaceMyTeamDao).mock.calls[0][1]].sort((a, b) => a - b);
-	it('draws one opponent of the same race per race, from the highest dinoz of each race', async () => {
+	it('draws an opponent from the pool for each of the 5 highest dinoz, whatever their race', async () => {
 		vi.mocked(playerDao.getPlayerDinozInformationForTeam).mockResolvedValue({
 			dinoz: [
 				{ id: 1, level: 20, raceId: 1 },
@@ -261,54 +254,33 @@ describe('opponent picking', () => {
 			]
 		} as never);
 		const excludedAtCall: number[][] = [];
-		vi.mocked(getRandomPoolDinoz).mockImplementation(async (raceId: number, _level, exclude: number[]) => {
+		let next = 101;
+		vi.mocked(getRandomPoolDinoz).mockImplementation(async (_level, exclude: number[]) => {
 			excludedAtCall.push([...exclude]);
-			return { id: 100 + raceId };
+			return { id: next++ };
 		});
 		await createMyTeam(req({ team: [1, 2, 3, 4, 5, 6] }));
 		const calls = vi.mocked(getRandomPoolDinoz).mock.calls;
-		// Slots are ordered by level: race 4 (40), race 2 (30), race 1 (25), race 3 (15), race 5 (12)
-		expect(calls.map(c => [c[0], c[1]])).toEqual([
-			[4, 40],
-			[2, 30],
-			[1, 25],
-			[3, 15],
-			[5, 12]
-		]);
+		// The 5 highest dinoz by level, the 12 is left out even if it is the only one of its race
+		expect(calls.map(c => c[0])).toEqual([40, 30, 25, 20, 15]);
 		// Current and previous tournaments, the player id, the team and the opponents already picked are excluded
-		expect(calls.every(c => c[3] === 'p1' && c[4].join() === 'tt,prev')).toBe(true);
+		expect(calls.every(c => c[2] === 'p1' && c[3].join() === 'tt,prev')).toBe(true);
 		expect(excludedAtCall[0]).toEqual([1, 2, 3, 4, 5, 6]);
-		expect(excludedAtCall[4]).toEqual([1, 2, 3, 4, 5, 6, 104, 102, 101, 103]);
-		expect(getRandomDinozOfRaceFromLevel).not.toHaveBeenCalled();
+		expect(excludedAtCall[4]).toEqual([1, 2, 3, 4, 5, 6, 101, 102, 103, 104]);
 		expect(getRandomDinozFromLevel).not.toHaveBeenCalled();
 		expect(pickedOpponents()).toEqual([101, 102, 103, 104, 105]);
 	});
-	it('keeps 5 races drawn at random when the team has more', async () => {
-		vi.mocked(playerDao.getPlayerDinozInformationForTeam).mockResolvedValue({
-			dinoz: Array.from({ length: 7 }, (_, i) => ({ id: i + 1, level: 20, raceId: i + 1 }))
-		} as never);
-		vi.mocked(getRandomPoolDinoz).mockImplementation(async (raceId: number) => ({ id: 100 + raceId }));
-		await createMyTeam(req({ team: [1, 2, 3, 4, 5, 6, 7] }));
-		const races = vi.mocked(getRandomPoolDinoz).mock.calls.map(c => c[0]);
-		expect(races).toHaveLength(5);
-		expect(new Set(races).size).toBe(5);
-	});
-	it('falls back to the same race in the whole game, then to any race', async () => {
+	it('falls back to any dinoz of the game when the pool has none at the level', async () => {
 		vi.mocked(playerDao.getPlayerDinozInformationForTeam).mockResolvedValue({
 			dinoz: Array.from({ length: 5 }, (_, i) => ({ id: i + 1, level: 20 + i, raceId: i + 1 }))
 		} as never);
-		// Race 1 comes from the pool, race 2 from the whole game, the other ones from any race
-		vi.mocked(getRandomPoolDinoz).mockImplementation(async (raceId: number) => (raceId === 1 ? { id: 201 } : null));
-		vi.mocked(getRandomDinozOfRaceFromLevel).mockImplementation(async (raceId: number) =>
-			raceId === 2 ? { id: 202 } : null
-		);
+		vi.mocked(getRandomPoolDinoz).mockImplementation(async (level: number) => (level === 24 ? { id: 201 } : null));
 		let next = 300;
 		vi.mocked(getRandomDinozFromLevel).mockImplementation(async () => ({ id: next++ }) as never);
 		await createMyTeam(req({ team: [1, 2, 3, 4, 5] }));
 		expect(getRandomPoolDinoz).toHaveBeenCalledTimes(5);
-		expect(getRandomDinozOfRaceFromLevel).toHaveBeenCalledTimes(4);
-		expect(getRandomDinozFromLevel).toHaveBeenCalledTimes(3);
-		expect(pickedOpponents()).toEqual([201, 202, 300, 301, 302]);
+		expect(getRandomDinozFromLevel).toHaveBeenCalledTimes(4);
+		expect(pickedOpponents()).toEqual([201, 300, 301, 302, 303]);
 	});
 	it('creates no opponent when a slot cannot be filled', async () => {
 		vi.mocked(playerDao.getPlayerDinozInformationForTeam).mockResolvedValue({
@@ -344,8 +316,8 @@ describe('getMyTeam', () => {
 		vi.mocked(dojoDao.addOpponent).mockResolvedValue({ dinozId: 50 } as never);
 		const result = await getMyTeam(req());
 		expect(result.DojoOpponents).toBeDefined();
-		// The race of the team dinoz drives the draw
-		expect(getRandomPoolDinoz).toHaveBeenCalledWith(3, 20, expect.any(Array), 'p1', ['tt', 'prev']);
+		// The level of the team dinoz drives the draw
+		expect(getRandomPoolDinoz).toHaveBeenCalledWith(20, expect.any(Array), 'p1', ['tt', 'prev']);
 	});
 });
 

@@ -23,12 +23,7 @@ import { Dojo, NotificationSeverity, UnavailableReason } from '@drpg/prisma';
 import { Request } from 'express';
 import dayjs from 'dayjs';
 import { archiveFight, getAllArchivedFightRequest, getArchivedFightRequest, viewFight } from '../dao/archiveDao.js';
-import {
-	getDinozForDojoFight,
-	getRandomDinozFromLevel,
-	getRandomDinozOfRaceFromLevel,
-	getRandomPoolDinoz
-} from '../dao/dinozDao.js';
+import { getDinozForDojoFight, getRandomDinozFromLevel, getRandomPoolDinoz } from '../dao/dinozDao.js';
 import {
 	addOpponent,
 	cleanCurrentOpponentTeam,
@@ -689,27 +684,10 @@ export async function skipOpponent(req: Request) {
 type QualifTeamDinoz = { id: number; level: number; raceId: number };
 
 /**
- * @summary One slot per race of the team, held by its highest dinoz (DOJO_OPPONENT_IN_SERIE races drawn at random when
- * there are more). A team with fewer races, selected before the race minimum, fills the remaining slots with its
- * highest dinoz left.
+ * @summary The DOJO_OPPONENT_IN_SERIE highest dinoz of the team, each one facing an opponent of its level.
  */
 function pickOpponentSlots(team: QualifTeamDinoz[]): QualifTeamDinoz[] {
-	const byLevel = [...team].sort((a, b) => b.level - a.level);
-	const bestOfRace = new Map<number, QualifTeamDinoz>();
-	for (const dinoz of byLevel) {
-		if (!bestOfRace.has(dinoz.raceId)) bestOfRace.set(dinoz.raceId, dinoz);
-	}
-	const races = [...bestOfRace.values()];
-	for (let i = races.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[races[i], races[j]] = [races[j], races[i]];
-	}
-	const slots = races.slice(0, DOJO_OPPONENT_IN_SERIE);
-	for (const dinoz of byLevel) {
-		if (slots.length >= DOJO_OPPONENT_IN_SERIE) break;
-		if (!slots.includes(dinoz)) slots.push(dinoz);
-	}
-	return slots.sort((a, b) => b.level - a.level);
+	return [...team].sort((a, b) => b.level - a.level).slice(0, DOJO_OPPONENT_IN_SERIE);
 }
 
 async function pickOpponentIds(team: QualifTeamDinoz[], playerId: string): Promise<number[]> {
@@ -718,10 +696,10 @@ async function pickOpponentIds(team: QualifTeamDinoz[], playerId: string): Promi
 	const opponentIds: number[] = [];
 	const excluded = team.map(d => d.id);
 	for (const dinoz of slots) {
-		// Same race from the qualification pool, then same race in the whole game, then any race
+		// Any race from the qualification pool of the current and previous tournaments within ±2 levels,
+		// then any dinoz of the game as a last resort so the series can still be fought
 		const ennemi =
-			(await getRandomPoolDinoz(dinoz.raceId, dinoz.level, excluded, playerId, tournamentIds)) ??
-			(await getRandomDinozOfRaceFromLevel(dinoz.raceId, dinoz.level, excluded, playerId)) ??
+			(await getRandomPoolDinoz(dinoz.level, excluded, playerId, tournamentIds)) ??
 			(await getRandomDinozFromLevel(dinoz.level, excluded, playerId));
 		if (ennemi === null) {
 			// Incomplete opponent teams won't be created

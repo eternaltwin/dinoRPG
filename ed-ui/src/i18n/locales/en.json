@@ -4763,7 +4763,7 @@
 		"ui": {
 			"raceCounter": "Different races: {count}/{min}",
 			"notEnoughRaces": "Your team only has {count} different race(s): at least {min} are required.",
-			"minRacesDisclaimer": "Your team must have **at least {min} different races** and **at most {max} Dinoz of the same race** (a demon Dinoz counts as its race). Your opponents are drawn from the races of your team.",
+			"minRacesDisclaimer": "Your team must have **at least {min} different races** and **at most {max} Dinoz of the same race** (a demon Dinoz counts as its race). Your opponents are drawn from the Dinoz of the qualifications of this TiD and the previous one, within ±2 levels of your 5 strongest Dinoz.",
 			"tooManyOfRace": "Your team has too many Dinoz of the {race} race: {max} at most.",
 			"featuredRace": {
 				"title": "Race of the day: **{race}**",
