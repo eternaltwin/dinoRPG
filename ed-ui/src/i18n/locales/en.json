@@ -4767,7 +4767,6 @@
 			"tooManyOfRace": "Your team has too many Dinoz of the {race} race: {max} at most.",
 			"featuredRace": {
 				"title": "Race of the day: **{race}**",
-				"short": "Race of the day: {race}",
 				"rule": "+50% reputation if your Dinoz is of this race, +50% if your opponent is (cumulative). +1 point for every 5 levels your opponent is above you.",
 				"dinozTip": "Race of the day: +50% reputation",
 				"opponentTip": "Race of the day: +50% reputation by beating it"
