@@ -4767,7 +4767,6 @@
 			"tooManyOfRace": "Tu equipo tiene demasiados Dinoz de la raza {race}: {max} como máximo.",
 			"featuredRace": {
 				"title": "Raza del día: **{race}**",
-				"short": "Raza del día: {race}",
 				"rule": "+50 % de reputación si tu Dinoz es de esta raza, +50 % si tu rival lo es (acumulables). +1 punto por cada 5 niveles que tu rival te saque.",
 				"dinozTip": "Raza del día: +50 % de reputación",
 				"opponentTip": "Raza del día: +50 % de reputación al vencerlo"
