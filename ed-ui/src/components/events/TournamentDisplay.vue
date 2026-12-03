@@ -476,7 +476,7 @@ export default defineComponent({
 				text-overflow: ellipsis;
 				max-width: 100%;
 			}
-			
+
 			.soon {
 				text-shadow: 0 0 5px #000;
 				color: #fff;

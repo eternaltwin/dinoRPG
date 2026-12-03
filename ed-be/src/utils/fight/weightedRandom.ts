@@ -11,7 +11,6 @@ const weightedRandom = <T extends { odds: number }>(items: T[], random?: seedran
 		weights[i] = items[i].odds / totalOdds + (weights[i - 1] || 0);
 	}
 
-
 	const randomValue = random ? random() : Math.random();
 	const randomResult = randomValue * weights[weights.length - 1];
 
