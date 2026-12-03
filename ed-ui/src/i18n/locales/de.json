@@ -4767,7 +4767,6 @@
 			"tooManyOfRace": "Dein Team hat zu viele Dinoz der Rasse {race}: höchstens {max}.",
 			"featuredRace": {
 				"title": "Rasse des Tages: **{race}**",
-				"short": "Rasse des Tages: {race}",
 				"rule": "+50 % Ruf, wenn dein Dinoz dieser Rasse angehört, +50 %, wenn dein Gegner es tut (kumulierbar). +1 Punkt je 5 Stufen, die dein Gegner über dir liegt.",
 				"dinozTip": "Rasse des Tages: +50 % Ruf",
 				"opponentTip": "Rasse des Tages: +50 % Ruf, wenn du ihn besiegst"
