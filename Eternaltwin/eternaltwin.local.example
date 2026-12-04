@@ -214,6 +214,10 @@ display_name = "DinoRPG"
 uri = "http://localhost:8080/"
 oauth_callback = "http://localhost:8080/authentication"
 event_stream_uri = "http://localhost:8081/api/v1/eternaltwin/events"
+# The backend also ends the sessions of a player on `UserDeleted` and `UserAccessRevoked` (a ban). An
+# Eternaltwin that supports them sends them only to a channel that asks for them: tick them on the app
+# edit page, or, on a fresh database, uncomment:
+# event_stream_topics = ["UserDeleted", "UserDisabled", "UserEnabled", "UserUpdated", "UserAccessRevoked"]
 secret = "dev_secret"
 allowed_scopes = "forum:write"
 

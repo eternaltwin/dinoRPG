@@ -11,7 +11,8 @@ vi.mock('../../context.js', () => ({
 	GLOBAL: { config: { eternaltwin: { url: 'http://api/', channel: 'dev', secret: 'sec' } } },
 	LOGGER: { error: vi.fn(), log: vi.fn() }
 }));
-vi.mock('../../dao/eternaltwinTokenDao.js', () => ({ getToken: vi.fn() }));
+vi.mock('../../dao/eternaltwinTokenDao.js', () => ({ deleteToken: vi.fn(), getToken: vi.fn() }));
+vi.mock('../../business/serverEventService.js', () => ({ kickPlayerFromWsChannels: vi.fn() }));
 vi.mock('../../dao/playerDao.js', () => ({
 	archiveOldUsername: vi.fn(),
 	getPlayerName: vi.fn(),
@@ -19,11 +20,18 @@ vi.mock('../../dao/playerDao.js', () => ({
 	updateUsernameOnRelatedTables: vi.fn()
 }));
 
-import { getToken } from '../../dao/eternaltwinTokenDao.js';
+import { deleteToken, getToken } from '../../dao/eternaltwinTokenDao.js';
+import { kickPlayerFromWsChannels } from '../../business/serverEventService.js';
 import { archiveOldUsername, getPlayerName, setPlayer, updateUsernameOnRelatedTables } from '../../dao/playerDao.js';
 import { readUserStoreEvent, type UserStoreEvent } from '@eternaltwin/core/user/user-store-event';
 import { UserStoreEventKind } from '@eternaltwin/core/user/user-store-event-kind';
-import { handleEternaltwinEvent, isEternaltwinAuthorization } from '../../business/eternaltwinEventService.js';
+import {
+	endPlayerSessions,
+	handleEternaltwinEvent,
+	handleSessionEndingEvent,
+	isEternaltwinAuthorization,
+	readSessionEndingEvent
+} from '../../business/eternaltwinEventService.js';
 
 const USER_ID = '8a1c5f0e-2d6b-4b7a-a1f3-6c2e9d0b4e57';
 const EVENT_ID = '0f6a2c39-8f3e-4d43-9b8e-1b0b6c4f7a21';
@@ -114,11 +122,83 @@ describe('handleEternaltwinEvent', () => {
 		expect(setPlayer).not.toHaveBeenCalled();
 	});
 
-	it('ignores disabled and enabled accounts', async () => {
-		await handleEternaltwinEvent(readUserStoreEvent(body({ event: 'UserDisabled' })) as UserStoreEvent);
+	it('ignores enabled accounts', async () => {
 		await handleEternaltwinEvent(readUserStoreEvent(body({ event: 'UserEnabled' })) as UserStoreEvent);
 
 		expect(getPlayerName).not.toHaveBeenCalled();
 		expect(setPlayer).not.toHaveBeenCalled();
+	});
+
+	it('ends the sessions of a disabled account', async () => {
+		vi.mocked(getPlayerName).mockResolvedValue({ id: USER_ID, name: 'p' });
+
+		await handleEternaltwinEvent(readUserStoreEvent(body({ event: 'UserDisabled' })) as UserStoreEvent);
+
+		expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
+		expect(deleteToken).toHaveBeenCalledWith(USER_ID);
+	});
+});
+
+describe('readSessionEndingEvent', () => {
+	it('reads the kinds that end a session, even those `@eternaltwin/core` does not know', () => {
+		for (const kind of ['UserDeleted', 'UserDisabled', 'UserAccessRevoked']) {
+			expect(readSessionEndingEvent(body({ event: kind }))).toEqual({ event: kind, id: EVENT_ID, userId: USER_ID });
+		}
+	});
+
+	it('returns null for another kind or an invalid body', () => {
+		expect(readSessionEndingEvent(body())).toBeNull();
+		expect(readSessionEndingEvent(body({ event: 'UserEnabled' }))).toBeNull();
+		expect(readSessionEndingEvent(body({ event: 'UserAccessRevoked', id: 'not-a-uuid' }))).toBeNull();
+		expect(readSessionEndingEvent(body({ event: 'UserAccessRevoked', user: { type: 'User', id: 'x' } }))).toBeNull();
+		expect(readSessionEndingEvent(body({ event: 'UserAccessRevoked', user: null }))).toBeNull();
+		expect(readSessionEndingEvent(null)).toBeNull();
+		expect(readSessionEndingEvent('UserAccessRevoked')).toBeNull();
+	});
+});
+
+describe('endPlayerSessions', () => {
+	it('rotates the connexion token, forgets the Eternaltwin token and closes the WebSockets', async () => {
+		vi.mocked(getPlayerName).mockResolvedValue({ id: USER_ID, name: 'p' });
+
+		expect(await endPlayerSessions(USER_ID)).toBe(true);
+
+		expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
+		expect(deleteToken).toHaveBeenCalledWith(USER_ID);
+		expect(kickPlayerFromWsChannels).toHaveBeenCalledWith(USER_ID, ['WsClanForum', 'WsClanForum.']);
+	});
+
+	it('gives a new connexion token each time, so a repeated event is harmless', async () => {
+		vi.mocked(getPlayerName).mockResolvedValue({ id: USER_ID, name: 'p' });
+
+		await endPlayerSessions(USER_ID);
+		await endPlayerSessions(USER_ID);
+
+		const tokens = vi
+			.mocked(setPlayer)
+			.mock.calls.map(([, data]) => (data as { connexionToken: string }).connexionToken);
+		expect(tokens).toHaveLength(2);
+		expect(tokens[0]).not.toBe(tokens[1]);
+	});
+
+	it('ignores an unknown player', async () => {
+		vi.mocked(getPlayerName).mockResolvedValue(null);
+
+		expect(await endPlayerSessions(USER_ID)).toBe(false);
+
+		expect(setPlayer).not.toHaveBeenCalled();
+		expect(deleteToken).not.toHaveBeenCalled();
+		expect(kickPlayerFromWsChannels).not.toHaveBeenCalled();
+	});
+});
+
+describe('handleSessionEndingEvent', () => {
+	it('ends the sessions of the player of a revoked access', async () => {
+		vi.mocked(getPlayerName).mockResolvedValue({ id: USER_ID, name: 'p' });
+
+		await handleSessionEndingEvent(readSessionEndingEvent(body({ event: 'UserAccessRevoked' }))!);
+
+		expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
+		expect(deleteToken).toHaveBeenCalledWith(USER_ID);
 	});
 });
