@@ -3,7 +3,12 @@ import { Request, Response, Router } from 'express';
 import { param, validationResult } from 'express-validator';
 import { apiRoutes } from '../constants/index.js';
 import { checkPlayerLB } from '../business/eternaltwinService.js';
-import { handleEternaltwinEvent, isEternaltwinAuthorization } from '../business/eternaltwinEventService.js';
+import {
+	handleEternaltwinEvent,
+	handleSessionEndingEvent,
+	isEternaltwinAuthorization,
+	readSessionEndingEvent
+} from '../business/eternaltwinEventService.js';
 import { LOGGER } from '../context.js';
 import sendError from '../utils/server/sendErrors.js';
 
@@ -16,10 +21,16 @@ routes.post(apiRoutes.eternalTwinEventsRoute, (req: Request, res: Response) => {
 	if (!isEternaltwinAuthorization(req.get('authorization'))) {
 		return res.sendStatus(401);
 	}
-	const event = readUserStoreEvent(req.body);
+	// Read first, by its raw kind: `@eternaltwin/core` does not know every kind that ends a session.
+	const sessionEnding = readSessionEndingEvent(req.body);
+	const event = sessionEnding === null ? readUserStoreEvent(req.body) : null;
 	// Unknown kinds and invalid bodies are acknowledged too: they are not errors to Eternaltwin.
 	res.sendStatus(204);
-	if (event !== null) {
+	if (sessionEnding !== null) {
+		handleSessionEndingEvent(sessionEnding).catch((error: unknown) =>
+			LOGGER.error(`Eternaltwin event ${sessionEnding.event} ${sessionEnding.id} failed: ${error}`)
+		);
+	} else if (event !== null) {
 		handleEternaltwinEvent(event).catch((error: unknown) =>
 			LOGGER.error(`Eternaltwin event ${event.event.description} ${event.id} failed: ${error}`)
 		);
