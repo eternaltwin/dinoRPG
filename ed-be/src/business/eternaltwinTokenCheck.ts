@@ -1,4 +1,3 @@
-import { WsChannel } from '@drpg/core/models/serverEvents/WsChannel';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import urlJoin from 'url-join';
 import { GLOBAL, LOGGER } from '../context.js';
@@ -105,8 +104,8 @@ export async function checkEternaltwinToken(playerId: string, token: { checkedAt
  */
 async function closeWebSockets(playerId: string): Promise<void> {
 	try {
-		const { kickPlayerFromWsChannels } = await import('./serverEventService.js');
-		kickPlayerFromWsChannels(playerId, [`${WsChannel.CLAN_FORUM}.`]);
+		const { kickPlayerFromAllWsChannels } = await import('./serverEventService.js');
+		kickPlayerFromAllWsChannels(playerId);
 	} catch (error) {
 		LOGGER.error(`Could not close the WebSockets of player ${playerId}: ${error}`);
 	}

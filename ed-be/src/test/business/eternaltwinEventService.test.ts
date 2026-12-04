@@ -12,7 +12,7 @@ vi.mock('../../context.js', () => ({
 	LOGGER: { error: vi.fn(), log: vi.fn() }
 }));
 vi.mock('../../dao/eternaltwinTokenDao.js', () => ({ deleteToken: vi.fn(), getToken: vi.fn() }));
-vi.mock('../../business/serverEventService.js', () => ({ kickPlayerFromWsChannels: vi.fn() }));
+vi.mock('../../business/serverEventService.js', () => ({ kickPlayerFromAllWsChannels: vi.fn() }));
 vi.mock('../../dao/playerDao.js', () => ({
 	archiveOldUsername: vi.fn(),
 	getPlayerName: vi.fn(),
@@ -21,7 +21,7 @@ vi.mock('../../dao/playerDao.js', () => ({
 }));
 
 import { deleteToken, getToken } from '../../dao/eternaltwinTokenDao.js';
-import { kickPlayerFromWsChannels } from '../../business/serverEventService.js';
+import { kickPlayerFromAllWsChannels } from '../../business/serverEventService.js';
 import { archiveOldUsername, getPlayerName, setPlayer, updateUsernameOnRelatedTables } from '../../dao/playerDao.js';
 import { readUserStoreEvent, type UserStoreEvent } from '@eternaltwin/core/user/user-store-event';
 import { UserStoreEventKind } from '@eternaltwin/core/user/user-store-event-kind';
@@ -165,7 +165,7 @@ describe('endPlayerSessions', () => {
 
 		expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
 		expect(deleteToken).toHaveBeenCalledWith(USER_ID);
-		expect(kickPlayerFromWsChannels).toHaveBeenCalledWith(USER_ID, ['WsClanForum', 'WsClanForum.']);
+		expect(kickPlayerFromAllWsChannels).toHaveBeenCalledWith(USER_ID);
 	});
 
 	it('gives a new connexion token each time, so a repeated event is harmless', async () => {
@@ -188,7 +188,7 @@ describe('endPlayerSessions', () => {
 
 		expect(setPlayer).not.toHaveBeenCalled();
 		expect(deleteToken).not.toHaveBeenCalled();
-		expect(kickPlayerFromWsChannels).not.toHaveBeenCalled();
+		expect(kickPlayerFromAllWsChannels).not.toHaveBeenCalled();
 	});
 });
 

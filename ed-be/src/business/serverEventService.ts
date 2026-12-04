@@ -593,6 +593,16 @@ export function publishToWsChannelFamily(prefix: string, message: object): void 
  * @param playerId -> The player to disconnect
  * @param channelPrefixes -> e.g. `WsClanForum.<clanId>`
  */
+/**
+ * Closes every WebSocket connection of a player, in every channel: their session was just revoked.
+ */
+export function kickPlayerFromAllWsChannels(playerId: string): void {
+	kickPlayerFromWsChannels(
+		playerId,
+		Object.values(WsChannel).flatMap(channel => [channel, `${channel}.`])
+	);
+}
+
 export function kickPlayerFromWsChannels(playerId: string, channelPrefixes: string[]): void {
 	for (const [channelName, members] of [...wsChannels.entries()]) {
 		// A prefix ending with a dot matches a family of channels; otherwise the name must be exactly the prefix

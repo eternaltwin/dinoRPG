@@ -1,12 +1,11 @@
 import { EternaltwinNodeClient } from '@eternaltwin/client-node';
 import type { UserStoreEvent } from '@eternaltwin/core/user/user-store-event';
 import { UserStoreEventKind } from '@eternaltwin/core/user/user-store-event-kind';
-import { WsChannel } from '@drpg/core/models/serverEvents/WsChannel';
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { GLOBAL, LOGGER } from '../context.js';
 import { deleteToken, getToken } from '../dao/eternaltwinTokenDao.js';
 import { archiveOldUsername, getPlayerName, setPlayer, updateUsernameOnRelatedTables } from '../dao/playerDao.js';
-import { kickPlayerFromWsChannels } from './serverEventService.js';
+import { kickPlayerFromAllWsChannels } from './serverEventService.js';
 
 /**
  * Kinds of Eternaltwin events after which the player must sign in again: the account was disabled or
@@ -56,10 +55,7 @@ export async function endPlayerSessions(playerId: string): Promise<boolean> {
 	await setPlayer(playerId, { connexionToken: randomUUID() });
 	await deleteToken(playerId);
 	// Every connection checks the connexion token at its next message: closing them tells the player now.
-	kickPlayerFromWsChannels(
-		playerId,
-		Object.values(WsChannel).flatMap(channel => [channel, `${channel}.`])
-	);
+	kickPlayerFromAllWsChannels(playerId);
 	return true;
 }
 
