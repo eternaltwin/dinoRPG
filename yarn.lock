@@ -836,11 +836,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/client-node@npm:^0.17.3":
-  version: 0.17.3
-  resolution: "@eternaltwin/client-node@npm:0.17.3"
+"@eternaltwin/client-node@npm:^0.17.4":
+  version: 0.17.4
+  resolution: "@eternaltwin/client-node@npm:0.17.4"
   dependencies:
-    "@eternaltwin/core": "npm:^0.17.3"
+    "@eternaltwin/core": "npm:^0.17.4"
     "@types/jsonwebtoken": "npm:^9.0.2"
     axios: "npm:^1.20.0"
     jsonwebtoken: "npm:^9.0.2"
@@ -849,13 +849,13 @@ __metadata:
     kryo-search-params: "npm:^0.16.1"
     tslib: "npm:^2.6.2"
     url-join: "npm:^5.0.0"
-  checksum: 10/099db7eaf4c9e9e202286cde6e1142e36ac4ea2430bef0e19da5401d9f6b2fef124987ee407651744d5841059b326077ef3722e235545bf5756026b3356e8dfc
+  checksum: 10/6f6f1736e7ebe072f959025d866d0747458c06f352d4b2ade935dac22cba0b69fcde1ad3c4ccb02baf044ba4d22d7a64ef733581d4fb0bf987663c8505d1f1f6
   languageName: node
   linkType: hard
 
-"@eternaltwin/core@npm:0.17.3, @eternaltwin/core@npm:^0.17.3":
-  version: 0.17.3
-  resolution: "@eternaltwin/core@npm:0.17.3"
+"@eternaltwin/core@npm:0.17.4, @eternaltwin/core@npm:^0.17.4":
+  version: 0.17.4
+  resolution: "@eternaltwin/core@npm:0.17.4"
   dependencies:
     "@types/jsonwebtoken": "npm:^9.0.2"
     jsonwebtoken: "npm:^9.0.2"
@@ -863,21 +863,7 @@ __metadata:
     kryo-json: "npm:^0.16.1"
     rxjs: "npm:^7.8.1"
     tslib: "npm:^2.6.2"
-  checksum: 10/293036bee8d9e64af7b45a79baa228e07229a786c45dfc21e9ca78107a6ac6344770cd21d6da494bc34bd947954bf8305d05bef45eb948bba5433128a6f390ee
-  languageName: node
-  linkType: hard
-
-"@eternaltwin/core@npm:^0.17.2":
-  version: 0.17.2
-  resolution: "@eternaltwin/core@npm:0.17.2"
-  dependencies:
-    "@types/jsonwebtoken": "npm:^9.0.2"
-    jsonwebtoken: "npm:^9.0.2"
-    kryo: "npm:^0.16.1"
-    kryo-json: "npm:^0.16.1"
-    rxjs: "npm:^7.8.1"
-    tslib: "npm:^2.6.2"
-  checksum: 10/8c6096ecc5a8615e48a591706718c754c378b86b72c10ec31f67cd5776f4db79b1d99528f81d16e7a838f7037057dd6a9eb903dc56b80c7da55b6955095eaf32
+  checksum: 10/7528b19cdb1649b67b982796510789cac8c379d30007073fb9fa0bbbcb41e9e13bdc187c147cce62e9755352f90da40d08ffe0498cc9e3c34562850e0ed32692
   languageName: node
   linkType: hard
 
@@ -987,11 +973,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/oauth-client-http@npm:^0.17.3":
-  version: 0.17.3
-  resolution: "@eternaltwin/oauth-client-http@npm:0.17.3"
+"@eternaltwin/oauth-client-http@npm:^0.17.4":
+  version: 0.17.4
+  resolution: "@eternaltwin/oauth-client-http@npm:0.17.4"
   dependencies:
-    "@eternaltwin/core": "npm:0.17.3"
+    "@eternaltwin/core": "npm:0.17.4"
     "@types/auth-header": "npm:^1.0.6"
     "@types/jsonwebtoken": "npm:^9.0.10"
     "@types/jws": "npm:^3.2.11"
@@ -1003,7 +989,7 @@ __metadata:
     kryo-json: "npm:^0.16.1"
     superagent: "npm:^10.3.0"
     tslib: "npm:^2.8.1"
-  checksum: 10/2d25032ac90f0c201922c7556b4890b103ddded0bac13d9e370683603018f0b1620542eb968d7e8bf1188510518e33c019a1240687d2dc75881815c502d2dbed
+  checksum: 10/fb6d127b5671c4661a219bb48ff609768c7c14279f524c9eba4f7b9d9321c03494ddf6543aa555c29ddc3fe6922b8eb715afff5ed557e2d645a6a22b30b5f8bc
   languageName: node
   linkType: hard
 
@@ -6602,10 +6588,10 @@ __metadata:
   dependencies:
     "@drpg/core": "workspace:^"
     "@drpg/renderer": "workspace:^"
-    "@eternaltwin/client-node": "npm:^0.17.3"
-    "@eternaltwin/core": "npm:^0.17.3"
+    "@eternaltwin/client-node": "npm:^0.17.4"
+    "@eternaltwin/core": "npm:^0.17.4"
     "@eternaltwin/marktwin": "npm:^0.6.1"
-    "@eternaltwin/oauth-client-http": "npm:^0.17.3"
+    "@eternaltwin/oauth-client-http": "npm:^0.17.4"
     "@opentelemetry/api": "npm:^1.9.0"
     "@opentelemetry/exporter-trace-otlp-proto": "npm:^0.223.2"
     "@opentelemetry/instrumentation": "npm:^0.223.2"
@@ -6668,7 +6654,7 @@ __metadata:
   resolution: "ed-ui@workspace:ed-ui"
   dependencies:
     "@drpg/core": "workspace:^"
-    "@eternaltwin/core": "npm:^0.17.2"
+    "@eternaltwin/core": "npm:^0.17.4"
     "@eternaltwin/dinorpg_animations": "npm:^1.1.1"
     "@eternaltwin/marktwin": "npm:^0.6.1"
     "@pixi/filter-drop-shadow": "npm:^5.2.0"
