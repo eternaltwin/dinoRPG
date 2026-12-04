@@ -3,7 +3,7 @@
 	"topBar": {
 		"connexion": "Einloggen",
 		"menu": "Menü",
-		"serverTime": "Server-Zeit",
+		"serverTime": "Serverzeit",
 		"leftMenu": {
 			"shop": "Boutique",
 			"enclosure": "Gehege",
@@ -70,7 +70,7 @@
 			"clan": "Klan",
 			"clans": "Klane",
 			"ingredients": "Zutaten",
-			"account": "Compte",
+			"account": "Konto",
 			"messagerie": "Nachrichten",
 			"forum": "Forum",
 			"api": "API",
@@ -2682,10 +2682,10 @@
 			"invalidQuantity": "Es ist eine **gültige** Menge erforderlich.",
 			"invalidQuantity_foot": "//Prüfe, ob die Anzahl korrekt ist und ob du Platz dafür hast.//"
 		},
-		"serverTime": "Server-Zeit"
+		"serverTime": "Serverzeit"
 	},
 	"pageTitle": {
-		"replays": "DinoRPG [ Favoriten ]",
+		"replays": "Dino-RPG [ Favoriten ]",
 		"default": "Dino-RPG [ Dinoland-Nachrichten ]",
 		"dinoz": "Dino-RPG [ Profil von {dinoz} ]",
 		"shop": "Dino-RPG [ Händler: {shop} ]",
@@ -3987,7 +3987,7 @@
 			"warza": "Cet orbe ténébreux récompense votre incroyable victoire à la 17ème Guerre du Mana.",
 			"warzb": "Cet orbe en glace du Mont Blanc récompense votre bravoure sur cette 17ème Guerre du Mana.",
 			"warzc": "Cet orbe de feu grégeois est le symbole de votre courage à la 17ème Guerre du Mana.",
-			"ch1x1a": "Mit diesem Pokal werden die Sieger der 1. Meisterschaft der Klane in der Profiliga gekürt. Wahrlich eine Auszeichnung für Meister!",
+			"ch1x1a": "Mit diesem Pokal werden die Sieger der 1. Meisterschaft der Klane gekürt. Wahrlich eine Auszeichnung für Meister!",
 			"ch1x1b": "Mit diesem Pokal werden die Klane ausgezeichnet, die es während der 1. Meisterschaft der Klane in der Profiliga bis zu den Endrunden geschafft haben. Ein Zeichen großartiger Leistung!",
 			"ch1x2a": "Mit diesem Pokal werden die Sieger der 1. Meisterschaft der Klane in der Mittelliga gekürt. Eine beeindruckende Auszeichnung, die tollen Spielern vorbehalten ist!",
 			"ch1x2b": "Mit diesem Pokal werden die Klane ausgezeichnet, die es während der 1. Meisterschaft der Klane in der Mittelliga bis zu den Endrunden geschafft haben. Eine solche Belohnung ist gar nicht so einfach zu bekommen!",
@@ -4012,10 +4012,10 @@
 			"ch4x3b": "Es hat viel Willenskraft erfordert, um zu den Finalisten der 4. Meisterschaft der Klane in der Mittelliga zu gehören. Die Flamme der Hoffnung in dir lodert unerschütterlich weiter.",
 			"ch4x4a": "Mit dieser Trophäe werden die Sieger der 4. Meisterschaft der Klane in der Starterliga gekürt. Das hier sind die Überreste eines mächtigen Feuerballs!",
 			"ch4x4b": "Mit dieser Trophäe werden die Teilnehmer ausgezeichnet, die es während der 4. Meisterschaft der Klane in der Starterliga bis zu den Endrunden geschafft haben!",
-			"ch5x1": "Als Anerkennung für deine Leistung während der 5. Meisterschaft der Klane wurde dir ein junger Spross aus der Umgebung des Erzdorogon-Palastes überreicht.",
-			"ch5x2": "Für das Erringen von fünf Siegen bei der 5. Meisterschaft der Klane wurde dir ein kleines Gebüsch aus dem geschützten Gewächshaus des Erzdorogon überreicht.",
-			"ch5x3": "Für das Erringen von sechs Siegen bei der 5. Meisterschaft der Klane wurde dir ein Gewächs aus dem persönlichen Reservat des Erzdorogon überreicht.",
-			"ch5x4": "Als Belohnung für deinen beeindruckenden Erfolg bei der 5. Meisterschaft der Klane wurde dir ein majestätischer Baum aus den heiligen Gärten des Erzdorogon überreicht.",
+			"ch5x1": "Als Anerkennung für deine Leistung während der 1. Meisterschaft der Klane wurde dir ein junger Spross aus der Umgebung des Erzdorogon-Palastes überreicht.",
+			"ch5x2": "Als Anerkennung für deine Leistung während der 1. Meisterschaft der Klane wurde dir ein junger Spross aus der Umgebung des Erzdorogon-Palastes überreicht.",
+			"ch5x3": "Für das Erreichen einer Platzierung unter den fünf besten Klanen bei der 1. Meisterschaft der Klane wurde dir ein Gewächs aus dem persönlichen Reservat des Erzdorogon überreicht.",
+			"ch5x4": "Als Belohnung für deinen beeindruckenden Erfolg bei der 1. Meisterschaft der Klane wurde dir ein majestätischer Baum aus den heiligen Gärten des Erzdorogon überreicht.",
 			"chfx1": "Diese mit massivem Gold beschichtete Figur wurde dir verliehen, weil dein Klan sich während der 6. Meisterschaft der Klane als mächtigster erwiesen hat. Sie repräsentiert rohe Stärke: Die absolute Macht, die es dir ermöglicht hat, deine Gegner zu vernichten und deine Überlegenheit zu etablieren.",
 			"chfx2": "Diese mit Silber bestrichene Figur wurde dir verliehen, weil dein Klan während der 6. Meisterschaft der Klane zu den fünf besten gehört hat. Sie repräsentiert Technik und Weisheit, die es dir ermöglicht haben, deine Gegner zu bezwingen, während du gleichzeitig im Hinterkopf behalten hast, dass Gewalt hierfür nicht die einzige Lösung ist.",
 			"chfx3": "Diese mit Bronze bemalte Figur wurde dir als Belohnung für deine Leistung während der 6. Meisterschaft der Klane überreicht. Sie steht für Beweglichkeit und Disziplin, die es dir ermöglicht haben, deine Gegner blitzschnell niederzustrecken.",

@@ -701,7 +701,7 @@
 	"news": {
 		"actualites": "Dinoland's News",
 		"overload": "Show old updates",
-		"noTranslation": "This piece of news has not been translated, please consult it in another language or wait for a translation to be published"
+		"noTranslation": "This news has not been translated, please consult it in another language or wait for a translation to be published"
 	},
 	"place": {
 		"name": {
@@ -5610,7 +5610,7 @@
 		"kickOff": "Kick-off in {days} days, {hours} hours and {minutes} minutes.",
 		"opponent": "Opponent: {clan}",
 		"noNextMatch": "No more matches to play",
-		"liveView": "Live view",
+		"liveView": "Live View",
 		"liveViewHint": "Provisional standings: matches in progress count at their current score.",
 		"liveMatch": "Match in progress",
 		"standingsCol": {
