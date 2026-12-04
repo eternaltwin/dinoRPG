@@ -359,8 +359,8 @@
 			"smog_egg_christmas_blue": "Smog-Ei der Blauen Weihnacht",
 			"triceragnon_baby_rare": "Seltenes Triceragon-Junges",
 			"triceragnon_baby": "Triceragon-Junges",
-			"christmas_egg": "Weihnachtliches Ei",
-			"treasure_coupon": "Schatzbrief | Schatzbriefe",
+			"christmas_egg": "Weihnachtliches Ei | Weihnachtliche Eier",
+			"treasure_coupon": "Schatzbrief | Schatzbrief | Schatzbriefe",
 			"mahamuti_egg": "Mahamuti-Ei",
 			"mahamuti_egg_rare": "Seltenes Mahamuti-Ei",
 			"santaz_egg_rare": "Seltenes Santas-Ei"
@@ -440,7 +440,7 @@
 					"description": "Nur die Rasse {{races}} ist erlaubt."
 				},
 				"clan": {
-					"name": "Clan",
+					"name": "Klan",
 					"description": "Das ganze Team muss derselben Rasse angehören, nach Wahl."
 				},
 				"duo_race": {
@@ -488,7 +488,7 @@
 					"description": "Nur Dämonen-Dinoz sind erlaubt."
 				},
 				"no_demon": {
-					"name": "Ohne Dämon",
+					"name": "Keine Dämonen",
 					"description": "Dämonen-Dinoz sind verboten."
 				},
 				"demon_captain": {
