@@ -19,7 +19,7 @@
     "git": false
   },
   "dependencies": {
-    "@eternaltwin/core": "^0.17.2",
+    "@eternaltwin/core": "^0.17.4",
     "@eternaltwin/dinorpg_animations": "^1.1.1",
     "@eternaltwin/marktwin": "^0.6.1",
     "@pixi/filter-drop-shadow": "^5.2.0",

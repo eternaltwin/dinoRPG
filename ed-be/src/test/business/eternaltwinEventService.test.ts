@@ -76,8 +76,14 @@ describe('readUserStoreEvent', () => {
 		expect(event?.user.id).toBe(USER_ID);
 	});
 
+	it('reads the kinds added by @eternaltwin/core 0.17.4', () => {
+		expect(readUserStoreEvent(body({ event: 'UserDeleted' }))?.event).toBe(UserStoreEventKind.UserDeleted);
+		expect(readUserStoreEvent(body({ event: 'UserEmailUpdated' }))?.event).toBe(UserStoreEventKind.UserEmailUpdated);
+		expect(readUserStoreEvent(body({ event: 'UserAccessRevoked' }))?.event).toBe(UserStoreEventKind.UserAccessRevoked);
+	});
+
 	it('returns null for an unknown kind or an invalid body', () => {
-		expect(readUserStoreEvent(body({ event: 'UserDeleted' }))).toBeNull();
+		expect(readUserStoreEvent(body({ event: 'UserExploded' }))).toBeNull();
 		expect(readUserStoreEvent(body({ id: 'not-a-uuid' }))).toBeNull();
 		expect(readUserStoreEvent(body({ time: 'yesterday' }))).toBeNull();
 		expect(readUserStoreEvent(body({ user: { type: 'User', id: 'x' } }))).toBeNull();
