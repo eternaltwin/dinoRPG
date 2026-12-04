@@ -19,6 +19,7 @@ import { updateCompletion } from './rankingDao.js';
 import { setSpecificStat } from './trackingDao.js';
 import { withSpan } from '../utils/server/tracing.js';
 import { gameConfig } from '../utils/gameConfig.js';
+import { checkEternaltwinToken } from '../business/eternaltwinTokenCheck.js';
 
 export async function createPlayer(newPlayer: Prisma.PlayerCreateInput) {
 	return withSpan(createPlayer.name, async () => {
@@ -161,7 +162,7 @@ export async function auth(request: Request, banByPass = false, tosByPass = fals
 /** The checks of `auth` for a caller that already holds the credentials (a socket has no request to read them from). */
 export async function authPlayer(playerId: string, token: string, banByPass = false, tosByPass = false) {
 	return withSpan(authPlayer.name, async () => {
-		const user = await prisma.player.findFirst({
+		const found = await prisma.player.findFirst({
 			where: {
 				id: playerId
 			},
@@ -175,17 +176,23 @@ export async function authPlayer(playerId: string, token: string, banByPass = fa
 				matelasseur: true,
 				lastVersionSeen: true,
 				clanId: true,
-				tosAccepted: true
+				tosAccepted: true,
+				eternaltwinToken: { select: { checkedAt: true } }
 			}
 		});
 
-		if (!user) {
+		if (!found) {
 			throw new ExpectedError('User not found');
 		}
+
+		const { eternaltwinToken, ...user } = found;
 
 		if (user.connexionToken !== token) {
 			throw new ExpectedError('Invalid user token');
 		}
+
+		// Logs the player out if Eternaltwin revoked their token (throttled, fails open)
+		await checkEternaltwinToken(user.id, eternaltwinToken ?? null);
 
 		if (user.banCase && !banByPass) {
 			throw new ExpectedError('Action forbidden: you have been banned');

@@ -19,10 +19,15 @@ export const errorHandler = {
 				message: err.response.data,
 				type: 'error'
 			});
-			if (err.response.data === 'Invalid user ID') {
+			if (err.response.data === 'Invalid user ID' || err.response.data === 'Invalid user token') {
 				const channel = import.meta.env.VITE_API_RELEASE_CHANNEL;
 				deleteCookie(`x-drpg-${channel}-user`);
 				deleteCookie(`x-drpg-${channel}-token`);
+			}
+			// The session was revoked server side (logout elsewhere, Eternaltwin token revoked):
+			// reloading without the cookies sends the player back to the login page.
+			if (err.response.data === 'Invalid user token') {
+				window.location.reload();
 			}
 
 			useLoadingStore().setLoaderOff();
