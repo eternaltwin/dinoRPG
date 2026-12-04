@@ -75,6 +75,16 @@ export interface EternaltwinConfig {
 	 * Either the section UUID or its key (e.g. `dinorpg`); the API accepts both.
 	 */
 	readonly section: string;
+
+	/**
+	 * Minimum delay, in minutes, between two checks of a player's stored access token against
+	 * Eternaltwin (`auth/self`).
+	 *
+	 * Eternaltwin revokes the tokens of banned users without notifying the game: the check is what
+	 * logs such a player out. It runs at most once per period and per player, from `authPlayer`.
+	 * `0` disables it.
+	 */
+	readonly tokenCheckIntervalMinutes: number;
 }
 
 /**
@@ -204,6 +214,23 @@ export function readExpiration(expiration: string | undefined): number {
 	return 2592000;
 }
 
+/**
+ * Read the Eternaltwin token check interval based on the provided env value.
+ *
+ * Returns the default (30 minutes) if the value is missing, invalid or negative.
+ *
+ * @param envInterval Value of the `ETERNALTWIN_TOKEN_CHECK_INTERVAL` environment variable, in minutes.
+ */
+export function readTokenCheckInterval(envInterval: string | undefined): number {
+	if (typeof envInterval === 'string') {
+		const minutes = parseInt(envInterval, 10);
+		if (!Number.isNaN(minutes) && minutes >= 0) {
+			return minutes;
+		}
+	}
+	return 30;
+}
+
 export function readBoolean(envVariable: string | undefined): boolean {
 	if (typeof envVariable === 'string') {
 		return JSON.parse(envVariable);
@@ -230,6 +257,7 @@ export function config(env: Record<string, string | undefined>): Config {
 	const eternaltwinApp: string = env.ETERNALTWIN_APP ?? 'dinorpg';
 	const eternaltwinChannel: string = env.ETERNALTWIN_CHANNEL ?? 'dev';
 	const eternaltwinSection: string = env.ETERNALTWIN_SECTION ?? 'dinorpg';
+	const eternaltwinTokenCheckIntervalMinutes = readTokenCheckInterval(env.ETERNALTWIN_TOKEN_CHECK_INTERVAL);
 
 	const eternaltwin: EternaltwinConfig = {
 		url: eternaltwinUrl,
@@ -239,7 +267,8 @@ export function config(env: Record<string, string | undefined>): Config {
 		scope: eternaltwinScope,
 		app: eternaltwinApp,
 		channel: eternaltwinChannel,
-		section: eternaltwinSection
+		section: eternaltwinSection,
+		tokenCheckIntervalMinutes: eternaltwinTokenCheckIntervalMinutes
 	};
 
 	// Empty values count as unset, so an environment can switch off webhooks that a .env file defines.

@@ -319,7 +319,8 @@ exports.Prisma.PlayerEternaltwinTokenScalarFieldEnum = {
   accessToken: 'accessToken',
   scope: 'scope',
   obtainedAt: 'obtainedAt',
-  expiresAt: 'expiresAt'
+  expiresAt: 'expiresAt',
+  checkedAt: 'checkedAt'
 };
 
 exports.Prisma.PlayerIpScalarFieldEnum = {

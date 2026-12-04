@@ -362,6 +362,10 @@ model PlayerEternaltwinToken {
   scope       String
   obtainedAt  DateTime  @default(now()) @db.Timestamp(6)
   expiresAt   DateTime? @db.Timestamp(6)
+  /// Last time the token was confirmed against Eternaltwin (`auth/self`), at login or by the periodic
+  /// check of `authPlayer`. Eternaltwin revokes the tokens of banned users without telling the game:
+  /// this is how a revoked token is noticed. `null` until the first check.
+  checkedAt   DateTime? @db.Timestamp(6)
 
   @@map("player_eternaltwin_token")
 }

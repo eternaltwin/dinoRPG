@@ -31730,6 +31730,7 @@ export namespace Prisma {
     scope: string | null
     obtainedAt: Date | null
     expiresAt: Date | null
+    checkedAt: Date | null
   }
 
   export type PlayerEternaltwinTokenMaxAggregateOutputType = {
@@ -31738,6 +31739,7 @@ export namespace Prisma {
     scope: string | null
     obtainedAt: Date | null
     expiresAt: Date | null
+    checkedAt: Date | null
   }
 
   export type PlayerEternaltwinTokenCountAggregateOutputType = {
@@ -31746,6 +31748,7 @@ export namespace Prisma {
     scope: number
     obtainedAt: number
     expiresAt: number
+    checkedAt: number
     _all: number
   }
 
@@ -31756,6 +31759,7 @@ export namespace Prisma {
     scope?: true
     obtainedAt?: true
     expiresAt?: true
+    checkedAt?: true
   }
 
   export type PlayerEternaltwinTokenMaxAggregateInputType = {
@@ -31764,6 +31768,7 @@ export namespace Prisma {
     scope?: true
     obtainedAt?: true
     expiresAt?: true
+    checkedAt?: true
   }
 
   export type PlayerEternaltwinTokenCountAggregateInputType = {
@@ -31772,6 +31777,7 @@ export namespace Prisma {
     scope?: true
     obtainedAt?: true
     expiresAt?: true
+    checkedAt?: true
     _all?: true
   }
 
@@ -31853,6 +31859,7 @@ export namespace Prisma {
     scope: string
     obtainedAt: Date
     expiresAt: Date | null
+    checkedAt: Date | null
     _count: PlayerEternaltwinTokenCountAggregateOutputType | null
     _min: PlayerEternaltwinTokenMinAggregateOutputType | null
     _max: PlayerEternaltwinTokenMaxAggregateOutputType | null
@@ -31878,6 +31885,7 @@ export namespace Prisma {
     scope?: boolean
     obtainedAt?: boolean
     expiresAt?: boolean
+    checkedAt?: boolean
     player?: boolean | PlayerDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["playerEternaltwinToken"]>
 
@@ -31887,6 +31895,7 @@ export namespace Prisma {
     scope?: boolean
     obtainedAt?: boolean
     expiresAt?: boolean
+    checkedAt?: boolean
     player?: boolean | PlayerDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["playerEternaltwinToken"]>
 
@@ -31896,6 +31905,7 @@ export namespace Prisma {
     scope?: boolean
     obtainedAt?: boolean
     expiresAt?: boolean
+    checkedAt?: boolean
     player?: boolean | PlayerDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["playerEternaltwinToken"]>
 
@@ -31905,9 +31915,10 @@ export namespace Prisma {
     scope?: boolean
     obtainedAt?: boolean
     expiresAt?: boolean
+    checkedAt?: boolean
   }
 
-  export type PlayerEternaltwinTokenOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"playerId" | "accessToken" | "scope" | "obtainedAt" | "expiresAt", ExtArgs["result"]["playerEternaltwinToken"]>
+  export type PlayerEternaltwinTokenOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"playerId" | "accessToken" | "scope" | "obtainedAt" | "expiresAt" | "checkedAt", ExtArgs["result"]["playerEternaltwinToken"]>
   export type PlayerEternaltwinTokenInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     player?: boolean | PlayerDefaultArgs<ExtArgs>
   }
@@ -31934,6 +31945,12 @@ export namespace Prisma {
       scope: string
       obtainedAt: Date
       expiresAt: Date | null
+      /**
+       * Last time the token was confirmed against Eternaltwin (`auth/self`), at login or by the periodic
+       * check of `authPlayer`. Eternaltwin revokes the tokens of banned users without telling the game:
+       * this is how a revoked token is noticed. `null` until the first check.
+       */
+      checkedAt: Date | null
     }, ExtArgs["result"]["playerEternaltwinToken"]>
     composites: {}
   }
@@ -32363,6 +32380,7 @@ export namespace Prisma {
     readonly scope: FieldRef<"PlayerEternaltwinToken", 'String'>
     readonly obtainedAt: FieldRef<"PlayerEternaltwinToken", 'DateTime'>
     readonly expiresAt: FieldRef<"PlayerEternaltwinToken", 'DateTime'>
+    readonly checkedAt: FieldRef<"PlayerEternaltwinToken", 'DateTime'>
   }
     
 
@@ -104900,7 +104918,8 @@ export namespace Prisma {
     accessToken: 'accessToken',
     scope: 'scope',
     obtainedAt: 'obtainedAt',
-    expiresAt: 'expiresAt'
+    expiresAt: 'expiresAt',
+    checkedAt: 'checkedAt'
   };
 
   export type PlayerEternaltwinTokenScalarFieldEnum = (typeof PlayerEternaltwinTokenScalarFieldEnum)[keyof typeof PlayerEternaltwinTokenScalarFieldEnum]
@@ -107591,6 +107610,7 @@ export namespace Prisma {
     scope?: StringFilter<"PlayerEternaltwinToken"> | string
     obtainedAt?: DateTimeFilter<"PlayerEternaltwinToken"> | Date | string
     expiresAt?: DateTimeNullableFilter<"PlayerEternaltwinToken"> | Date | string | null
+    checkedAt?: DateTimeNullableFilter<"PlayerEternaltwinToken"> | Date | string | null
     player?: XOR<PlayerScalarRelationFilter, PlayerWhereInput>
   }
 
@@ -107600,6 +107620,7 @@ export namespace Prisma {
     scope?: SortOrder
     obtainedAt?: SortOrder
     expiresAt?: SortOrderInput | SortOrder
+    checkedAt?: SortOrderInput | SortOrder
     player?: PlayerOrderByWithRelationInput
   }
 
@@ -107612,6 +107633,7 @@ export namespace Prisma {
     scope?: StringFilter<"PlayerEternaltwinToken"> | string
     obtainedAt?: DateTimeFilter<"PlayerEternaltwinToken"> | Date | string
     expiresAt?: DateTimeNullableFilter<"PlayerEternaltwinToken"> | Date | string | null
+    checkedAt?: DateTimeNullableFilter<"PlayerEternaltwinToken"> | Date | string | null
     player?: XOR<PlayerScalarRelationFilter, PlayerWhereInput>
   }, "playerId">
 
@@ -107621,6 +107643,7 @@ export namespace Prisma {
     scope?: SortOrder
     obtainedAt?: SortOrder
     expiresAt?: SortOrderInput | SortOrder
+    checkedAt?: SortOrderInput | SortOrder
     _count?: PlayerEternaltwinTokenCountOrderByAggregateInput
     _max?: PlayerEternaltwinTokenMaxOrderByAggregateInput
     _min?: PlayerEternaltwinTokenMinOrderByAggregateInput
@@ -107635,6 +107658,7 @@ export namespace Prisma {
     scope?: StringWithAggregatesFilter<"PlayerEternaltwinToken"> | string
     obtainedAt?: DateTimeWithAggregatesFilter<"PlayerEternaltwinToken"> | Date | string
     expiresAt?: DateTimeNullableWithAggregatesFilter<"PlayerEternaltwinToken"> | Date | string | null
+    checkedAt?: DateTimeNullableWithAggregatesFilter<"PlayerEternaltwinToken"> | Date | string | null
   }
 
   export type PlayerIpWhereInput = {
@@ -113525,6 +113549,7 @@ export namespace Prisma {
     scope: string
     obtainedAt?: Date | string
     expiresAt?: Date | string | null
+    checkedAt?: Date | string | null
     player: PlayerCreateNestedOneWithoutEternaltwinTokenInput
   }
 
@@ -113534,6 +113559,7 @@ export namespace Prisma {
     scope: string
     obtainedAt?: Date | string
     expiresAt?: Date | string | null
+    checkedAt?: Date | string | null
   }
 
   export type PlayerEternaltwinTokenUpdateInput = {
@@ -113541,6 +113567,7 @@ export namespace Prisma {
     scope?: StringFieldUpdateOperationsInput | string
     obtainedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     player?: PlayerUpdateOneRequiredWithoutEternaltwinTokenNestedInput
   }
 
@@ -113550,6 +113577,7 @@ export namespace Prisma {
     scope?: StringFieldUpdateOperationsInput | string
     obtainedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type PlayerEternaltwinTokenCreateManyInput = {
@@ -113558,6 +113586,7 @@ export namespace Prisma {
     scope: string
     obtainedAt?: Date | string
     expiresAt?: Date | string | null
+    checkedAt?: Date | string | null
   }
 
   export type PlayerEternaltwinTokenUpdateManyMutationInput = {
@@ -113565,6 +113594,7 @@ export namespace Prisma {
     scope?: StringFieldUpdateOperationsInput | string
     obtainedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type PlayerEternaltwinTokenUncheckedUpdateManyInput = {
@@ -113573,6 +113603,7 @@ export namespace Prisma {
     scope?: StringFieldUpdateOperationsInput | string
     obtainedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type PlayerIpCreateInput = {
@@ -119661,6 +119692,7 @@ export namespace Prisma {
     scope?: SortOrder
     obtainedAt?: SortOrder
     expiresAt?: SortOrder
+    checkedAt?: SortOrder
   }
 
   export type PlayerEternaltwinTokenMaxOrderByAggregateInput = {
@@ -119669,6 +119701,7 @@ export namespace Prisma {
     scope?: SortOrder
     obtainedAt?: SortOrder
     expiresAt?: SortOrder
+    checkedAt?: SortOrder
   }
 
   export type PlayerEternaltwinTokenMinOrderByAggregateInput = {
@@ -119677,6 +119710,7 @@ export namespace Prisma {
     scope?: SortOrder
     obtainedAt?: SortOrder
     expiresAt?: SortOrder
+    checkedAt?: SortOrder
   }
 
   export type PlayerIpPlayerIdIpCompoundUniqueInput = {
@@ -137714,6 +137748,7 @@ export namespace Prisma {
     scope: string
     obtainedAt?: Date | string
     expiresAt?: Date | string | null
+    checkedAt?: Date | string | null
   }
 
   export type PlayerEternaltwinTokenUncheckedCreateWithoutPlayerInput = {
@@ -137721,6 +137756,7 @@ export namespace Prisma {
     scope: string
     obtainedAt?: Date | string
     expiresAt?: Date | string | null
+    checkedAt?: Date | string | null
   }
 
   export type PlayerEternaltwinTokenCreateOrConnectWithoutPlayerInput = {
@@ -138872,6 +138908,7 @@ export namespace Prisma {
     scope?: StringFieldUpdateOperationsInput | string
     obtainedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type PlayerEternaltwinTokenUncheckedUpdateWithoutPlayerInput = {
@@ -138879,6 +138916,7 @@ export namespace Prisma {
     scope?: StringFieldUpdateOperationsInput | string
     obtainedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    checkedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type PlayerCreateWithoutEternaltwinTokenInput = {
