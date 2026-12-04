@@ -8,11 +8,11 @@ vi.mock('../../dao/eternaltwinTokenDao.js', () => ({
 	claimTokenCheck: vi.fn(),
 	revokeSessionForRejectedToken: vi.fn()
 }));
-vi.mock('../../business/serverEventService.js', () => ({ kickPlayerFromWsChannels: vi.fn() }));
+vi.mock('../../business/serverEventService.js', () => ({ kickPlayerFromAllWsChannels: vi.fn() }));
 
 import { GLOBAL, LOGGER } from '../../context.js';
 import { claimTokenCheck, revokeSessionForRejectedToken } from '../../dao/eternaltwinTokenDao.js';
-import { kickPlayerFromWsChannels } from '../../business/serverEventService.js';
+import { kickPlayerFromAllWsChannels } from '../../business/serverEventService.js';
 import { checkEternaltwinToken, isTokenCheckDue, probeEternaltwinToken } from '../../business/eternaltwinTokenCheck.js';
 
 function jsonResponse(body: unknown, status = 200) {
@@ -138,13 +138,13 @@ describe('checkEternaltwinToken', () => {
 		fetchMock.mockResolvedValue(jsonResponse({}, 401));
 		await expect(checkEternaltwinToken('p1', { checkedAt: null })).rejects.toThrow('Invalid user token');
 		expect(revokeSessionForRejectedToken).toHaveBeenCalledWith('p1', 'et-token');
-		expect(kickPlayerFromWsChannels).toHaveBeenCalledWith('p1', ['WsClanForum.']);
+		expect(kickPlayerFromAllWsChannels).toHaveBeenCalledWith('p1');
 	});
 
 	it('leaves the session alone when the player logged in again with a new token meanwhile', async () => {
 		fetchMock.mockResolvedValue(jsonResponse({}, 401));
 		vi.mocked(revokeSessionForRejectedToken).mockResolvedValue(false);
 		await expect(checkEternaltwinToken('p1', { checkedAt: null })).resolves.toBeUndefined();
-		expect(kickPlayerFromWsChannels).not.toHaveBeenCalled();
+		expect(kickPlayerFromAllWsChannels).not.toHaveBeenCalled();
 	});
 });
