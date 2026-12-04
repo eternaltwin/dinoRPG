@@ -1,10 +1,76 @@
 import { EternaltwinNodeClient } from '@eternaltwin/client-node';
 import type { UserStoreEvent } from '@eternaltwin/core/user/user-store-event';
 import { UserStoreEventKind } from '@eternaltwin/core/user/user-store-event-kind';
-import { timingSafeEqual } from 'node:crypto';
+import { WsChannel } from '@drpg/core/models/serverEvents/WsChannel';
+import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { GLOBAL, LOGGER } from '../context.js';
-import { getToken } from '../dao/eternaltwinTokenDao.js';
+import { deleteToken, getToken } from '../dao/eternaltwinTokenDao.js';
 import { archiveOldUsername, getPlayerName, setPlayer, updateUsernameOnRelatedTables } from '../dao/playerDao.js';
+import { kickPlayerFromWsChannels } from './serverEventService.js';
+
+/**
+ * Kinds of Eternaltwin events after which the player must sign in again: the account was disabled or
+ * deleted, or its OAuth access tokens were revoked (a ban).
+ *
+ * They are read as raw strings, not through `UserStoreEventKind`: `@eternaltwin/core` 0.17 only knows
+ * `UserDisabled`, and `readUserStoreEvent` returns `null` for `UserDeleted` and `UserAccessRevoked`.
+ */
+export const SESSION_ENDING_EVENTS: ReadonlySet<string> = new Set(['UserDeleted', 'UserDisabled', 'UserAccessRevoked']);
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * An Eternaltwin event that ends the sessions of the player, see {@link SESSION_ENDING_EVENTS}.
+ */
+export interface SessionEndingEvent {
+	event: string;
+	id: string;
+	userId: string;
+}
+
+/**
+ * Reads the body of an event request as a {@link SessionEndingEvent}, whatever the version of
+ * `@eternaltwin/core`. Returns `null` for another kind of event, or an invalid body.
+ */
+export function readSessionEndingEvent(raw: unknown): SessionEndingEvent | null {
+	if (typeof raw !== 'object' || raw === null) return null;
+	const { event, id, user } = raw as { event?: unknown; id?: unknown; user?: unknown };
+	if (typeof event !== 'string' || !SESSION_ENDING_EVENTS.has(event)) return null;
+	if (typeof id !== 'string' || !UUID.test(id)) return null;
+	if (typeof user !== 'object' || user === null) return null;
+	const userId = (user as { id?: unknown }).id;
+	if (typeof userId !== 'string' || !UUID.test(userId)) return null;
+	return { event, id, userId: userId.toLowerCase() };
+}
+
+/**
+ * End every session of a player: a new connexion token invalidates the ones held by their browsers
+ * (as a logout does), the stored Eternaltwin access token is forgotten, and their WebSocket
+ * connections are closed. The next Eternaltwin login gives them a new token, if Eternaltwin lets them.
+ *
+ * Idempotent: an event received twice only rotates the token again. An unknown player is ignored.
+ */
+export async function endPlayerSessions(playerId: string): Promise<boolean> {
+	const player = await getPlayerName(playerId);
+	if (player === null) return false;
+	await setPlayer(playerId, { connexionToken: randomUUID() });
+	await deleteToken(playerId);
+	// Every connection checks the connexion token at its next message: closing them tells the player now.
+	kickPlayerFromWsChannels(
+		playerId,
+		Object.values(WsChannel).flatMap(channel => [channel, `${channel}.`])
+	);
+	return true;
+}
+
+/**
+ * Apply an event of {@link SESSION_ENDING_EVENTS}, read with {@link readSessionEndingEvent}.
+ */
+export async function handleSessionEndingEvent(event: SessionEndingEvent): Promise<void> {
+	if (await endPlayerSessions(event.userId)) {
+		LOGGER.log(`Eternaltwin event ${event.event} ended the sessions of player ${event.userId}`);
+	}
+}
 
 /**
  * Whether the `Authorization` header is the one Eternaltwin signs its events with:
@@ -52,8 +118,11 @@ export async function handleEternaltwinEvent(event: UserStoreEvent): Promise<voi
 			return;
 		}
 		case UserStoreEventKind.UserDisabled:
+			// Read as a session ending event before it gets here (`readSessionEndingEvent`).
+			await endPlayerSessions(userId);
+			return;
 		case UserStoreEventKind.UserEnabled:
-			// DinoRPG has no notion of a disabled account yet.
+			// Nothing to restore: the player signs in again.
 			LOGGER.log(`Eternaltwin event ${event.event.description} for user ${userId} ignored`);
 			return;
 	}
