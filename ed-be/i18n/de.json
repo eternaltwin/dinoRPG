@@ -408,11 +408,11 @@
 		"demons": "nur Dämonen",
 		"vote": {
 			"newsTitle": "Inter-Dojo-Turnier {{number}}: Stimmt über das Format ab!",
-			"newsCorpus": "# Abstimmung für Turnier {{number}}\nDie Qualifikationen sind vorbei! Wählt das Format des nächsten Turniers aus den folgenden Vorschlägen:\n\n{{candidates}}\n\nDie Abstimmung läuft bis zum {{endDate}}. Das Format wird bei der Erstellung des Turniers ausgelost: Jeder Vorschlag hat so viele Chancen wie seine Stimmenzahl plus eins.\nDie Levelgrenze, das Gift sowie die Mannschaftsgröße und die Anzahl der Rassen (wenn das Format sie nicht vorgibt) werden bei der Erstellung des Turniers ausgelost.",
+			"newsCorpus": "# Abstimmung für das Turnier {{number}}\nDie Qualifikationen sind nun vorbei! Wählt das Format des nächsten Turniers aus den folgenden Vorschlägen:\n\n{{candidates}}\n\nDie Abstimmung läuft bis zum {{endDate}}. Das Format wird bei der Erstellung des Turniers ausgelost: Jeder Vorschlag hat so viele Chancen wie seine Stimmzahl plus 1.\nHöchststufe, Gift, Mannschaftsgröße sowie Anzahl der Rassen (sofern das Format sie nicht vorgibt) werden bei der Erstellung des Turniers per Zufallsprinzip bestimmt.",
 			"teamSize": "Die Mannschaften bestehen aus {{nb}} Mitgliedern.",
 			"teamSizes": "Die Mannschaften bestehen aus {{sizes}} Mitgliedern.",
 			"raceMinimum": "Mindestens {{races}} verschiedene Rassen pro Mannschaft.",
-			"result": "## Ergebnis der Abstimmung\n{{results}}",
+			"result": "## Ergebnis der Abstimmung:\n{{results}}",
 			"resultLine": "{{name}}: {{votes}} Stimme(n)"
 		},
 		"archetype": {
@@ -422,26 +422,26 @@
 					"description": "Wer teilnehmen darf: Nur bestimmte Rassen oder bestimmte Dinoz sind erlaubt."
 				},
 				"restrictive": {
-					"name": "Einschränkend",
-					"description": "Alle Rassen, aber eine Einschränkung beim Aufbau der Dinoz: Elemente, Fähigkeiten oder Stufen."
+					"name": "Restriktiv",
+					"description": "Alle Rassen, aber eine Einschränkung bei Mannschaftsbildung: Elemente, Fähigkeiten oder Stufen."
 				},
 				"ffa": {
 					"name": "Jeder gegen jeden",
-					"description": "Alle Rassen, keine Einschränkung bei Rassen oder Aufbau: Nur die Teamgröße ändert sich."
+					"description": "Alle Rassen und ohne Einschränkung für Rassen oder Mannschaftsbildung: Nur die Mannschaftsgröße ändert sich."
 				},
 				"echo": {
 					"name": "Echo",
-					"description": "Regeln, die aus den vorherigen Turnieren berechnet werden, um eingefahrene Metas aufzubrechen und die Rassen rotieren zu lassen."
+					"description": "Regeln, die aus den vorherigen Turnieren ermittelt werden, um etablierte Metas aufzulockern und die Rassen rotieren zu lassen."
 				}
 			},
 			"sub": {
 				"monorace": {
 					"name": "Einzelrasse",
-					"description": "Nur die Rasse {{races}} ist erlaubt."
+					"description": "Nur die Rasse „{{races}}“ ist erlaubt."
 				},
 				"clan": {
 					"name": "Klan",
-					"description": "Das ganze Team muss derselben Rasse angehören, nach Wahl."
+					"description": "Die ganze Mannschaft muss derselben Rasse angehören (nach Wahl)."
 				},
 				"duo_race": {
 					"name": "Rassen-Duo",
@@ -453,35 +453,35 @@
 				},
 				"binomes": {
 					"name": "Paare",
-					"description": "Das Team besteht aus Paaren von Dinoz derselben Rasse (4 oder 6 Dinoz)."
+					"description": "Die Mannschaft besteht aus Dinoz-Paaren derselben Rasse (4 oder 6 Dinoz)."
 				},
 				"common": {
-					"name": "Häufige Rassen",
-					"description": "Nur die häufigen Rassen sind erlaubt: {{races}}."
+					"name": "Gewöhnliche Rassen",
+					"description": "Nur die folgenden gewöhnlichen Rassen sind erlaubt: {{races}}."
 				},
 				"uncommon": {
 					"name": "Seltene Rassen",
-					"description": "Nur die seltenen Rassen sind erlaubt: {{races}}."
+					"description": "Nur die folgenden seltenen Rassen sind erlaubt: {{races}}."
 				},
 				"flying": {
 					"name": "Flieger",
-					"description": "Nur die fliegenden Rassen sind erlaubt: {{races}}."
+					"description": "Nur die folgenden fliegenden Rassen sind erlaubt: {{races}}."
 				},
 				"terrestrial": {
 					"name": "Landbewohner",
-					"description": "Nur die Landrassen sind erlaubt: {{races}}."
+					"description": "Nur die folgenden landlebenden Rassen sind erlaubt: {{races}}."
 				},
 				"bipede": {
 					"name": "Zweibeiner",
-					"description": "Nur die zweibeinigen Rassen sind erlaubt: {{races}}."
+					"description": "Nur die folgenden zweibeinigen Rassen sind erlaubt: {{races}}."
 				},
 				"quadrupede": {
 					"name": "Vierbeiner",
-					"description": "Nur die vierbeinigen Rassen sind erlaubt: {{races}}."
+					"description": "Nur die folgenden vierbeinigen Rassen sind erlaubt: {{races}}."
 				},
 				"element_native": {
-					"name": "Elementare Ureinwohner",
-					"description": "Nur die ursprünglichen Rassen des Elements {{element}} sind erlaubt: {{races}}."
+					"name": "Elementare Einwohner",
+					"description": "Nur die Rassen des Elements „{{element}}“ sind erlaubt: {{races}}."
 				},
 				"demons": {
 					"name": "Dämonen",
@@ -489,27 +489,27 @@
 				},
 				"no_demon": {
 					"name": "Keine Dämonen",
-					"description": "Dämonen-Dinoz sind verboten."
+					"description": "Keine Dämonen-Dinoz erlaubt."
 				},
 				"demon_captain": {
 					"name": "Dämonenkapitän",
 					"description": "Die Mannschaft muss genau einen Dämonen-Dinoz haben."
 				},
 				"follow_the_demon": {
-					"name": "Folge dem Dämon",
-					"description": "Ein Dämonen-Kapitän führt das Team an: genau ein Dämonen-Dinoz, alle anderen von seiner Rasse und keine Dämonen."
+					"name": "Dämonengefolge",
+					"description": "Ein Dämonenkapitän führt die Mannschaft an: Genau ein Dämonen-Dinoz, während alle anderen seiner Rasse angehören, aber keine Dämonen sind."
 				},
 				"element_min": {
-					"name": "Mindestelement",
-					"description": "Jeder Dinoz muss mindestens {{min}} Stufenaufstiege in {{element}} haben."
+					"name": "Das kleinste Element",
+					"description": "Jeder Dinoz muss mindestens {{min}} Stufenaufstiege im „{{element}}“-Element haben."
 				},
 				"element_dominant": {
 					"name": "Dominantes Element",
-					"description": "Das am meisten gesteigerte Element jedes Dinoz muss {{element}} sein."
+					"description": "Das am meisten gesteigerte Element jedes Dinoz muss das „{{element}}“-Element sein."
 				},
 				"elemental_purity": {
 					"name": "Elementare Reinheit",
-					"description": "Alle Dinoz müssen dasselbe dominante Element haben, nach Wahl."
+					"description": "Alle Dinoz müssen dasselbe dominante Element haben (nach Wahl)."
 				},
 				"rainbow": {
 					"name": "Regenbogen",
@@ -517,19 +517,19 @@
 				},
 				"specialists": {
 					"name": "Spezialisten",
-					"description": "Jeder Dinoz muss mindestens {{pct}} % seiner Stufenaufstiege in einem einzigen Element haben."
+					"description": "Jeder Dinoz muss mindestens {{pct}}% seiner Stufenaufstiege in einem einzigen Element haben."
 				},
 				"balanced": {
-					"name": "Ausgewogen",
-					"description": "Kein Dinoz darf mehr als {{pct}} % seiner Stufenaufstiege im selben Element haben."
+					"name": "Im Gleichgewicht",
+					"description": "Kein Dinoz darf mehr als {{pct}}% seiner Stufenaufstiege im selben Element haben."
 				},
 				"skill_required": {
-					"name": "Pflichtfähigkeit",
-					"description": "Jeder Dinoz muss die Fähigkeit {{skill}} besitzen."
+					"name": "Verpflichtende Fähigkeit",
+					"description": "Jeder Dinoz muss die Fähigkeit „{{skill}}“ beherrschen."
 				},
 				"skill_forbidden": {
 					"name": "Verbotene Fähigkeit",
-					"description": "Die Fähigkeit {{skill}} ist verboten."
+					"description": "Die Fähigkeit „{{skill}}“ ist nicht zugelassen."
 				},
 				"summoners": {
 					"name": "Beschwörer",
@@ -537,75 +537,75 @@
 				},
 				"no_summon": {
 					"name": "Ohne Beschwörung",
-					"description": "Beschwörungen sind verboten."
+					"description": "Beschwörungen sind nicht zugelassen."
 				},
 				"ether_adepts": {
-					"name": "Äther-Adepten",
+					"name": "Adepten des Äthers",
 					"description": "Jeder Dinoz muss mindestens {{min}} Fähigkeiten des Äther-Baums besitzen."
 				},
 				"purists": {
 					"name": "Puristen",
-					"description": "Keine Fähigkeit des Äther-Baums und keine Sphärenfähigkeit ist erlaubt."
+					"description": "Es sind keine Äther- oder Sphärenfähigkeiten zugelassen."
 				},
 				"full_diversity": {
-					"name": "Volle Vielfalt",
-					"description": "Alle Dinoz des Teams müssen verschiedenen Rassen angehören."
+					"name": "Artenvielfalt",
+					"description": "Alle Dinoz der Mannschaft müssen verschiedenen Rassen angehören."
 				},
 				"level_budget": {
 					"name": "Stufenbudget",
-					"description": "Die Summe der Stufen des Teams darf {{pct}} % der Höchststufe mal der Teamgröße nicht überschreiten."
+					"description": "Die Summe der Mann­schafts­stufen darf {{pct}}% der Höchststufe multipliziert mit der Mann­schafts­größe nicht überschreiten."
 				},
 				"promotion": {
-					"name": "Jahrgang",
+					"name": "Gleichaltrige",
 					"description": "Der Stufenunterschied zwischen dem höchsten und dem niedrigsten Dinoz des Teams darf {{max}} nicht überschreiten."
 				},
 				"ffa_solo": {
 					"name": "Solo",
-					"description": "Alle Rassen, ein einziger Dinoz pro Team."
+					"description": "Alle Rassen, ein einziger Dinoz pro Mannschaft."
 				},
 				"ffa_duo": {
 					"name": "Duo",
-					"description": "Alle Rassen, Teams aus 2 Dinoz."
+					"description": "Alle Rassen, Mannschaften aus 2 Dinoz."
 				},
 				"ffa_trio": {
 					"name": "Trio",
-					"description": "Alle Rassen, Teams aus 3 Dinoz."
+					"description": "Alle Rassen, Mannschaften aus 3 Dinoz."
 				},
 				"ffa_squad": {
 					"name": "Trupp",
-					"description": "Alle Rassen, Teams aus 5 Dinoz."
+					"description": "Alle Rassen, Mannschaften aus 5 Dinoz."
 				},
 				"ffa_legion": {
 					"name": "Legion",
-					"description": "Alle Rassen, Teams aus 6 Dinoz."
+					"description": "Alle Rassen, Mannschaften aus 6 Dinoz."
 				},
 				"ffa_open": {
-					"name": "Offen",
-					"description": "Alle Rassen, keine Einschränkung: Die Teamgröße wird ausgelost."
+					"name": "Tag der offenen Tür",
+					"description": "Alle Rassen, keine Einschränkung: Die Mann­schafts­größe wird ausgelost."
 				},
 				"anti_meta": {
 					"name": "Anti-Meta",
-					"description": "Die Rassen, die bei den Qualifizierten des letzten Turniers am häufigsten waren, sind verboten: {{forbidden}}."
+					"description": "Die folgenden Rassen, die bei den Qualifikationen des letzten Turniers am häufigsten vorkamen, sind verboten: {{forbidden}}."
 				},
 				"outsiders": {
 					"name": "Außenseiter",
-					"description": "Nur die in den letzten 3 Turnieren am seltensten angemeldeten Rassen sind erlaubt: {{races}}."
+					"description": "Nur die folgenden Rassen, die in den letzten drei Turnieren am seltensten vorkamen, sind erlaubt: {{races}}."
 				},
 				"vedettes": {
-					"name": "Stars",
-					"description": "Nur die Rassen des Tages der vorherigen Qualifikation sind erlaubt: {{races}}."
+					"name": "Promis",
+					"description": "Nur die folgenden Rassen des Tages der vorherigen Qualifikation sind erlaubt: {{races}}."
 				},
 				"champion_ban": {
-					"name": "Champions gesperrt",
-					"description": "Die Rassen des Siegerteams des letzten Turniers sind verboten: {{forbidden}}."
+					"name": "Champions raus",
+					"description": "Die folgenden Rassen der Sieger­mann­schaft des letzten Turniers sind nicht zugelassen: {{forbidden}}."
 				},
 				"heritage": {
 					"name": "Vermächtnis",
 					"description": "Die Mannschaft muss mindestens einen Dinoz einer Rasse aus der Siegermannschaft des letzten Turniers haben: {{required}}."
 				},
 				"skill_echo": {
-					"name": "Fähigkeitsecho",
-					"description": "Die bei den Finalisten des letzten Turniers am weitesten verbreitete Fähigkeit ist verboten: {{skill}}."
+					"name": "Fähigkeitenecho",
+					"description": "Die bei den Finalisten des letzten Turniers am weitesten verbreitete Fähigkeit ist verboten: „{{skill}}“."
 				}
 			},
 			"rule": {
@@ -613,51 +613,51 @@
 				"demon_only": "Nur Dämonen-Dinoz.",
 				"demon_none": "Keine Dämonen-Dinoz.",
 				"demon_exactlyOne": "Genau ein Dämonen-Dinoz.",
-				"sameRace": "Das ganze Team gehört derselben Rasse an.",
-				"pairs": "Team aus Paaren derselben Rasse.",
+				"sameRace": "Die ganze Mannschaft derselben Rasse an.",
+				"pairs": "Mannschaft besteht aus Paaren derselben Rasse.",
 				"distinctRaces": "Alle Dinoz gehören verschiedenen Rassen an.",
-				"requireOneOf": "Mindestens ein Dinoz der Rasse {{races}}.",
-				"elementMin": "Mindestens {{min}} Stufenaufstiege in {{element}} pro Dinoz.",
-				"elementDominant": "Dominantes Element jedes Dinoz: {{element}}.",
+				"requireOneOf": "Mindestens ein Dinoz der Rasse „{{races}}“.",
+				"elementMin": "Mindestens {{min}} Stufenaufstiege im „{{element}}“-Element pro Dinoz.",
+				"elementDominant": "Dominantes Element jedes Dinoz: „{{element}}“.",
 				"elementPurity": "Alle Dinoz haben dasselbe dominante Element.",
 				"rainbow": "Jeder Dinoz hat ein anderes dominantes Element.",
-				"specialistPct": "Mindestens {{value}} % der Stufenaufstiege in einem einzigen Element.",
-				"balancedPct": "Höchstens {{value}} % der Stufenaufstiege im selben Element.",
-				"skillRequired": "Pflichtfähigkeit: {{skill}}.",
-				"skillForbidden": "Verbotene Fähigkeit: {{skill}}.",
+				"specialistPct": "Mindestens {{value}}% der Stufenaufstiege in einem einzigen Element.",
+				"balancedPct": "Höchstens {{value}}% der Stufenaufstiege im selben Element.",
+				"skillRequired": "Pflichtfähigkeit: „{{skill}}“.",
+				"skillForbidden": "Verbotene Fähigkeit: „{{skill}}“.",
 				"summon_required": "Mindestens eine Beschwörung pro Dinoz.",
-				"summon_none": "Keine Beschwörung.",
-				"purist": "Keine Äther- oder Sphärenfähigkeit.",
+				"summon_none": "Keine Beschwörungen.",
+				"purist": "Keine Äther- oder Sphärenfähigkeiten.",
 				"etherMin": "Mindestens {{value}} Äther-Fähigkeiten pro Dinoz.",
-				"levelBudgetPct": "Summe der Stufen höchstens {{value}} % der Höchststufe × Teamgröße.",
-				"levelSpread": "Stufenunterschied von höchstens {{value}} im Team."
+				"levelBudgetPct": "Summe der Stufen höchstens {{value}}% der Höchststufe × Mann­schafts­größe.",
+				"levelSpread": "Stufenunterschied von höchstens {{value}} innerhalb der Mannschaft."
 			},
 			"error": {
-				"teamSize": "Dein Team muss aus genau {{qty}} Dinoz bestehen.",
-				"wrongRace": "Die Rasse {{race}} ist in diesem Turnier nicht erlaubt.",
+				"teamSize": "Deine Mannschaft muss aus genau {{qty}} Dinoz bestehen.",
+				"wrongRace": "Die Rasse „{{race}}“ ist in diesem Turnier nicht erlaubt.",
 				"levelTooHigh": "Ein Dinoz überschreitet die erlaubte Höchststufe ({{max}}).",
-				"notEnoughRaces": "Dein Team muss aus mindestens {{qty}} verschiedenen Rassen bestehen.",
-				"forbiddenRace": "Die Rasse {{race}} ist in diesem Turnier verboten.",
+				"notEnoughRaces": "Deine Mannschaft muss aus mindestens {{qty}} verschiedenen Rassen bestehen.",
+				"forbiddenRace": "Die Rasse „{{race}}“ ist in diesem Turnier verboten.",
 				"demonOnly": "Nur Dämonen-Dinoz sind erlaubt.",
 				"demonNone": "Dämonen-Dinoz sind verboten.",
 				"demonExactlyOne": "Deine Mannschaft muss genau einen Dämonen-Dinoz haben.",
-				"sameRace": "Alle Dinoz deines Teams müssen derselben Rasse angehören.",
-				"pairs": "Dein Team muss aus Paaren von Dinoz derselben Rasse bestehen.",
-				"distinctRaces": "Alle Dinoz deines Teams müssen verschiedenen Rassen angehören.",
+				"sameRace": "Alle Dinoz deiner Mannschaft müssen derselben Rasse angehören.",
+				"pairs": "Deine Mannschaft muss aus Paaren von Dinoz derselben Rasse bestehen.",
+				"distinctRaces": "Alle Dinoz deiner Mannschaft müssen verschiedenen Rassen angehören.",
 				"requireOneOf": "Deine Mannschaft muss mindestens einen Dinoz dieser Rassen haben: {{races}}.",
-				"elementMin": "Jeder Dinoz muss mindestens {{min}} Stufenaufstiege in {{element}} haben.",
-				"elementDominant": "Das am meisten gesteigerte Element jedes Dinoz muss {{element}} sein.",
-				"elementPurity": "Alle Dinoz deines Teams müssen dasselbe dominante Element haben.",
-				"rainbow": "Jeder Dinoz deines Teams muss ein anderes dominantes Element haben.",
-				"specialist": "Jeder Dinoz muss mindestens {{pct}} % seiner Stufenaufstiege in einem einzigen Element haben.",
-				"balanced": "Kein Dinoz darf mehr als {{pct}} % seiner Stufenaufstiege im selben Element haben.",
-				"skillRequired": "Jeder Dinoz muss die Fähigkeit {{skill}} besitzen.",
-				"skillForbidden": "Die Fähigkeit {{skill}} ist in diesem Turnier verboten.",
+				"elementMin": "Jeder Dinoz muss mindestens {{min}} Stufenaufstiege im „{{element}}“-Element haben.",
+				"elementDominant": "Das am meisten gesteigerte Element jedes Dinoz muss das „{{element}}“-Element sein.",
+				"elementPurity": "Alle Dinoz deiner Mannschaft müssen dasselbe dominante Element haben.",
+				"rainbow": "Jeder Dinoz deiner Mannschaft muss ein anderes dominantes Element haben.",
+				"specialist": "Jeder Dinoz muss mindestens {{pct}}% seiner Stufenaufstiege in einem einzigen Element haben.",
+				"balanced": "Kein Dinoz darf mehr als {{pct}}% seiner Stufenaufstiege im selben Element haben.",
+				"skillRequired": "Jeder Dinoz muss die Fähigkeit „{{skill}}“ beherrschen.",
+				"skillForbidden": "Die Fähigkeit „{{skill}}“ ist in diesem Turnier verboten.",
 				"summonRequired": "Jeder Dinoz muss mindestens eine Beschwörung besitzen.",
 				"summonNone": "Beschwörungen sind in diesem Turnier verboten.",
-				"purist": "Fähigkeiten des Äther-Baums und Sphärenfähigkeiten sind in diesem Turnier verboten.",
+				"purist": "Fähigkeiten des Äther-Baums und Sphären­fähig­keiten sind in diesem Turnier verboten.",
 				"etherMin": "Jeder Dinoz muss mindestens {{min}} Fähigkeiten des Äther-Baums besitzen.",
-				"levelBudget": "Die Summe der Stufen deines Teams ({{sum}}) überschreitet das erlaubte Maximum ({{max}}).",
+				"levelBudget": "Die Summe der Stufen deiner Mannschaft ({{sum}}) überschreitet das zulässige Maximum ({{max}}).",
 				"levelSpread": "Der Stufenunterschied zwischen deinen Dinoz darf {{max}} nicht überschreiten."
 			},
 			"element": {
@@ -729,17 +729,17 @@
 	},
 	"ongoingDojoTournament": "Du nimmst an einem laufenden Turnier teil",
 	"eventClosure": {
-		"newsTitle": "Ende des {{event}} {{season}}",
+		"newsTitle": "Ende des {{event}}, {{season}}",
 		"name": {
-			"CHRISTMAS": "Weihnachtsevents",
-			"VALENTINE": "Valentinstag-Events"
+			"CHRISTMAS": "Weih­nachts­ereignis­ses",
+			"VALENTINE": "Valentinstag-Ereig­nisses"
 		},
-		"newsCorpus": "# Endgültige Clan-Rangliste\n{{ranking}}\n\n# Belohnungen\nDie Belohnungen wurden automatisch in eure Inventare gelegt.\n## Clan-Belohnungen\nJedes Mitglied des Clans zum Zeitpunkt des Abschlusses erhält:\n{{rankRewards}}{{participation}}\n## Persönliche Belohnungen\nJe nach deinen persönlichen Punkten, mit oder ohne Clan, zusätzlich zu den Clan-Belohnungen:\n{{individualRewards}}\n\nDanke an alle für eure Teilnahme!",
+		"newsCorpus": "# Endgültige Klan-Rangliste:\n{{ranking}}\n\n# Belohnungen\nDie Belohnungen wurden euch automatisch ins Inventar platziert.\n## Klanbelohnungen\nJedes Klanmitglied erhält zum Abschlusszeitpunkt:\n{{rankRewards}}{{participation}}\n## Persönliche Belohnungen\nJe nach deinen persönlichen Punkten, mit oder ohne Klan, zusätzlich zu den Klanbelohnungen:\n{{individualRewards}}\n\nDanke an alle für eure Teilnahme!",
 		"rankingLine": "- **#{{rank}}** {{name}}: {{score}} Punkte",
-		"noRanking": "Kein Clan hat Punkte erzielt.",
-		"rankSingle": "- Clan auf Platz #{{rank}}: {{rewards}}",
-		"rankRange": "- Clans auf Platz #{{from}} bis #{{to}}: {{rewards}}",
-		"participation": "- Jeder Clan mit mindestens {{minScore}} Punkten, zusätzlich zu seinem Rang: {{rewards}}",
+		"noRanking": "Kein Klan hat Punkte erzielt.",
+		"rankSingle": "- Klan auf Platz #{{rank}}: {{rewards}}",
+		"rankRange": "- Klane auf den Plätzen #{{from}} bis #{{to}}: {{rewards}}",
+		"participation": "- Jeder Klan mit mindestens {{minScore}} Punkten, zusätzlich zu seinem Rang: {{rewards}}",
 		"tierFrom": "- Ab {{min}} Punkten: {{rewards}}",
 		"tierRange": "- Von {{min}} bis {{max}} Punkten: {{rewards}}",
 		"none": "- Keine"
