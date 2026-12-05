@@ -5978,7 +5978,7 @@
 				},
 				"heritage": {
 					"name": "Vermächtnis",
-					"description": "Das Team muss mindestens einen Dinoz einer Rasse des Siegerteams des letzten Turniers haben: {required}."
+					"description": "Die Mannschaft muss mindestens einen Dinoz einer Rasse aus der Siegermannschaft des letzten Turniers haben: {required}."
 				},
 				"skill_echo": {
 					"name": "Fähigkeitsecho",
@@ -6017,11 +6017,11 @@
 				"forbiddenRace": "Die Rasse {race} ist in diesem Turnier verboten.",
 				"demonOnly": "Nur Dämonen-Dinoz sind erlaubt.",
 				"demonNone": "Dämonen-Dinoz sind verboten.",
-				"demonExactlyOne": "Dein Team muss genau einen Dämonen-Dinoz haben.",
+				"demonExactlyOne": "Deine Mannschaft muss genau einen Dämonen-Dinoz haben.",
 				"sameRace": "Alle Dinoz deines Teams müssen derselben Rasse angehören.",
 				"pairs": "Dein Team muss aus Paaren von Dinoz derselben Rasse bestehen.",
 				"distinctRaces": "Alle Dinoz deines Teams müssen verschiedenen Rassen angehören.",
-				"requireOneOf": "Dein Team muss mindestens einen Dinoz einer dieser Rassen haben: {races}.",
+				"requireOneOf": "Deine Mannschaft muss mindestens einen Dinoz dieser Rassen haben: {races}.",
 				"elementMin": "Jeder Dinoz muss mindestens {min} Stufenaufstiege in {element} haben.",
 				"elementDominant": "Das am meisten gesteigerte Element jedes Dinoz muss {element} sein.",
 				"elementPurity": "Alle Dinoz deines Teams müssen dasselbe dominante Element haben.",
