@@ -5838,15 +5838,15 @@
 				},
 				"uncommon": {
 					"name": "Seltene Rassen",
-					"description": "Nur die seltenen Rassen sind erlaubt: {races}."
+					"description": "Nur die folgenden seltenen Rassen sind erlaubt: {races}."
 				},
 				"flying": {
 					"name": "Flieger",
-					"description": "Nur die fliegenden Rassen sind erlaubt: {races}."
+					"description": "Nur die folgenden fliegenden Rassen sind erlaubt: {races}."
 				},
 				"terrestrial": {
 					"name": "Landbewohner",
-					"description": "Nur die Landrassen sind erlaubt: {races}."
+					"description": "Nur die folgenden landlebenden Rassen sind erlaubt: {races}."
 				},
 				"bipede": {
 					"name": "Zweibeiner",
@@ -5877,16 +5877,16 @@
 					"description": "Ein Dämonenkapitän führt die Mannschaft an: Genau ein Dämonen-Dinoz, während alle anderen seiner Rasse angehören, aber keine Dämonen sind."
 				},
 				"element_min": {
-					"name": "Mindestelement",
-					"description": "Jeder Dinoz muss mindestens {min} Stufenaufstiege in {element} haben."
+					"name": "Das kleinste Element",
+					"description": "Jeder Dinoz muss mindestens {min} Stufenaufstiege im „{element}“-Element haben."
 				},
 				"element_dominant": {
-					"name": "Dominantes Element",
-					"description": "Das am meisten gesteigerte Element jedes Dinoz muss {element} sein."
+					"name": "Das dominierende Element",
+					"description": "Das am meisten gesteigerte Element jedes Dinoz muss das „{element}“-Element sein."
 				},
 				"elemental_purity": {
 					"name": "Elementare Reinheit",
-					"description": "Alle Dinoz müssen dasselbe dominante Element haben, nach Wahl."
+					"description": "Alle Dinoz müssen dasselbe dominante Element haben (nach Wahl)."
 				},
 				"rainbow": {
 					"name": "Regenbogen",
