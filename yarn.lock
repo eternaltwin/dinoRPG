@@ -853,9 +853,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/core@npm:0.17.4, @eternaltwin/core@npm:^0.17.4":
-  version: 0.17.4
-  resolution: "@eternaltwin/core@npm:0.17.4"
+"@eternaltwin/core@npm:0.17.5, @eternaltwin/core@npm:^0.17.4, @eternaltwin/core@npm:^0.17.5":
+  version: 0.17.5
+  resolution: "@eternaltwin/core@npm:0.17.5"
   dependencies:
     "@types/jsonwebtoken": "npm:^9.0.2"
     jsonwebtoken: "npm:^9.0.2"
@@ -863,7 +863,7 @@ __metadata:
     kryo-json: "npm:^0.16.1"
     rxjs: "npm:^7.8.1"
     tslib: "npm:^2.6.2"
-  checksum: 10/7528b19cdb1649b67b982796510789cac8c379d30007073fb9fa0bbbcb41e9e13bdc187c147cce62e9755352f90da40d08ffe0498cc9e3c34562850e0ed32692
+  checksum: 10/dc801917512886fd41fae93a917d24eb274b8be3fa32c2bed770fd845071fbc17f0d82add18e017db8295b73183eeec7aea22d6eec146cd75baf669b8e99b814
   languageName: node
   linkType: hard
 
@@ -973,11 +973,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/oauth-client-http@npm:^0.17.4":
-  version: 0.17.4
-  resolution: "@eternaltwin/oauth-client-http@npm:0.17.4"
+"@eternaltwin/oauth-client-http@npm:^0.17.5":
+  version: 0.17.5
+  resolution: "@eternaltwin/oauth-client-http@npm:0.17.5"
   dependencies:
-    "@eternaltwin/core": "npm:0.17.4"
+    "@eternaltwin/core": "npm:0.17.5"
     "@types/auth-header": "npm:^1.0.6"
     "@types/jsonwebtoken": "npm:^9.0.10"
     "@types/jws": "npm:^3.2.11"
@@ -989,7 +989,7 @@ __metadata:
     kryo-json: "npm:^0.16.1"
     superagent: "npm:^10.3.0"
     tslib: "npm:^2.8.1"
-  checksum: 10/fb6d127b5671c4661a219bb48ff609768c7c14279f524c9eba4f7b9d9321c03494ddf6543aa555c29ddc3fe6922b8eb715afff5ed557e2d645a6a22b30b5f8bc
+  checksum: 10/e85640cafd32f83e7391a78fff22d224077b481b10c7d84e15b916abb8b5d38f9c5d41d69a0b2bb947738a4cd2be5ab705bc317d8b369dd2c6e75f2f0700e8bd
   languageName: node
   linkType: hard
 
@@ -6589,9 +6589,9 @@ __metadata:
     "@drpg/core": "workspace:^"
     "@drpg/renderer": "workspace:^"
     "@eternaltwin/client-node": "npm:^0.17.4"
-    "@eternaltwin/core": "npm:^0.17.4"
+    "@eternaltwin/core": "npm:^0.17.5"
     "@eternaltwin/marktwin": "npm:^0.6.1"
-    "@eternaltwin/oauth-client-http": "npm:^0.17.4"
+    "@eternaltwin/oauth-client-http": "npm:^0.17.5"
     "@opentelemetry/api": "npm:^1.9.0"
     "@opentelemetry/exporter-trace-otlp-proto": "npm:^0.223.2"
     "@opentelemetry/instrumentation": "npm:^0.223.2"
@@ -6654,7 +6654,7 @@ __metadata:
   resolution: "ed-ui@workspace:ed-ui"
   dependencies:
     "@drpg/core": "workspace:^"
-    "@eternaltwin/core": "npm:^0.17.4"
+    "@eternaltwin/core": "npm:^0.17.5"
     "@eternaltwin/dinorpg_animations": "npm:^1.1.1"
     "@eternaltwin/marktwin": "npm:^0.6.1"
     "@pixi/filter-drop-shadow": "npm:^5.2.0"
