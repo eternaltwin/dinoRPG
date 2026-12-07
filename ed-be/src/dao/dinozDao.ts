@@ -7,40 +7,57 @@ import TournamentManager from '../utils/tournamentManager.js';
 import { GLOBAL } from '../context.js';
 import { withSpan } from '../utils/server/tracing.js';
 import { getActiveTeamsCached } from '../utils/tournament.cache.js';
+import { getRandomInteger, shuffle } from '../utils/tools.js';
 
 // Getters
 
+const MAX_LEVEL_DIFFERENCE = 5;
+const RANDOM_OPPONENT_SELECT = { id: true, display: true, name: true, level: true } as const;
+
+/**
+ * Levels searched at each widening of the level window: `level ± 1` first, then the two levels the
+ * window gains at each step, up to `level ± MAX_LEVEL_DIFFERENCE`. Each level appears once.
+ */
+export function levelsByWidening(level: number): number[][] {
+	const steps = [[level - 1, level, level + 1]];
+	for (let d = 2; d <= MAX_LEVEL_DIFFERENCE; d++) {
+		steps.push([level - d, level + d]);
+	}
+	return steps;
+}
+
+/**
+ * A random dinoz of another player, of a level close to `level`, that is not in `team`.
+ *
+ * Neither counts nor skips rows: for each level, a random id is drawn between the lowest and highest
+ * ids of that level, and the first fitting dinoz from there is taken (wrapping around to the lowest
+ * ids). Each step reads a few rows of the `(level, id)` index. The closest levels are tried first,
+ * in a random order. Gaps between ids make the draw slightly uneven, which is fine for an opponent.
+ */
 export async function getRandomDinozFromLevel(level: number, team: number[], playerId: string) {
 	return withSpan('DinozDao.getRandomDinozFromLevel', async () => {
-		let leveldifference = 1;
-		const MAX_LEVEL_DIFFERENCE = 5;
-		while (leveldifference <= MAX_LEVEL_DIFFERENCE) {
-			const condition = {
-				AND: [
-					{ level: { gte: level - leveldifference, lte: level + leveldifference } },
-					{ id: { not: { in: team } } },
-					{ playerId: { not: playerId } }
-				]
-			};
-			const count = await prisma.dinoz.count({
-				where: condition
-			});
+		for (const levels of levelsByWidening(level)) {
+			for (const lvl of shuffle(levels)) {
+				const bounds = await prisma.dinoz.aggregate({ where: { level: lvl }, _min: { id: true }, _max: { id: true } });
+				const minId = bounds._min.id;
+				const maxId = bounds._max.id;
+				if (minId === null || maxId === null) continue;
 
-			if (count > 0) {
-				const random = Math.floor(Math.random() * count);
-				return await prisma.dinoz.findFirstOrThrow({
-					skip: random,
-					where: condition,
-					select: {
-						id: true,
-						display: true,
-						name: true,
-						level: true
-					}
-				});
+				const pivot = getRandomInteger(minId, maxId);
+				const where = { level: lvl, playerId: { not: playerId } };
+				const pick =
+					(await prisma.dinoz.findFirst({
+						where: { ...where, id: { gte: pivot, notIn: team } },
+						orderBy: { id: 'asc' },
+						select: RANDOM_OPPONENT_SELECT
+					})) ??
+					(await prisma.dinoz.findFirst({
+						where: { ...where, id: { lt: pivot, notIn: team } },
+						orderBy: { id: 'asc' },
+						select: RANDOM_OPPONENT_SELECT
+					}));
+				if (pick) return pick;
 			}
-
-			leveldifference += 1;
 		}
 
 		return null;
@@ -1437,7 +1454,7 @@ export async function getAllResting() {
 }
 
 export async function getAllUnavailableUntil() {
-	return withSpan(getAllResting.name, async () => {
+	return withSpan(getAllUnavailableUntil.name, async () => {
 		const list = await prisma.dinoz.findMany({
 			where: {
 				NOT: {
