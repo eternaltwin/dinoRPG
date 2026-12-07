@@ -1,7 +1,7 @@
 generator client {
   provider        = "prisma-client-js"
   output          = "../../prisma"
-  previewFeatures = ["nativeDistinct", "relationJoins"]
+  previewFeatures = ["nativeDistinct", "relationJoins", "partialIndexes"]
 }
 
 datasource db {
@@ -76,6 +76,14 @@ model Dinoz {
   @@index([playerId], map: "idx_playerId")
   @@index([buildId])
   @@index([leaderId])
+  /// Random dojo opponent of a level (`getRandomDinozFromLevel`)
+  @@index([level, id])
+  @@index([castleId])
+  @@index([concentrationId])
+  /// Scheduled rest (`getAllResting`)
+  @@index([id], map: "dinoz_resting_idx", where: raw("\"unavailableReason\" = 'resting'"))
+  /// Scheduled unavailability end (`getAllUnavailableUntil`)
+  @@index([unavailableUntil], map: "dinoz_unavailable_until_idx", where: raw("\"unavailableUntil\" IS NOT NULL"))
   @@map("dinoz")
 }
 
@@ -142,6 +150,8 @@ model DinozSkillUnlockable {
   GameDinoz   GameDinoz? @relation(fields: [gameDinozId], references: [id], onDelete: Cascade)
   gameDinozId Int?
 
+  @@index([dinozId])
+  @@index([gameDinozId])
   @@map("dinoz_skill_unlockable")
 }
 
@@ -584,6 +594,8 @@ model OfferItem {
   quantity     Int
   isIngredient Boolean
   offer        Offer   @relation(fields: [offerId], onDelete: Cascade, references: [id])
+
+  @@index([offerId])
 }
 
 model OfferBid {
@@ -594,6 +606,10 @@ model OfferBid {
   userName String
   offer    Offer   @relation(fields: [offerId], references: [id])
   user     Player? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  /// Highest bid of each offer
+  @@index([offerId, value(sort: Desc)])
+  @@index([userId])
 }
 
 model Offer {
@@ -611,6 +627,11 @@ model Offer {
   seller       Player?     @relation(fields: [sellerId], references: [id], onDelete: SetNull)
   bids         OfferBid[]
   items        OfferItem[]
+
+  /// Market listing: ongoing offers by end date
+  @@index([status, endDate])
+  @@index([sellerId])
+  @@index([dinozId])
 }
 
 model Log {
