@@ -9,7 +9,8 @@ vi.mock('../../prisma.js', () => ({
 		fightArchive: { findMany: vi.fn() },
 		tournament: { count: vi.fn(), findMany: vi.fn() },
 		dinoz: { count: vi.fn() },
-		$transaction: vi.fn()
+		$transaction: vi.fn(),
+		$queryRaw: vi.fn()
 	}
 }));
 vi.mock('../../dao/playerDao.js', () => ({ auth: vi.fn(), getPlayerDinozInformationForTeam: vi.fn() }));
@@ -335,10 +336,22 @@ describe('tournamentsHistory', () => {
 });
 
 describe('getNewLevelLimits', () => {
-	it('queries dinoz counts per level bracket', async () => {
-		vi.mocked(prisma.$transaction).mockResolvedValue([10, 8, 6, 4, 2, 1] as never);
+	it('weights each level bracket by its dinoz count, read in one query', async () => {
+		vi.mocked(prisma.$queryRaw).mockResolvedValue([
+			{ under25: 10, under30: 8, under35: 6, under40: 4, under45: 2, under50: 1 }
+		] as never);
 		vi.mocked(weightedRandom).mockReturnValue({ levelMax: 35, odds: 15 } as never);
 		const result = await getNewLevelLimits([1, 2] as never);
 		expect(result).toBe(35);
+		expect(prisma.$queryRaw).toHaveBeenCalledTimes(1);
+		expect(vi.mocked(prisma.$queryRaw).mock.calls[0]).toContainEqual([1, 2]);
+		expect(weightedRandom).toHaveBeenCalledWith([
+			{ levelMax: 25, odds: 10 },
+			{ levelMax: 30, odds: 16 },
+			{ levelMax: 35, odds: 15 },
+			{ levelMax: 40, odds: 12 },
+			{ levelMax: 45, odds: 7 },
+			{ levelMax: 50, odds: 4 }
+		]);
 	});
 });

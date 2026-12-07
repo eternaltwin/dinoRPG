@@ -399,38 +399,20 @@ export async function getNewLevelLimits(races: RaceEnum[]) {
 	const COEF_UNDER40 = 3;
 	const COEF_UNDER45 = 3.5;
 	const COEF_UNDER50 = 4;
-	const [under25, under30, under35, under40, under45, under50] = await prisma.$transaction([
-		prisma.dinoz.count({
-			where: {
-				AND: [{ raceId: { in: races } }, { level: { gte: 20, lte: 25 } }]
-			}
-		}),
-		prisma.dinoz.count({
-			where: {
-				AND: [{ raceId: { in: races } }, { level: { gte: 25, lte: 30 } }]
-			}
-		}),
-		prisma.dinoz.count({
-			where: {
-				AND: [{ raceId: { in: races } }, { level: { gte: 30, lte: 35 } }]
-			}
-		}),
-		prisma.dinoz.count({
-			where: {
-				AND: [{ raceId: { in: races } }, { level: { gte: 35, lte: 40 } }]
-			}
-		}),
-		prisma.dinoz.count({
-			where: {
-				AND: [{ raceId: { in: races } }, { level: { gte: 40, lte: 45 } }]
-			}
-		}),
-		prisma.dinoz.count({
-			where: {
-				AND: [{ raceId: { in: races } }, { level: { gte: 45, lte: 50 } }]
-			}
-		})
-	]);
+	// One read of the dinoz of levels 20 to 50 (through the `(level, id)` index) instead of one per bracket
+	const [counts] = await prisma.$queryRaw<
+		{ under25: number; under30: number; under35: number; under40: number; under45: number; under50: number }[]
+	>`
+		SELECT
+			count(*) FILTER (WHERE level BETWEEN 20 AND 25)::int AS under25,
+			count(*) FILTER (WHERE level BETWEEN 25 AND 30)::int AS under30,
+			count(*) FILTER (WHERE level BETWEEN 30 AND 35)::int AS under35,
+			count(*) FILTER (WHERE level BETWEEN 35 AND 40)::int AS under40,
+			count(*) FILTER (WHERE level BETWEEN 40 AND 45)::int AS under45,
+			count(*) FILTER (WHERE level BETWEEN 45 AND 50)::int AS under50
+		FROM "dinoz"
+		WHERE "raceId" = ANY(${races}::int[]) AND level BETWEEN 20 AND 50`;
+	const { under25, under30, under35, under40, under45, under50 } = counts;
 	const data = [
 		{ levelMax: 25, odds: under25 * COEF_UNDER25 },
 		{ levelMax: 30, odds: under30 * COEF_UNDER30 },
