@@ -82,6 +82,11 @@ describe('readUserStoreEvent', () => {
 		expect(readUserStoreEvent(body({ event: 'UserAccessRevoked' }))?.event).toBe(UserStoreEventKind.UserAccessRevoked);
 	});
 
+	it('reads the kinds added by @eternaltwin/core 0.17.5', () => {
+		expect(readUserStoreEvent(body({ event: 'UserBanned' }))?.event).toBe(UserStoreEventKind.UserBanned);
+		expect(readUserStoreEvent(body({ event: 'UserUnbanned' }))?.event).toBe(UserStoreEventKind.UserUnbanned);
+	});
+
 	it('returns null for an unknown kind or an invalid body', () => {
 		expect(readUserStoreEvent(body({ event: 'UserExploded' }))).toBeNull();
 		expect(readUserStoreEvent(body({ id: 'not-a-uuid' }))).toBeNull();
@@ -128,26 +133,30 @@ describe('handleEternaltwinEvent', () => {
 		expect(setPlayer).not.toHaveBeenCalled();
 	});
 
-	it('ignores enabled accounts', async () => {
-		await handleEternaltwinEvent(readUserStoreEvent(body({ event: 'UserEnabled' })) as UserStoreEvent);
+	it.each(['UserEnabled', 'UserUnbanned', 'UserEmailUpdated'])('ignores %s', async kind => {
+		await handleEternaltwinEvent(readUserStoreEvent(body({ event: kind })) as UserStoreEvent);
 
 		expect(getPlayerName).not.toHaveBeenCalled();
 		expect(setPlayer).not.toHaveBeenCalled();
+		expect(deleteToken).not.toHaveBeenCalled();
 	});
 
-	it('ends the sessions of a disabled account', async () => {
-		vi.mocked(getPlayerName).mockResolvedValue({ id: USER_ID, name: 'p' });
+	it.each(['UserDisabled', 'UserDeleted', 'UserAccessRevoked', 'UserBanned'])(
+		'ends the sessions of the account on %s',
+		async kind => {
+			vi.mocked(getPlayerName).mockResolvedValue({ id: USER_ID, name: 'p' });
 
-		await handleEternaltwinEvent(readUserStoreEvent(body({ event: 'UserDisabled' })) as UserStoreEvent);
+			await handleEternaltwinEvent(readUserStoreEvent(body({ event: kind })) as UserStoreEvent);
 
-		expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
-		expect(deleteToken).toHaveBeenCalledWith(USER_ID);
-	});
+			expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
+			expect(deleteToken).toHaveBeenCalledWith(USER_ID);
+		}
+	);
 });
 
 describe('readSessionEndingEvent', () => {
 	it('reads the kinds that end a session, even those `@eternaltwin/core` does not know', () => {
-		for (const kind of ['UserDeleted', 'UserDisabled', 'UserAccessRevoked']) {
+		for (const kind of ['UserDeleted', 'UserDisabled', 'UserAccessRevoked', 'UserBanned']) {
 			expect(readSessionEndingEvent(body({ event: kind }))).toEqual({ event: kind, id: EVENT_ID, userId: USER_ID });
 		}
 	});
@@ -155,6 +164,7 @@ describe('readSessionEndingEvent', () => {
 	it('returns null for another kind or an invalid body', () => {
 		expect(readSessionEndingEvent(body())).toBeNull();
 		expect(readSessionEndingEvent(body({ event: 'UserEnabled' }))).toBeNull();
+		expect(readSessionEndingEvent(body({ event: 'UserUnbanned' }))).toBeNull();
 		expect(readSessionEndingEvent(body({ event: 'UserAccessRevoked', id: 'not-a-uuid' }))).toBeNull();
 		expect(readSessionEndingEvent(body({ event: 'UserAccessRevoked', user: { type: 'User', id: 'x' } }))).toBeNull();
 		expect(readSessionEndingEvent(body({ event: 'UserAccessRevoked', user: null }))).toBeNull();
@@ -199,6 +209,16 @@ describe('endPlayerSessions', () => {
 });
 
 describe('handleSessionEndingEvent', () => {
+	it('ends the sessions of a banned player', async () => {
+		vi.mocked(getPlayerName).mockResolvedValue({ id: USER_ID, name: 'p' });
+
+		await handleSessionEndingEvent(readSessionEndingEvent(body({ event: 'UserBanned' }))!);
+
+		expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
+		expect(deleteToken).toHaveBeenCalledWith(USER_ID);
+		expect(kickPlayerFromAllWsChannels).toHaveBeenCalledWith(USER_ID);
+	});
+
 	it('ends the sessions of the player of a revoked access', async () => {
 		vi.mocked(getPlayerName).mockResolvedValue({ id: USER_ID, name: 'p' });
 

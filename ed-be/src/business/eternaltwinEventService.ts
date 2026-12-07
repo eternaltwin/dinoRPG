@@ -8,13 +8,18 @@ import { archiveOldUsername, getPlayerName, setPlayer, updateUsernameOnRelatedTa
 import { kickPlayerFromAllWsChannels } from './serverEventService.js';
 
 /**
- * Kinds of Eternaltwin events after which the player must sign in again: the account was disabled or
- * deleted, or its OAuth access tokens were revoked (a ban).
+ * Kinds of Eternaltwin events after which the player must sign in again: the account was disabled,
+ * deleted or banned, or its OAuth access tokens were revoked.
  *
- * They are read as raw strings, not through `UserStoreEventKind`: `@eternaltwin/core` 0.17 only knows
- * `UserDisabled`, and `readUserStoreEvent` returns `null` for `UserDeleted` and `UserAccessRevoked`.
+ * They are read as raw strings, not through `UserStoreEventKind`: a session must end even if the
+ * installed `@eternaltwin/core` does not know the kind yet (`readUserStoreEvent` returns `null` then).
  */
-export const SESSION_ENDING_EVENTS: ReadonlySet<string> = new Set(['UserDeleted', 'UserDisabled', 'UserAccessRevoked']);
+export const SESSION_ENDING_EVENTS: ReadonlySet<string> = new Set([
+	'UserDeleted',
+	'UserDisabled',
+	'UserAccessRevoked',
+	'UserBanned'
+]);
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -113,13 +118,26 @@ export async function handleEternaltwinEvent(event: UserStoreEvent): Promise<voi
 			}
 			return;
 		}
+		case UserStoreEventKind.UserDeleted:
 		case UserStoreEventKind.UserDisabled:
-			// Read as a session ending event before it gets here (`readSessionEndingEvent`).
+		case UserStoreEventKind.UserAccessRevoked:
+		case UserStoreEventKind.UserBanned:
+			// Read as session ending events before they get here (`readSessionEndingEvent`).
 			await endPlayerSessions(userId);
 			return;
 		case UserStoreEventKind.UserEnabled:
+		case UserStoreEventKind.UserUnbanned:
 			// Nothing to restore: the player signs in again.
 			LOGGER.log(`Eternaltwin event ${event.event.description} for user ${userId} ignored`);
 			return;
+		case UserStoreEventKind.UserEmailUpdated:
+			// DinoRPG does not keep the email of its players.
+			LOGGER.log(`Eternaltwin event ${event.event.description} for user ${userId} ignored`);
+			return;
+		default: {
+			// A kind added by a new `@eternaltwin/core` must be handled above.
+			const unhandled: never = event;
+			LOGGER.log(`Eternaltwin event ${(unhandled as UserStoreEvent).event.description} ignored`);
+		}
 	}
 }
