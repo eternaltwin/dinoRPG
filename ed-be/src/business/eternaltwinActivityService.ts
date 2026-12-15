@@ -28,8 +28,8 @@ const STATS: ReadonlySet<string> = new Set(Object.values(StatTracking));
 /** Eternaltwin cannot answer now: try again later. */
 class UnavailableError extends Error {}
 
-/** `false`: the request was refused, and would be again. */
-async function send(method: string, path: string, body?: unknown): Promise<boolean> {
+/** What Eternaltwin refuses is logged and dropped: it would be refused again. */
+async function send(method: string, path: string, body?: unknown): Promise<void> {
 	const { url, clientRef, secret } = GLOBAL.config.eternaltwin;
 	let response: Response;
 	try {
@@ -45,13 +45,13 @@ async function send(method: string, path: string, body?: unknown): Promise<boole
 	} catch (error) {
 		throw new UnavailableError(error instanceof Error ? error.message : String(error));
 	}
-	if (response.ok) return true;
+	if (response.ok) return;
 	const message = `${method} ${path}: HTTP ${response.status} ${(await response.text().catch(() => '')).slice(0, 500)}`;
-	if (response.status >= 500 || response.status === 401 || response.status === 403) {
+	// Nothing can be sent without the catalog. An Eternaltwin too old for it answers 404.
+	if (response.status >= 500 || response.status === 401 || response.status === 403 || path === 'catalog') {
 		throw new UnavailableError(message);
 	}
 	LOGGER.warn(`Eternaltwin activity refused: ${message}`);
-	return false;
 }
 
 function toStats(player: TrackedPlayer, deleted: Iterable<string> = []): Record<string, number> {
@@ -113,7 +113,7 @@ async function syncChangedPlayers(): Promise<void> {
 
 async function sync(): Promise<void> {
 	if (!isReady) {
-		if (!(await send('PUT', 'catalog', buildActivityCatalog(GLOBAL.config.selfUrl)))) return;
+		await send('PUT', 'catalog', buildActivityCatalog(GLOBAL.config.selfUrl));
 		// Before the changes: otherwise the old goals of whoever plays now would be told to their friends.
 		await syncEverybody();
 		isReady = true;

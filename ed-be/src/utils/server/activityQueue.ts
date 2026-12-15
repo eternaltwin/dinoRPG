@@ -5,8 +5,8 @@
  * restart loses is repaired by the full synchronisation done at startup, the news excepted.
  */
 
-/** Beyond it, Eternaltwin has been away for long: the oldest news are no longer new. */
-const MAX_NEWS = 50;
+/** If Eternaltwin stays away longer, the news are no longer new. */
+const NEWS_LIFETIME_MS = 24 * 60 * 60 * 1000;
 
 export interface ActivityNews {
 	/** The same key is published once. */
@@ -24,7 +24,7 @@ let changed: ChangedPlayers = new Map();
 /** Changed since the last call of {@link takeChangedPlayers}. */
 let recent: ChangedPlayers = new Map();
 const forgotten = new Set<string>();
-const news: ActivityNews[] = [];
+let news: { item: ActivityNews; queuedAt: number }[] = [];
 
 function merge(target: ChangedPlayers, source: ChangedPlayers): void {
 	for (const [playerId, deleted] of source) {
@@ -69,15 +69,14 @@ export function removeForgottenPlayer(playerId: string): void {
 }
 
 export function queueActivityNews(item: ActivityNews): void {
-	news.push(item);
-	if (news.length > MAX_NEWS) news.shift();
+	news.push({ item, queuedAt: Date.now() });
 }
 
 export function getActivityNews(): ActivityNews[] {
-	return [...news];
+	news = news.filter(({ queuedAt }) => Date.now() - queuedAt < NEWS_LIFETIME_MS);
+	return news.map(({ item }) => item);
 }
 
 export function removeActivityNews(item: ActivityNews): void {
-	const index = news.indexOf(item);
-	if (index >= 0) news.splice(index, 1);
+	news = news.filter(queued => queued.item !== item);
 }

@@ -125,10 +125,22 @@ describe('runActivitySync', () => {
 	});
 
 	it('sends nothing to an Eternaltwin that does not know the activity', async () => {
-		const { runActivitySync } = await start();
+		const { LOGGER, queue, runActivitySync } = await start();
 		fetchMock.mockImplementation(async () => answer(404));
+		vi.useFakeTimers();
+		queue.queueActivityNews({ key: 'old', text: { 'en-US': 'won' } });
+		await runActivitySync();
 		await runActivitySync();
 		expect(requests()).toEqual([]);
+		expect(LOGGER.warn).toHaveBeenCalledTimes(1);
+
+		// Updated the day after: the old news is not told.
+		vi.advanceTimersByTime(24 * 60 * 60 * 1000);
+		queue.queueActivityNews({ key: 'new', text: { 'en-US': 'won' } });
+		fetchMock.mockImplementation(async () => answer(200));
+		await runActivitySync();
+		vi.useRealTimers();
+		expect(requests().map(([what, body]) => body.key ?? what)).toEqual(['POST stats', 'new']);
 	});
 
 	it('drops what is refused', async () => {
