@@ -17,6 +17,7 @@ import { createLog } from './logDao.js';
 import { increaseItemQuantity } from './playerItemDao.js';
 import { updateCompletion } from './rankingDao.js';
 import { setSpecificStat } from './trackingDao.js';
+import { markPlayerForgotten } from '../utils/server/activityQueue.js';
 import { withSpan } from '../utils/server/tracing.js';
 import { gameConfig } from '../utils/gameConfig.js';
 import { checkEternaltwinToken } from '../business/eternaltwinTokenCheck.js';
@@ -413,6 +414,7 @@ export async function resetUser(playerId: string) {
 				id: playerId
 			}
 		});
+		markPlayerForgotten(playerId);
 		GLOBAL.liveStats.decrementTotalPlayers();
 	});
 }

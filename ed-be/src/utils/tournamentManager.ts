@@ -16,7 +16,8 @@ import {
 } from '@drpg/core/models/dojo/tournament';
 import { Reward } from '@drpg/core/models/reward/RewardList';
 import { Item, itemList } from '@drpg/core/models/item/ItemList';
-import { LOGGER } from '../context.js';
+import { GLOBAL, LOGGER } from '../context.js';
+import { queueActivityNews } from './server/activityQueue.js';
 import { scheduledJobs } from 'node-schedule';
 import { scheduleJob } from './server/safeSchedule.js';
 import dayjs from 'dayjs';
@@ -438,6 +439,22 @@ class TournamentManager {
 		return losers;
 	}
 
+	/** On Eternaltwin: their friends see it. */
+	private announceWinner(playerId: string) {
+		queueActivityNews({
+			key: `tournament-${this.tournamentId}-winner`,
+			user_id: playerId,
+			text: {
+				'de-DE': 'hat das Turnier des Dojos gewonnen',
+				'en-US': 'won the Dojo tournament',
+				'es-SP': 'ha ganado el torneo del Dojo',
+				'fr-FR': 'a remporté le tournoi du Dojo'
+			},
+			// Group 5 is the page of the final
+			url: new URL(`/dojo/tournament/${this.tournamentId}/5`, GLOBAL.config.selfUrl).toString()
+		});
+	}
+
 	private async rewardTournament(prisma: PismaClientLocal) {
 		invalidateTournamentCache();
 		const tournament = await prisma.tournament.findUniqueOrThrow({
@@ -529,6 +546,7 @@ class TournamentManager {
 				let rewards = [] as Rewarder[];
 				if (round === 8) {
 					// Winner
+					this.announceWinner(dojo.player.id);
 					rewards = [
 						{
 							rewardType: RewardEnum.EPIC,

@@ -1,12 +1,14 @@
 import { GetStatRankingsResponse } from '@drpg/core/returnTypes/Ranking';
 import { prisma } from '../prisma.js';
 import { Prisma } from '@drpg/prisma';
+import { markPlayerStats } from '../utils/server/activityQueue.js';
 import { StatTracking } from '@drpg/core/models/enums/statTracking';
 
 export function setSpecificStat(stat: string, playerId: string, quantity: number) {
 	if (quantity === 0) {
 		return;
 	}
+	markPlayerStats(playerId);
 	return prisma.playerTracking.upsert({
 		where: { stat_playerId: { stat, playerId } },
 		update: {
@@ -21,6 +23,7 @@ export function setSpecificStat(stat: string, playerId: string, quantity: number
 }
 
 export function deleteStat(stat: string, playerId: string) {
+	markPlayerStats(playerId, stat);
 	return prisma.playerTracking.delete({
 		where: { stat_playerId: { stat, playerId } }
 	});
@@ -41,4 +44,27 @@ export async function getEveryStatTop3() {
 	`;
 
 	return top3;
+}
+
+export interface TrackedPlayer {
+	id: string;
+	playerTracking: { stat: string; quantity: number }[];
+}
+
+/**
+ * Every stat of some players: either the given ones, or the `take` first ones with any stat whose id follows `after`.
+ */
+export function getTrackedPlayers(
+	query: { ids: string[] } | { after: string | null; take: number }
+): Promise<TrackedPlayer[]> {
+	const select = { id: true, playerTracking: { select: { stat: true, quantity: true } } };
+	if ('ids' in query) {
+		return prisma.player.findMany({ where: { id: { in: query.ids } }, select });
+	}
+	return prisma.player.findMany({
+		where: { id: query.after === null ? undefined : { gt: query.after }, playerTracking: { some: {} } },
+		orderBy: { id: 'asc' },
+		take: query.take,
+		select
+	});
 }
