@@ -26,6 +26,7 @@ import { WebSocketCustom } from '@drpg/core/models/serverEvents/WebSocketCustom'
 import { WebSocketServerCustom } from '@drpg/core/models/serverEvents/WebSocketServerCustom';
 import { IncomingMessage } from 'http';
 import { flushAllRuns } from './dao/dungeonRunDao.js';
+import { startActivitySync } from './business/eternaltwinActivityService.js';
 import { checkBans } from './cron/checkBans.js';
 import { purgeFightArchives } from './cron/purgeFightArchives.js';
 import { scheduleEventClosure } from './cron/eventClosure.js';
@@ -110,6 +111,7 @@ export function main(cx: ServerContext) {
 	itinerantMerchant().start();
 	checkBans().start();
 	purgeFightArchives().start();
+	startActivitySync();
 
 	startupTask('scheduleDinozEndOfUnavailability', () => scheduleDinozEndOfUnavailability());
 	startupTask('scheduleOffersExpiration', () => scheduleOffersExpiration());

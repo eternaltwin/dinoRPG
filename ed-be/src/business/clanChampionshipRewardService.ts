@@ -15,6 +15,7 @@ import { LOGGER } from '../context.js';
 import type { LocalTransactionClient } from '../dao/clansDao.js';
 import { increaseItemQuantities } from '../dao/playerItemDao.js';
 import { getRankRewardTiers } from '../dao/rankRewardDao.js';
+import { markPlayerStats } from '../utils/server/activityQueue.js';
 import { checkAnnounce } from '../utils/server/announcer.js';
 import { sendSseMessageToUserInChannel } from './serverEventService.js';
 
@@ -148,6 +149,7 @@ export async function payChampionshipRewards(
 /** After commit: pushes the reward notifications to the connected players and announces the epic rewards. */
 export async function announceChampionshipRewards(payout: ChampionshipRewardPayout | null): Promise<void> {
 	if (!payout) return;
+	for (const epic of payout.epics) markPlayerStats(epic.playerId);
 	for (const notification of payout.notifications) {
 		void sendSseMessageToUserInChannel(notification.playerId, SseChannel.NOTIFICATION, {
 			type: SseDataEnum.NOTIFICATIONS,
