@@ -154,6 +154,38 @@ describe('runActivitySync', () => {
 		expect(requests().map(([what]) => what)).toEqual(['POST news']);
 	});
 
+	it('withdraws a news, even while it is being sent', async () => {
+		const { queue, runActivitySync } = await start();
+		await runActivitySync();
+		requests();
+		queue.queueActivityNews({ key: 'waiting', text: { 'en-US': 'new' } });
+		queue.queueActivityNewsWithdrawal('waiting');
+		queue.queueActivityNews({ key: 'sending', text: { 'en-US': 'new' } });
+		fetchMock.mockImplementationOnce(async () => {
+			queue.queueActivityNewsWithdrawal('sending');
+			return answer(201);
+		});
+		await runActivitySync();
+		await runActivitySync();
+		expect(requests().map(([what, body]) => body?.key ?? what)).toEqual([
+			'sending',
+			'DELETE news/waiting',
+			'DELETE news/sending'
+		]);
+	});
+
+	it('withdraws a news later when Eternaltwin is away', async () => {
+		const { queue, runActivitySync } = await start();
+		await runActivitySync();
+		queue.queueActivityNewsWithdrawal('a');
+		fetchMock.mockImplementation(async () => answer(503));
+		await runActivitySync();
+		requests();
+		fetchMock.mockImplementation(async () => answer(204));
+		await runActivitySync();
+		expect(requests().map(([what]) => what)).toEqual(['DELETE news/a']);
+	});
+
 	it('sends everybody again each night', async () => {
 		const { requestFullActivitySync, runActivitySync } = await start();
 		await runActivitySync();
