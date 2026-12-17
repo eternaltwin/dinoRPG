@@ -25,6 +25,8 @@ let changed: ChangedPlayers = new Map();
 let recent: ChangedPlayers = new Map();
 const forgotten = new Set<string>();
 let news: { item: ActivityNews; queuedAt: number }[] = [];
+/** Keys of the news to withdraw */
+const withdrawn = new Set<string>();
 
 function merge(target: ChangedPlayers, source: ChangedPlayers): void {
 	for (const [playerId, deleted] of source) {
@@ -79,4 +81,18 @@ export function getActivityNews(): ActivityNews[] {
 
 export function removeActivityNews(item: ActivityNews): void {
 	news = news.filter(queued => queued.item !== item);
+}
+
+/** The news was deleted in the game. It may be on its way to Eternaltwin: it is withdrawn there in any case. */
+export function queueActivityNewsWithdrawal(key: string): void {
+	news = news.filter(({ item }) => item.key !== key);
+	withdrawn.add(key);
+}
+
+export function getActivityNewsWithdrawals(): string[] {
+	return [...withdrawn];
+}
+
+export function removeActivityNewsWithdrawal(key: string): void {
+	withdrawn.delete(key);
 }

@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import { DISCORD } from '../context.js';
+import { DISCORD, GLOBAL } from '../context.js';
 import {
 	createNews,
 	getBatchOfNews,
@@ -21,8 +21,35 @@ import dayjs from 'dayjs';
 import { scheduleJob } from '../utils/server/safeSchedule.js';
 import { LOGGER } from '../context.js';
 import { returnCode } from '@drpg/core/models/enums/returnCode';
-import { Lang, NewsType } from '@drpg/prisma';
+import { Lang, News, NewsType } from '@drpg/prisma';
 import { translateTarget } from '../utils/server/translate.js';
+import { queueActivityNews, queueActivityNewsWithdrawal } from '../utils/server/activityQueue.js';
+import { toActivityText } from './eternaltwinActivityCatalog.js';
+
+/** Limit of Eternaltwin, in characters */
+const ACTIVITY_NEWS_MAX_LENGTH = 200;
+
+const activityNewsKey = (newsId: number) => `news-${newsId}`;
+
+/** In the Nexus of Eternaltwin: its players see the title, with a link to the game. */
+function announceOnEternaltwin(
+	news: Pick<News, 'id' | 'frenchTitle' | 'englishTitle' | 'spanishTitle' | 'germanTitle'>
+): void {
+	const text = toActivityText({
+		fr: news.frenchTitle ?? undefined,
+		en: news.englishTitle ?? undefined,
+		es: news.spanishTitle ?? undefined,
+		de: news.germanTitle ?? undefined
+	});
+	if (text === undefined) return;
+	for (const [locale, title] of Object.entries(text)) {
+		const characters = [...title];
+		if (characters.length > ACTIVITY_NEWS_MAX_LENGTH) {
+			text[locale] = `${characters.slice(0, ACTIVITY_NEWS_MAX_LENGTH - 1).join('')}…`;
+		}
+	}
+	queueActivityNews({ key: activityNewsKey(news.id), text, url: GLOBAL.config.selfUrl.toString() });
+}
 
 /**
  * @summary Create a news
@@ -52,6 +79,7 @@ export async function postNews(req: Request) {
 		germanText: req.body.germanText
 	});
 	DISCORD.sendNewsNotification(req.body.frenchTitle, req.body.frenchText, req.file?.buffer);
+	announceOnEternaltwin(news);
 	return news;
 }
 
@@ -88,6 +116,7 @@ export async function createTranslatedNews(
 		spanishText: translateTarget(bodyKey, Lang.es, bodyParams[Lang.es]),
 		germanText: translateTarget(bodyKey, Lang.de, bodyParams[Lang.de])
 	});
+	announceOnEternaltwin(news);
 	if (publishOnDiscord) {
 		if (news.frenchTitle && news.frenchText) {
 			DISCORD.sendNewsNotification(news.frenchTitle, news.frenchText, undefined);
@@ -173,6 +202,7 @@ export async function createPoll(req: Request) {
 		germanText: req.body.germanText
 	});
 	DISCORD.sendNewsNotification(req.body.frenchTitle, req.body.frenchText, req.file?.buffer);
+	announceOnEternaltwin(news);
 
 	const options: CreatePollOption[] = JSON.parse(req.body.options);
 
@@ -319,6 +349,7 @@ export async function updateNews(req: Request) {
 export async function deleteNews(req: Request) {
 	const newsId = +req.params.id;
 	await deleteAnyNews(newsId);
+	queueActivityNewsWithdrawal(activityNewsKey(newsId));
 }
 
 export async function getNewsIllustration(req: Request<{ id: string }>) {

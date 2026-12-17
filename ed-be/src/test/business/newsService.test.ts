@@ -3,6 +3,7 @@ import { makeRequest } from '../helpers/req.js';
 
 vi.mock('../../context.js', () => ({
 	DISCORD: { sendNewsNotification: vi.fn() },
+	GLOBAL: { config: { selfUrl: new URL('https://dinorpg.test/') } },
 	LOGGER: { log: vi.fn(), error: vi.fn(), info: vi.fn() }
 }));
 vi.mock('../../dao/newsDao.js', () => ({
@@ -21,6 +22,10 @@ vi.mock('../../dao/newsDao.js', () => ({
 vi.mock('../../dao/playerDao.js', () => ({
 	auth: vi.fn(),
 	noStrictAuth: vi.fn()
+}));
+vi.mock('../../utils/server/activityQueue.js', () => ({
+	queueActivityNews: vi.fn(),
+	queueActivityNewsWithdrawal: vi.fn()
 }));
 vi.mock('node-schedule', () => ({ scheduleJob: vi.fn() }));
 vi.mock('../../prisma.js', () => ({
@@ -55,6 +60,7 @@ import {
 } from '../../business/newsService.js';
 import { Lang, NewsType } from '@drpg/prisma';
 import { DISCORD } from '../../context.js';
+import { queueActivityNews, queueActivityNewsWithdrawal } from '../../utils/server/activityQueue.js';
 
 const req = (params = {}, body = {}, file?: unknown) => makeRequest({ params, body, file } as never);
 
@@ -337,5 +343,59 @@ describe('createNewsPoll', () => {
 
 	it('refuses a poll without option', async () => {
 		await expect(createNewsPoll(5, [], new Date())).rejects.toThrow();
+	});
+});
+
+describe('the news on Eternaltwin', () => {
+	const titles = { frenchTitle: ' Nouveauté ', englishTitle: 'New', spanishTitle: null, germanTitle: '' };
+	const expected = {
+		key: 'news-12',
+		text: { 'fr-FR': 'Nouveauté', 'en-US': 'New' },
+		url: 'https://dinorpg.test/'
+	};
+
+	it('tells a news in the languages of its titles', async () => {
+		vi.mocked(newsDao.createNews).mockResolvedValue({ id: 12, ...titles } as never);
+		await postNews(req({ title: 't' }, titles));
+		expect(vi.mocked(queueActivityNews).mock.calls).toEqual([[expected]]);
+	});
+
+	it('tells a news with a poll', async () => {
+		vi.mocked(newsDao.createNews).mockResolvedValue({ id: 12, ...titles } as never);
+		vi.mocked(prisma.$transaction).mockResolvedValue({ id: 9, endDate: new Date() } as never);
+		const options = JSON.stringify([{ optionText: 'a' }, { optionText: 'b' }]);
+		await createPoll(req({ title: 't' }, { ...titles, options }));
+		expect(vi.mocked(queueActivityNews).mock.calls).toEqual([[expected]]);
+	});
+
+	it('tells the news of the tournaments', async () => {
+		vi.mocked(newsDao.createNews).mockResolvedValue({ id: 12, ...titles } as never);
+		const params = {} as Record<Lang, Record<string, unknown>>;
+		await createTranslatedNews('t', NewsType.tid_start, 'title', params, 'body', params);
+		expect(vi.mocked(queueActivityNews).mock.calls).toEqual([[expected]]);
+	});
+
+	it('shortens a title that Eternaltwin would refuse', async () => {
+		vi.mocked(newsDao.createNews).mockResolvedValue({ id: 12, frenchTitle: '🦖'.repeat(201) } as never);
+		await postNews(req({ title: 't' }));
+		const [{ text }] = vi.mocked(queueActivityNews).mock.calls[0];
+		expect(text['fr-FR']).toBe('🦖'.repeat(199) + '…');
+	});
+
+	it('does not tell a news without any title', async () => {
+		vi.mocked(newsDao.createNews).mockResolvedValue({ id: 12 } as never);
+		await postNews(req({ title: 't' }));
+		expect(queueActivityNews).not.toHaveBeenCalled();
+	});
+
+	it('withdraws a deleted news', async () => {
+		await deleteNews(req({ id: '12' }));
+		expect(queueActivityNewsWithdrawal).toHaveBeenCalledWith('news-12');
+	});
+
+	it('keeps a news that could not be deleted', async () => {
+		vi.mocked(newsDao.deleteAnyNews).mockRejectedValueOnce(new Error('not found'));
+		await expect(deleteNews(req({ id: '12' }))).rejects.toThrow('not found');
+		expect(queueActivityNewsWithdrawal).not.toHaveBeenCalled();
 	});
 });

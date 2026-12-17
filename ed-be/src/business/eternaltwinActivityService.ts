@@ -5,9 +5,11 @@ import { GLOBAL, LOGGER } from '../context.js';
 import { getTrackedPlayers, TrackedPlayer } from '../dao/trackingDao.js';
 import {
 	getActivityNews,
+	getActivityNewsWithdrawals,
 	getForgottenPlayers,
 	putBackChangedPlayers,
 	removeActivityNews,
+	removeActivityNewsWithdrawal,
 	removeForgottenPlayer,
 	takeChangedPlayers
 } from '../utils/server/activityQueue.js';
@@ -126,6 +128,11 @@ async function sync(): Promise<void> {
 	for (const news of getActivityNews()) {
 		await send('POST', 'news', news);
 		removeActivityNews(news);
+	}
+	// After the news: one of them may have been deleted while it was sent.
+	for (const key of getActivityNewsWithdrawals()) {
+		await send('DELETE', `news/${key}`);
+		removeActivityNewsWithdrawal(key);
 	}
 	if (isFullSyncDue) await syncEverybody();
 }
