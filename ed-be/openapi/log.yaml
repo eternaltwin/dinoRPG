@@ -220,10 +220,11 @@ components:
     cookieAuth:
       type: apiKey
       in: cookie
-      name: x-drpg-{channel}-token
+      name: __Host-drpg-session
       description: >-
-        All routes in this file are additionally gated by an admin-role check
-        (checkRole([AdminRole.ADMIN])) performed server-side after authentication.
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.
 
 security:
   - cookieAuth: []

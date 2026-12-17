@@ -109,6 +109,11 @@ export type Player = $Result.DefaultSelection<Prisma.$PlayerPayload>
  */
 export type PlayerEternaltwinToken = $Result.DefaultSelection<Prisma.$PlayerEternaltwinTokenPayload>
 /**
+ * Model PlayerSession
+ * A logged-in browser. `secretHash` is the SHA-256 of the secret held by its session cookie.
+ */
+export type PlayerSession = $Result.DefaultSelection<Prisma.$PlayerSessionPayload>
+/**
  * Model PlayerIp
  * 
  */
@@ -1057,6 +1062,16 @@ export class PrismaClient<
     * ```
     */
   get playerEternaltwinToken(): Prisma.PlayerEternaltwinTokenDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.playerSession`: Exposes CRUD operations for the **PlayerSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PlayerSessions
+    * const playerSessions = await prisma.playerSession.findMany()
+    * ```
+    */
+  get playerSession(): Prisma.PlayerSessionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.playerIp`: Exposes CRUD operations for the **PlayerIp** model.
@@ -2132,6 +2147,7 @@ export namespace Prisma {
     NPC: 'NPC',
     Player: 'Player',
     PlayerEternaltwinToken: 'PlayerEternaltwinToken',
+    PlayerSession: 'PlayerSession',
     PlayerIp: 'PlayerIp',
     Dojo: 'Dojo',
     DojoTeam: 'DojoTeam',
@@ -2208,7 +2224,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "eventClosure" | "eventClanRanking" | "rankRewardTier" | "serverState" | "dungeonRun" | "dungeon"
+      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerSession" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "eventClosure" | "eventClanRanking" | "rankRewardTier" | "serverState" | "dungeonRun" | "dungeon"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3541,6 +3557,80 @@ export namespace Prisma {
           count: {
             args: Prisma.PlayerEternaltwinTokenCountArgs<ExtArgs>
             result: $Utils.Optional<PlayerEternaltwinTokenCountAggregateOutputType> | number
+          }
+        }
+      }
+      PlayerSession: {
+        payload: Prisma.$PlayerSessionPayload<ExtArgs>
+        fields: Prisma.PlayerSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PlayerSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PlayerSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.PlayerSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PlayerSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload>
+          }
+          findMany: {
+            args: Prisma.PlayerSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload>[]
+          }
+          create: {
+            args: Prisma.PlayerSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload>
+          }
+          createMany: {
+            args: Prisma.PlayerSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PlayerSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.PlayerSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload>
+          }
+          update: {
+            args: Prisma.PlayerSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.PlayerSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PlayerSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PlayerSessionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload>[]
+          }
+          upsert: {
+            args: Prisma.PlayerSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PlayerSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.PlayerSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePlayerSession>
+          }
+          groupBy: {
+            args: Prisma.PlayerSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PlayerSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PlayerSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<PlayerSessionCountAggregateOutputType> | number
           }
         }
       }
@@ -8199,6 +8289,7 @@ export namespace Prisma {
     nPC?: NPCOmit
     player?: PlayerOmit
     playerEternaltwinToken?: PlayerEternaltwinTokenOmit
+    playerSession?: PlayerSessionOmit
     playerIp?: PlayerIpOmit
     dojo?: DojoOmit
     dojoTeam?: DojoTeamOmit
@@ -8753,6 +8844,7 @@ export namespace Prisma {
     eventClanContributions: number
     dinozBuilds: number
     dungeonRuns: number
+    sessions: number
   }
 
   export type PlayerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8790,6 +8882,7 @@ export namespace Prisma {
     eventClanContributions?: boolean | PlayerCountOutputTypeCountEventClanContributionsArgs
     dinozBuilds?: boolean | PlayerCountOutputTypeCountDinozBuildsArgs
     dungeonRuns?: boolean | PlayerCountOutputTypeCountDungeonRunsArgs
+    sessions?: boolean | PlayerCountOutputTypeCountSessionsArgs
   }
 
   // Custom InputTypes
@@ -9039,6 +9132,13 @@ export namespace Prisma {
    */
   export type PlayerCountOutputTypeCountDungeonRunsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DungeonRunWhereInput
+  }
+
+  /**
+   * PlayerCountOutputType without action
+   */
+  export type PlayerCountOutputTypeCountSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlayerSessionWhereInput
   }
 
 
@@ -29106,7 +29206,6 @@ export namespace Prisma {
   export type PlayerMinAggregateOutputType = {
     customText: string | null
     name: string | null
-    connexionToken: string | null
     money: number | null
     quetzuBought: number | null
     leader: boolean | null
@@ -29142,7 +29241,6 @@ export namespace Prisma {
   export type PlayerMaxAggregateOutputType = {
     customText: string | null
     name: string | null
-    connexionToken: string | null
     money: number | null
     quetzuBought: number | null
     leader: boolean | null
@@ -29178,7 +29276,6 @@ export namespace Prisma {
   export type PlayerCountAggregateOutputType = {
     customText: number
     name: number
-    connexionToken: number
     money: number
     quetzuBought: number
     leader: number
@@ -29239,7 +29336,6 @@ export namespace Prisma {
   export type PlayerMinAggregateInputType = {
     customText?: true
     name?: true
-    connexionToken?: true
     money?: true
     quetzuBought?: true
     leader?: true
@@ -29275,7 +29371,6 @@ export namespace Prisma {
   export type PlayerMaxAggregateInputType = {
     customText?: true
     name?: true
-    connexionToken?: true
     money?: true
     quetzuBought?: true
     leader?: true
@@ -29311,7 +29406,6 @@ export namespace Prisma {
   export type PlayerCountAggregateInputType = {
     customText?: true
     name?: true
-    connexionToken?: true
     money?: true
     quetzuBought?: true
     leader?: true
@@ -29435,7 +29529,6 @@ export namespace Prisma {
   export type PlayerGroupByOutputType = {
     customText: string | null
     name: string
-    connexionToken: string
     money: number
     quetzuBought: number
     leader: boolean
@@ -29491,7 +29584,6 @@ export namespace Prisma {
   export type PlayerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     customText?: boolean
     name?: boolean
-    connexionToken?: boolean
     money?: boolean
     quetzuBought?: boolean
     leader?: boolean
@@ -29565,13 +29657,13 @@ export namespace Prisma {
     dinozBuilds?: boolean | Player$dinozBuildsArgs<ExtArgs>
     dungeonRuns?: boolean | Player$dungeonRunsArgs<ExtArgs>
     eternaltwinToken?: boolean | Player$eternaltwinTokenArgs<ExtArgs>
+    sessions?: boolean | Player$sessionsArgs<ExtArgs>
     _count?: boolean | PlayerCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["player"]>
 
   export type PlayerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     customText?: boolean
     name?: boolean
-    connexionToken?: boolean
     money?: boolean
     quetzuBought?: boolean
     leader?: boolean
@@ -29610,7 +29702,6 @@ export namespace Prisma {
   export type PlayerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     customText?: boolean
     name?: boolean
-    connexionToken?: boolean
     money?: boolean
     quetzuBought?: boolean
     leader?: boolean
@@ -29649,7 +29740,6 @@ export namespace Prisma {
   export type PlayerSelectScalar = {
     customText?: boolean
     name?: boolean
-    connexionToken?: boolean
     money?: boolean
     quetzuBought?: boolean
     leader?: boolean
@@ -29683,7 +29773,7 @@ export namespace Prisma {
     id?: boolean
   }
 
-  export type PlayerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"customText" | "name" | "connexionToken" | "money" | "quetzuBought" | "leader" | "engineer" | "cooker" | "shopKeeper" | "merchant" | "priest" | "teacher" | "createdDate" | "updatedDate" | "lastLogin" | "clanId" | "matelasseur" | "messie" | "labruteDone" | "role" | "lang" | "dailyGridRewards" | "skipFight" | "skipLevel" | "autoReequipItems" | "bypassGatheringGrid" | "shareArchivedData" | "archivedSiteId" | "displayedNotifications" | "banCaseId" | "discoveredSkills" | "lastVersionSeen" | "tosAccepted" | "id", ExtArgs["result"]["player"]>
+  export type PlayerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"customText" | "name" | "money" | "quetzuBought" | "leader" | "engineer" | "cooker" | "shopKeeper" | "merchant" | "priest" | "teacher" | "createdDate" | "updatedDate" | "lastLogin" | "clanId" | "matelasseur" | "messie" | "labruteDone" | "role" | "lang" | "dailyGridRewards" | "skipFight" | "skipLevel" | "autoReequipItems" | "bypassGatheringGrid" | "shareArchivedData" | "archivedSiteId" | "displayedNotifications" | "banCaseId" | "discoveredSkills" | "lastVersionSeen" | "tosAccepted" | "id", ExtArgs["result"]["player"]>
   export type PlayerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     clan?: boolean | Player$clanArgs<ExtArgs>
     leaderOf?: boolean | Player$leaderOfArgs<ExtArgs>
@@ -29727,6 +29817,7 @@ export namespace Prisma {
     dinozBuilds?: boolean | Player$dinozBuildsArgs<ExtArgs>
     dungeonRuns?: boolean | Player$dungeonRunsArgs<ExtArgs>
     eternaltwinToken?: boolean | Player$eternaltwinTokenArgs<ExtArgs>
+    sessions?: boolean | Player$sessionsArgs<ExtArgs>
     _count?: boolean | PlayerCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PlayerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -29783,11 +29874,11 @@ export namespace Prisma {
       dinozBuilds: Prisma.$DinozBuildPayload<ExtArgs>[]
       dungeonRuns: Prisma.$DungeonRunPayload<ExtArgs>[]
       eternaltwinToken: Prisma.$PlayerEternaltwinTokenPayload<ExtArgs> | null
+      sessions: Prisma.$PlayerSessionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       customText: string | null
       name: string
-      connexionToken: string
       money: number
       quetzuBought: number
       leader: boolean
@@ -30255,6 +30346,7 @@ export namespace Prisma {
     dinozBuilds<T extends Player$dinozBuildsArgs<ExtArgs> = {}>(args?: Subset<T, Player$dinozBuildsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DinozBuildPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     dungeonRuns<T extends Player$dungeonRunsArgs<ExtArgs> = {}>(args?: Subset<T, Player$dungeonRunsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DungeonRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     eternaltwinToken<T extends Player$eternaltwinTokenArgs<ExtArgs> = {}>(args?: Subset<T, Player$eternaltwinTokenArgs<ExtArgs>>): Prisma__PlayerEternaltwinTokenClient<$Result.GetResult<Prisma.$PlayerEternaltwinTokenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    sessions<T extends Player$sessionsArgs<ExtArgs> = {}>(args?: Subset<T, Player$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -30286,7 +30378,6 @@ export namespace Prisma {
   interface PlayerFieldRefs {
     readonly customText: FieldRef<"Player", 'String'>
     readonly name: FieldRef<"Player", 'String'>
-    readonly connexionToken: FieldRef<"Player", 'String'>
     readonly money: FieldRef<"Player", 'Int'>
     readonly quetzuBought: FieldRef<"Player", 'Int'>
     readonly leader: FieldRef<"Player", 'Boolean'>
@@ -31696,6 +31787,30 @@ export namespace Prisma {
   }
 
   /**
+   * Player.sessions
+   */
+  export type Player$sessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
+    where?: PlayerSessionWhereInput
+    orderBy?: PlayerSessionOrderByWithRelationInput | PlayerSessionOrderByWithRelationInput[]
+    cursor?: PlayerSessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PlayerSessionScalarFieldEnum | PlayerSessionScalarFieldEnum[]
+  }
+
+  /**
    * Player without action
    */
   export type PlayerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -31947,7 +32062,7 @@ export namespace Prisma {
       expiresAt: Date | null
       /**
        * Last time the token was confirmed against Eternaltwin (`auth/self`), at login or by the periodic
-       * check of `authPlayer`. Eternaltwin revokes the tokens of banned users without telling the game:
+       * check of `auth`. Eternaltwin revokes the tokens of banned users without telling the game:
        * this is how a revoked token is noticed. `null` until the first check.
        */
       checkedAt: Date | null
@@ -32806,6 +32921,1078 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: PlayerEternaltwinTokenInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PlayerSession
+   */
+
+  export type AggregatePlayerSession = {
+    _count: PlayerSessionCountAggregateOutputType | null
+    _min: PlayerSessionMinAggregateOutputType | null
+    _max: PlayerSessionMaxAggregateOutputType | null
+  }
+
+  export type PlayerSessionMinAggregateOutputType = {
+    id: string | null
+    playerId: string | null
+    secretHash: string | null
+    createdAt: Date | null
+    expiresAt: Date | null
+  }
+
+  export type PlayerSessionMaxAggregateOutputType = {
+    id: string | null
+    playerId: string | null
+    secretHash: string | null
+    createdAt: Date | null
+    expiresAt: Date | null
+  }
+
+  export type PlayerSessionCountAggregateOutputType = {
+    id: number
+    playerId: number
+    secretHash: number
+    createdAt: number
+    expiresAt: number
+    _all: number
+  }
+
+
+  export type PlayerSessionMinAggregateInputType = {
+    id?: true
+    playerId?: true
+    secretHash?: true
+    createdAt?: true
+    expiresAt?: true
+  }
+
+  export type PlayerSessionMaxAggregateInputType = {
+    id?: true
+    playerId?: true
+    secretHash?: true
+    createdAt?: true
+    expiresAt?: true
+  }
+
+  export type PlayerSessionCountAggregateInputType = {
+    id?: true
+    playerId?: true
+    secretHash?: true
+    createdAt?: true
+    expiresAt?: true
+    _all?: true
+  }
+
+  export type PlayerSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlayerSession to aggregate.
+     */
+    where?: PlayerSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlayerSessions to fetch.
+     */
+    orderBy?: PlayerSessionOrderByWithRelationInput | PlayerSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PlayerSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlayerSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlayerSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PlayerSessions
+    **/
+    _count?: true | PlayerSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PlayerSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PlayerSessionMaxAggregateInputType
+  }
+
+  export type GetPlayerSessionAggregateType<T extends PlayerSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregatePlayerSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePlayerSession[P]>
+      : GetScalarType<T[P], AggregatePlayerSession[P]>
+  }
+
+
+
+
+  export type PlayerSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PlayerSessionWhereInput
+    orderBy?: PlayerSessionOrderByWithAggregationInput | PlayerSessionOrderByWithAggregationInput[]
+    by: PlayerSessionScalarFieldEnum[] | PlayerSessionScalarFieldEnum
+    having?: PlayerSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PlayerSessionCountAggregateInputType | true
+    _min?: PlayerSessionMinAggregateInputType
+    _max?: PlayerSessionMaxAggregateInputType
+  }
+
+  export type PlayerSessionGroupByOutputType = {
+    id: string
+    playerId: string
+    secretHash: string
+    createdAt: Date
+    expiresAt: Date
+    _count: PlayerSessionCountAggregateOutputType | null
+    _min: PlayerSessionMinAggregateOutputType | null
+    _max: PlayerSessionMaxAggregateOutputType | null
+  }
+
+  type GetPlayerSessionGroupByPayload<T extends PlayerSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PlayerSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PlayerSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PlayerSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], PlayerSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PlayerSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    playerId?: boolean
+    secretHash?: boolean
+    createdAt?: boolean
+    expiresAt?: boolean
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["playerSession"]>
+
+  export type PlayerSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    playerId?: boolean
+    secretHash?: boolean
+    createdAt?: boolean
+    expiresAt?: boolean
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["playerSession"]>
+
+  export type PlayerSessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    playerId?: boolean
+    secretHash?: boolean
+    createdAt?: boolean
+    expiresAt?: boolean
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["playerSession"]>
+
+  export type PlayerSessionSelectScalar = {
+    id?: boolean
+    playerId?: boolean
+    secretHash?: boolean
+    createdAt?: boolean
+    expiresAt?: boolean
+  }
+
+  export type PlayerSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "playerId" | "secretHash" | "createdAt" | "expiresAt", ExtArgs["result"]["playerSession"]>
+  export type PlayerSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }
+  export type PlayerSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }
+  export type PlayerSessionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    player?: boolean | PlayerDefaultArgs<ExtArgs>
+  }
+
+  export type $PlayerSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PlayerSession"
+    objects: {
+      player: Prisma.$PlayerPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      playerId: string
+      secretHash: string
+      createdAt: Date
+      expiresAt: Date
+    }, ExtArgs["result"]["playerSession"]>
+    composites: {}
+  }
+
+  type PlayerSessionGetPayload<S extends boolean | null | undefined | PlayerSessionDefaultArgs> = $Result.GetResult<Prisma.$PlayerSessionPayload, S>
+
+  type PlayerSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PlayerSessionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: PlayerSessionCountAggregateInputType | true
+    }
+
+  export interface PlayerSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PlayerSession'], meta: { name: 'PlayerSession' } }
+    /**
+     * Find zero or one PlayerSession that matches the filter.
+     * @param {PlayerSessionFindUniqueArgs} args - Arguments to find a PlayerSession
+     * @example
+     * // Get one PlayerSession
+     * const playerSession = await prisma.playerSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PlayerSessionFindUniqueArgs>(args: SelectSubset<T, PlayerSessionFindUniqueArgs<ExtArgs>>): Prisma__PlayerSessionClient<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PlayerSession that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PlayerSessionFindUniqueOrThrowArgs} args - Arguments to find a PlayerSession
+     * @example
+     * // Get one PlayerSession
+     * const playerSession = await prisma.playerSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PlayerSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, PlayerSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PlayerSessionClient<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlayerSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlayerSessionFindFirstArgs} args - Arguments to find a PlayerSession
+     * @example
+     * // Get one PlayerSession
+     * const playerSession = await prisma.playerSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PlayerSessionFindFirstArgs>(args?: SelectSubset<T, PlayerSessionFindFirstArgs<ExtArgs>>): Prisma__PlayerSessionClient<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PlayerSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlayerSessionFindFirstOrThrowArgs} args - Arguments to find a PlayerSession
+     * @example
+     * // Get one PlayerSession
+     * const playerSession = await prisma.playerSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PlayerSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, PlayerSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__PlayerSessionClient<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PlayerSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlayerSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PlayerSessions
+     * const playerSessions = await prisma.playerSession.findMany()
+     * 
+     * // Get first 10 PlayerSessions
+     * const playerSessions = await prisma.playerSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const playerSessionWithIdOnly = await prisma.playerSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PlayerSessionFindManyArgs>(args?: SelectSubset<T, PlayerSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PlayerSession.
+     * @param {PlayerSessionCreateArgs} args - Arguments to create a PlayerSession.
+     * @example
+     * // Create one PlayerSession
+     * const PlayerSession = await prisma.playerSession.create({
+     *   data: {
+     *     // ... data to create a PlayerSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends PlayerSessionCreateArgs>(args: SelectSubset<T, PlayerSessionCreateArgs<ExtArgs>>): Prisma__PlayerSessionClient<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PlayerSessions.
+     * @param {PlayerSessionCreateManyArgs} args - Arguments to create many PlayerSessions.
+     * @example
+     * // Create many PlayerSessions
+     * const playerSession = await prisma.playerSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PlayerSessionCreateManyArgs>(args?: SelectSubset<T, PlayerSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PlayerSessions and returns the data saved in the database.
+     * @param {PlayerSessionCreateManyAndReturnArgs} args - Arguments to create many PlayerSessions.
+     * @example
+     * // Create many PlayerSessions
+     * const playerSession = await prisma.playerSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PlayerSessions and only return the `id`
+     * const playerSessionWithIdOnly = await prisma.playerSession.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PlayerSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, PlayerSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PlayerSession.
+     * @param {PlayerSessionDeleteArgs} args - Arguments to delete one PlayerSession.
+     * @example
+     * // Delete one PlayerSession
+     * const PlayerSession = await prisma.playerSession.delete({
+     *   where: {
+     *     // ... filter to delete one PlayerSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PlayerSessionDeleteArgs>(args: SelectSubset<T, PlayerSessionDeleteArgs<ExtArgs>>): Prisma__PlayerSessionClient<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PlayerSession.
+     * @param {PlayerSessionUpdateArgs} args - Arguments to update one PlayerSession.
+     * @example
+     * // Update one PlayerSession
+     * const playerSession = await prisma.playerSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PlayerSessionUpdateArgs>(args: SelectSubset<T, PlayerSessionUpdateArgs<ExtArgs>>): Prisma__PlayerSessionClient<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PlayerSessions.
+     * @param {PlayerSessionDeleteManyArgs} args - Arguments to filter PlayerSessions to delete.
+     * @example
+     * // Delete a few PlayerSessions
+     * const { count } = await prisma.playerSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PlayerSessionDeleteManyArgs>(args?: SelectSubset<T, PlayerSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlayerSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlayerSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PlayerSessions
+     * const playerSession = await prisma.playerSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PlayerSessionUpdateManyArgs>(args: SelectSubset<T, PlayerSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PlayerSessions and returns the data updated in the database.
+     * @param {PlayerSessionUpdateManyAndReturnArgs} args - Arguments to update many PlayerSessions.
+     * @example
+     * // Update many PlayerSessions
+     * const playerSession = await prisma.playerSession.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PlayerSessions and only return the `id`
+     * const playerSessionWithIdOnly = await prisma.playerSession.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PlayerSessionUpdateManyAndReturnArgs>(args: SelectSubset<T, PlayerSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PlayerSession.
+     * @param {PlayerSessionUpsertArgs} args - Arguments to update or create a PlayerSession.
+     * @example
+     * // Update or create a PlayerSession
+     * const playerSession = await prisma.playerSession.upsert({
+     *   create: {
+     *     // ... data to create a PlayerSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PlayerSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PlayerSessionUpsertArgs>(args: SelectSubset<T, PlayerSessionUpsertArgs<ExtArgs>>): Prisma__PlayerSessionClient<$Result.GetResult<Prisma.$PlayerSessionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PlayerSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlayerSessionCountArgs} args - Arguments to filter PlayerSessions to count.
+     * @example
+     * // Count the number of PlayerSessions
+     * const count = await prisma.playerSession.count({
+     *   where: {
+     *     // ... the filter for the PlayerSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends PlayerSessionCountArgs>(
+      args?: Subset<T, PlayerSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PlayerSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PlayerSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlayerSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PlayerSessionAggregateArgs>(args: Subset<T, PlayerSessionAggregateArgs>): Prisma.PrismaPromise<GetPlayerSessionAggregateType<T>>
+
+    /**
+     * Group by PlayerSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PlayerSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PlayerSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PlayerSessionGroupByArgs['orderBy'] }
+        : { orderBy?: PlayerSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PlayerSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPlayerSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PlayerSession model
+   */
+  readonly fields: PlayerSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PlayerSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PlayerSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    player<T extends PlayerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PlayerDefaultArgs<ExtArgs>>): Prisma__PlayerClient<$Result.GetResult<Prisma.$PlayerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PlayerSession model
+   */
+  interface PlayerSessionFieldRefs {
+    readonly id: FieldRef<"PlayerSession", 'String'>
+    readonly playerId: FieldRef<"PlayerSession", 'String'>
+    readonly secretHash: FieldRef<"PlayerSession", 'String'>
+    readonly createdAt: FieldRef<"PlayerSession", 'DateTime'>
+    readonly expiresAt: FieldRef<"PlayerSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PlayerSession findUnique
+   */
+  export type PlayerSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which PlayerSession to fetch.
+     */
+    where: PlayerSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * PlayerSession findUniqueOrThrow
+   */
+  export type PlayerSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which PlayerSession to fetch.
+     */
+    where: PlayerSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * PlayerSession findFirst
+   */
+  export type PlayerSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which PlayerSession to fetch.
+     */
+    where?: PlayerSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlayerSessions to fetch.
+     */
+    orderBy?: PlayerSessionOrderByWithRelationInput | PlayerSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlayerSessions.
+     */
+    cursor?: PlayerSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlayerSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlayerSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlayerSessions.
+     */
+    distinct?: PlayerSessionScalarFieldEnum | PlayerSessionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * PlayerSession findFirstOrThrow
+   */
+  export type PlayerSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which PlayerSession to fetch.
+     */
+    where?: PlayerSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlayerSessions to fetch.
+     */
+    orderBy?: PlayerSessionOrderByWithRelationInput | PlayerSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PlayerSessions.
+     */
+    cursor?: PlayerSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlayerSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlayerSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlayerSessions.
+     */
+    distinct?: PlayerSessionScalarFieldEnum | PlayerSessionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * PlayerSession findMany
+   */
+  export type PlayerSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which PlayerSessions to fetch.
+     */
+    where?: PlayerSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PlayerSessions to fetch.
+     */
+    orderBy?: PlayerSessionOrderByWithRelationInput | PlayerSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PlayerSessions.
+     */
+    cursor?: PlayerSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PlayerSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PlayerSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PlayerSessions.
+     */
+    distinct?: PlayerSessionScalarFieldEnum | PlayerSessionScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * PlayerSession create
+   */
+  export type PlayerSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PlayerSession.
+     */
+    data: XOR<PlayerSessionCreateInput, PlayerSessionUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * PlayerSession createMany
+   */
+  export type PlayerSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PlayerSessions.
+     */
+    data: PlayerSessionCreateManyInput | PlayerSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PlayerSession createManyAndReturn
+   */
+  export type PlayerSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * The data used to create many PlayerSessions.
+     */
+    data: PlayerSessionCreateManyInput | PlayerSessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlayerSession update
+   */
+  export type PlayerSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PlayerSession.
+     */
+    data: XOR<PlayerSessionUpdateInput, PlayerSessionUncheckedUpdateInput>
+    /**
+     * Choose, which PlayerSession to update.
+     */
+    where: PlayerSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * PlayerSession updateMany
+   */
+  export type PlayerSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PlayerSessions.
+     */
+    data: XOR<PlayerSessionUpdateManyMutationInput, PlayerSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which PlayerSessions to update
+     */
+    where?: PlayerSessionWhereInput
+    /**
+     * Limit how many PlayerSessions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlayerSession updateManyAndReturn
+   */
+  export type PlayerSessionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * The data used to update PlayerSessions.
+     */
+    data: XOR<PlayerSessionUpdateManyMutationInput, PlayerSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which PlayerSessions to update
+     */
+    where?: PlayerSessionWhereInput
+    /**
+     * Limit how many PlayerSessions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PlayerSession upsert
+   */
+  export type PlayerSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PlayerSession to update in case it exists.
+     */
+    where: PlayerSessionWhereUniqueInput
+    /**
+     * In case the PlayerSession found by the `where` argument doesn't exist, create a new PlayerSession with this data.
+     */
+    create: XOR<PlayerSessionCreateInput, PlayerSessionUncheckedCreateInput>
+    /**
+     * In case the PlayerSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PlayerSessionUpdateInput, PlayerSessionUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * PlayerSession delete
+   */
+  export type PlayerSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
+    /**
+     * Filter which PlayerSession to delete.
+     */
+    where: PlayerSessionWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * PlayerSession deleteMany
+   */
+  export type PlayerSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PlayerSessions to delete
+     */
+    where?: PlayerSessionWhereInput
+    /**
+     * Limit how many PlayerSessions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PlayerSession without action
+   */
+  export type PlayerSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PlayerSession
+     */
+    select?: PlayerSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PlayerSession
+     */
+    omit?: PlayerSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerSessionInclude<ExtArgs> | null
   }
 
 
@@ -104876,7 +106063,6 @@ export namespace Prisma {
   export const PlayerScalarFieldEnum: {
     customText: 'customText',
     name: 'name',
-    connexionToken: 'connexionToken',
     money: 'money',
     quetzuBought: 'quetzuBought',
     leader: 'leader',
@@ -104923,6 +106109,17 @@ export namespace Prisma {
   };
 
   export type PlayerEternaltwinTokenScalarFieldEnum = (typeof PlayerEternaltwinTokenScalarFieldEnum)[keyof typeof PlayerEternaltwinTokenScalarFieldEnum]
+
+
+  export const PlayerSessionScalarFieldEnum: {
+    id: 'id',
+    playerId: 'playerId',
+    secretHash: 'secretHash',
+    createdAt: 'createdAt',
+    expiresAt: 'expiresAt'
+  };
+
+  export type PlayerSessionScalarFieldEnum = (typeof PlayerSessionScalarFieldEnum)[keyof typeof PlayerSessionScalarFieldEnum]
 
 
   export const PlayerIpScalarFieldEnum: {
@@ -107282,7 +108479,6 @@ export namespace Prisma {
     NOT?: PlayerWhereInput | PlayerWhereInput[]
     customText?: StringNullableFilter<"Player"> | string | null
     name?: StringFilter<"Player"> | string
-    connexionToken?: UuidFilter<"Player"> | string
     money?: IntFilter<"Player"> | number
     quetzuBought?: IntFilter<"Player"> | number
     leader?: BoolFilter<"Player"> | boolean
@@ -107356,12 +108552,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildListRelationFilter
     dungeonRuns?: DungeonRunListRelationFilter
     eternaltwinToken?: XOR<PlayerEternaltwinTokenNullableScalarRelationFilter, PlayerEternaltwinTokenWhereInput> | null
+    sessions?: PlayerSessionListRelationFilter
   }
 
   export type PlayerOrderByWithRelationInput = {
     customText?: SortOrderInput | SortOrder
     name?: SortOrder
-    connexionToken?: SortOrder
     money?: SortOrder
     quetzuBought?: SortOrder
     leader?: SortOrder
@@ -107435,6 +108631,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildOrderByRelationAggregateInput
     dungeonRuns?: DungeonRunOrderByRelationAggregateInput
     eternaltwinToken?: PlayerEternaltwinTokenOrderByWithRelationInput
+    sessions?: PlayerSessionOrderByRelationAggregateInput
   }
 
   export type PlayerWhereUniqueInput = Prisma.AtLeast<{
@@ -107445,7 +108642,6 @@ export namespace Prisma {
     NOT?: PlayerWhereInput | PlayerWhereInput[]
     customText?: StringNullableFilter<"Player"> | string | null
     name?: StringFilter<"Player"> | string
-    connexionToken?: UuidFilter<"Player"> | string
     money?: IntFilter<"Player"> | number
     quetzuBought?: IntFilter<"Player"> | number
     leader?: BoolFilter<"Player"> | boolean
@@ -107517,12 +108713,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildListRelationFilter
     dungeonRuns?: DungeonRunListRelationFilter
     eternaltwinToken?: XOR<PlayerEternaltwinTokenNullableScalarRelationFilter, PlayerEternaltwinTokenWhereInput> | null
+    sessions?: PlayerSessionListRelationFilter
   }, "id" | "banCaseId" | "id">
 
   export type PlayerOrderByWithAggregationInput = {
     customText?: SortOrderInput | SortOrder
     name?: SortOrder
-    connexionToken?: SortOrder
     money?: SortOrder
     quetzuBought?: SortOrder
     leader?: SortOrder
@@ -107567,7 +108763,6 @@ export namespace Prisma {
     NOT?: PlayerScalarWhereWithAggregatesInput | PlayerScalarWhereWithAggregatesInput[]
     customText?: StringNullableWithAggregatesFilter<"Player"> | string | null
     name?: StringWithAggregatesFilter<"Player"> | string
-    connexionToken?: UuidWithAggregatesFilter<"Player"> | string
     money?: IntWithAggregatesFilter<"Player"> | number
     quetzuBought?: IntWithAggregatesFilter<"Player"> | number
     leader?: BoolWithAggregatesFilter<"Player"> | boolean
@@ -107659,6 +108854,61 @@ export namespace Prisma {
     obtainedAt?: DateTimeWithAggregatesFilter<"PlayerEternaltwinToken"> | Date | string
     expiresAt?: DateTimeNullableWithAggregatesFilter<"PlayerEternaltwinToken"> | Date | string | null
     checkedAt?: DateTimeNullableWithAggregatesFilter<"PlayerEternaltwinToken"> | Date | string | null
+  }
+
+  export type PlayerSessionWhereInput = {
+    AND?: PlayerSessionWhereInput | PlayerSessionWhereInput[]
+    OR?: PlayerSessionWhereInput[]
+    NOT?: PlayerSessionWhereInput | PlayerSessionWhereInput[]
+    id?: UuidFilter<"PlayerSession"> | string
+    playerId?: UuidFilter<"PlayerSession"> | string
+    secretHash?: StringFilter<"PlayerSession"> | string
+    createdAt?: DateTimeFilter<"PlayerSession"> | Date | string
+    expiresAt?: DateTimeFilter<"PlayerSession"> | Date | string
+    player?: XOR<PlayerScalarRelationFilter, PlayerWhereInput>
+  }
+
+  export type PlayerSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    playerId?: SortOrder
+    secretHash?: SortOrder
+    createdAt?: SortOrder
+    expiresAt?: SortOrder
+    player?: PlayerOrderByWithRelationInput
+  }
+
+  export type PlayerSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    secretHash?: string
+    AND?: PlayerSessionWhereInput | PlayerSessionWhereInput[]
+    OR?: PlayerSessionWhereInput[]
+    NOT?: PlayerSessionWhereInput | PlayerSessionWhereInput[]
+    playerId?: UuidFilter<"PlayerSession"> | string
+    createdAt?: DateTimeFilter<"PlayerSession"> | Date | string
+    expiresAt?: DateTimeFilter<"PlayerSession"> | Date | string
+    player?: XOR<PlayerScalarRelationFilter, PlayerWhereInput>
+  }, "id" | "secretHash">
+
+  export type PlayerSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    playerId?: SortOrder
+    secretHash?: SortOrder
+    createdAt?: SortOrder
+    expiresAt?: SortOrder
+    _count?: PlayerSessionCountOrderByAggregateInput
+    _max?: PlayerSessionMaxOrderByAggregateInput
+    _min?: PlayerSessionMinOrderByAggregateInput
+  }
+
+  export type PlayerSessionScalarWhereWithAggregatesInput = {
+    AND?: PlayerSessionScalarWhereWithAggregatesInput | PlayerSessionScalarWhereWithAggregatesInput[]
+    OR?: PlayerSessionScalarWhereWithAggregatesInput[]
+    NOT?: PlayerSessionScalarWhereWithAggregatesInput | PlayerSessionScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"PlayerSession"> | string
+    playerId?: UuidWithAggregatesFilter<"PlayerSession"> | string
+    secretHash?: StringWithAggregatesFilter<"PlayerSession"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"PlayerSession"> | Date | string
+    expiresAt?: DateTimeWithAggregatesFilter<"PlayerSession"> | Date | string
   }
 
   export type PlayerIpWhereInput = {
@@ -113130,7 +114380,6 @@ export namespace Prisma {
   export type PlayerCreateInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -113202,12 +114451,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -113279,12 +114528,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUpdateInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -113356,12 +114605,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -113433,12 +114682,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerCreateManyInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -113475,7 +114724,6 @@ export namespace Prisma {
   export type PlayerUpdateManyMutationInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -113510,7 +114758,6 @@ export namespace Prisma {
   export type PlayerUncheckedUpdateManyInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -113604,6 +114851,61 @@ export namespace Prisma {
     obtainedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     expiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     checkedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PlayerSessionCreateInput = {
+    id?: string
+    secretHash: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+    player: PlayerCreateNestedOneWithoutSessionsInput
+  }
+
+  export type PlayerSessionUncheckedCreateInput = {
+    id?: string
+    playerId: string
+    secretHash: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type PlayerSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    secretHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    player?: PlayerUpdateOneRequiredWithoutSessionsNestedInput
+  }
+
+  export type PlayerSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    playerId?: StringFieldUpdateOperationsInput | string
+    secretHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlayerSessionCreateManyInput = {
+    id?: string
+    playerId: string
+    secretHash: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type PlayerSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    secretHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlayerSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    playerId?: StringFieldUpdateOperationsInput | string
+    secretHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PlayerIpCreateInput = {
@@ -119439,6 +120741,12 @@ export namespace Prisma {
     isNot?: PlayerEternaltwinTokenWhereInput | null
   }
 
+  export type PlayerSessionListRelationFilter = {
+    every?: PlayerSessionWhereInput
+    some?: PlayerSessionWhereInput
+    none?: PlayerSessionWhereInput
+  }
+
   export type ClanHistoryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -119535,10 +120843,13 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type PlayerSessionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type PlayerCountOrderByAggregateInput = {
     customText?: SortOrder
     name?: SortOrder
-    connexionToken?: SortOrder
     money?: SortOrder
     quetzuBought?: SortOrder
     leader?: SortOrder
@@ -119586,7 +120897,6 @@ export namespace Prisma {
   export type PlayerMaxOrderByAggregateInput = {
     customText?: SortOrder
     name?: SortOrder
-    connexionToken?: SortOrder
     money?: SortOrder
     quetzuBought?: SortOrder
     leader?: SortOrder
@@ -119622,7 +120932,6 @@ export namespace Prisma {
   export type PlayerMinOrderByAggregateInput = {
     customText?: SortOrder
     name?: SortOrder
-    connexionToken?: SortOrder
     money?: SortOrder
     quetzuBought?: SortOrder
     leader?: SortOrder
@@ -119711,6 +121020,30 @@ export namespace Prisma {
     obtainedAt?: SortOrder
     expiresAt?: SortOrder
     checkedAt?: SortOrder
+  }
+
+  export type PlayerSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    playerId?: SortOrder
+    secretHash?: SortOrder
+    createdAt?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type PlayerSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    playerId?: SortOrder
+    secretHash?: SortOrder
+    createdAt?: SortOrder
+    expiresAt?: SortOrder
+  }
+
+  export type PlayerSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    playerId?: SortOrder
+    secretHash?: SortOrder
+    createdAt?: SortOrder
+    expiresAt?: SortOrder
   }
 
   export type PlayerIpPlayerIdIpCompoundUniqueInput = {
@@ -124811,6 +126144,13 @@ export namespace Prisma {
     connect?: PlayerEternaltwinTokenWhereUniqueInput
   }
 
+  export type PlayerSessionCreateNestedManyWithoutPlayerInput = {
+    create?: XOR<PlayerSessionCreateWithoutPlayerInput, PlayerSessionUncheckedCreateWithoutPlayerInput> | PlayerSessionCreateWithoutPlayerInput[] | PlayerSessionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: PlayerSessionCreateOrConnectWithoutPlayerInput | PlayerSessionCreateOrConnectWithoutPlayerInput[]
+    createMany?: PlayerSessionCreateManyPlayerInputEnvelope
+    connect?: PlayerSessionWhereUniqueInput | PlayerSessionWhereUniqueInput[]
+  }
+
   export type ClanUncheckedCreateNestedOneWithoutLeaderInput = {
     create?: XOR<ClanCreateWithoutLeaderInput, ClanUncheckedCreateWithoutLeaderInput>
     connectOrCreate?: ClanCreateOrConnectWithoutLeaderInput
@@ -125083,6 +126423,13 @@ export namespace Prisma {
     create?: XOR<PlayerEternaltwinTokenCreateWithoutPlayerInput, PlayerEternaltwinTokenUncheckedCreateWithoutPlayerInput>
     connectOrCreate?: PlayerEternaltwinTokenCreateOrConnectWithoutPlayerInput
     connect?: PlayerEternaltwinTokenWhereUniqueInput
+  }
+
+  export type PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput = {
+    create?: XOR<PlayerSessionCreateWithoutPlayerInput, PlayerSessionUncheckedCreateWithoutPlayerInput> | PlayerSessionCreateWithoutPlayerInput[] | PlayerSessionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: PlayerSessionCreateOrConnectWithoutPlayerInput | PlayerSessionCreateOrConnectWithoutPlayerInput[]
+    createMany?: PlayerSessionCreateManyPlayerInputEnvelope
+    connect?: PlayerSessionWhereUniqueInput | PlayerSessionWhereUniqueInput[]
   }
 
   export type EnumAdminRoleFieldUpdateOperationsInput = {
@@ -125654,6 +127001,20 @@ export namespace Prisma {
     update?: XOR<XOR<PlayerEternaltwinTokenUpdateToOneWithWhereWithoutPlayerInput, PlayerEternaltwinTokenUpdateWithoutPlayerInput>, PlayerEternaltwinTokenUncheckedUpdateWithoutPlayerInput>
   }
 
+  export type PlayerSessionUpdateManyWithoutPlayerNestedInput = {
+    create?: XOR<PlayerSessionCreateWithoutPlayerInput, PlayerSessionUncheckedCreateWithoutPlayerInput> | PlayerSessionCreateWithoutPlayerInput[] | PlayerSessionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: PlayerSessionCreateOrConnectWithoutPlayerInput | PlayerSessionCreateOrConnectWithoutPlayerInput[]
+    upsert?: PlayerSessionUpsertWithWhereUniqueWithoutPlayerInput | PlayerSessionUpsertWithWhereUniqueWithoutPlayerInput[]
+    createMany?: PlayerSessionCreateManyPlayerInputEnvelope
+    set?: PlayerSessionWhereUniqueInput | PlayerSessionWhereUniqueInput[]
+    disconnect?: PlayerSessionWhereUniqueInput | PlayerSessionWhereUniqueInput[]
+    delete?: PlayerSessionWhereUniqueInput | PlayerSessionWhereUniqueInput[]
+    connect?: PlayerSessionWhereUniqueInput | PlayerSessionWhereUniqueInput[]
+    update?: PlayerSessionUpdateWithWhereUniqueWithoutPlayerInput | PlayerSessionUpdateWithWhereUniqueWithoutPlayerInput[]
+    updateMany?: PlayerSessionUpdateManyWithWhereWithoutPlayerInput | PlayerSessionUpdateManyWithWhereWithoutPlayerInput[]
+    deleteMany?: PlayerSessionScalarWhereInput | PlayerSessionScalarWhereInput[]
+  }
+
   export type ClanUncheckedUpdateOneWithoutLeaderNestedInput = {
     create?: XOR<ClanCreateWithoutLeaderInput, ClanUncheckedCreateWithoutLeaderInput>
     connectOrCreate?: ClanCreateOrConnectWithoutLeaderInput
@@ -126190,6 +127551,20 @@ export namespace Prisma {
     update?: XOR<XOR<PlayerEternaltwinTokenUpdateToOneWithWhereWithoutPlayerInput, PlayerEternaltwinTokenUpdateWithoutPlayerInput>, PlayerEternaltwinTokenUncheckedUpdateWithoutPlayerInput>
   }
 
+  export type PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput = {
+    create?: XOR<PlayerSessionCreateWithoutPlayerInput, PlayerSessionUncheckedCreateWithoutPlayerInput> | PlayerSessionCreateWithoutPlayerInput[] | PlayerSessionUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: PlayerSessionCreateOrConnectWithoutPlayerInput | PlayerSessionCreateOrConnectWithoutPlayerInput[]
+    upsert?: PlayerSessionUpsertWithWhereUniqueWithoutPlayerInput | PlayerSessionUpsertWithWhereUniqueWithoutPlayerInput[]
+    createMany?: PlayerSessionCreateManyPlayerInputEnvelope
+    set?: PlayerSessionWhereUniqueInput | PlayerSessionWhereUniqueInput[]
+    disconnect?: PlayerSessionWhereUniqueInput | PlayerSessionWhereUniqueInput[]
+    delete?: PlayerSessionWhereUniqueInput | PlayerSessionWhereUniqueInput[]
+    connect?: PlayerSessionWhereUniqueInput | PlayerSessionWhereUniqueInput[]
+    update?: PlayerSessionUpdateWithWhereUniqueWithoutPlayerInput | PlayerSessionUpdateWithWhereUniqueWithoutPlayerInput[]
+    updateMany?: PlayerSessionUpdateManyWithWhereWithoutPlayerInput | PlayerSessionUpdateManyWithWhereWithoutPlayerInput[]
+    deleteMany?: PlayerSessionScalarWhereInput | PlayerSessionScalarWhereInput[]
+  }
+
   export type PlayerCreateNestedOneWithoutEternaltwinTokenInput = {
     create?: XOR<PlayerCreateWithoutEternaltwinTokenInput, PlayerUncheckedCreateWithoutEternaltwinTokenInput>
     connectOrCreate?: PlayerCreateOrConnectWithoutEternaltwinTokenInput
@@ -126202,6 +127577,20 @@ export namespace Prisma {
     upsert?: PlayerUpsertWithoutEternaltwinTokenInput
     connect?: PlayerWhereUniqueInput
     update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutEternaltwinTokenInput, PlayerUpdateWithoutEternaltwinTokenInput>, PlayerUncheckedUpdateWithoutEternaltwinTokenInput>
+  }
+
+  export type PlayerCreateNestedOneWithoutSessionsInput = {
+    create?: XOR<PlayerCreateWithoutSessionsInput, PlayerUncheckedCreateWithoutSessionsInput>
+    connectOrCreate?: PlayerCreateOrConnectWithoutSessionsInput
+    connect?: PlayerWhereUniqueInput
+  }
+
+  export type PlayerUpdateOneRequiredWithoutSessionsNestedInput = {
+    create?: XOR<PlayerCreateWithoutSessionsInput, PlayerUncheckedCreateWithoutSessionsInput>
+    connectOrCreate?: PlayerCreateOrConnectWithoutSessionsInput
+    upsert?: PlayerUpsertWithoutSessionsInput
+    connect?: PlayerWhereUniqueInput
+    update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutSessionsInput, PlayerUpdateWithoutSessionsInput>, PlayerUncheckedUpdateWithoutSessionsInput>
   }
 
   export type PlayerCreateNestedOneWithoutIpsInput = {
@@ -131200,7 +132589,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutDinozInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -131271,12 +132659,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutDinozInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -131347,6 +132735,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutDinozInput = {
@@ -132139,7 +133528,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutDinozInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -132210,12 +133598,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutDinozInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -132286,6 +133674,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ConcentrationUpsertWithoutDinozInput = {
@@ -134836,7 +136225,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutDinozBuildsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -134907,12 +136295,12 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutDinozBuildsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -134983,6 +136371,7 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutDinozBuildsInput = {
@@ -135119,7 +136508,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutDinozBuildsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -135190,12 +136578,12 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutDinozBuildsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -135266,6 +136654,7 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type DinozUpsertWithWhereUniqueWithoutBuildInput = {
@@ -135706,7 +137095,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutPollVotesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -135777,12 +137165,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutPollVotesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -135853,6 +137241,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutPollVotesInput = {
@@ -135930,7 +137319,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutPollVotesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -136001,12 +137389,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutPollVotesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -136077,6 +137465,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type NewsCreateWithoutLikedByInput = {
@@ -137764,6 +139153,30 @@ export namespace Prisma {
     create: XOR<PlayerEternaltwinTokenCreateWithoutPlayerInput, PlayerEternaltwinTokenUncheckedCreateWithoutPlayerInput>
   }
 
+  export type PlayerSessionCreateWithoutPlayerInput = {
+    id?: string
+    secretHash: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type PlayerSessionUncheckedCreateWithoutPlayerInput = {
+    id?: string
+    secretHash: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+  }
+
+  export type PlayerSessionCreateOrConnectWithoutPlayerInput = {
+    where: PlayerSessionWhereUniqueInput
+    create: XOR<PlayerSessionCreateWithoutPlayerInput, PlayerSessionUncheckedCreateWithoutPlayerInput>
+  }
+
+  export type PlayerSessionCreateManyPlayerInputEnvelope = {
+    data: PlayerSessionCreateManyPlayerInput | PlayerSessionCreateManyPlayerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ClanUpsertWithoutPlayersInput = {
     update: XOR<ClanUpdateWithoutPlayersInput, ClanUncheckedUpdateWithoutPlayersInput>
     create: XOR<ClanCreateWithoutPlayersInput, ClanUncheckedCreateWithoutPlayersInput>
@@ -138919,10 +140332,36 @@ export namespace Prisma {
     checkedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type PlayerSessionUpsertWithWhereUniqueWithoutPlayerInput = {
+    where: PlayerSessionWhereUniqueInput
+    update: XOR<PlayerSessionUpdateWithoutPlayerInput, PlayerSessionUncheckedUpdateWithoutPlayerInput>
+    create: XOR<PlayerSessionCreateWithoutPlayerInput, PlayerSessionUncheckedCreateWithoutPlayerInput>
+  }
+
+  export type PlayerSessionUpdateWithWhereUniqueWithoutPlayerInput = {
+    where: PlayerSessionWhereUniqueInput
+    data: XOR<PlayerSessionUpdateWithoutPlayerInput, PlayerSessionUncheckedUpdateWithoutPlayerInput>
+  }
+
+  export type PlayerSessionUpdateManyWithWhereWithoutPlayerInput = {
+    where: PlayerSessionScalarWhereInput
+    data: XOR<PlayerSessionUpdateManyMutationInput, PlayerSessionUncheckedUpdateManyWithoutPlayerInput>
+  }
+
+  export type PlayerSessionScalarWhereInput = {
+    AND?: PlayerSessionScalarWhereInput | PlayerSessionScalarWhereInput[]
+    OR?: PlayerSessionScalarWhereInput[]
+    NOT?: PlayerSessionScalarWhereInput | PlayerSessionScalarWhereInput[]
+    id?: UuidFilter<"PlayerSession"> | string
+    playerId?: UuidFilter<"PlayerSession"> | string
+    secretHash?: StringFilter<"PlayerSession"> | string
+    createdAt?: DateTimeFilter<"PlayerSession"> | Date | string
+    expiresAt?: DateTimeFilter<"PlayerSession"> | Date | string
+  }
+
   export type PlayerCreateWithoutEternaltwinTokenInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -138993,12 +140432,12 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutEternaltwinTokenInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -139069,6 +140508,7 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutEternaltwinTokenInput = {
@@ -139090,7 +140530,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutEternaltwinTokenInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -139161,12 +140600,12 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutEternaltwinTokenInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -139237,12 +140676,332 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
+  }
+
+  export type PlayerCreateWithoutSessionsInput = {
+    customText?: string | null
+    name: string
+    money: number
+    quetzuBought: number
+    leader?: boolean
+    engineer?: boolean
+    cooker?: boolean
+    shopKeeper?: boolean
+    merchant?: boolean
+    priest?: boolean
+    teacher?: boolean
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    lastLogin?: Date | string
+    matelasseur?: boolean
+    messie?: boolean
+    labruteDone?: boolean
+    role?: $Enums.AdminRole
+    lang?: $Enums.Lang
+    dailyGridRewards?: number
+    skipFight?: boolean
+    skipLevel?: boolean
+    autoReequipItems?: boolean
+    bypassGatheringGrid?: boolean
+    shareArchivedData?: boolean
+    archivedSiteId?: number | null
+    displayedNotifications?: number
+    discoveredSkills?: PlayerCreatediscoveredSkillsInput | number[]
+    lastVersionSeen?: string
+    tosAccepted?: boolean
+    id: string
+    clan?: ClanCreateNestedOneWithoutPlayersInput
+    leaderOf?: ClanCreateNestedOneWithoutLeaderInput
+    ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
+    ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
+    ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
+    Conversation?: ConversationCreateNestedManyWithoutPlayerInput
+    logs?: LogCreateNestedManyWithoutPlayerInput
+    messages?: MessageCreateNestedManyWithoutSenderInput
+    reportedCases?: ModerationCreateNestedManyWithoutReporterInput
+    targetedCases?: ModerationCreateNestedManyWithoutTargetInput
+    notifications?: NotificationCreateNestedManyWithoutPlayerInput
+    offers?: OfferCreateNestedManyWithoutSellerInput
+    bids?: OfferBidCreateNestedManyWithoutUserInput
+    Pantheon?: PantheonCreateNestedManyWithoutPlayerInput
+    conversations?: ParticipantsCreateNestedManyWithoutPlayerInput
+    usernameHistory?: UsernameHistoryCreateNestedManyWithoutPlayerInput
+    ClanMessage?: ClanMessageCreateNestedManyWithoutAuthorInput
+    dinoz?: DinozCreateNestedManyWithoutPlayerInput
+    banCase?: ModerationCreateNestedOneWithoutBannedUserInput
+    playerTracking?: PlayerTrackingCreateNestedManyWithoutPlayerInput
+    dinozShop?: PlayerDinozShopCreateNestedManyWithoutPlayerInput
+    demonShop?: PlayerDemonShopCreateNestedManyWithoutPlayerInput
+    gathers?: PlayerGatherCreateNestedManyWithoutPlayerInput
+    ingredients?: PlayerIngredientCreateNestedManyWithoutPlayerInput
+    items?: PlayerItemCreateNestedManyWithoutPlayerInput
+    quests?: PlayerQuestCreateNestedManyWithoutPlayerInput
+    rewards?: PlayerRewardCreateNestedManyWithoutPlayerInput
+    ranking?: RankingCreateNestedOneWithoutPlayerInput
+    Dojo?: DojoCreateNestedOneWithoutPlayerInput
+    FightArchive?: FightArchiveCreateNestedManyWithoutPlayerInput
+    LeftFightArchives?: FightArchiveCreateNestedManyWithoutLeftPlayerInput
+    RightFightArchives?: FightArchiveCreateNestedManyWithoutRightPlayerInput
+    FightWatched?: FightWatchedCreateNestedManyWithoutPlayerInput
+    GameDinoz?: GameDinozCreateNestedManyWithoutPlayerInput
+    ips?: PlayerIpCreateNestedManyWithoutPlayerInput
+    pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
+    Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
+    dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
+    dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
+    eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+  }
+
+  export type PlayerUncheckedCreateWithoutSessionsInput = {
+    customText?: string | null
+    name: string
+    money: number
+    quetzuBought: number
+    leader?: boolean
+    engineer?: boolean
+    cooker?: boolean
+    shopKeeper?: boolean
+    merchant?: boolean
+    priest?: boolean
+    teacher?: boolean
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    lastLogin?: Date | string
+    clanId?: number | null
+    matelasseur?: boolean
+    messie?: boolean
+    labruteDone?: boolean
+    role?: $Enums.AdminRole
+    lang?: $Enums.Lang
+    dailyGridRewards?: number
+    skipFight?: boolean
+    skipLevel?: boolean
+    autoReequipItems?: boolean
+    bypassGatheringGrid?: boolean
+    shareArchivedData?: boolean
+    archivedSiteId?: number | null
+    displayedNotifications?: number
+    banCaseId?: number | null
+    discoveredSkills?: PlayerCreatediscoveredSkillsInput | number[]
+    lastVersionSeen?: string
+    tosAccepted?: boolean
+    id: string
+    leaderOf?: ClanUncheckedCreateNestedOneWithoutLeaderInput
+    ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
+    ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
+    ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+    Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
+    logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
+    messages?: MessageUncheckedCreateNestedManyWithoutSenderInput
+    reportedCases?: ModerationUncheckedCreateNestedManyWithoutReporterInput
+    targetedCases?: ModerationUncheckedCreateNestedManyWithoutTargetInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutPlayerInput
+    offers?: OfferUncheckedCreateNestedManyWithoutSellerInput
+    bids?: OfferBidUncheckedCreateNestedManyWithoutUserInput
+    Pantheon?: PantheonUncheckedCreateNestedManyWithoutPlayerInput
+    conversations?: ParticipantsUncheckedCreateNestedManyWithoutPlayerInput
+    usernameHistory?: UsernameHistoryUncheckedCreateNestedManyWithoutPlayerInput
+    ClanMessage?: ClanMessageUncheckedCreateNestedManyWithoutAuthorInput
+    dinoz?: DinozUncheckedCreateNestedManyWithoutPlayerInput
+    playerTracking?: PlayerTrackingUncheckedCreateNestedManyWithoutPlayerInput
+    dinozShop?: PlayerDinozShopUncheckedCreateNestedManyWithoutPlayerInput
+    demonShop?: PlayerDemonShopUncheckedCreateNestedManyWithoutPlayerInput
+    gathers?: PlayerGatherUncheckedCreateNestedManyWithoutPlayerInput
+    ingredients?: PlayerIngredientUncheckedCreateNestedManyWithoutPlayerInput
+    items?: PlayerItemUncheckedCreateNestedManyWithoutPlayerInput
+    quests?: PlayerQuestUncheckedCreateNestedManyWithoutPlayerInput
+    rewards?: PlayerRewardUncheckedCreateNestedManyWithoutPlayerInput
+    ranking?: RankingUncheckedCreateNestedOneWithoutPlayerInput
+    Dojo?: DojoUncheckedCreateNestedOneWithoutPlayerInput
+    FightArchive?: FightArchiveUncheckedCreateNestedManyWithoutPlayerInput
+    LeftFightArchives?: FightArchiveUncheckedCreateNestedManyWithoutLeftPlayerInput
+    RightFightArchives?: FightArchiveUncheckedCreateNestedManyWithoutRightPlayerInput
+    FightWatched?: FightWatchedUncheckedCreateNestedManyWithoutPlayerInput
+    GameDinoz?: GameDinozUncheckedCreateNestedManyWithoutPlayerInput
+    ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
+    pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
+    Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
+    dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
+    dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
+    eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+  }
+
+  export type PlayerCreateOrConnectWithoutSessionsInput = {
+    where: PlayerWhereUniqueInput
+    create: XOR<PlayerCreateWithoutSessionsInput, PlayerUncheckedCreateWithoutSessionsInput>
+  }
+
+  export type PlayerUpsertWithoutSessionsInput = {
+    update: XOR<PlayerUpdateWithoutSessionsInput, PlayerUncheckedUpdateWithoutSessionsInput>
+    create: XOR<PlayerCreateWithoutSessionsInput, PlayerUncheckedCreateWithoutSessionsInput>
+    where?: PlayerWhereInput
+  }
+
+  export type PlayerUpdateToOneWithWhereWithoutSessionsInput = {
+    where?: PlayerWhereInput
+    data: XOR<PlayerUpdateWithoutSessionsInput, PlayerUncheckedUpdateWithoutSessionsInput>
+  }
+
+  export type PlayerUpdateWithoutSessionsInput = {
+    customText?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    money?: IntFieldUpdateOperationsInput | number
+    quetzuBought?: IntFieldUpdateOperationsInput | number
+    leader?: BoolFieldUpdateOperationsInput | boolean
+    engineer?: BoolFieldUpdateOperationsInput | boolean
+    cooker?: BoolFieldUpdateOperationsInput | boolean
+    shopKeeper?: BoolFieldUpdateOperationsInput | boolean
+    merchant?: BoolFieldUpdateOperationsInput | boolean
+    priest?: BoolFieldUpdateOperationsInput | boolean
+    teacher?: BoolFieldUpdateOperationsInput | boolean
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    matelasseur?: BoolFieldUpdateOperationsInput | boolean
+    messie?: BoolFieldUpdateOperationsInput | boolean
+    labruteDone?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    dailyGridRewards?: IntFieldUpdateOperationsInput | number
+    skipFight?: BoolFieldUpdateOperationsInput | boolean
+    skipLevel?: BoolFieldUpdateOperationsInput | boolean
+    autoReequipItems?: BoolFieldUpdateOperationsInput | boolean
+    bypassGatheringGrid?: BoolFieldUpdateOperationsInput | boolean
+    shareArchivedData?: BoolFieldUpdateOperationsInput | boolean
+    archivedSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    displayedNotifications?: IntFieldUpdateOperationsInput | number
+    discoveredSkills?: PlayerUpdatediscoveredSkillsInput | number[]
+    lastVersionSeen?: StringFieldUpdateOperationsInput | string
+    tosAccepted?: BoolFieldUpdateOperationsInput | boolean
+    id?: StringFieldUpdateOperationsInput | string
+    clan?: ClanUpdateOneWithoutPlayersNestedInput
+    leaderOf?: ClanUpdateOneWithoutLeaderNestedInput
+    ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
+    ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
+    ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
+    Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
+    logs?: LogUpdateManyWithoutPlayerNestedInput
+    messages?: MessageUpdateManyWithoutSenderNestedInput
+    reportedCases?: ModerationUpdateManyWithoutReporterNestedInput
+    targetedCases?: ModerationUpdateManyWithoutTargetNestedInput
+    notifications?: NotificationUpdateManyWithoutPlayerNestedInput
+    offers?: OfferUpdateManyWithoutSellerNestedInput
+    bids?: OfferBidUpdateManyWithoutUserNestedInput
+    Pantheon?: PantheonUpdateManyWithoutPlayerNestedInput
+    conversations?: ParticipantsUpdateManyWithoutPlayerNestedInput
+    usernameHistory?: UsernameHistoryUpdateManyWithoutPlayerNestedInput
+    ClanMessage?: ClanMessageUpdateManyWithoutAuthorNestedInput
+    dinoz?: DinozUpdateManyWithoutPlayerNestedInput
+    banCase?: ModerationUpdateOneWithoutBannedUserNestedInput
+    playerTracking?: PlayerTrackingUpdateManyWithoutPlayerNestedInput
+    dinozShop?: PlayerDinozShopUpdateManyWithoutPlayerNestedInput
+    demonShop?: PlayerDemonShopUpdateManyWithoutPlayerNestedInput
+    gathers?: PlayerGatherUpdateManyWithoutPlayerNestedInput
+    ingredients?: PlayerIngredientUpdateManyWithoutPlayerNestedInput
+    items?: PlayerItemUpdateManyWithoutPlayerNestedInput
+    quests?: PlayerQuestUpdateManyWithoutPlayerNestedInput
+    rewards?: PlayerRewardUpdateManyWithoutPlayerNestedInput
+    ranking?: RankingUpdateOneWithoutPlayerNestedInput
+    Dojo?: DojoUpdateOneWithoutPlayerNestedInput
+    FightArchive?: FightArchiveUpdateManyWithoutPlayerNestedInput
+    LeftFightArchives?: FightArchiveUpdateManyWithoutLeftPlayerNestedInput
+    RightFightArchives?: FightArchiveUpdateManyWithoutRightPlayerNestedInput
+    FightWatched?: FightWatchedUpdateManyWithoutPlayerNestedInput
+    GameDinoz?: GameDinozUpdateManyWithoutPlayerNestedInput
+    ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
+    pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
+    Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
+    dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
+    dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
+    eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+  }
+
+  export type PlayerUncheckedUpdateWithoutSessionsInput = {
+    customText?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    money?: IntFieldUpdateOperationsInput | number
+    quetzuBought?: IntFieldUpdateOperationsInput | number
+    leader?: BoolFieldUpdateOperationsInput | boolean
+    engineer?: BoolFieldUpdateOperationsInput | boolean
+    cooker?: BoolFieldUpdateOperationsInput | boolean
+    shopKeeper?: BoolFieldUpdateOperationsInput | boolean
+    merchant?: BoolFieldUpdateOperationsInput | boolean
+    priest?: BoolFieldUpdateOperationsInput | boolean
+    teacher?: BoolFieldUpdateOperationsInput | boolean
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    clanId?: NullableIntFieldUpdateOperationsInput | number | null
+    matelasseur?: BoolFieldUpdateOperationsInput | boolean
+    messie?: BoolFieldUpdateOperationsInput | boolean
+    labruteDone?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    dailyGridRewards?: IntFieldUpdateOperationsInput | number
+    skipFight?: BoolFieldUpdateOperationsInput | boolean
+    skipLevel?: BoolFieldUpdateOperationsInput | boolean
+    autoReequipItems?: BoolFieldUpdateOperationsInput | boolean
+    bypassGatheringGrid?: BoolFieldUpdateOperationsInput | boolean
+    shareArchivedData?: BoolFieldUpdateOperationsInput | boolean
+    archivedSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    displayedNotifications?: IntFieldUpdateOperationsInput | number
+    banCaseId?: NullableIntFieldUpdateOperationsInput | number | null
+    discoveredSkills?: PlayerUpdatediscoveredSkillsInput | number[]
+    lastVersionSeen?: StringFieldUpdateOperationsInput | string
+    tosAccepted?: BoolFieldUpdateOperationsInput | boolean
+    id?: StringFieldUpdateOperationsInput | string
+    leaderOf?: ClanUncheckedUpdateOneWithoutLeaderNestedInput
+    ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
+    ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
+    ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+    Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
+    logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutSenderNestedInput
+    reportedCases?: ModerationUncheckedUpdateManyWithoutReporterNestedInput
+    targetedCases?: ModerationUncheckedUpdateManyWithoutTargetNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutPlayerNestedInput
+    offers?: OfferUncheckedUpdateManyWithoutSellerNestedInput
+    bids?: OfferBidUncheckedUpdateManyWithoutUserNestedInput
+    Pantheon?: PantheonUncheckedUpdateManyWithoutPlayerNestedInput
+    conversations?: ParticipantsUncheckedUpdateManyWithoutPlayerNestedInput
+    usernameHistory?: UsernameHistoryUncheckedUpdateManyWithoutPlayerNestedInput
+    ClanMessage?: ClanMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    dinoz?: DinozUncheckedUpdateManyWithoutPlayerNestedInput
+    playerTracking?: PlayerTrackingUncheckedUpdateManyWithoutPlayerNestedInput
+    dinozShop?: PlayerDinozShopUncheckedUpdateManyWithoutPlayerNestedInput
+    demonShop?: PlayerDemonShopUncheckedUpdateManyWithoutPlayerNestedInput
+    gathers?: PlayerGatherUncheckedUpdateManyWithoutPlayerNestedInput
+    ingredients?: PlayerIngredientUncheckedUpdateManyWithoutPlayerNestedInput
+    items?: PlayerItemUncheckedUpdateManyWithoutPlayerNestedInput
+    quests?: PlayerQuestUncheckedUpdateManyWithoutPlayerNestedInput
+    rewards?: PlayerRewardUncheckedUpdateManyWithoutPlayerNestedInput
+    ranking?: RankingUncheckedUpdateOneWithoutPlayerNestedInput
+    Dojo?: DojoUncheckedUpdateOneWithoutPlayerNestedInput
+    FightArchive?: FightArchiveUncheckedUpdateManyWithoutPlayerNestedInput
+    LeftFightArchives?: FightArchiveUncheckedUpdateManyWithoutLeftPlayerNestedInput
+    RightFightArchives?: FightArchiveUncheckedUpdateManyWithoutRightPlayerNestedInput
+    FightWatched?: FightWatchedUncheckedUpdateManyWithoutPlayerNestedInput
+    GameDinoz?: GameDinozUncheckedUpdateManyWithoutPlayerNestedInput
+    ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
+    pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
+    Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
+    dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
+    dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
+    eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
   }
 
   export type PlayerCreateWithoutIpsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -139313,12 +141072,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutIpsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -139389,6 +141148,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutIpsInput = {
@@ -139410,7 +141170,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutIpsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -139481,12 +141240,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutIpsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -139557,12 +141316,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerCreateWithoutDojoInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -139633,12 +141392,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutDojoInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -139709,6 +141468,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutDojoInput = {
@@ -139831,7 +141591,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutDojoInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -139902,12 +141661,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutDojoInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -139978,6 +141737,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type DojoTeamUpsertWithWhereUniqueWithoutDojoInput = {
@@ -140720,7 +142480,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutUsernameHistoryInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -140791,12 +142550,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutUsernameHistoryInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -140867,6 +142626,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutUsernameHistoryInput = {
@@ -140888,7 +142648,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutUsernameHistoryInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -140959,12 +142718,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutUsernameHistoryInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -141035,12 +142794,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerCreateWithoutDinozShopInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -141111,12 +142870,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutDinozShopInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -141187,6 +142946,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutDinozShopInput = {
@@ -141208,7 +142968,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutDinozShopInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -141279,12 +143038,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutDinozShopInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -141355,6 +143114,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type DemonSkillCreateWithoutDinozInput = {
@@ -141398,7 +143158,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutDemonShopInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -141469,12 +143228,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutDemonShopInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -141545,6 +143304,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutDemonShopInput = {
@@ -141616,7 +143376,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutDemonShopInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -141687,12 +143446,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutDemonShopInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -141763,6 +143522,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerDemonShopCreateWithoutSkillsInput = {
@@ -141924,7 +143684,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutGathersInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -141995,12 +143754,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutGathersInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -142071,6 +143830,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutGathersInput = {
@@ -142092,7 +143852,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutGathersInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -142163,12 +143922,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutGathersInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -142239,12 +143998,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerCreateWithoutIngredientsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -142315,12 +144074,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutIngredientsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -142391,6 +144150,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutIngredientsInput = {
@@ -142412,7 +144172,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutIngredientsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -142483,12 +144242,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutIngredientsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -142559,12 +144318,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerCreateWithoutItemsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -142635,12 +144394,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutItemsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -142711,6 +144470,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutItemsInput = {
@@ -142732,7 +144492,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutItemsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -142803,12 +144562,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutItemsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -142879,12 +144638,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerCreateWithoutQuestsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -142955,12 +144714,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutQuestsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -143031,6 +144790,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutQuestsInput = {
@@ -143052,7 +144812,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutQuestsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -143123,12 +144882,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutQuestsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -143199,12 +144958,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerCreateWithoutRewardsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -143275,12 +145034,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutRewardsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -143351,6 +145110,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutRewardsInput = {
@@ -143372,7 +145132,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutRewardsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -143443,12 +145202,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutRewardsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -143519,12 +145278,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerCreateWithoutRankingInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -143595,12 +145354,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutRankingInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -143671,6 +145430,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutRankingInput = {
@@ -143692,7 +145452,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutRankingInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -143763,12 +145522,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutRankingInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -143839,6 +145598,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type OfferCreateWithoutItemsInput = {
@@ -143940,7 +145700,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutBidsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -144011,12 +145770,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutBidsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -144087,6 +145846,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutBidsInput = {
@@ -144144,7 +145904,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutBidsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -144215,12 +145974,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutBidsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -144291,6 +146050,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type DinozCreateWithoutOffersInput = {
@@ -144406,7 +146166,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutOffersInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -144477,12 +146236,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutOffersInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -144553,6 +146312,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutOffersInput = {
@@ -144736,7 +146496,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutOffersInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -144807,12 +146566,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutOffersInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -144883,6 +146642,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type OfferBidUpsertWithWhereUniqueWithoutOfferInput = {
@@ -145041,7 +146801,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutLogsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -145112,12 +146871,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutLogsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -145188,6 +146947,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutLogsInput = {
@@ -145325,7 +147085,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutLogsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -145396,12 +147155,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutLogsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -145472,6 +147231,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type DinozCreateWithoutCatchesInput = {
@@ -145703,7 +147463,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutPlayerTrackingInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -145774,12 +147533,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutPlayerTrackingInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -145850,6 +147609,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutPlayerTrackingInput = {
@@ -145871,7 +147631,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutPlayerTrackingInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -145942,12 +147701,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutPlayerTrackingInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -146018,6 +147777,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type DinozCreateWithoutPantheonInput = {
@@ -146133,7 +147893,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutPantheonInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -146204,12 +147963,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutPantheonInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -146280,6 +148039,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutPantheonInput = {
@@ -146417,7 +148177,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutPantheonInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -146488,12 +148247,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutPantheonInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -146564,6 +148323,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ClanCastleCreateWithoutClanInput = {
@@ -146593,7 +148353,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutLeaderOfInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -146664,12 +148423,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutLeaderOfInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -146740,6 +148499,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutLeaderOfInput = {
@@ -146989,7 +148749,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutClanInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -147060,12 +148819,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutClanInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -147136,6 +148895,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutClanInput = {
@@ -147422,7 +149182,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutLeaderOfInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -147493,12 +149252,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutLeaderOfInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -147569,6 +149328,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ClanHistoryUpsertWithWhereUniqueWithoutClanInput = {
@@ -147813,7 +149573,6 @@ export namespace Prisma {
     NOT?: PlayerScalarWhereInput | PlayerScalarWhereInput[]
     customText?: StringNullableFilter<"Player"> | string | null
     name?: StringFilter<"Player"> | string
-    connexionToken?: UuidFilter<"Player"> | string
     money?: IntFilter<"Player"> | number
     quetzuBought?: IntFilter<"Player"> | number
     leader?: BoolFilter<"Player"> | boolean
@@ -148401,7 +150160,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutClanJoinRequestInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -148472,12 +150230,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutClanJoinRequestInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -148548,6 +150306,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutClanJoinRequestInput = {
@@ -148631,7 +150390,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutClanJoinRequestInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -148702,12 +150460,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutClanJoinRequestInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -148778,6 +150536,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ClanEventCreateWithoutClanWarsInput = {
@@ -150900,7 +152659,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutClanMessageInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -150971,12 +152729,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutClanMessageInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -151047,6 +152805,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutClanMessageInput = {
@@ -151124,7 +152883,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutClanMessageInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -151195,12 +152953,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutClanMessageInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -151271,6 +153029,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ClanUpsertWithoutDiscussionInput = {
@@ -151338,7 +153097,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutClanHistoryInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -151409,12 +153167,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutClanHistoryInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -151485,6 +153243,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutClanHistoryInput = {
@@ -151562,7 +153321,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutClanHistoryInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -151633,12 +153391,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutClanHistoryInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -151709,6 +153467,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ClanUpsertWithoutHistoryInput = {
@@ -151832,7 +153591,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutClanMemberInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -151903,12 +153661,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutClanMemberInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -151979,6 +153737,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutClanMemberInput = {
@@ -152062,7 +153821,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutClanMemberInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -152133,12 +153891,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutClanMemberInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -152209,6 +153967,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ClanCreateWithoutPagesInput = {
@@ -152442,7 +154201,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutReportedCasesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -152513,12 +154271,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutReportedCasesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -152589,6 +154347,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutReportedCasesInput = {
@@ -152599,7 +154358,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutTargetedCasesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -152670,12 +154428,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutTargetedCasesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -152746,6 +154504,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutTargetedCasesInput = {
@@ -152756,7 +154515,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutBanCaseInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -152827,12 +154585,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutBanCaseInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -152903,6 +154661,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutBanCaseInput = {
@@ -153096,7 +154855,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutReportedCasesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -153167,12 +154925,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutReportedCasesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -153243,6 +155001,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUpsertWithoutTargetedCasesInput = {
@@ -153259,7 +155018,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutTargetedCasesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -153330,12 +155088,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutTargetedCasesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -153406,6 +155164,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUpsertWithoutBanCaseInput = {
@@ -153422,7 +155181,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutBanCaseInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -153493,12 +155251,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutBanCaseInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -153569,6 +155327,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ClanUpsertWithoutTargetedCasesInput = {
@@ -153636,7 +155395,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutCreatedConversationsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -153707,12 +155465,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutCreatedConversationsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -153783,6 +155541,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutCreatedConversationsInput = {
@@ -153815,7 +155574,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutConversationInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -153886,12 +155644,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutConversationInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -153962,6 +155720,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutConversationInput = {
@@ -154033,7 +155792,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutCreatedConversationsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -154104,12 +155862,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutCreatedConversationsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -154180,6 +155938,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type MessageUpsertWithoutPinnedInInput = {
@@ -154224,7 +155983,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutConversationInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -154295,12 +156053,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutConversationInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -154371,6 +156129,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type MessageUpsertWithWhereUniqueWithoutConversationInput = {
@@ -154437,7 +156196,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutConversationsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -154508,12 +156266,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutConversationsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -154584,6 +156342,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutConversationsInput = {
@@ -154640,7 +156399,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutConversationsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -154711,12 +156469,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutConversationsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -154787,6 +156545,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ConversationCreateWithoutPinnedMessageInput = {
@@ -154850,7 +156609,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutMessagesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -154921,12 +156679,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutMessagesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -154997,6 +156755,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutMessagesInput = {
@@ -155088,7 +156847,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutMessagesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -155159,12 +156917,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutMessagesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -155235,12 +156993,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerCreateWithoutNotificationsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -155311,12 +157069,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutNotificationsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -155387,6 +157145,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutNotificationsInput = {
@@ -155408,7 +157167,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutNotificationsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -155479,12 +157237,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutNotificationsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -155555,12 +157313,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerCreateWithoutFightArchiveInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -155631,12 +157389,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutFightArchiveInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -155707,6 +157465,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutFightArchiveInput = {
@@ -155717,7 +157476,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutLeftFightArchivesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -155788,12 +157546,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutLeftFightArchivesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -155864,6 +157622,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutLeftFightArchivesInput = {
@@ -155874,7 +157633,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutRightFightArchivesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -155945,12 +157703,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutRightFightArchivesInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -156021,6 +157779,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutRightFightArchivesInput = {
@@ -156318,7 +158077,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutFightArchiveInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -156389,12 +158147,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutFightArchiveInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -156465,6 +158223,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUpsertWithoutLeftFightArchivesInput = {
@@ -156481,7 +158240,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutLeftFightArchivesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -156552,12 +158310,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutLeftFightArchivesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -156628,6 +158386,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUpsertWithoutRightFightArchivesInput = {
@@ -156644,7 +158403,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutRightFightArchivesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -156715,12 +158473,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutRightFightArchivesInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -156791,6 +158549,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type TournamentUpsertWithoutFightsInput = {
@@ -157147,7 +158906,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutFightWatchedInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -157218,12 +158976,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutFightWatchedInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -157294,6 +159052,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutFightWatchedInput = {
@@ -157368,7 +159127,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutFightWatchedInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -157439,12 +159197,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutFightWatchedInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -157515,6 +159273,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type TournamentTeamCreateWithoutTournamentInput = {
@@ -158571,7 +160330,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutGameDinozInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -158642,12 +160400,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutGameDinozInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -158718,6 +160476,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutGameDinozInput = {
@@ -158980,7 +160739,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutGameDinozInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -159051,12 +160809,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutGameDinozInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -159127,6 +160885,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type DinozItemUpsertWithWhereUniqueWithoutGameDinozInput = {
@@ -159279,7 +161038,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutEventsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -159350,12 +161108,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutEventsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -159426,6 +161184,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutEventsInput = {
@@ -159447,7 +161206,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutEventsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -159518,12 +161276,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutEventsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -159594,6 +161352,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ClanCreateWithoutEventContributionsInput = {
@@ -159655,7 +161414,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutEventClanContributionsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -159726,12 +161484,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutEventClanContributionsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -159802,6 +161560,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutEventClanContributionsInput = {
@@ -159885,7 +161644,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutEventClanContributionsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -159956,12 +161714,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutEventClanContributionsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -160032,6 +161790,7 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type EventClanRankingCreateWithoutClosureInput = {
@@ -160129,7 +161888,6 @@ export namespace Prisma {
   export type PlayerCreateWithoutDungeonRunsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -160200,12 +161958,12 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerUncheckedCreateWithoutDungeonRunsInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -160276,6 +162034,7 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
     dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
   }
 
   export type PlayerCreateOrConnectWithoutDungeonRunsInput = {
@@ -160448,7 +162207,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutDungeonRunsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -160519,12 +162277,12 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutDungeonRunsInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -160595,6 +162353,7 @@ export namespace Prisma {
     eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type DungeonUpsertWithoutDungeonRunsInput = {
@@ -162347,6 +164106,13 @@ export namespace Prisma {
     leaderId?: number | null
   }
 
+  export type PlayerSessionCreateManyPlayerInput = {
+    id?: string
+    secretHash: string
+    createdAt?: Date | string
+    expiresAt: Date | string
+  }
+
   export type ClanHistoryUpdateWithoutAuthorInput = {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     type?: StringFieldUpdateOperationsInput | string
@@ -163486,6 +165252,27 @@ export namespace Prisma {
     leaderId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
+  export type PlayerSessionUpdateWithoutPlayerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    secretHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlayerSessionUncheckedUpdateWithoutPlayerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    secretHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PlayerSessionUncheckedUpdateManyWithoutPlayerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    secretHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type DojoTeamCreateManyDojoInput = {
     id?: string
     dinozId: number
@@ -163751,7 +165538,6 @@ export namespace Prisma {
   export type PlayerCreateManyClanInput = {
     customText?: string | null
     name: string
-    connexionToken?: string
     money: number
     quetzuBought: number
     leader?: boolean
@@ -164093,7 +165879,6 @@ export namespace Prisma {
   export type PlayerUpdateWithoutClanInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -164164,12 +165949,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateWithoutClanInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean
@@ -164240,12 +166025,12 @@ export namespace Prisma {
     dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
     dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
     eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type PlayerUncheckedUpdateManyWithoutClanInput = {
     customText?: NullableStringFieldUpdateOperationsInput | string | null
     name?: StringFieldUpdateOperationsInput | string
-    connexionToken?: StringFieldUpdateOperationsInput | string
     money?: IntFieldUpdateOperationsInput | number
     quetzuBought?: IntFieldUpdateOperationsInput | number
     leader?: BoolFieldUpdateOperationsInput | boolean

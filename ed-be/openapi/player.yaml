@@ -11,11 +11,13 @@ tags:
 components:
   securitySchemes:
     bearerAuth:
-      type: http
-      scheme: bearer
+      type: apiKey
+      in: cookie
+      name: __Host-drpg-session
       description: >-
-        Authorization header of the form "<playerId>:<token>", validated by
-        the auth() helper in dao/playerDao.ts.
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.
   schemas:
     ValidationError:
       type: object
@@ -40,8 +42,6 @@ components:
         id:
           type: string
           format: uuid
-        connexionToken:
-          type: string
         name:
           type: string
         clanId:

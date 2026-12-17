@@ -435,11 +435,12 @@ components:
   securitySchemes:
     playerAuth:
       type: apiKey
-      in: header
-      name: authorization
-      description: >
-        Custom scheme (not standard Bearer/Basic): "<scheme> <base64(playerId:token)>"; the part after the first
-        space is base64-decoded into "playerId:token" and checked against the player's session token.
+      in: cookie
+      name: __Host-drpg-session
+      description: >-
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.
   schemas:
     DefenderSummary:
       type: object

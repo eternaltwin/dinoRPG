@@ -18,7 +18,10 @@ vi.mock('@eternaltwin/client-node', () => ({
 vi.mock('@eternaltwin/client-node/error', () => ({
 	ErrorCode: { OauthCodeTimeError: 'timeerr', OauthCodeFormatError: 'fmterr', InvalidScopeError: 'Q1007' }
 }));
-vi.mock('../../context.js', () => ({ GLOBAL: { config: {} }, LOGGER: { error: vi.fn(), log: vi.fn() } }));
+vi.mock('../../context.js', () => ({
+	GLOBAL: { config: { selfUrl: new URL('https://self/') } },
+	LOGGER: { error: vi.fn(), log: vi.fn() }
+}));
 vi.mock('../../config/game.config.js', () => ({
 	default: { general: { initialMoney: 100, dailyGridRewards: 5 }, dinoz: {} }
 }));
@@ -34,6 +37,12 @@ vi.mock('../../dao/playerDao.js', () => ({
 }));
 vi.mock('../../dao/playerItemDao.js', () => ({ increaseItemQuantity: vi.fn() }));
 vi.mock('../../dao/eternaltwinTokenDao.js', () => ({ upsertToken: vi.fn() }));
+vi.mock('../../dao/sessionDao.js', () => ({
+	createSession: vi.fn(async (playerId: string) => ({
+		credentials: { playerId, secret: 'secret' },
+		expiresAt: new Date('2030-01-01')
+	}))
+}));
 vi.mock('../../dao/rankingDao.js', () => ({ addPlayerInRanking: vi.fn(), updateCompletion: vi.fn() }));
 vi.mock('../../dao/trackingDao.js', () => ({ setSpecificStat: vi.fn() }));
 vi.mock('../../prisma.js', () => ({ prisma: { playerIp: { create: vi.fn() } } }));
@@ -82,7 +91,14 @@ function validCallbackQuery(extra: Record<string, unknown> = {}) {
 }
 
 function makeRes() {
-	return { header: vi.fn(), send: vi.fn() } as never;
+	return { header: vi.fn(), cookie: vi.fn(), send: vi.fn() } as never;
+}
+
+/** The session goes in an HttpOnly cookie, never in the body. */
+function expectSession(res: never) {
+	const { cookie, send } = res as Record<string, ReturnType<typeof vi.fn>>;
+	expect(cookie).toHaveBeenCalledWith('__Host-drpg-session', 'u1.secret', expect.objectContaining({ httpOnly: true }));
+	expect(send).toHaveBeenCalledWith({ id: 'u1' });
 }
 
 /** The message of the error handed to `sendError`. */
@@ -140,7 +156,7 @@ describe('OAuth', () => {
 			user: { id: 'u1', displayName: { current: { value: 'Bob' } } }
 		});
 		vi.mocked(getCommonDataRequest).mockResolvedValue(null as never);
-		vi.mocked(createPlayer).mockResolvedValue({ id: 'u1', connexionToken: 'ct', name: 'Bob' } as never);
+		vi.mocked(createPlayer).mockResolvedValue({ id: 'u1', name: 'Bob' } as never);
 		const oauth = new OAuth(config, {} as never);
 		const res = makeRes();
 		const req = {
@@ -152,7 +168,7 @@ describe('OAuth', () => {
 		expect(createPlayer).toHaveBeenCalled();
 		expect(addPlayerInRanking).toHaveBeenCalled();
 		expect(upsertToken).toHaveBeenCalledWith('u1', 'tok', 'forum:write', expect.any(Date));
-		expect((res as { send: ReturnType<typeof vi.fn> }).send).toHaveBeenCalled();
+		expectSession(res);
 	});
 
 	describe('Christmas ticket at account creation', () => {
@@ -163,7 +179,7 @@ describe('OAuth', () => {
 				user: { id: 'u1', displayName: { current: { value: 'Bob' } } }
 			});
 			vi.mocked(getCommonDataRequest).mockResolvedValue(null as never);
-			vi.mocked(createPlayer).mockResolvedValue({ id: 'u1', connexionToken: 'ct', name: 'Bob' } as never);
+			vi.mocked(createPlayer).mockResolvedValue({ id: 'u1', name: 'Bob' } as never);
 			const req = {
 				query: validCallbackQuery(),
 				headers: { 'user-agent': 'jest' },
@@ -196,7 +212,6 @@ describe('OAuth', () => {
 		vi.mocked(getCommonDataRequest).mockResolvedValue({
 			id: 'u1',
 			name: 'OldName',
-			connexionToken: 'ct',
 			ips: [],
 			lastLogin: new Date('2000-01-01'),
 			matelasseur: false,
@@ -211,7 +226,7 @@ describe('OAuth', () => {
 		} as never;
 		await oauth.token(req, res);
 		expect(upsertToken).toHaveBeenCalledWith('u1', 'tok', 'forum:write', expect.any(Date));
-		expect((res as { send: ReturnType<typeof vi.fn> }).send).toHaveBeenCalled();
+		expectSession(res);
 		// The bonus goes through the shared, conditional daily claim
 		expect(grantDailyLoginBonus).toHaveBeenCalledWith(expect.objectContaining({ id: 'u1' }));
 	});

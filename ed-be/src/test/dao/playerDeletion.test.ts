@@ -5,7 +5,7 @@ vi.mock('../../prisma.js', () => ({ prisma: { player: { findUnique: vi.fn() } } 
 import { prisma } from '../../prisma.js';
 import { ACCOUNT_DELETION_REPORT_GRACE_DAYS, checkBeforeDeletion, getPlayerExportData } from '../../dao/playerDao.js';
 
-type Args = { where: { id: string }; select?: Record<string, any>; omit?: Record<string, boolean> };
+type Args = { where: { id: string }; select?: Record<string, any> };
 const lastArgs = () => vi.mocked(prisma.player.findUnique).mock.calls.at(-1)?.[0] as never as Args;
 
 describe('checkBeforeDeletion', () => {
@@ -29,7 +29,7 @@ describe('getPlayerExportData', () => {
 		await getPlayerExportData('p1');
 		const args = lastArgs() as Args & { include: Record<string, unknown> };
 		expect(args.where).toEqual({ id: 'p1' });
-		expect(args.omit).toEqual({ connexionToken: true });
+		expect(args.include).not.toHaveProperty('sessions');
 		expect(args.include).not.toHaveProperty('eternaltwinToken');
 		expect(args.include).not.toHaveProperty('targetedCases');
 	});

@@ -1,4 +1,3 @@
-import { randomUUID } from 'crypto';
 import { prisma } from '../prisma.js';
 import { runInTransaction } from './transaction.js';
 
@@ -38,8 +37,8 @@ export async function claimTokenCheck(playerId: string, checkedBefore: Date): Pr
 }
 
 /**
- * Eternaltwin rejected `accessToken`: forgets it and revokes every session of the player, as a
- * logout does. Nothing is revoked if a different token replaced it meanwhile (the player logged in
+ * Eternaltwin rejected `accessToken`: forgets it and revokes every session of the player.
+ * Nothing is revoked if a different token replaced it meanwhile (the player logged in
  * again); it is revoked if the token is already gone (e.g. dropped by the forum client on a 401).
  * @returns `true` if the sessions were revoked
  */
@@ -49,7 +48,7 @@ export async function revokeSessionForRejectedToken(playerId: string, accessToke
 		if (await tx.playerEternaltwinToken.findUnique({ where: { playerId }, select: { playerId: true } })) {
 			return false;
 		}
-		await tx.player.update({ where: { id: playerId }, data: { connexionToken: randomUUID() } });
+		await tx.playerSession.deleteMany({ where: { playerId } });
 		return true;
 	});
 }

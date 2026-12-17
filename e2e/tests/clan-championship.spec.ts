@@ -1,5 +1,4 @@
-import { expect, test } from '../support/fixtures.js';
-import { FRONT_URL, RELEASE_CHANNEL } from '../support/env.js';
+import { expect, openSession, test } from '../support/fixtures.js';
 
 const PLACE_ID = 5; // PlaceEnum.DINOVILLE
 const MINUTE = 60 * 1000;
@@ -515,10 +514,7 @@ test('clan members talk in real time in the chat tab of the board', async ({
 
 	const mateContext = await browser.newContext();
 	try {
-		await mateContext.addCookies([
-			{ name: `x-drpg-${RELEASE_CHANNEL}-user`, value: mate.id, url: FRONT_URL },
-			{ name: `x-drpg-${RELEASE_CHANNEL}-token`, value: mate.token, url: FRONT_URL }
-		]);
+		await openSession(db, mateContext, mate);
 		const matePage = await mateContext.newPage();
 		await Promise.all([
 			page.goto(`/clan/${clanA.id}/championship/match`),

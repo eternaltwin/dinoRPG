@@ -10,6 +10,7 @@ import { GLOBAL, ServerContext } from './context.js';
 import { readyCheck } from './middleware/readyCheck.js';
 import initRoutes from './routes/index.js';
 import lockMiddleware from './middleware/lock.js';
+import { ignoreForeignCookies } from './utils/server/session.js';
 import './i18n.js';
 
 import {
@@ -40,7 +41,7 @@ import { runChampionshipJob, scheduleClanChampionship } from './business/clanCha
 import { championshipTick, startChampionshipTicker } from './business/clanChampionshipMatchService.js';
 import { scheduleDinozEndOfUnavailability } from './business/dinozService.js';
 
-// Surcharge les requêtes Express pour avoir le playerId dans le JWT
+// Surcharge les requêtes Express pour avoir le playerId
 declare global {
 	namespace Express {
 		interface User {
@@ -60,7 +61,14 @@ export function main(cx: ServerContext) {
 	const app = express();
 	const { port, wssPort } = cx.config;
 
-	app.use(cors());
+	// The API is public, but only the game itself may send the session cookie along
+	app.use(
+		cors((req, callback) => {
+			const { origin } = cx.config.selfUrl;
+			callback(null, req.headers.origin === origin ? { origin, credentials: true } : { origin: '*' });
+		})
+	);
+	app.use(ignoreForeignCookies);
 	app.use(bodyParser.json());
 	app.use(
 		bodyParser.urlencoded({

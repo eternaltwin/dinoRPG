@@ -3,7 +3,7 @@ info:
   title: DinoRPG Messagerie API
   description: >
     Private-message / conversation threads between players. All routes read the
-    caller's identity via the `authorization` header (see `auth()` in
+    caller's identity via the session cookie (see `auth()` in
     `dao/playerDao.ts`); there is no dedicated auth middleware on the router,
     so every route below implicitly requires it. Any thrown error (auth
     failure, validation failure inside the business layer such as "not in

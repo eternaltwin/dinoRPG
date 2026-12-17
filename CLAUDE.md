@@ -65,7 +65,7 @@ Pages → Components → Services (Axios) → Backend REST /api/v1
                    → Pinia Stores (session-persisted)
 ```
 - HTTP client: `utils/http-common.ts` (Axios with auth interceptors)
-- Auth cookies: `x-drpg-{channel}-user` and `x-drpg-{channel}-token`
+- Session: `HttpOnly` cookie `__Host-drpg-session` set by the backend (`ed-be/src/utils/server/session.ts`), hashed in `player_session`; the front only reads the `__Host-drpg-logged` marker. No `__Host-` prefix over plain HTTP. Cookies of requests from another origin than `SELF_URL` are ignored (anti-CSRF)
 - State: player, dinoz, clan, dojo, menu, loading stores in `store/`
 
 ### Shared (core/)
@@ -85,7 +85,7 @@ Pages → Components → Services (Axios) → Backend REST /api/v1
 
 - Playwright drives the real stack: it starts ed-be (`prisma migrate deploy` + `dist/main.js`, so run `yarn build:core && yarn build:back` first) and Vite on the usual ports, against the `dinorpg_e2e` database. Stop `yarn dev` before running them.
 - Database URL: `E2E_DATABASE_URL`, else `DATABASE_URL` from `ed-be/.env` with the database swapped for `dinorpg_e2e`. First run: `yarn --cwd e2e playwright install chromium`.
-- No Eternaltwin: the `player` fixture (`e2e/support/fixtures.ts`) inserts a fresh player per test and sets the `x-drpg-e2e-*` cookies. Pin backend env in `e2e/support/env.ts`, which overrides `ed-be/.env`.
+- No Eternaltwin: the `player` fixture (`e2e/support/fixtures.ts`) inserts a fresh player per test and opens its session (`drpg-session` and `drpg-logged` cookies). Pin backend env in `e2e/support/env.ts`, which overrides `ed-be/.env`.
 
 ## Style & Tooling
 

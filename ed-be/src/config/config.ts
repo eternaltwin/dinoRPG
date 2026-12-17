@@ -81,7 +81,7 @@ export interface EternaltwinConfig {
 	 * Eternaltwin (`auth/self`).
 	 *
 	 * Eternaltwin revokes the tokens of banned users without notifying the game: the check is what
-	 * logs such a player out. It runs at most once per period and per player, from `authPlayer`.
+	 * logs such a player out. It runs at most once per period and per player, from `auth`.
 	 * `0` disables it.
 	 */
 	readonly tokenCheckIntervalMinutes: number;

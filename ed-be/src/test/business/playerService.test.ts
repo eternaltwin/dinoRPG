@@ -20,11 +20,14 @@ vi.mock('../../dao/playerDao.js', () => ({
 	searchPlayersByNameOrId: vi.fn(),
 	setPlayer: vi.fn()
 }));
+vi.mock('../../dao/sessionDao.js', () => ({ deleteSession: vi.fn(), renewSession: vi.fn() }));
 vi.mock('../../dao/tournamentDao.js', () => ({ getLatestTournament: vi.fn() }));
 vi.mock('../../business/dinozService.js', () => ({ getAvailableActions: vi.fn().mockResolvedValue([]) }));
 vi.mock('../../business/clanWar.js', () => ({ eventState: vi.fn().mockResolvedValue({ active: false }) }));
 vi.mock('../../utils/server/translate.js', () => ({ default: (k: string) => k }));
-vi.mock('../../context.js', () => ({ GLOBAL: { config: { eternaltwin: { url: 'http://et/' } } } }));
+vi.mock('../../context.js', () => ({
+	GLOBAL: { config: { eternaltwin: { url: 'http://et/' }, selfUrl: new URL('http://localhost:8080/') } }
+}));
 vi.mock('node-fetch', () => ({ default: vi.fn() }));
 vi.mock('sanitize-html', () => ({ default: (s: string) => s }));
 vi.mock('@drpg/core/utils/DinozUtils', () => ({
@@ -37,6 +40,7 @@ vi.mock('@drpg/core/utils/twinoidGoals', () => ({ convertToPlayerStats: () => []
 vi.mock('../../dao/logDao.js', () => ({ createLog: vi.fn() }));
 
 import * as playerDao from '../../dao/playerDao.js';
+import { deleteSession } from '../../dao/sessionDao.js';
 import { createLog } from '../../dao/logDao.js';
 import { getAllDinozFicheLite } from '../../dao/dinozDao.js';
 import { getLatestTournament } from '../../dao/tournamentDao.js';
@@ -70,7 +74,6 @@ describe('getCommonData', () => {
 		vi.mocked(playerDao.getCommonDataRequest).mockResolvedValue({
 			id: 'p1',
 			money: 100,
-			connexionToken: 'tok',
 			name: 'bob',
 			dinoz: [{ id: 1 }],
 			ClanMember: { clanId: 4 },
@@ -226,19 +229,18 @@ describe('simple delegating endpoints', () => {
 });
 
 describe('logout', () => {
-	it('replaces the connexion token, so the old one stops working', async () => {
-		await logout(req());
-		// Banned players and players who have not accepted the ToS can log out too
-		expect(playerDao.auth).toHaveBeenCalledWith(expect.anything(), true, true);
-		const [playerId, data] = vi.mocked(playerDao.setPlayer).mock.calls[0];
-		expect(playerId).toBe('p1');
-		expect(data.connexionToken).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+	const playerId = '7d2c1a3e-0b1f-4c35-9a3e-2b8e0f6a1c11';
+
+	it('closes the session of this browser only, without any check on the player', async () => {
+		await logout(makeRequest({ headers: { cookie: `drpg-session=${playerId}.secret` } }));
+		expect(deleteSession).toHaveBeenCalledWith({ playerId, secret: 'secret' });
+		expect(playerDao.auth).not.toHaveBeenCalled();
 	});
 
-	it('does not change anything when the caller is not authenticated', async () => {
-		vi.mocked(playerDao.auth).mockRejectedValue(new Error('Invalid user token'));
-		await expect(logout(req())).rejects.toThrow('Invalid user token');
-		expect(playerDao.setPlayer).not.toHaveBeenCalled();
+	it('accepts a request without a usable session', async () => {
+		await logout(req());
+		await logout(makeRequest({ headers: { cookie: 'drpg-session=nope.secret' } }));
+		expect(deleteSession).not.toHaveBeenCalled();
 	});
 });
 

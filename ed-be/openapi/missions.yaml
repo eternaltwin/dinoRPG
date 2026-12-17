@@ -318,9 +318,10 @@ paths:
 components:
   securitySchemes:
     bearerAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: base64("{playerId}:{token}")
+      type: apiKey
+      in: cookie
+      name: __Host-drpg-session
       description: >-
-        Authorization: Bearer <base64 of "playerId:token">, decoded and checked by
-        the backend's auth() helper.
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.

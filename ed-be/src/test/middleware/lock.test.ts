@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 
+vi.mock('../../context.js', () => ({ GLOBAL: { config: { selfUrl: new URL('http://localhost:8080/') } } }));
 vi.mock('../../utils/server/sendErrors.js', () => ({ default: vi.fn() }));
 
 import lockMiddleware, { lockKey } from '../../middleware/lock.js';
@@ -31,8 +32,11 @@ describe('lockMiddleware', () => {
 	const call = (method: string, path: string, playerId: string) => {
 		const next = vi.fn();
 		const res = { on: vi.fn() };
-		const authorization = `Basic ${Buffer.from(`${playerId}:token`).toString('base64')}`;
-		lockMiddleware({ method, path, headers: { authorization } } as never, res as never, next);
+		lockMiddleware(
+			{ method, path, headers: { cookie: `drpg-session=${playerId}.secret` } } as never,
+			res as never,
+			next
+		);
 		return next;
 	};
 

@@ -9,7 +9,6 @@ import { defineComponent } from 'vue';
 import { OauthService } from '../services/index.js';
 import { localStore, playerStore } from '../store/index.js';
 import { errorHandler } from '../utils/index.js';
-import { setCookie } from '../utils/cookies';
 
 export default defineComponent({
 	name: 'Authentication',
@@ -29,15 +28,8 @@ export default defineComponent({
 	methods: {
 		async authenticateToET(): Promise<void> {
 			try {
-				const commonData = await OauthService.authenticateUser(
-					this.$route.query.code as string,
-					this.$route.query.state as string
-				);
-				// Set cookies
-				const channel = import.meta.env.VITE_API_RELEASE_CHANNEL;
-				setCookie(`x-drpg-${channel}-user`, commonData.id, 7);
-				setCookie(`x-drpg-${channel}-token`, commonData.connexionToken, 7);
-
+				// The server sets the session cookies
+				await OauthService.authenticateUser(this.$route.query.code as string, this.$route.query.state as string);
 				this.isLogged = true;
 			} catch (err) {
 				errorHandler.handle(err, this.$toast);

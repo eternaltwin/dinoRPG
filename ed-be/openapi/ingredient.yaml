@@ -33,11 +33,12 @@ components:
   securitySchemes:
     authHeader:
       type: apiKey
-      in: header
-      name: authorization
+      in: cookie
+      name: __Host-drpg-session
       description: >-
-        Player identity/token, validated by the business-layer `auth()` helper. Not enforced by
-        express-validator middleware; a missing/invalid identity results in a 500 response (see below).
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.
   schemas:
     IngredientFiche:
       type: object

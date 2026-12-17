@@ -280,7 +280,6 @@ exports.Prisma.NPCScalarFieldEnum = {
 exports.Prisma.PlayerScalarFieldEnum = {
   customText: 'customText',
   name: 'name',
-  connexionToken: 'connexionToken',
   money: 'money',
   quetzuBought: 'quetzuBought',
   leader: 'leader',
@@ -321,6 +320,14 @@ exports.Prisma.PlayerEternaltwinTokenScalarFieldEnum = {
   obtainedAt: 'obtainedAt',
   expiresAt: 'expiresAt',
   checkedAt: 'checkedAt'
+};
+
+exports.Prisma.PlayerSessionScalarFieldEnum = {
+  id: 'id',
+  playerId: 'playerId',
+  secretHash: 'secretHash',
+  createdAt: 'createdAt',
+  expiresAt: 'expiresAt'
 };
 
 exports.Prisma.PlayerIpScalarFieldEnum = {
@@ -1187,6 +1194,7 @@ exports.Prisma.ModelName = {
   NPC: 'NPC',
   Player: 'Player',
   PlayerEternaltwinToken: 'PlayerEternaltwinToken',
+  PlayerSession: 'PlayerSession',
   PlayerIp: 'PlayerIp',
   Dojo: 'Dojo',
   DojoTeam: 'DojoTeam',

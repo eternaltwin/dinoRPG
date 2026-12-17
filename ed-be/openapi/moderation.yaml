@@ -14,12 +14,13 @@ tags:
 components:
   securitySchemes:
     bearerAuth:
-      type: http
-      scheme: bearer
-      description: >
-        Authentication is checked inside the business layer (auth(req) reading the Authorization
-        header), not via Express middleware. A missing or invalid token throws and is reported as
-        a 500 response (see ServerError).
+      type: apiKey
+      in: cookie
+      name: __Host-drpg-session
+      description: >-
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.
   responses:
     ValidationError:
       description: express-validator rejected one or more path/query/body params

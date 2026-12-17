@@ -12,7 +12,7 @@ vi.mock('../../context.js', () => ({
 }));
 vi.mock('../../dao/playerDao.js', () => ({
 	auth: vi.fn(),
-	authPlayer: vi.fn(),
+	authSession: vi.fn(),
 	getClanIdAndNameFromPlayerId: vi.fn()
 }));
 vi.mock('../../dao/clansDao.js', () => ({ createClanMessageRequest: vi.fn(), deleteClanMessageRequest: vi.fn() }));
@@ -24,7 +24,7 @@ import { WebSocket } from 'ws';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import { WsMessageAction } from '@drpg/core/models/serverEvents/WsMessageAction';
 import { SseChannel } from '@drpg/core/models/serverEvents/SseChannel';
-import { auth, authPlayer, getClanIdAndNameFromPlayerId } from '../../dao/playerDao.js';
+import { auth, authSession, getClanIdAndNameFromPlayerId } from '../../dao/playerDao.js';
 import { createClanMessageRequest } from '../../dao/clansDao.js';
 import { checkMessageCanBeDeleted } from '../../business/clanService.js';
 import { answerClanSocketRequest } from '../../business/clanSocketRequestService.js';
@@ -230,7 +230,7 @@ describe('clan socket', () => {
 	const ua = 'jest';
 
 	async function connect(playerId: string, ip: string, clanId = 1) {
-		vi.mocked(auth).mockResolvedValue({ id: playerId, connexionToken: `token-${playerId}` } as never);
+		vi.mocked(auth).mockResolvedValue({ id: playerId, sessionId: `session-${playerId}` } as never);
 		vi.mocked(getClanIdAndNameFromPlayerId).mockResolvedValue({ ClanMember: { clan: { id: clanId } } } as never);
 		const { ticket } = await authenticate(
 			{
@@ -322,7 +322,7 @@ describe('clan socket', () => {
 
 		await processWsIncomingMessage(wss, a.ws.id, Buffer.from(JSON.stringify(request)));
 
-		expect(answerClanSocketRequest).toHaveBeenCalledWith('p-r1', 'token-p-r1', request);
+		expect(answerClanSocketRequest).toHaveBeenCalledWith('p-r1', 'session-p-r1', request);
 		expect(sent(a.client)).toEqual([response]);
 		expect(b.client.send).not.toHaveBeenCalled();
 		expect(createClanMessageRequest).not.toHaveBeenCalled();
@@ -333,7 +333,7 @@ describe('clan socket', () => {
 		const a = await connect('p-banned', '2.0.2.3');
 		const wss = { clients: new Set([a.client]) } as never;
 		vi.mocked(createClanMessageRequest).mockClear();
-		vi.mocked(authPlayer).mockRejectedValueOnce(new ExpectedError('Action forbidden: you have been banned'));
+		vi.mocked(authSession).mockRejectedValueOnce(new ExpectedError('Action forbidden: you have been banned'));
 
 		await expect(
 			processWsIncomingMessage(
@@ -343,7 +343,7 @@ describe('clan socket', () => {
 			)
 		).rejects.toThrow('banned');
 
-		expect(authPlayer).toHaveBeenCalledWith('p-banned', 'token-p-banned');
+		expect(authSession).toHaveBeenCalledWith('p-banned', 'session-p-banned');
 		expect(createClanMessageRequest).not.toHaveBeenCalled();
 		disconnectWsUser(a.ws);
 	});
@@ -436,7 +436,7 @@ describe('clan socket', () => {
 			members: [{ connectionId: a.ws.id, playerId: 'p-snap' }],
 			ghostMembers: 0
 		});
-		expect(JSON.stringify(snapshot)).not.toContain('token-p-snap');
+		expect(JSON.stringify(snapshot)).not.toContain('session-p-snap');
 
 		disconnectWsUser(a.ws);
 		expect(getServerEventsSnapshot().wsConnections.find(c => c.connectionId === a.ws.id)?.stats).toBeNull();

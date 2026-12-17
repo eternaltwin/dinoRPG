@@ -1484,12 +1484,12 @@ components:
   securitySchemes:
     adminAuth:
       type: apiKey
-      in: header
-      name: authorization
+      in: cookie
+      name: __Host-drpg-session
       description: >-
-        Player identity/token, validated by the business-layer `auth()` helper and then
-        checked against the admin role list by the `checkRole` middleware. A non-admin
-        caller gets a 500 response with the plain-text body `Not admin !` (see below).
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.
   schemas:
     Secret:
       type: object

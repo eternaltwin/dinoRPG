@@ -1,13 +1,12 @@
-import { randomUUID } from 'node:crypto';
-import { test as base, expect } from '@playwright/test';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { test as base, expect, type BrowserContext } from '@playwright/test';
 import { PrismaClient } from '@drpg/prisma';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { DATABASE_URL, FRONT_URL, RELEASE_CHANNEL } from './env.js';
+import { DATABASE_URL, FRONT_URL } from './env.js';
 
 export type TestPlayer = {
 	id: string;
 	name: string;
-	token: string;
 };
 
 type PlayerOptions = {
@@ -22,6 +21,22 @@ type Fixtures = {
 	player: TestPlayer;
 	login: (player: TestPlayer) => Promise<void>;
 };
+
+/** Same session as a login: see ed-be/src/dao/sessionDao.ts and ed-be/src/utils/server/session.ts. */
+export async function openSession(db: PrismaClient, context: BrowserContext, player: TestPlayer): Promise<void> {
+	const secret = randomBytes(32).toString('base64url');
+	await db.playerSession.create({
+		data: {
+			playerId: player.id,
+			secretHash: createHash('sha256').update(secret).digest('hex'),
+			expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000)
+		}
+	});
+	await context.addCookies([
+		{ name: 'drpg-session', value: `${player.id}.${secret}`, url: FRONT_URL, httpOnly: true },
+		{ name: 'drpg-logged', value: '1', url: FRONT_URL }
+	]);
+}
 
 export const test = base.extend<Fixtures, { workerDb: PrismaClient }>({
 	workerDb: [
@@ -52,17 +67,12 @@ export const test = base.extend<Fixtures, { workerDb: PrismaClient }>({
 					ranking: { create: {} }
 				}
 			});
-			return { id: player.id, name: player.name, token: player.connexionToken };
+			return { id: player.id, name: player.name };
 		});
 	},
 
-	login: async ({ context }, use) => {
-		await use(async player => {
-			await context.addCookies([
-				{ name: `x-drpg-${RELEASE_CHANNEL}-user`, value: player.id, url: FRONT_URL },
-				{ name: `x-drpg-${RELEASE_CHANNEL}-token`, value: player.token, url: FRONT_URL }
-			]);
-		});
+	login: async ({ context, db }, use) => {
+		await use(player => openSession(db, context, player));
 	},
 
 	player: async ({ createPlayer, login }, use) => {

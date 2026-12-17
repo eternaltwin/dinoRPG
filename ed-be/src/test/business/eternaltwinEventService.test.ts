@@ -19,8 +19,10 @@ vi.mock('../../dao/playerDao.js', () => ({
 	setPlayer: vi.fn(),
 	updateUsernameOnRelatedTables: vi.fn()
 }));
+vi.mock('../../dao/sessionDao.js', () => ({ deletePlayerSessions: vi.fn() }));
 
 import { deleteToken, getToken } from '../../dao/eternaltwinTokenDao.js';
+import { deletePlayerSessions } from '../../dao/sessionDao.js';
 import { kickPlayerFromAllWsChannels } from '../../business/serverEventService.js';
 import { archiveOldUsername, getPlayerName, setPlayer, updateUsernameOnRelatedTables } from '../../dao/playerDao.js';
 import { readUserStoreEvent, type UserStoreEvent } from '@eternaltwin/core/user/user-store-event';
@@ -148,7 +150,7 @@ describe('handleEternaltwinEvent', () => {
 
 			await handleEternaltwinEvent(readUserStoreEvent(body({ event: kind })) as UserStoreEvent);
 
-			expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
+			expect(deletePlayerSessions).toHaveBeenCalledWith(USER_ID);
 			expect(deleteToken).toHaveBeenCalledWith(USER_ID);
 		}
 	);
@@ -174,27 +176,14 @@ describe('readSessionEndingEvent', () => {
 });
 
 describe('endPlayerSessions', () => {
-	it('rotates the connexion token, forgets the Eternaltwin token and closes the WebSockets', async () => {
+	it('closes the sessions, forgets the Eternaltwin token and closes the WebSockets', async () => {
 		vi.mocked(getPlayerName).mockResolvedValue({ id: USER_ID, name: 'p' });
 
 		expect(await endPlayerSessions(USER_ID)).toBe(true);
 
-		expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
+		expect(deletePlayerSessions).toHaveBeenCalledWith(USER_ID);
 		expect(deleteToken).toHaveBeenCalledWith(USER_ID);
 		expect(kickPlayerFromAllWsChannels).toHaveBeenCalledWith(USER_ID);
-	});
-
-	it('gives a new connexion token each time, so a repeated event is harmless', async () => {
-		vi.mocked(getPlayerName).mockResolvedValue({ id: USER_ID, name: 'p' });
-
-		await endPlayerSessions(USER_ID);
-		await endPlayerSessions(USER_ID);
-
-		const tokens = vi
-			.mocked(setPlayer)
-			.mock.calls.map(([, data]) => (data as { connexionToken: string }).connexionToken);
-		expect(tokens).toHaveLength(2);
-		expect(tokens[0]).not.toBe(tokens[1]);
 	});
 
 	it('ignores an unknown player', async () => {
@@ -202,7 +191,7 @@ describe('endPlayerSessions', () => {
 
 		expect(await endPlayerSessions(USER_ID)).toBe(false);
 
-		expect(setPlayer).not.toHaveBeenCalled();
+		expect(deletePlayerSessions).not.toHaveBeenCalled();
 		expect(deleteToken).not.toHaveBeenCalled();
 		expect(kickPlayerFromAllWsChannels).not.toHaveBeenCalled();
 	});
@@ -214,7 +203,7 @@ describe('handleSessionEndingEvent', () => {
 
 		await handleSessionEndingEvent(readSessionEndingEvent(body({ event: 'UserBanned' }))!);
 
-		expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
+		expect(deletePlayerSessions).toHaveBeenCalledWith(USER_ID);
 		expect(deleteToken).toHaveBeenCalledWith(USER_ID);
 		expect(kickPlayerFromAllWsChannels).toHaveBeenCalledWith(USER_ID);
 	});
@@ -224,7 +213,7 @@ describe('handleSessionEndingEvent', () => {
 
 		await handleSessionEndingEvent(readSessionEndingEvent(body({ event: 'UserAccessRevoked' }))!);
 
-		expect(setPlayer).toHaveBeenCalledWith(USER_ID, { connexionToken: expect.any(String) });
+		expect(deletePlayerSessions).toHaveBeenCalledWith(USER_ID);
 		expect(deleteToken).toHaveBeenCalledWith(USER_ID);
 	});
 });

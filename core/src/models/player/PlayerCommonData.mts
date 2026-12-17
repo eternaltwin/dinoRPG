@@ -8,7 +8,6 @@ export interface PlayerCommonData {
 	money: number;
 	dinoz: DinozFiche[];
 	id: string;
-	connexionToken: string;
 	name: string;
 	clanId: number | undefined;
 	clanEvent?: { id: string; endDate: Date };
@@ -23,5 +22,4 @@ export interface PlayerCommonData {
 
 export interface PlayerLoginData {
 	id: string;
-	connexionToken: string;
 }

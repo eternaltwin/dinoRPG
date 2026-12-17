@@ -102,12 +102,9 @@ export const PlayerService = {
 		const res = await http().delete(`/player`);
 		return res.data;
 	},
-	/** Takes the credentials explicitly: the caller clears the cookies without waiting for the answer. */
-	async logout(user: string, token: string): Promise<void> {
-		await http().post('/player/logout', undefined, {
-			silent: true,
-			headers: { Authorization: `Basic ${btoa(`${user}:${token}`)}` }
-		});
+	/** The server closes the session and clears its cookies. */
+	async logout(): Promise<void> {
+		await http().post('/player/logout');
 	},
 	async acceptTos(): Promise<void> {
 		const res = await http().patch('/player/tos');

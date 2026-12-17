@@ -640,11 +640,13 @@ paths:
 components:
   securitySchemes:
     basicAuth:
-      type: http
-      scheme: basic
-      description: >
-        Authorization header is "Basic base64(playerId:connexionToken)" - not a real
-        username/password pair, checked in ed-be/src/dao/playerDao.ts#auth.
+      type: apiKey
+      in: cookie
+      name: __Host-drpg-session
+      description: >-
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.
   parameters:
     dinozId:
       in: path

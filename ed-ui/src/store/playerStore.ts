@@ -7,7 +7,6 @@ import { NotificationSeverity, AdminRole } from '@drpg/prisma/enums';
 import { defineStore } from 'pinia';
 import { PlayerService } from '../services';
 import { useDinozStore } from './dinozStore';
-import { setCookie } from '../utils/cookies';
 import { clanStore } from './clanStore';
 
 export const playerStore = defineStore('playerStore', {
@@ -102,10 +101,6 @@ export const playerStore = defineStore('playerStore', {
 		},
 		async update() {
 			const commonData = await PlayerService.getLoggedInData();
-			// Set cookies
-			const channel = import.meta.env.VITE_API_RELEASE_CHANNEL;
-			setCookie(`x-drpg-${channel}-user`, commonData.id, 7);
-			setCookie(`x-drpg-${channel}-token`, commonData.connexionToken, 7);
 			// Set data in sessionStore
 			this.setMoney(commonData.money);
 			this.setClanId(commonData.clanId);

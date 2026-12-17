@@ -1,6 +1,5 @@
 import axios, { AxiosInstance, InternalAxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
 import urlJoin from 'url-join';
-import { getCookie } from './cookies.js';
 import { useLoadingStore } from '../store';
 
 declare module 'axios' {
@@ -14,6 +13,8 @@ export const API_BASE = urlJoin(API_SERVER.toString(), 'api/v1');
 
 const apiClient: AxiosInstance = axios.create({
 	baseURL: API_BASE,
+	// Sends the session cookie in local development too, where the API is on another port
+	withCredentials: true,
 	timeout: 15000
 });
 
@@ -23,14 +24,6 @@ apiClient.interceptors.request.use(
 		if (!config.silent) {
 			const store = useLoadingStore();
 			store.setLoaderOn();
-		}
-
-		const channel = import.meta.env.VITE_API_RELEASE_CHANNEL;
-		const user = getCookie(`x-drpg-${channel}-user`) || '';
-		const token = getCookie(`x-drpg-${channel}-token`) || '';
-
-		if (user && token) {
-			config.headers.Authorization = `Basic ${btoa(`${user}:${token}`)}`;
 		}
 
 		if (!(config.data instanceof FormData)) {

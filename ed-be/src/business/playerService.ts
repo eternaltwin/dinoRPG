@@ -3,11 +3,11 @@ import { PlayerInfo } from '@drpg/core/models/player/PlayerInfo';
 import { Reward } from '@drpg/core/models/reward/RewardList';
 import { orderDinozList, toDinozFiche, toDinozFicheLite, toDinozPublicFiche } from '@drpg/core/utils/DinozUtils';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
+import { isUuid } from '@drpg/core/utils/isUuid';
 import { convertToPlayerStats } from '@drpg/core/utils/twinoidGoals';
 import { LogType, OfferStatus } from '@drpg/prisma';
 import { createLog } from '../dao/logDao.js';
-import { Request } from 'express';
-import { randomUUID } from 'node:crypto';
+import { Request, Response } from 'express';
 import sanitizeHtml from 'sanitize-html';
 import { getAllDinozFicheLite } from '../dao/dinozDao.js';
 import {
@@ -26,6 +26,8 @@ import {
 	searchPlayersByNameOrId,
 	setPlayer
 } from '../dao/playerDao.js';
+import { deleteSession, renewSession } from '../dao/sessionDao.js';
+import { readSessionCredentials, setSessionCookies } from '../utils/server/session.js';
 import translate from '../utils/server/translate.js';
 import { getAvailableActions } from './dinozService.js';
 import { getLatestTournament } from '../dao/tournamentDao.js';
@@ -62,7 +64,6 @@ export async function getCommonData(req: Request) {
 		money: playerCommonData.money,
 		dinoz: dinoz,
 		id: playerCommonData.id,
-		connexionToken: playerCommonData.connexionToken,
 		name: playerCommonData.name,
 		clanId: playerCommonData.ClanMember?.clanId,
 		playerOptions: {
@@ -104,14 +105,22 @@ export async function acceptTos(req: Request) {
 	await setPlayer(authed.id, { tosAccepted: true });
 }
 
+/** The session lasts as long as the player keeps coming: pushes back its expiry, in database and in the browser. */
+export async function keepSessionAlive(req: Request, res: Response) {
+	const credentials = readSessionCredentials(req);
+	const expiresAt = credentials && (await renewSession(credentials));
+	if (expiresAt) setSessionCookies(res, credentials, expiresAt);
+}
+
 /**
- * @summary Log out: a new connexion token revokes every session of the player, on every device,
- * including a token stolen before. The next Eternaltwin login returns the new token.
+ * @summary Log out: closes the session of this browser. The other devices of the player stay logged in.
+ * Nothing is checked: a banned player, or one whose session is already closed, can log out too.
  */
 export async function logout(req: Request) {
-	// A banned player or one who has not accepted the ToS can log out too
-	const authed = await auth(req, true, true);
-	await setPlayer(authed.id, { connexionToken: randomUUID() });
+	const credentials = readSessionCredentials(req);
+	if (credentials && isUuid(credentials.playerId)) {
+		await deleteSession(credentials);
+	}
 }
 
 /**

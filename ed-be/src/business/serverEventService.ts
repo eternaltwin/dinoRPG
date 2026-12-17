@@ -10,7 +10,7 @@ import { WsChannelData } from '@drpg/core/models/serverEvents/WsChannelData';
 import { ChannelInfos } from '@drpg/core/models/serverEvents/ChannelInfos';
 import { RawData, WebSocket } from 'ws';
 import { WsChannel } from '@drpg/core/models/serverEvents/WsChannel';
-import { Auth, auth, authPlayer, getClanIdAndNameFromPlayerId } from '../dao/playerDao.js';
+import { Auth, auth, authSession, getClanIdAndNameFromPlayerId } from '../dao/playerDao.js';
 import { createClanMessageRequest, deleteClanMessageRequest } from '../dao/clansDao.js';
 import { CreateClanMessage } from '@drpg/core/models/clan/CreateClanMessage';
 import { WsMsgRequest } from '@drpg/core/models/serverEvents/WsMsgRequest';
@@ -132,7 +132,7 @@ export async function authenticate(req: Request, serverEventType: ServerEventTyp
 		userAgent,
 		ipAddress: ip,
 		playerId: authed.id,
-		connexionToken: authed.connexionToken,
+		sessionId: authed.sessionId,
 		timestamp: Date.now(),
 		type: serverEventType
 	});
@@ -340,7 +340,7 @@ async function putUserInWsChannel(ticket: ServerEventTicket, wsId: string): Prom
 	const member: WsChannelData = {
 		connectionId: wsId,
 		playerId: ticket.playerId,
-		connexionToken: ticket.connexionToken
+		sessionId: ticket.sessionId
 	};
 
 	if (channel !== undefined) {
@@ -416,13 +416,13 @@ export async function processWsIncomingMessage(
 	const member = getPlayerWsDataFromChannelData(channel, wsId);
 
 	if (isClanRequest(message)) {
-		const response = await answerClanSocketRequest(member.playerId, member.connexionToken, message);
+		const response = await answerClanSocketRequest(member.playerId, member.sessionId, message);
 		sendMessageToWsConnection(wss, wsId, response);
 		return;
 	}
 
 	// The ticket was checked at connection time, and this connection may have been open for hours.
-	await authPlayer(member.playerId, member.connexionToken);
+	await authSession(member.playerId, member.sessionId);
 
 	if (message.action === WsMessageAction.CREATE) {
 		const dataSaved = await saveWsMessageInDatabase(channel, wsId, message.message);

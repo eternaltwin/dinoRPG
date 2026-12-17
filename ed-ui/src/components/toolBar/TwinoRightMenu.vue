@@ -164,7 +164,7 @@
 						</svg>
 						<span>Forum</span>
 					</RouterLink>
-					<RouterLink class="link" to="/authentication" @click="logOff()">
+					<a class="link" href="/authentication" @click.prevent="logOff()">
 						<svg
 							class="svgLinkIcon logout"
 							focusable="false"
@@ -177,7 +177,7 @@
 							></path>
 						</svg>
 						<span>{{ $t('topBar.rightMenu.logout') }}</span>
-					</RouterLink>
+					</a>
 				</div>
 			</div>
 			<div class="notifications" v-if="notifications.length > 0">
@@ -226,7 +226,6 @@ import { RewardEnum } from '@drpg/core/models/enums/Parser';
 import { rewardList } from '@drpg/core/models/reward/RewardList';
 import { itemList } from '@drpg/core/models/item/ItemList';
 import { ScenarioDetails } from '@drpg/core/models/enums/Scenario';
-import { deleteCookie, getCookie } from '../../utils/cookies.js';
 import PlayerOptions from './PlayerOptions.vue';
 import { CINEMA_LINK } from '../../utils/goTo.js';
 import LiveStats from './LiveStats.vue';
@@ -253,19 +252,18 @@ export default defineComponent({
 		}
 	},
 	methods: {
-		logOff(): void {
-			const channel = import.meta.env.VITE_API_RELEASE_CHANNEL;
-			const user = getCookie(`x-drpg-${channel}-user`);
-			const token = getCookie(`x-drpg-${channel}-token`);
-			if (user && token) {
-				// Revokes the token server side, so a copy of it stops working too. Logged out locally either way.
-				PlayerService.logout(user, token).catch(() => undefined);
+		async logOff(): Promise<void> {
+			try {
+				await PlayerService.logout();
+			} catch (err) {
+				// Still logged in: do not pretend otherwise
+				errorHandler.handle(err, this.$toast);
+				return;
 			}
-			deleteCookie(`x-drpg-${channel}-token`);
-			deleteCookie(`x-drpg-${channel}-user`);
 			useDinozStore().resetStore();
 			this.playerStore.$reset();
 			useMenuStore().setTwinoMenuOpened(false);
+			this.$router.push({ name: 'AuthenticationPage' });
 		},
 		close() {
 			useMenuStore().setTwinoMenuOpened(false);

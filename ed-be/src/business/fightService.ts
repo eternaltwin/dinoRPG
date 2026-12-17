@@ -1,3 +1,4 @@
+import { readSessionCredentials } from '../utils/server/session.js';
 import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { ConditionEnum } from '@drpg/core/models/enums/Parser';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
@@ -813,7 +814,7 @@ export async function replayFight(req: Request): Promise<FightReplay> {
 		}
 		await assertCanReadArchive(fight.metadata, archiveId, playerId);
 		viewerId = playerId;
-	} else if (req.headers.authorization) {
+	} else if (readSessionCredentials(req)) {
 		// Other replays stay public: a logged-in viewer is only needed to mark the fight as watched
 		try {
 			viewerId = (await auth(req)).id;

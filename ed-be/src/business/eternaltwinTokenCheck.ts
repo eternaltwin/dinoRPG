@@ -57,7 +57,7 @@ export function isTokenCheckDue(checkedAt: Date | null, intervalMinutes: number,
 }
 
 /**
- * Periodic check of the Eternaltwin token of a player, called by `authPlayer` once the session is
+ * Periodic check of the Eternaltwin token of a player, called by `auth` once the session is
  * known to be valid. Eternaltwin revokes the tokens of banned users without telling the game:
  * without this check, a player logged in once would stay logged in forever.
  *

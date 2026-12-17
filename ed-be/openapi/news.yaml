@@ -423,11 +423,13 @@ paths:
 components:
   securitySchemes:
     bearerAuth:
-      type: http
-      scheme: bearer
+      type: apiKey
+      in: cookie
+      name: __Host-drpg-session
       description: >-
-        Player token; player id and token are extracted from the
-        Authorization header (see dao/playerDao.ts auth()/noStrictAuth()).
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.
   responses:
     ValidationError:
       description: express-validator found invalid/missing parameters

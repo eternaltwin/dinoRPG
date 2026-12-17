@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import { getCookie } from '../utils/cookies.js';
+import { isLoggedIn } from '../utils/cookies.js';
 import { useMenuStore, playerStore } from '../store';
 
 const router = createRouter({
@@ -536,8 +536,7 @@ const router = createRouter({
 });
 
 router.beforeEach(to => {
-	const channel = import.meta.env.VITE_API_RELEASE_CHANNEL;
-	const isLogged = getCookie(`x-drpg-${channel}-token`) !== null;
+	const isLogged = isLoggedIn();
 	// route to AuthPage if not logged and going to any page
 	if (!isLogged && to.name !== 'AuthenticationPage') {
 		return { name: 'AuthenticationPage' };

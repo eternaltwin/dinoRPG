@@ -15,6 +15,7 @@ import { createToastPlugin } from './utils/toast';
 import dayjs from 'dayjs';
 import { installMarktwinInteractions } from './utils/marktwin';
 import utc from 'dayjs/plugin/utc';
+import { deleteLegacyCookies } from './utils/cookies';
 
 const vueTippyProps = {
 	// The plugin's own directive is registered under another name: `v-tippy` is the sanitizing wrapper below
@@ -32,6 +33,7 @@ const vueTippyProps = {
 };
 
 dayjs.extend(utc);
+deleteLegacyCookies();
 
 const app = createApp(App);
 const pnia = createPinia().use(piniaPluginPersistedstate);

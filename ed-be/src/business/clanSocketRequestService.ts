@@ -3,7 +3,7 @@ import { isUuid } from '@drpg/core/utils/isUuid';
 import { BoardDirection } from '@drpg/core/models/clan/clanChampionship';
 import { WsClanAction, WsClanRequest, WsClanResponse } from '@drpg/core/models/serverEvents/WsClanSocket';
 import { LOGGER } from '../context.js';
-import { Auth, authPlayer } from '../dao/playerDao.js';
+import { Auth, authSession } from '../dao/playerDao.js';
 import { sendWorkerError } from '../utils/server/sendErrors.js';
 import ServerState from '../utils/server/ServerState.js';
 import {
@@ -68,11 +68,11 @@ async function run(authed: Auth, request: WsClanRequest): Promise<unknown> {
 
 /**
  * Answers a clan socket request. Never throws: a refusal is a normal answer and must not cost the player the
- * socket. The ticket is only checked at connection time, so the player is checked again here (ban, token, terms).
+ * socket. The ticket is only checked at connection time, so the player is checked again here (ban, session, terms).
  */
 export async function answerClanSocketRequest(
 	playerId: string,
-	connexionToken: string,
+	sessionId: string,
 	request: WsClanRequest
 ): Promise<WsClanResponse> {
 	const { requestId, action } = request;
@@ -82,7 +82,7 @@ export async function answerClanSocketRequest(
 		if (lock) writeLocks.add(lock);
 		try {
 			if (!ServerState.isReady()) throw new ExpectedError('Server is not ready');
-			const authed = await authPlayer(playerId, connexionToken);
+			const authed = await authSession(playerId, sessionId);
 			const data = await run(authed, request);
 			return { type: 'response', requestId, ok: true, data: (data ?? null) as never };
 		} finally {

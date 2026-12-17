@@ -5,6 +5,7 @@ import { Logger } from '../../logger/index.js';
 import fs from 'fs';
 import { GLOBAL } from '../../context.js';
 import { Player } from '@drpg/prisma';
+import { readSessionCredentials } from './session.js';
 import { removeIcons } from '../string.js';
 import { fileURLToPath } from 'node:url';
 
@@ -180,18 +181,10 @@ ${error.stack}
 				{ name: 'Status', value: res.statusMessage || '', inline: true }
 			);
 
-			if (res.req.headers.authorization) {
-				const [playerId] = Buffer.from(res.req.headers.authorization.split(' ')[1] || '', 'base64')
-					.toString()
-					.split(':');
-				// Request auth
-				if (playerId) {
-					embed.addFields({
-						name: 'PlayerId',
-						value: playerId,
-						inline: true
-					});
-				}
+			// Player the request claims to come from
+			const playerId = readSessionCredentials(res.req)?.playerId;
+			if (playerId) {
+				embed.addFields({ name: 'PlayerId', value: playerId, inline: true });
 			}
 
 			// Request params

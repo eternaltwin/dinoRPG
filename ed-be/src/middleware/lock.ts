@@ -1,7 +1,7 @@
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import type { Request, Response, NextFunction } from 'express';
-import { apiRoutes } from '../constants/index.js';
 import sendError from '../utils/server/sendErrors.js';
+import { readSessionCredentials } from '../utils/server/session.js';
 
 const locks = new Map<string, NodeJS.Timeout>();
 
@@ -32,26 +32,10 @@ export function lockKey(method: string, path: string, playerId: string) {
 export default function lockMiddleware(req: Request, res: Response, next: NextFunction) {
 	const { method, path } = req;
 
-	// Eternaltwin signs every event with the same Basic login and may post several at once. Locking
-	// on it would reject the concurrent ones, and Eternaltwin never sends a failed event again.
-	if (path === apiRoutes.eternalTwinEventsRoute) {
-		return next();
-	}
+	const credentials = readSessionCredentials(req);
 
-	const {
-		headers: { authorization }
-	} = req;
-
-	if (authorization) {
-		const [id] = Buffer.from(authorization.split(' ')[1] || '', 'base64')
-			.toString()
-			.split(':');
-
-		if (!id || id === 'null') {
-			return sendError(res, new ExpectedError('Invalid authorization header content'));
-		}
-
-		const key = lockKey(method, path, id);
+	if (credentials) {
+		const key = lockKey(method, path, credentials.playerId);
 
 		if (locks.has(key)) {
 			return sendError(res, new ExpectedError('Too many requests'));

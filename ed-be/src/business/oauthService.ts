@@ -17,6 +17,7 @@ import { Config } from '../config/config.js';
 import { createLog } from '../dao/logDao.js';
 import { createPlayer, getCommonDataRequest, grantDailyLoginBonus } from '../dao/playerDao.js';
 import { upsertToken } from '../dao/eternaltwinTokenDao.js';
+import { createSession } from '../dao/sessionDao.js';
 import { increaseItemQuantity } from '../dao/playerItemDao.js';
 import { addPlayerInRanking } from '../dao/rankingDao.js';
 import { PismaClientLocal, prisma } from '../prisma.js';
@@ -25,6 +26,7 @@ import sendError from '../utils/server/sendErrors.js';
 import { getAvailableActions } from './dinozService.js';
 import { eventState } from './clanWar.js';
 import { renamePlayer } from './eternaltwinEventService.js';
+import { setSessionCookies } from '../utils/server/session.js';
 import { gameConfig } from '../utils/gameConfig.js';
 
 /**
@@ -34,6 +36,11 @@ import { gameConfig } from '../utils/gameConfig.js';
  * `@eternaltwin/client-node` is generated and does not carry this code yet.
  */
 const TOS_NOT_ACCEPTED = 'Q1012';
+
+async function openSession(res: Response, playerId: string) {
+	const { credentials, expiresAt } = await createSession(playerId);
+	setSessionCookies(res, credentials, expiresAt);
+}
 
 export class OAuth {
 	#oauthClient: RfcOauthClient;
@@ -61,9 +68,6 @@ export class OAuth {
 	}
 
 	public redirect(_req: Request, res: Response) {
-		// Disable CORS
-		res.header('Access-Control-Allow-Origin', '*');
-
 		try {
 			// Eternaltwin echoes `state` back without checking it, so the unpredictable part is
 			// ours. `rfp` goes to the browser that starts the flow and comes back on the callback;
@@ -80,9 +84,6 @@ export class OAuth {
 	}
 
 	public async token(req: Request, res: Response<PlayerLoginData>) {
-		// Disable CORS
-		res.header('Access-Control-Allow-Origin', '*');
-
 		try {
 			// The player declined consent: Eternaltwin sends `error` instead of `code`.
 			if (req.query.error === 'access_denied') {
@@ -148,10 +149,8 @@ export class OAuth {
 				}
 				await createLog(LogType.PlayerCreated, player.id, undefined, player.name.toString(), player.id);
 				await upsertToken(player.id, token.accessToken, this.#config.eternaltwin.scope, expiresAt);
-				res.send({
-					id: player.id,
-					connexionToken: player.connexionToken
-				});
+				await openSession(res, player.id);
+				res.send({ id: player.id });
 				return;
 			}
 
@@ -189,12 +188,8 @@ export class OAuth {
 				d.actions = await getAvailableActions(d, player);
 			}
 
-			const commonData: PlayerLoginData = {
-				id: player.id,
-				connexionToken: player.connexionToken
-			};
-
-			res.send(commonData);
+			await openSession(res, player.id);
+			res.send({ id: player.id });
 		} catch (error: unknown) {
 			if (error instanceof GetAccessTokenError) {
 				switch (error?.eternaltwin?.code) {

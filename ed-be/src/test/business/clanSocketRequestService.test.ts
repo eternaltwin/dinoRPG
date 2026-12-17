@@ -7,7 +7,7 @@ vi.mock('../../context.js', () => ({
 	LOGGER: { warn: vi.fn(), log: vi.fn(), error: vi.fn(), info: vi.fn() },
 	DISCORD: { sendError: vi.fn() }
 }));
-vi.mock('../../dao/playerDao.js', () => ({ authPlayer: vi.fn() }));
+vi.mock('../../dao/playerDao.js', () => ({ authSession: vi.fn() }));
 vi.mock('../../utils/server/sendErrors.js', () => ({ sendWorkerError: vi.fn() }));
 vi.mock('../../utils/server/ServerState.js', () => ({ default: { isReady: vi.fn() } }));
 vi.mock('../../business/clanChampionshipMatchService.js', () => ({
@@ -19,7 +19,7 @@ vi.mock('../../business/clanChampionshipMatchService.js', () => ({
 }));
 vi.mock('../../business/clanChampionshipService.js', () => ({ registerClan: vi.fn(), unregisterClan: vi.fn() }));
 
-import { authPlayer } from '../../dao/playerDao.js';
+import { authSession } from '../../dao/playerDao.js';
 import { sendWorkerError } from '../../utils/server/sendErrors.js';
 import ServerState from '../../utils/server/ServerState.js';
 import {
@@ -41,14 +41,14 @@ const answer = (action: WsClanAction, payload?: unknown) =>
 beforeEach(() => {
 	vi.clearAllMocks();
 	vi.mocked(ServerState.isReady).mockReturnValue(true);
-	vi.mocked(authPlayer).mockResolvedValue(authed as never);
+	vi.mocked(authSession).mockResolvedValue(authed as never);
 });
 
 describe('answerClanSocketRequest', () => {
 	it('checks the player with the credentials of the connection, then answers with the same requestId', async () => {
 		vi.mocked(moveOnBoard).mockResolvedValue({ fight: null });
 		const res = await answer(WsClanAction.CHAMPIONSHIP_MOVE, { dinozId: 5, direction: BoardDirection.E });
-		expect(authPlayer).toHaveBeenCalledWith('p1', 'token');
+		expect(authSession).toHaveBeenCalledWith('p1', 'token');
 		expect(moveOnBoard).toHaveBeenCalledWith(authed, 5, BoardDirection.E);
 		expect(res).toEqual({ type: 'response', requestId: 'r1', ok: true, data: { fight: null } });
 	});
@@ -60,7 +60,7 @@ describe('answerClanSocketRequest', () => {
 	});
 
 	it('runs nothing for a banned player or an outdated token', async () => {
-		vi.mocked(authPlayer).mockRejectedValue(new ExpectedError('Action forbidden: you have been banned'));
+		vi.mocked(authSession).mockRejectedValue(new ExpectedError('Action forbidden: you have been banned'));
 		const res = await answer(WsClanAction.CHAMPIONSHIP_ENTER, { dinozId: 5 });
 		expect(enterBoard).not.toHaveBeenCalled();
 		expect(res).toEqual({

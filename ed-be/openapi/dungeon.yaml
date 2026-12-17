@@ -184,12 +184,13 @@ paths:
 components:
   securitySchemes:
     playerAuth:
-      type: http
-      scheme: basic
-      description: >
-        `Authorization: Basic base64(playerId:token)` — checked by
-        ed-be/src/dao/playerDao.ts `auth()`. Not standard username/password,
-        just reuses the Basic encoding for playerId:token.
+      type: apiKey
+      in: cookie
+      name: __Host-drpg-session
+      description: >-
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.
 
   schemas:
     ErrorMessage:

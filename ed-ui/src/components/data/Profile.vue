@@ -112,7 +112,6 @@ import { errorHandler } from '../../utils/index.js';
 import { localStore, playerStore, useDinozStore } from '../../store/index.js';
 import { goTo } from '../../utils/goTo.js';
 import { Reward } from '@drpg/core/models/reward/RewardList';
-import { deleteCookie } from '../../utils/cookies.js';
 import { Tippy } from 'vue-tippy';
 import { formatDate } from '../../utils/formatDateTime';
 import DZButton from '../common/DZButton.vue';
@@ -188,9 +187,7 @@ export default defineComponent({
 
 			if (res) {
 				try {
-					const channel = import.meta.env.VITE_API_RELEASE_CHANNEL;
 					await PlayerService.resetAccount();
-					deleteCookie(`x-drpg-${channel}-token`);
 					useDinozStore().resetStore();
 					this.playerStore.$reset();
 					this.$router.go(0);

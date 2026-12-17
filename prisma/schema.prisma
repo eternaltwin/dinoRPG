@@ -278,7 +278,6 @@ model NPC {
 model Player {
   customText             String?
   name                   String                  @db.VarChar
-  connexionToken         String                  @default(dbgenerated("uuid_generate_v4()")) @db.Uuid
   money                  Int
   quetzuBought           Int
   leader                 Boolean                 @default(false)
@@ -352,6 +351,7 @@ model Player {
   dinozBuilds            DinozBuild[]
   dungeonRuns            DungeonRun[]
   eternaltwinToken       PlayerEternaltwinToken?
+  sessions               PlayerSession[]
 
   @@map("player")
 }
@@ -373,11 +373,25 @@ model PlayerEternaltwinToken {
   obtainedAt  DateTime  @default(now()) @db.Timestamp(6)
   expiresAt   DateTime? @db.Timestamp(6)
   /// Last time the token was confirmed against Eternaltwin (`auth/self`), at login or by the periodic
-  /// check of `authPlayer`. Eternaltwin revokes the tokens of banned users without telling the game:
+  /// check of `auth`. Eternaltwin revokes the tokens of banned users without telling the game:
   /// this is how a revoked token is noticed. `null` until the first check.
   checkedAt   DateTime? @db.Timestamp(6)
 
   @@map("player_eternaltwin_token")
+}
+
+/// A logged-in browser. `secretHash` is the SHA-256 of the secret held by its session cookie.
+model PlayerSession {
+  id         String   @id @default(uuid()) @db.Uuid
+  playerId   String   @db.Uuid
+  player     Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  secretHash String   @unique @db.Char(64)
+  createdAt  DateTime @default(now()) @db.Timestamp(6)
+  expiresAt  DateTime @db.Timestamp(6)
+
+  @@index([playerId])
+  @@index([expiresAt])
+  @@map("player_session")
 }
 
 model PlayerIp {

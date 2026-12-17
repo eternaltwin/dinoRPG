@@ -6,7 +6,7 @@ export interface ServerEventTicket {
 	userAgent: string;
 	ipAddress: string;
 	playerId: string;
-	connexionToken: string;
+	sessionId: string;
 	timestamp: number;
 	type: ServerEventType;
 }

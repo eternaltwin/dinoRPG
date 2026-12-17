@@ -18,6 +18,7 @@ import { increaseItemQuantity } from './playerItemDao.js';
 import { updateCompletion } from './rankingDao.js';
 import { setSpecificStat } from './trackingDao.js';
 import { markPlayerForgotten } from '../utils/server/activityQueue.js';
+import { hashSessionSecret, readSessionCredentials } from '../utils/server/session.js';
 import { withSpan } from '../utils/server/tracing.js';
 import { gameConfig } from '../utils/gameConfig.js';
 import { checkEternaltwinToken } from '../business/eternaltwinTokenCheck.js';
@@ -29,7 +30,6 @@ export async function createPlayer(newPlayer: Prisma.PlayerCreateInput) {
 			select: {
 				id: true,
 				name: true,
-				connexionToken: true,
 				money: true,
 				lang: true,
 				engineer: true,
@@ -121,158 +121,108 @@ export async function getToolTipInfos(playerId: string) {
 	});
 }
 
-export function extractIdFromAuthorization(request: Request) {
-	const {
-		headers: { authorization }
-	} = request;
-	if (authorization) {
-		const [playerId, token] = Buffer.from(authorization.split(' ')[1] || '', 'base64')
-			.toString()
-			.split(':');
-		return { playerId, token };
-	} else {
-		return { playerId: undefined, token: undefined };
+/**
+ * The player of an open session. A player whose account was deleted has no session left.
+ * @throws ExpectedError `Invalid user token` if the session is closed, expired or unknown
+ */
+async function getSessionPlayer(where: { id: string; playerId: string } | { secretHash: string; playerId: string }) {
+	const session = await prisma.playerSession.findUnique({
+		where,
+		select: {
+			id: true,
+			expiresAt: true,
+			player: {
+				select: {
+					id: true,
+					lang: true,
+					banCase: true,
+					name: true,
+					lastLogin: true,
+					matelasseur: true,
+					lastVersionSeen: true,
+					clanId: true,
+					tosAccepted: true,
+					eternaltwinToken: { select: { checkedAt: true } }
+				}
+			}
+		}
+	});
+	if (!session || session.expiresAt <= new Date()) {
+		throw new ExpectedError('Invalid user token');
 	}
+	const { eternaltwinToken, ...player } = session.player;
+	return { user: { ...player, sessionId: session.id }, eternaltwinToken };
+}
+
+type SessionPlayer = Awaited<ReturnType<typeof getSessionPlayer>>;
+
+/** Finds the session of a request from its cookie, `null` if the request has none. */
+async function getRequestPlayer(request: Request): Promise<SessionPlayer | null> {
+	const credentials = readSessionCredentials(request);
+	if (!credentials) {
+		return null;
+	}
+	if (!isUuid(credentials.playerId)) {
+		throw new ExpectedError('Invalid user token');
+	}
+	return getSessionPlayer({ secretHash: hashSessionSecret(credentials.secret), playerId: credentials.playerId });
 }
 
 export type Auth = Awaited<ReturnType<typeof auth>>;
 export async function auth(request: Request, banByPass = false, tosByPass = false) {
 	return withSpan(auth.name, async () => {
-		const {
-			headers: { authorization }
-		} = request;
-
-		if (!authorization) {
+		const found = await getRequestPlayer(request);
+		if (!found) {
 			throw new ExpectedError('You are not logged in');
 		}
-
-		const { playerId, token } = extractIdFromAuthorization(request);
-
-		if (!playerId || !token || playerId === 'null' || token === 'null') {
-			throw new ExpectedError('Invalid authorization header content');
-		}
-
-		if (!isUuid(playerId)) {
-			throw new ExpectedError('Invalid user ID');
-		}
-
-		return authPlayer(playerId, token, banByPass, tosByPass);
+		return checkPlayer(found, banByPass, tosByPass);
 	});
 }
 
-/** The checks of `auth` for a caller that already holds the credentials (a socket has no request to read them from). */
-export async function authPlayer(playerId: string, token: string, banByPass = false, tosByPass = false) {
-	return withSpan(authPlayer.name, async () => {
-		const found = await prisma.player.findFirst({
-			where: {
-				id: playerId
-			},
-			select: {
-				id: true,
-				lang: true,
-				banCase: true,
-				connexionToken: true,
-				name: true,
-				lastLogin: true,
-				matelasseur: true,
-				lastVersionSeen: true,
-				clanId: true,
-				tosAccepted: true,
-				eternaltwinToken: { select: { checkedAt: true } }
-			}
-		});
+/** The checks of `auth` for a socket: it was opened by a session, and has no request to read it from. */
+export async function authSession(playerId: string, sessionId: string) {
+	return withSpan(authSession.name, async () => checkPlayer(await getSessionPlayer({ id: sessionId, playerId })));
+}
 
-		if (!found) {
-			throw new ExpectedError('User not found');
-		}
+async function checkPlayer({ user, eternaltwinToken }: SessionPlayer, banByPass = false, tosByPass = false) {
+	// Logs the player out if Eternaltwin revoked their token (throttled, fails open)
+	await checkEternaltwinToken(user.id, eternaltwinToken);
 
-		const { eternaltwinToken, ...user } = found;
+	if (user.banCase && !banByPass) {
+		throw new ExpectedError('Action forbidden: you have been banned');
+	}
 
-		if (user.connexionToken !== token) {
-			throw new ExpectedError('Invalid user token');
-		}
+	if (!user.tosAccepted && !tosByPass) {
+		throw new ExpectedError('Terms of service not accepted');
+	}
 
-		// Logs the player out if Eternaltwin revoked their token (throttled, fails open)
-		await checkEternaltwinToken(user.id, eternaltwinToken ?? null);
+	await recordVisit(user);
+	return user;
+}
 
-		if (user.banCase && !banByPass) {
-			throw new ExpectedError('Action forbidden: you have been banned');
-		}
+async function recordVisit(user: SessionPlayer['user']) {
+	// First login of the day: the bonus is granted once, even to concurrent requests
+	if (!dayjs().isSame(user.lastLogin, 'day')) {
+		await grantDailyLoginBonus(user);
+	}
 
-		if (!user.tosAccepted && !tosByPass) {
-			throw new ExpectedError('Terms of service not accepted');
-		}
-
-		// First login of the day: the bonus is granted once, even to concurrent requests
-		if (!dayjs().isSame(user.lastLogin, 'day')) {
-			await grantDailyLoginBonus(user);
-		}
-
-		if (user.lastVersionSeen !== VERSION) {
-			await prisma.player.update({
-				where: {
-					id: user.id
-				},
-				data: {
-					lastVersionSeen: VERSION
-				}
-			});
-		}
-
-		return user;
-	});
+	if (user.lastVersionSeen !== VERSION) {
+		await prisma.player.update({ where: { id: user.id }, data: { lastVersionSeen: VERSION } });
+	}
 }
 
 // Used for maybe not authenticated endpoints
 export async function noStrictAuth(request: Request, banByPass = false) {
 	return withSpan(noStrictAuth.name, async () => {
-		const {
-			headers: { authorization }
-		} = request;
-		if (!authorization) {
+		const found = await getRequestPlayer(request);
+		if (!found) {
 			return;
 		}
-		if (typeof authorization !== 'string') {
-			throw new ExpectedError('Invalid authorization header');
-		}
-
-		const { playerId, token } = extractIdFromAuthorization(request);
-
-		if (!playerId || !token || playerId === 'null' || token === 'null') {
-			throw new ExpectedError('Invalid authorization header content');
-		}
-		if (!isUuid(playerId)) {
-			throw new ExpectedError('Invalid user ID');
-		}
-		const user = await prisma.player.findFirst({
-			where: { id: playerId },
-			select: {
-				id: true,
-				lang: true,
-				banCase: true,
-				connexionToken: true,
-				name: true,
-				lastLogin: true,
-				matelasseur: true,
-				lastVersionSeen: true
-			}
-		});
-		if (!user) {
-			throw new ExpectedError('User not found');
-		}
-		if (user.connexionToken !== token) {
-			throw new ExpectedError('Invalid user token');
-		}
+		const { user } = found;
 		if (user.banCase && !banByPass) {
 			throw new ExpectedError('Action forbidden: you have been banned');
 		}
-		// First login of the day: the bonus is granted once, even to concurrent requests
-		if (!dayjs().isSame(user.lastLogin, 'day')) {
-			await grantDailyLoginBonus(user);
-		}
-		if (user.lastVersionSeen !== VERSION) {
-			await prisma.player.update({ where: { id: user.id }, data: { lastVersionSeen: VERSION } });
-		}
+		await recordVisit(user);
 		return user;
 	});
 }
@@ -372,7 +322,7 @@ export async function grantDailyLoginBonus(user: { id: string; name: string; mat
 }
 
 /**
- * Everything the game stores about a player, for the export of their own data. Credentials (connection token,
+ * Everything the game stores about a player, for the export of their own data. Credentials (sessions,
  * Eternaltwin token) are left out, and so is what identifies other players (who reported them, the targets of
  * their reports).
  */
@@ -380,7 +330,6 @@ export async function getPlayerExportData(playerId: string) {
 	return withSpan(getPlayerExportData.name, async () => {
 		return prisma.player.findUnique({
 			where: { id: playerId },
-			omit: { connexionToken: true },
 			include: {
 				dinoz: { include: { skills: true, status: true, items: true, missions: true } },
 				items: true,
@@ -658,7 +607,6 @@ export async function getCommonDataRequest(playerId: string) {
 				where: { id: playerId },
 				select: {
 					id: true,
-					connexionToken: true,
 					name: true,
 					money: true,
 					lang: true,

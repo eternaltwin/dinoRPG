@@ -7,6 +7,7 @@ import {
 	getAccountData,
 	getCommonData,
 	getDinozList,
+	keepSessionAlive,
 	logout,
 	playerToolTip,
 	resetAccount,
@@ -18,6 +19,7 @@ import { apiRoutes } from '../constants/index.js';
 import { auth, getPlayerMoney, updatePlayerLanguage } from '../dao/playerDao.js';
 import { checkLB } from '../business/eternaltwinService.js';
 import sendError from '../utils/server/sendErrors.js';
+import { clearSessionCookies } from '../utils/server/session.js';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import { Lang } from '@drpg/prisma';
 
@@ -32,6 +34,7 @@ routes.get(`${commonPath}/commondata`, async (req: Request, res: Response) => {
 
 	try {
 		const response = await getCommonData(req);
+		await keepSessionAlive(req, res);
 		return res.status(200).send(response);
 	} catch (err) {
 		sendError(res, err);
@@ -86,6 +89,8 @@ routes.patch(`${commonPath}/tos`, [], async (req: Request, res: Response) => {
 routes.post(`${commonPath}/logout`, [], async (req: Request, res: Response) => {
 	try {
 		await logout(req);
+		// Not for another site, which could otherwise log the player out: its requests come without cookies
+		if (req.headers.cookie) clearSessionCookies(res);
 		return res.status(200).send();
 	} catch (err) {
 		sendError(res, err);
@@ -231,6 +236,7 @@ routes.delete(commonPath, [], async (req: Request, res: Response) => {
 
 	try {
 		const response = await resetAccount(req);
+		clearSessionCookies(res);
 		return res.status(200).send(response);
 	} catch (err) {
 		sendError(res, err);

@@ -59,11 +59,12 @@ components:
   securitySchemes:
     authHeader:
       type: apiKey
-      in: header
-      name: authorization
+      in: cookie
+      name: __Host-drpg-session
       description: >-
-        Custom "playerId:token" style authorization header (not a standard bearer
-        token) checked by the backend's own auth() function.
+        Session cookie (HttpOnly) set at login, checked by auth() in ed-be/src/dao/playerDao.ts. It is named
+        `drpg-session` over plain HTTP, and ignored if the request comes from another site. A missing or closed
+        session gives a 500 response with a plain-text message.
   responses:
     ValidationError:
       description: express-validator request validation failed

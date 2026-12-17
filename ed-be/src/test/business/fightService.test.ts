@@ -11,7 +11,7 @@ import { GameEvent } from '@drpg/core/models/event/Events';
 
 vi.mock('../../context.js', () => ({
 	LOGGER: { error: vi.fn(), log: vi.fn(), warn: vi.fn() },
-	GLOBAL: { config: {} }
+	GLOBAL: { config: { selfUrl: new URL('http://localhost:8080/') } }
 }));
 vi.mock('../../dao/dinozDao.js', () => ({
 	claimDinozActions: vi.fn(),
@@ -685,7 +685,7 @@ describe('replayFight', () => {
 				metadata: null
 			} as never);
 		const authedReq = () =>
-			makeRequest({ params: { archiveId: 'a1' }, headers: { authorization: 'Basic x' } } as never);
+			makeRequest({ params: { archiveId: 'a1' }, headers: { cookie: 'drpg-session=p1.x' } } as never);
 		it('marks the fight as watched when the viewer is logged in', async () => {
 			publicArchive();
 			await replayFight(authedReq());

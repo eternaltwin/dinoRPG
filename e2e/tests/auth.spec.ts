@@ -1,4 +1,5 @@
 import { expect, test } from '../support/fixtures.js';
+import { API_URL, FRONT_URL } from '../support/env.js';
 
 test('an anonymous visitor is sent to the Eternaltwin login page', async ({ page }) => {
 	await page.goto('/ranking/player?page=1');
@@ -91,4 +92,68 @@ test('the notification stream comes back after it drops', async ({ page, player 
 	// Each drop asks for a fresh ticket: the one in the URL of the dropped stream was consumed.
 	await expect.poll(() => counts.authentications, { timeout: 15_000 }).toBe(3);
 	await expect.poll(() => counts.streams).toBe(3);
+});
+
+test('logging out closes the session of this browser only', async ({ page, context, player, db }) => {
+	const otherDevice = await db.playerSession.create({
+		data: { playerId: player.id, secretHash: player.id.padEnd(64, '0'), expiresAt: new Date(Date.now() + 86_400_000) }
+	});
+	await page.goto('/');
+	await expect(page.locator('#accountList .money')).toBeVisible();
+	expect(await page.evaluate(() => document.cookie)).not.toContain('drpg-session');
+
+	await page.locator('a[href="/authentication"]').dispatchEvent('click');
+
+	await expect(page).toHaveURL(/\/authentication$/);
+	expect((await context.cookies()).filter(cookie => cookie.name.startsWith('drpg-'))).toEqual([]);
+	const left = await db.playerSession.findMany({ where: { playerId: player.id } });
+	expect(left.map(session => session.id)).toEqual([otherDevice.id]);
+});
+
+test('a session closed elsewhere sends the player back to the login page', async ({ page, player, db }) => {
+	await page.goto('/');
+	await expect(page.locator('#accountList .money')).toBeVisible();
+
+	await db.playerSession.deleteMany({ where: { playerId: player.id } });
+	await page.goto('/ranking/player?page=1');
+
+	await expect(page).toHaveURL(/\/authentication$/);
+});
+
+test('the expiry of the session moves while the player keeps coming', async ({ page, context, player, db }) => {
+	await db.playerSession.updateMany({
+		where: { playerId: player.id },
+		data: { expiresAt: new Date(Date.now() + 86_400_000) }
+	});
+	const renewed = page.waitForResponse(response => response.url().endsWith('/player/commondata'));
+	await page.goto('/');
+	await renewed;
+
+	const inFiveDays = Date.now() + 5 * 86_400_000;
+	const { expiresAt } = await db.playerSession.findFirstOrThrow({ where: { playerId: player.id } });
+	expect(expiresAt.getTime()).toBeGreaterThan(inFiveDays);
+	const cookie = (await context.cookies()).find(({ name }) => name === 'drpg-session');
+	expect(cookie).toMatchObject({ httpOnly: true, sameSite: 'Lax' });
+	expect(cookie!.expires * 1000).toBeGreaterThan(inFiveDays);
+});
+
+test('the session cookie is ignored on a request from another origin', async ({ page, context, player, db }) => {
+	const url = `${API_URL}/api/v1/player/logout`;
+	const foreign = await context.request.post(url, { headers: { origin: 'https://emush.eternaltwin.org' } });
+	expect(foreign.headers()['set-cookie']).toBeUndefined();
+	expect(foreign.headers()['access-control-allow-credentials']).toBeUndefined();
+	expect(await db.playerSession.count({ where: { playerId: player.id } })).toBe(1);
+
+	await context.request.post(url, { headers: { origin: FRONT_URL } });
+	expect(await db.playerSession.count({ where: { playerId: player.id } })).toBe(0);
+});
+
+test('the credentials of the former cookies are erased', async ({ page, context, player }) => {
+	await context.addCookies([
+		{ name: 'x-drpg-e2e-user', value: player.id, url: FRONT_URL },
+		{ name: 'x-drpg-e2e-token', value: 'old', url: FRONT_URL }
+	]);
+	await page.goto('/');
+	await expect(page.locator('#accountList .money')).toBeVisible();
+	expect((await context.cookies()).filter(cookie => cookie.name.startsWith('x-drpg-'))).toEqual([]);
 });

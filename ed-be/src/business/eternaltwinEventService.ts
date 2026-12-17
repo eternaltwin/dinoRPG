@@ -1,10 +1,11 @@
 import { EternaltwinNodeClient } from '@eternaltwin/client-node';
 import type { UserStoreEvent } from '@eternaltwin/core/user/user-store-event';
 import { UserStoreEventKind } from '@eternaltwin/core/user/user-store-event-kind';
-import { randomUUID, timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual } from 'node:crypto';
 import { GLOBAL, LOGGER } from '../context.js';
 import { deleteToken, getToken } from '../dao/eternaltwinTokenDao.js';
 import { archiveOldUsername, getPlayerName, setPlayer, updateUsernameOnRelatedTables } from '../dao/playerDao.js';
+import { deletePlayerSessions } from '../dao/sessionDao.js';
 import { kickPlayerFromAllWsChannels } from './serverEventService.js';
 
 /**
@@ -48,18 +49,18 @@ export function readSessionEndingEvent(raw: unknown): SessionEndingEvent | null 
 }
 
 /**
- * End every session of a player: a new connexion token invalidates the ones held by their browsers
- * (as a logout does), the stored Eternaltwin access token is forgotten, and their WebSocket
- * connections are closed. The next Eternaltwin login gives them a new token, if Eternaltwin lets them.
+ * End every session of a player: their browsers are logged out, the stored Eternaltwin access token
+ * is forgotten, and their WebSocket connections are closed. The next Eternaltwin login opens a new
+ * session, if Eternaltwin lets them.
  *
- * Idempotent: an event received twice only rotates the token again. An unknown player is ignored.
+ * Idempotent: an event received twice finds nothing left to end. An unknown player is ignored.
  */
 export async function endPlayerSessions(playerId: string): Promise<boolean> {
 	const player = await getPlayerName(playerId);
 	if (player === null) return false;
-	await setPlayer(playerId, { connexionToken: randomUUID() });
+	await deletePlayerSessions(playerId);
 	await deleteToken(playerId);
-	// Every connection checks the connexion token at its next message: closing them tells the player now.
+	// Every connection checks its session at its next message: closing them tells the player now.
 	kickPlayerFromAllWsChannels(playerId);
 	return true;
 }
