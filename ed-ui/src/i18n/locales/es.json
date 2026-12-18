@@ -3526,9 +3526,9 @@
 				"skull": "¡Ooohh oh oh oh oh! ¡Muldero querido! ¡Te siento más cerca de mí!"
 			},
 			"skully3": {
-				"bao?": "¿¿¿Qué??? ¿¿Señorita Bao?? Pero... ¿por quién me tomas? .......... Si buscas a mi hermana, debe de estar con el nieto del ArchiDorogon: \"el Venerable\" (como le gusta que le llamen ahora).... Por cierto, si un día su padre se entera, se va a enterar de lo que es bueno...",
+				"bao?": "¿¿¿Qué??? ¿¿Señorita Bao?? Pero... ¿por quién me tomas? .......... Si buscas a mi hermana, debe de estar con el nieto del Archidorogón: \"el Venerable\" (como le gusta que le llamen ahora).... Por cierto, si un día su padre se entera, se va a enterar de lo que es bueno...",
 				"missBao": "¿¿¿Qué??? ¿¿Señorita Bao?? Pero vamos... hacía una eternidad que no me llamaban así.\nTe lo ruego, joven hombre, usa mi nombre corriente, llámame Babe...",
-				"baoBabe1": "¿Quieres mi consejo? Escucha, debo primero terminar mi partida de damas con el nieto del ArchiDorogon. Su abuelo me hizo prometer que viniera a hacerle compañía de vez en cuando... ¿qué dirías de ir a cazar algunos goblins mientras termino?",
+				"baoBabe1": "¿Quieres mi consejo? Escucha, debo primero terminar mi partida de damas con el nieto del Archidorogón. Su abuelo me hizo prometer que viniera a hacerle compañía de vez en cuando... ¿qué dirías de ir a cazar algunos goblins mientras termino?",
 				"baoBabe2": "¡Ya está! ¡Terminé! Lo he vencido sin problemas. ¡Me encanta cabrearlo! Se pone tan mono cuando sus fosas nasales empiezan a soplar vapor. Bueno, ¿no querías pedirme consejo?",
 				"baoBabe3": ".......... ¿Oh? ¿de veras? ..... La solución a este tipo de bonedicción es muy simple: es suficiente con que alguien guarde una parte de Calaveri con él para no olvidar nada... ¡Hasta pronto amigo!",
 				"skull": "¡Oh oh oh oh oh! ¡Ya tenemos la solución para mi bonedicción! Ten, toma eso, de esta manera no olvidarás el camino al Cementerio, ¡ni a tu querida Calaveri!"
@@ -3987,7 +3987,7 @@
 			"warza": "Este orbe oscuro recompensa tu increíble victoria en la 17ª Guerra de Maná.",
 			"warzb": "Este orbe de hielo del Monte Blanco recompensa tu valentía en esta 17.ª Guerra de Maná.",
 			"warzc": "Este orbe de fuego griego es el símbolo de tu valentía en la 17ª Guerra de Maná.",
-			"ch1x1a": "Esta copa recompensa a los ganadores del Campeonato de Clanes en la Liga Profesional: ¡un auténtico objeto de Campeón!",
+			"ch1x1a": "Esta copa recompensa a los ganadores del 1er Campeonato de Clanes: ¡un auténtico objeto de campeón!",
 			"ch1x1b": "Esta copa recompensa a los clanes que han participado en las fases finales del Campeonato de Clanes en la Liga Profesional: ¡tiene un gran mérito!",
 			"ch1x2a": "Esta copa recompensa a los ganadores del Campeonato de Clanes en la Liga Sub21: ¡es una distinción reservada a grandes jugadores!",
 			"ch1x2b": "Esta copa recompensa a los clanes que han participado en las fases finales del Campeonato de los Clanes en la Liga Sub21: ¡tiene un gran mérito!",
@@ -4012,10 +4012,10 @@
 			"ch4x3b": "Recibes esta grandiosa llama azul por tu valentía al inscribirte en la Liga Mediana y conseguir formar parte de los finalistas.",
 			"ch4x4a": "Este trofeo agradece a los vencedores del IV Campeonato en la Liga Principiante. Se trata de los restos de una potente bola de fuego.",
 			"ch4x4b": "Este trofeo representa el mérito de los participantes en las fases finales del IV Campeonato en la Liga Principiante.",
-			"ch5x1": "Recibe esta pequeña rama de hierba extraida de los alrededores del palacio del Archidorogón para recompensar tus 4 victorias en el IV Campeonato de Clanes.",
-			"ch5x2": "Recibe este arbusto proveniente del invernadero privado del Archidorogón por haber obtenido 5 victorias en el IV Campeonato de Clanes.",
-			"ch5x3": "Recibe este arbusto del jardín personal del Archidorogón como premio a tus 6 victorias obtenidas en el IV Campeonato de Clanes.",
-			"ch5x4": "Este árbol majestuoso, del jardín sagrado y plantado por el  mismísimo Archidorogón es tu premio por tus 7 victorias invictas en el IV Campeonato de Clanes.",
+			"ch5x1": "Recibe esta pequeña rama de hierba extraída de los alrededores del palacio del Archidorogón para recompensar tu desempeño en el 1er Campeonato de Clanes.",
+			"ch5x2": "Recibe esta pequeña rama de hierba extraída de los alrededores del palacio del Archidorogón para recompensar tu desempeño en el 1er Campeonato de Clanes.",
+			"ch5x3": "Recibe este arbusto del jardín personal del Archidorogón como premio por haber conseguido situarte entre los 5 mejores clanes del 1er Campeonato de Clanes.",
+			"ch5x4": "Este árbol majestuoso, del jardín sagrado y plantado por el mismísimo Archidorogón es tu premio por tu impresionante logro al ganar el 1er Campeonato de Clanes.",
 			"chfx1": "Esta estatuilla forjada en oro macizo es entregada a los gloriosos clanes que obtuvieron 7 victorias en el V Campeonato de Clanes. Es un símbolo de tu aplastante poderío en todo Dinoland.",
 			"chfx2": "Tu clan ha logrado 6 victorias en el V Campeonato de Clanes. Este trofeo recompensa vuestra admirable fuerza. Habéis demostrado que sóis unos de los más grandes clanes en DinoRPG.",
 			"chfx3": "Las 5 victorias de tu clan en el V Campeonato de Clanes son la prueba de vuestro creciente poder. Que nadie se atreva a oponerse a vuestros Dinos.",
@@ -4767,9 +4767,9 @@
 			"tooManyOfRace": "Tu equipo tiene demasiados Dinoz de la raza {race}: {max} como máximo.",
 			"featuredRace": {
 				"title": "Raza del día: **{race}**",
-				"rule": "+50 % de reputación si tu Dinoz es de esta raza, +50 % si tu rival lo es (acumulables). +1 punto por cada 5 niveles que tu rival te saque.",
-				"dinozTip": "Raza del día: +50 % de reputación",
-				"opponentTip": "Raza del día: +50 % de reputación al vencerlo"
+				"rule": "+50% de reputación si tu Dino es de esta raza, +50% si tu rival lo es (acumulable entre ellos). +1 punto por cada 5 niveles que tu rival te supere.",
+				"dinozTip": "Raza del día: +50% de reputación",
+				"opponentTip": "Raza del día: +50% de reputación al vencerlo"
 			},
 			"gain": {
 				"title": "Reputación ganada",
@@ -5874,7 +5874,7 @@
 				},
 				"follow_the_demon": {
 					"name": "Sigue al demonio",
-					"description": "Un capitán demonio lidera el equipo: exactamente un Dinoz demonio, todos los demás de su misma raza y no demonios."
+					"description": "Un capitaine démon mène l'équipe : exactement un Dinoz démon, tous les autres de la même race que lui et non-démon."
 				},
 				"element_min": {
 					"name": "Elemento mínimo",
@@ -5987,8 +5987,8 @@
 			},
 			"rule": {
 				"forbiddenRaces": "Razas prohibidas: {races}.",
-				"demon_only": "Solo Dinoz demonio.",
-				"demon_none": "Ningún Dinoz demonio.",
+				"demon_only": "Solo Dinos demonio.",
+				"demon_none": "Ningún Dino demonio.",
 				"demon_exactlyOne": "Exactamente un Dinoz demonio.",
 				"sameRace": "Todo el equipo es de la misma raza.",
 				"pairs": "Equipo formado por parejas de la misma raza.",
@@ -6020,22 +6020,22 @@
 				"demonExactlyOne": "Tu equipo debe tener exactamente un Dinoz demonio.",
 				"sameRace": "Todos los Dinoz de tu equipo deben ser de la misma raza.",
 				"pairs": "Tu equipo debe estar formado por parejas de Dinoz de la misma raza.",
-				"distinctRaces": "Todos los Dinoz de tu equipo deben ser de razas diferentes.",
-				"requireOneOf": "Tu equipo debe tener al menos un Dinoz de una de estas razas: {races}.",
-				"elementMin": "Cada Dinoz debe tener al menos {min} subidas en {element}.",
-				"elementDominant": "El elemento más subido de cada Dinoz debe ser {element}.",
-				"elementPurity": "Todos los Dinoz de tu equipo deben compartir el mismo elemento dominante.",
-				"rainbow": "Cada Dinoz de tu equipo debe tener un elemento dominante diferente.",
-				"specialist": "Cada Dinoz debe tener al menos el {pct} % de sus subidas en un solo elemento.",
-				"balanced": "Ningún Dinoz puede tener más del {pct} % de sus subidas en un mismo elemento.",
-				"skillRequired": "Cada Dinoz debe tener la habilidad {skill}.",
-				"skillForbidden": "La habilidad {skill} está prohibida en este torneo.",
-				"summonRequired": "Cada Dinoz debe tener al menos una invocación.",
+				"distinctRaces": "Todos los Dinos de tu equipo deben ser de razas diferentes.",
+				"requireOneOf": "Tu equipo debe tener al menos un Dino de una de estas razas: {races}.",
+				"elementMin": "Cada Dino debe tener al menos {min} caídas en {element}.",
+				"elementDominant": "El elemento dominante de cada Dino debe ser {element}.",
+				"elementPurity": "Todos los Dinos de tu equipo deben compartir el mismo elemento dominante.",
+				"rainbow": "Los Dinos de tu equipo deben tener elementos dominantes diferentes.",
+				"specialist": "Cada Dino debe tener al menos el {pct}% de sus caídas en un solo elemento.",
+				"balanced": "Ningún Dino puede tener más del {pct}% de sus caídas en un mismo elemento.",
+				"skillRequired": "Cada Dino debe tener la competencia {skill}.",
+				"skillForbidden": "La competencia {skill} está prohibida en este torneo.",
+				"summonRequired": "Cada Dino debe tener al menos una invocación.",
 				"summonNone": "Las invocaciones están prohibidas en este torneo.",
-				"purist": "Las habilidades del árbol del Éter y las de esfera están prohibidas en este torneo.",
-				"etherMin": "Cada Dinoz debe tener al menos {min} habilidades del árbol del Éter.",
+				"purist": "Las competencias del árbol del Éter y las competencias esféricas están prohibidas en este torneo.",
+				"etherMin": "Cada Dino debe tener al menos {min} competencias del árbol del Éter.",
 				"levelBudget": "La suma de los niveles de tu equipo ({sum}) supera el máximo permitido ({max}).",
-				"levelSpread": "La diferencia de nivel entre tus Dinoz no debe superar {max}."
+				"levelSpread": "La diferencia de nivel entre tus Dinos no debe superar {max}."
 			},
 			"element": {
 				"fire": "Fuego",
