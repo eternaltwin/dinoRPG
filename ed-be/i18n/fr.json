@@ -497,7 +497,7 @@
 				},
 				"follow_the_demon": {
 					"name": "Suivez le démon",
-					"description": "Un capitaine démon mène l'équipe : exactement un Dinoz démon, tous les autres de la même race que lui et non démons."
+					"description": "Un capitaine démon mène l'équipe : exactement un Dinoz démon, tous les autres de la même race que lui et non-démon."
 				},
 				"element_min": {
 					"name": "Élément minimum",
