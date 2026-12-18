@@ -113,7 +113,8 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { ForumService } from '../services/ForumService.js';
-import { ForumErrorCode, handleForumError } from '../utils/index.js';
+import { ForumErrorCode, forumErrorCode, handleForumError } from '../utils/index.js';
+import { reauthorize } from '../utils/reauthorize.js';
 import { getImgURL } from '../mixin/mixin.js';
 import { ObjectType } from '@eternaltwin/core/core/object-type';
 import type { ForumActor } from '@eternaltwin/core/forum/forum-actor';
@@ -213,6 +214,11 @@ export default defineComponent({
 			} catch (e) {
 				this.section = undefined;
 				this.threads = [];
+				// The Eternaltwin token is gone (expired, revoked): ask for a new one, then come back here. Reading only:
+				// a refused post stays on screen instead of being lost to the redirection.
+				if (forumErrorCode(e) === ForumErrorCode.Reauthorize && (await reauthorize())) {
+					return;
+				}
 				this.reauthorize = handleForumError(e, this.$t, this.$toast) === ForumErrorCode.Reauthorize;
 			}
 		},

@@ -9,6 +9,7 @@ import { defineComponent } from 'vue';
 import { OauthService } from '../services/index.js';
 import { localStore, playerStore } from '../store/index.js';
 import { errorHandler } from '../utils/index.js';
+import { forgetReturnPath, takeReturnPath } from '../utils/reauthorize.js';
 
 export default defineComponent({
 	name: 'Authentication',
@@ -36,9 +37,12 @@ export default defineComponent({
 				return;
 			}
 
-			this.$router.push({ name: 'News' });
+			// Back to the page an automatic authorization left, if any.
+			const returnPath = takeReturnPath();
+			this.$router.push(returnPath ?? { name: 'News' });
 		},
 		async getRedirectUri(): Promise<void> {
+			forgetReturnPath();
 			const urlToRedirect = await OauthService.getRedirectUri();
 
 			window.location.href = urlToRedirect.url;

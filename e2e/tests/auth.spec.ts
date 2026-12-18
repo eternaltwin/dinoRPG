@@ -1,5 +1,5 @@
 import { expect, test } from '../support/fixtures.js';
-import { API_URL, FRONT_URL } from '../support/env.js';
+import { API_URL, BACKEND_ENV, FRONT_URL } from '../support/env.js';
 
 test('an anonymous visitor is sent to the Eternaltwin login page', async ({ page }) => {
 	await page.goto('/ranking/player?page=1');
@@ -110,14 +110,96 @@ test('logging out closes the session of this browser only', async ({ page, conte
 	expect(left.map(session => session.id)).toEqual([otherDevice.id]);
 });
 
-test('a session closed elsewhere sends the player back to the login page', async ({ page, player, db }) => {
+/** The authorization loads the whole page three times, several seconds each with the development server. */
+const ROUND_TRIP = { timeout: 20_000 };
+
+/**
+ * Plays Eternaltwin for an authorization: the player is still signed in there and consented already, so it goes
+ * straight back to the callback. The exchange of the code is answered here too, with a new session.
+ */
+async function answerAuthorization(
+	page: import('@playwright/test').Page,
+	openSession: () => Promise<void>
+): Promise<{ authorizations: string[] }> {
+	const authorizations: string[] = [];
+	await page.route(`${BACKEND_ENV.ETERNALTWIN_URL}oauth/authorize**`, async route => {
+		const url = new URL(route.request().url());
+		authorizations.push(url.toString());
+		const callback = new URL('/authentication', FRONT_URL);
+		callback.searchParams.set('code', 'e2e-code');
+		callback.searchParams.set('state', url.searchParams.get('state') ?? '');
+		await route.fulfill({
+			contentType: 'text/html',
+			body: `<script>location.replace(${JSON.stringify(callback.toString())})</script>`
+		});
+	});
+	await page.route('**/oauth/authenticate/eternal-twin?**', async route => {
+		await openSession();
+		await route.fulfill({
+			headers: { 'access-control-allow-origin': FRONT_URL, 'access-control-allow-credentials': 'true' },
+			json: {}
+		});
+	});
+	return { authorizations };
+}
+
+test('a session closed elsewhere is opened again through Eternaltwin, on the same page', async ({
+	page,
+	player,
+	login,
+	db
+}) => {
+	test.slow();
 	await page.goto('/');
 	await expect(page.locator('#accountList .money')).toBeVisible();
 
 	await db.playerSession.deleteMany({ where: { playerId: player.id } });
+	const { authorizations } = await answerAuthorization(page, () => login(player));
 	await page.goto('/ranking/player?page=1');
 
-	await expect(page).toHaveURL(/\/authentication$/);
+	// The URL alone would also match before the redirection: the new session tells it came back.
+	await expect.poll(() => db.playerSession.count({ where: { playerId: player.id } }), ROUND_TRIP).toBe(1);
+	await expect(page).toHaveURL(/\/ranking\/player\?page=1$/, ROUND_TRIP);
+	await expect(page.locator('#accountList .money')).toBeVisible();
+	expect(authorizations).toHaveLength(1);
+	expect(new URL(authorizations[0]).searchParams.get('state')).toBeTruthy();
+});
+
+test('a session refused again at once ends on the login page, without a loop', async ({ page, player, login, db }) => {
+	test.slow();
+	await page.goto('/');
+	await expect(page.locator('#accountList .money')).toBeVisible();
+
+	await db.playerSession.deleteMany({ where: { playerId: player.id } });
+	const { authorizations } = await answerAuthorization(page, async () => {
+		await login(player);
+		await db.playerSession.deleteMany({ where: { playerId: player.id } });
+	});
+	await page.goto('/ranking/player?page=1');
+
+	await expect.poll(() => authorizations.length, ROUND_TRIP).toBe(1);
+	await expect(page).toHaveURL(/\/authentication$/, ROUND_TRIP);
+	await expect(page.getByText('Connexion à Eternaltwin')).toBeVisible();
+	expect(authorizations).toHaveLength(1);
+});
+
+test('the forum asks for a new Eternaltwin token and comes back, while the session goes on', async ({
+	page,
+	player,
+	login,
+	db
+}) => {
+	test.slow();
+	// The player of the tests has no stored Eternaltwin token: the forum answers `eternaltwinReauthorize`.
+	const { authorizations } = await answerAuthorization(page, () => login(player));
+	await page.goto('/forum');
+
+	// One more session: the callback was exchanged, not skipped because the player is logged in.
+	await expect.poll(() => db.playerSession.count({ where: { playerId: player.id } }), ROUND_TRIP).toBe(2);
+	await expect(page).toHaveURL(/\/forum$/, ROUND_TRIP);
+	// Still no token (nothing stored by the fake exchange): the notice, and no second redirection.
+	await expect(page.locator('.forum .notice')).toBeVisible();
+	expect(authorizations).toHaveLength(1);
 });
 
 test('the expiry of the session moves while the player keeps coming', async ({ page, context, player, db }) => {

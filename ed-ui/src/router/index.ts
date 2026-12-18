@@ -542,8 +542,9 @@ router.beforeEach(to => {
 		return { name: 'AuthenticationPage' };
 	}
 	if (isLogged) {
-		// route to MainPage if logged and trying to go to AuthPage (it's the case when user just login)
-		if (to.name == 'AuthenticationPage') {
+		// route to MainPage if logged and trying to go to AuthPage (it's the case when user just login), unless it is the
+		// callback of an authorization asked again for a new Eternaltwin token (the forum): it must be exchanged.
+		if (to.name == 'AuthenticationPage' && to.query.code === undefined && to.query.error === undefined) {
 			return { name: 'MainPage' };
 		}
 		// once player data has been fetched this session, block navigation away from the ToS page until accepted
