@@ -3987,7 +3987,7 @@
 			"warza": "This dark orb commemorates your incredible victory in the 17th Mana War.",
 			"warzb": "This ice orb from Mont Blanc commemorates your bravery in this 17th Mana War.",
 			"warzc": "This Greek fire orb is the symbol of your courage in the 17th Mana War.",
-			"ch1x1a": "This cup was awarded to the winners of the Pro League in the 1st Clans Championship : only true champions have one!",
+			"ch1x1a": "Cette coupe récompense les gagnants du 1er Championnat des Clans : un véritable objet de Champion !",
 			"ch1x1b": "This cup was awarded to clans from the Pro League that made it to the final phases of the 1st Clans Championship: a reward for a truly impressive feat!",
 			"ch1x2a": "This cup was awarded to the winners of the Intermediate League in the 1st Clans Championship: It is a prestigious distinction only given to solid players!",
 			"ch1x2b": "This cup was awarded to clans from the Intermediate League that made it to the final phases of the 1st Clans Championship: not an easy award to win!",
@@ -4012,10 +4012,10 @@
 			"ch4x3b": "It took a lot of determination to make it to the finals of the Medium League in the 4th Championship. The flame of hope burns within you like never before.",
 			"ch4x4a": "This trophy is to congratulate the winners of the 4th Clan Championship in the Starter League. It is the remains of a powerful fireball.",
 			"ch4x4b": "This trophy is a tribute to the participants in the final stages of the 4th Clan Championship in the Starter League!",
-			"ch5x1": "A young shoot extracted from the vicinity of the Archdorogon Palace is offered to you in recognition of your performance in the 5th Clan Championship.",
-			"ch5x2": "A bonsai tree from the Archdorogon's protected greenhouse is offered to you for winning 5 victories in the 5th Clan Championship.",
-			"ch5x3": "A shrub belonging to the Archdorogon's personal garden is offered to you for winning 6 victories in the 5th Clan Championship.",
-			"ch5x4": "A majestic tree from the sacred gardens of the Archdorogon is offered to you as a reward for your impressive achievement in the 5th Clan Championship.",
+			"ch5x1": "Une jeune pousse extraite aux alentours du palais de l'Archidorogon vous est offerte afin de saluer votre performance lors du 1er Championnat des Clans.",
+			"ch5x2": "Une jeune pousse extraite aux alentours du palais de l'Archidorogon vous est offerte afin de saluer votre performance lors du 1er Championnat des Clans.",
+			"ch5x3": "Un arbuste appartenant à la réserve personnelle de l'Archidorogon vous est offert pour avoir réussi à vous placer parmis les 5 meilleurs clans lors du 1er Championnat des Clans.",
+			"ch5x4": "Un arbre majestueux provenant des jardins sacrés de l'Archidorogon vous est offert afin de récompenser votre impressionnante réussite lors du 1er Championnat des Clans.",
 			"chfx1": "This solid gold figurine has been awarded to you for being the most powerful clan in the 6th Clan Championship. It represents raw strength, the absolute power that allowed you to crush your opponents and establish your supremacy.",
 			"chfx2": "This silver-painted figurine was awarded to you for being one of the top 5 clans in the 6th Clan Championship. It represents the skill and wisdom that enabled you to defeat your opponents while remembering that violence is not the only way to battle your adversaries.",
 			"chfx3": "This bronze figurine is given to you as a reward for your performance in the 6th Clan Championship. It represents agility and discipline, which enabled you to defeat your opponents in a flash.",
@@ -5874,7 +5874,7 @@
 				},
 				"follow_the_demon": {
 					"name": "Follow the demon",
-					"description": "A demon captain leads the team: exactly one demon Dinoz, all the others of its race and not demons."
+					"description": "Un capitaine démon mène l'équipe : exactement un Dinoz démon, tous les autres de la même race que lui et non-démon."
 				},
 				"element_min": {
 					"name": "Minimum element",
