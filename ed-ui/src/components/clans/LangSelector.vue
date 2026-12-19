@@ -7,6 +7,7 @@
 			:class="[value.includes(lang.short) ? 'selected' : '']"
 			class="flag"
 			@click="updatedSelectedLangs(lang.short)"
+			v-press
 		/>
 	</div>
 </template>

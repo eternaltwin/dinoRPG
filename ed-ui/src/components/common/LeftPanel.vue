@@ -43,33 +43,35 @@
 			<a
 				id="menu_cine"
 				@click="goToCine()"
+				v-press
 				class="iconcine"
+				:aria-label="$t('layout.cine')"
 				v-tippy="{
 					content: formatContent($t('layout.cine')),
 					theme: 'small'
 				}"
 			></a>
 		</div>
-		<div class="place" v-if="place" @click="goToDinozPage()">
+		<div class="place" v-if="place" @click="goToDinozPage()" v-press>
 			<div class="img-wrapper">
 				<img :src="getPlaceImage(place)" :alt="$t(`place.name.${place}`)" />
 			</div>
 			<p class="place-name">{{ $t(`place.name.${place}`) }}</p>
 		</div>
 		<DinozList />
-		<a v-if="hasPDA" class="overviewButton" @click="goToPage('ManageDinoz')">
+		<a v-if="hasPDA" class="overviewButton" @click="goToPage('ManageDinoz')" v-press>
 			<img :src="getImgURL('icons', `small_edit`)" alt="edit" />
 			<span>{{ $t('button.sortDinoz') }}</span>
 		</a>
-		<a v-if="hasPMI" class="overviewButton" @click="goToPage('DinozMissions')">
+		<a v-if="hasPMI" class="overviewButton" @click="goToPage('DinozMissions')" v-press>
 			<img :src="getImgURL('icons', `small_right`)" alt="missions" />
 			<span>{{ $t('button.dinozMissions') }}</span>
 		</a>
-		<a v-if="hasPAC" class="overviewButton" @click="goToPage('SkillTrees')">
+		<a v-if="hasPAC" class="overviewButton" @click="goToPage('SkillTrees')" v-press>
 			<img :src="getImgURL('icons', `clipboard`)" alt="skills" />
 			<span>{{ $t('button.skills') }}</span>
 		</a>
-		<a class="button" @click="goToPage('DinozShopPage')">
+		<a class="button" @click="goToPage('DinozShopPage')" v-press>
 			{{ $t('button.buyDinoz') }}
 		</a>
 	</div>

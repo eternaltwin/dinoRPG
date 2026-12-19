@@ -326,7 +326,9 @@
 		"loading": "Cargando...",
 		"noResults": "No hay resultados",
 		"details": "Detalles",
-		"return": "Volver"
+		"return": "Volver",
+		"previousPage": "Página anterior",
+		"nextPage": "Página siguiente"
 	},
 	"chooseDinoz": {
 		"information": "Antes de poder controlar este Dino, tienes que darle un nombre.",
@@ -2654,7 +2656,8 @@
 		"shopButton": "Ir a la tienda",
 		"clanButton": "Mi Clan",
 		"dojoButton": "Mi Dojo",
-		"cine": "Ir al Cine Paradino"
+		"cine": "Ir al Cine Paradino",
+		"language": "Cambiar de idioma"
 	},
 	"popup": {
 		"confirm": "¿Confirmas esta acción?",
@@ -2663,7 +2666,23 @@
 		"accept": "Sí",
 		"reject": "No",
 		"buildCastle": "Atención. Construir tu castillo por primera vez te costará todo el tesoro de tu clan. ¿Estás seguro de que deseas continuar?",
-		"repairCastle": "Una vez reparado, tu castillo podrá volver a ser atacado. ¿Estás seguro de que deseas continuar?"
+		"repairCastle": "Una vez reparado, tu castillo podrá volver a ser atacado. ¿Estás seguro de que deseas continuar?",
+		"buyDinoz": "¿Comprar este {race} por {gold} de oro?",
+		"sacrificeDinoz": "¿Sacrificar a {name} a cambio de {tickets} Boletos Demonio? Ya no podrás jugar con este Dino.",
+		"summonDinoz": "¿Invocar a este {race} por {tickets} Boletos Demonio?",
+		"resurrectDinoz": "¿Resucitar a este {race} por {tickets} Boletos Demonio? El ritual dura 24 horas.",
+		"sellIngredients": "¿Vender estos ingredientes por {gold} de oro?",
+		"deleteMessage": "¿Eliminar este mensaje?",
+		"excludeMember": "¿Expulsar a {name} del clan?",
+		"transferLeadership": "¿Ceder el liderazgo del clan a {name}? Dejarás de ser su líder.",
+		"leaveClan": "¿Abandonar tu clan?",
+		"deleteClan": "¿Eliminar definitivamente el clan {name}?",
+		"deleteClanPage": "¿Eliminar la página «{name}»?",
+		"resetAccount": "¿Reiniciar tu cuenta? Perderás definitivamente tus Dinos y todo tu progreso.",
+		"bid": "¿Pujar {bid} Bonos del Tesoro por esta oferta?",
+		"declareWar": "¿Declarar la guerra al clan {name}?",
+		"forfeitWar": "¿Abandonar la guerra contra el clan {name}?",
+		"startRepair": "¿Iniciar esta reparación del castillo? Los ingredientes mostrados se retirarán del tesoro del clan."
 	},
 	"tooltip": {
 		"gold": "El oro permite comprar nuevos **Dinos** u **objetos** en la tienda.",

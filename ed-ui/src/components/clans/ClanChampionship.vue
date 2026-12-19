@@ -11,9 +11,9 @@
 			{{ $t('clanChampionship.endDate', { date: formatDate(championship.endDate) }) }}
 		</p>
 
-		<RouterLink v-if="canViewBoard && nextMatch?.status !== 'live'" :to="{ name: 'ClanChampionshipMatch' }">
-			<DZButton>{{ $t('clanChampionship.viewBoard') }}</DZButton>
-		</RouterLink>
+		<DZButton v-if="canViewBoard && nextMatch?.status !== 'live'" :to="{ name: 'ClanChampionshipMatch' }">{{
+			$t('clanChampionship.viewBoard')
+		}}</DZButton>
 
 		<template v-if="nextMatchVisible">
 			<h3>{{ $t('clanChampionship.nextMatch') }}</h3>
@@ -31,7 +31,12 @@
 		<template v-if="rounds.length > 0">
 			<h3>{{ $t('clanChampionship.calendar') }}</h3>
 			<DZTable v-for="round in rounds" :key="round.round">
-				<tr class="round-header" data-testid="championship-round-header" @click="toggleRound(round.round)">
+				<tr
+					class="round-header"
+					data-testid="championship-round-header"
+					@click="toggleRound(round.round)"
+					v-press.plain
+				>
 					<th class="dinoz-header" colspan="4">
 						<span class="round-toggle">{{ isCollapsed(round.round) ? '▸' : '▾' }}</span>
 						{{

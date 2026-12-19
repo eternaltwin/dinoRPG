@@ -58,10 +58,10 @@
 				</div>
 			</div>
 			<div class="userGoals_list">
-				<a id="statsLink" :class="tab === 1 ? 'active-link' : ''" @click="tab = 1">{{
+				<a id="statsLink" :class="tab === 1 ? 'active-link' : ''" @click="tab = 1" v-press>{{
 					$t('myAccount.twinoidgoals.linkStats')
 				}}</a>
-				<a id="gainsLink" :class="tab === 2 ? 'active-link' : ''" @click="tab = 2">{{
+				<a id="gainsLink" :class="tab === 2 ? 'active-link' : ''" @click="tab = 2" v-press>{{
 					$t('myAccount.twinoidgoals.linkGains')
 				}}</a>
 				<div style="width: 100%" class="cadrelist_goals drpg-scrollbar">

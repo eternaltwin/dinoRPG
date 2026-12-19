@@ -13,10 +13,11 @@
 			v-if="playerStore.playerOptions.hasPAC"
 			class="wrapperMenu"
 			@click="goTo($router, 'DinozSkills', { params: { id: useDinozStore().currentDinozId } })"
+			v-press
 		>
 			{{ $t('skillTrees.title') }}
 		</p>
-		<p class="wrapperMenu" @click="hidden = !hidden">
+		<p class="wrapperMenu" @click="hidden = !hidden" v-press>
 			{{ $t('details.sort.title') }}
 		</p>
 		<div ref="butt" class="wrapper" :class="hidden ? 'hidden' : 'shown'">
@@ -69,6 +70,7 @@
 								:alt="skill.state ? 'active' : 'inactive'"
 								v-if="skill.activatable"
 								@click="changeState(skill)"
+								v-press
 								v-tippy="{
 									content: formatContent($t(`details.activate.${skill.state}`)),
 									theme: 'small'

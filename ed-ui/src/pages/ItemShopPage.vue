@@ -29,6 +29,7 @@
 							:src="getImgURL('item', `item_${item.name}`)"
 							:alt="item.name"
 							@click="selectItem(item.itemId)"
+							v-press
 						>
 							<template #content>
 								<h2 v-html="formatContent($t(`item.name.${item.name}`))" />
@@ -56,6 +57,7 @@
 							:src="getImgURL('ingredients', item.name)"
 							:alt="item.name"
 							@click="selectItem(item.ingredientId)"
+							v-press
 						>
 							<template #content>
 								<h2 v-html="formatContent($t(`ingredients.name.${item.name}`))" />
@@ -83,7 +85,14 @@
 					class="item"
 					style="display: block"
 				>
-					<Tippy theme="small" tag="div" class="stock" v-if="!isFull(selectedItem)" @click="popinConfirmChoice(true)">
+					<Tippy
+						theme="small"
+						tag="div"
+						class="stock"
+						v-if="!isFull(selectedItem)"
+						@click="popinConfirmChoice(true)"
+						v-press
+					>
 						{{ resolveItem(selectedItem).quantity }} / {{ resolveItem(selectedItem).maxQuantity }}
 						<template #content>
 							<div
@@ -164,6 +173,7 @@
 							class="button"
 							v-if="isSelectedQuantityValid(selectedQuantity, resolveItem(selectedItem))"
 							@click="popinConfirmChoice(false)"
+							v-press
 						>
 							{{ $t(`shop.item.buy`) }}
 						</a>
@@ -215,6 +225,7 @@
 						}"
 						:key="selectedItem.quantity"
 						@click="popinConfirmChoice(true)"
+						v-press
 					>
 						{{ resolveIngredient(selectedItem).quantity }} / {{ resolveIngredient(selectedItem).maxQuantity }}
 						<template #content>
@@ -238,6 +249,7 @@
 							class="button"
 							v-if="selectedQuantity > 0 && selectedQuantity * selectedItem.price <= (selectedItem.quantity ?? 0)"
 							@click="popinConfirmChoice(false)"
+							v-press
 						>
 							{{ $t(`shop.item.buy`) }}
 						</a>

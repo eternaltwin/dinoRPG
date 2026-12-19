@@ -44,7 +44,7 @@
 					{{ $t(`myAccount.clan`) }}
 				</dt>
 				<dd v-if="accountData.clan">
-					<a @click="goToClan(accountData.clan.id)">{{ accountData.clan.name }}</a>
+					<a @click="goToClan(accountData.clan.id)" v-press>{{ accountData.clan.name }}</a>
 				</dd>
 				<dt>
 					{{ $t(`myAccount.completion`) }}
@@ -178,7 +178,7 @@ export default defineComponent({
 		},
 		async resetAccount() {
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.resetAccount'),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),

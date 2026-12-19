@@ -46,10 +46,10 @@
 					/>
 				</td>
 				<td class="order">
-					<div class="up" @click="changeOrder(dinoz, -1)">
+					<div class="up" @click="changeOrder(dinoz, -1)" v-press>
 						<img :src="getImgURL('icons', 'small_equip')" alt="arrow_up" />
 					</div>
-					<div class="down" @click="changeOrder(dinoz, 1)">
+					<div class="down" @click="changeOrder(dinoz, 1)" v-press>
 						<img :src="getImgURL('icons', 'small_equip')" alt="arrow_down" />
 					</div>
 				</td>

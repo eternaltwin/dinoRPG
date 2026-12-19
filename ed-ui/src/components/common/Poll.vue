@@ -8,6 +8,7 @@
 			class="vote-option"
 			:class="{ selected: selectedOption === option.id, voted: hasVoted }"
 			@click.stop="selectOption(option.id)"
+			v-press
 		>
 			<div class="progress-bar" :style="{ width: getPercentage(option.id) + '%' }"></div>
 			<div class="vote-content">

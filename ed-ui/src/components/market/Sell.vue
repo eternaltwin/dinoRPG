@@ -40,6 +40,7 @@
 									theme="small"
 									:src="getImgURL('icons', 'up', true)"
 									@click="changeItemCount('ingredient', ingredient, 1)"
+									v-press
 								>
 									<template #content>
 										{{ $t('market.sellView.add') }}
@@ -50,6 +51,7 @@
 									theme="small"
 									:src="getImgURL('icons', 'down', true)"
 									@click="changeItemCount('ingredient', ingredient, -1)"
+									v-press
 								>
 									<template #content>
 										{{ $t('market.sellView.remove') }}
@@ -77,6 +79,7 @@
 									theme="small"
 									:src="getImgURL('icons', 'up', true)"
 									@click="changeItemCount('item', item, 1)"
+									v-press
 								>
 									<template #content>
 										{{ $t('market.sellView.add') }}
@@ -87,6 +90,7 @@
 									theme="small"
 									:src="getImgURL('icons', 'down', true)"
 									@click="changeItemCount('item', item, -1)"
+									v-press
 								>
 									<template #content>
 										{{ $t('market.sellView.remove') }}

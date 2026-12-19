@@ -1,9 +1,9 @@
 <template>
 	<div class="championship-replay" :style="rootStyle">
 		<div class="top">
-			<RouterLink :to="{ name: 'ClanChampionship', params: { id: route.params.id } }">
-				<DZButton back>{{ $t('clanChampionship.replayView.back') }}</DZButton>
-			</RouterLink>
+			<DZButton :to="{ name: 'ClanChampionship', params: { id: route.params.id } }" back>{{
+				$t('clanChampionship.replayView.back')
+			}}</DZButton>
 		</div>
 		<p v-if="loadError" class="message error" data-testid="replay-error">
 			{{ $t('clanChampionship.replayView.loadError') }}

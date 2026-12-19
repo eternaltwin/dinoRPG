@@ -1,6 +1,6 @@
 <template>
 	<div class="inventory">
-		<p class="wrapperMenu" @click="hidden = !hidden">{{ $t('inventory.sortBy') }}</p>
+		<p class="wrapperMenu" @click="hidden = !hidden" v-press>{{ $t('inventory.sortBy') }}</p>
 		<div ref="butt" class="wrapper" :class="hidden ? 'hidden' : 'shown'">
 			<div class="label">
 				<DZSelect class="sort-select" id="sort" v-model="sortOption" :options="sortOptions" @change="sortItems()" />
@@ -47,6 +47,7 @@
 								theme: 'small'
 							}"
 							@click="useItem(item)"
+							v-press
 						>
 							<img :src="getImgURL('icons', 'small_use')" alt="small_use" />
 						</a>
@@ -69,6 +70,7 @@
 								theme: 'small'
 							}"
 							@click="equipItem(item)"
+							v-press
 						>
 							<img :src="getImgURL('icons', 'small_equip')" alt="small_equip" />
 						</a>
@@ -86,7 +88,7 @@
 				</tr>
 			</tbody>
 		</table>
-		<a class="button" @click="goToItemShop()">{{ $t(`button.shop`) }}</a>
+		<a class="button" @click="goToItemShop()" v-press>{{ $t(`button.shop`) }}</a>
 	</div>
 </template>
 

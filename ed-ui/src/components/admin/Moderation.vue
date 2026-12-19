@@ -54,9 +54,7 @@
 							</option>
 						</select>
 						<DZButton @click="takeAction(mod.id)">Take Action</DZButton>
-						<RouterLink v-if="mod.targetClan" :to="`/admin/clan?id=${mod.targetClan.id}`">
-							<DZButton>Edit Clan</DZButton>
-						</RouterLink>
+						<DZButton v-if="mod.targetClan" :to="`/admin/clan?id=${mod.targetClan.id}`">Edit Clan</DZButton>
 					</div>
 				</td>
 			</tr>

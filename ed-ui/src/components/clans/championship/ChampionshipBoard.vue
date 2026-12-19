@@ -41,6 +41,8 @@
 					attackable: cell.target === 'attack'
 				}"
 				@click="onCellClick(cell)"
+				v-press="!!cell.target"
+				:aria-label="`${cell.x + 1}, ${cell.y + 1}`"
 				@mouseenter="hovered = { x: cell.x, y: cell.y }"
 			>
 				<img

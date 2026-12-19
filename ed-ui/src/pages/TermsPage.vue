@@ -6,7 +6,7 @@
 			<li v-for="(clause, index) in clauses" :key="index" v-html="sanitizeHtml(clause)" />
 		</ul>
 		<div class="end-content">
-			<a class="button" @click="accept()">{{ $t('terms.accept_button') }}</a>
+			<a class="button" @click="accept()" v-press>{{ $t('terms.accept_button') }}</a>
 		</div>
 	</div>
 </template>

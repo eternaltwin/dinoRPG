@@ -18,8 +18,8 @@
 		<div class="end-content">
 			<div class="buttons">
 				<!-- <img :src="getImgURL('button', 'button-back-arrow')" alt="go back" /> -->
-				<a class="button" @click="goToClanList()">{{ $t('createClan.go_back_button') }}</a>
-				<a class="button" @click="CreateClan()">{{ $t('createClan.create_button') }}</a>
+				<a class="button" @click="goToClanList()" v-press>{{ $t('createClan.go_back_button') }}</a>
+				<a class="button" @click="CreateClan()" v-press>{{ $t('createClan.create_button') }}</a>
 			</div>
 			<img :src="getImgURL('background', 'logo_clan_swords')" alt="clan_image" />
 		</div>

@@ -52,7 +52,7 @@
 					<span>{{ formatContent($t(`item.name.${itemList[item.id].name.toLowerCase()}`)) }}</span>
 				</div>
 			</div>
-			<a class="button" @click="$emit('close')">
+			<a class="button" @click="$emit('close')" v-press>
 				{{ $t('missions.continue') }}
 			</a>
 		</div>

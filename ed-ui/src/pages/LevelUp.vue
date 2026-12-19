@@ -62,6 +62,7 @@
 				class="button"
 				v-if="availableSkills.canRelaunch"
 				@click="retry()"
+				v-press
 				v-tippy="{
 					content: formatContent($t('levelup.pdc')),
 					theme: 'small'
@@ -179,7 +180,7 @@
 							</td>
 						</tr>
 						<template v-if="availableSkills.unlockableSkills">
-							<tr v-if="availableSkills.unlockableSkills.length > 0" @click="unlockSkill()">
+							<tr v-if="availableSkills.unlockableSkills.length > 0" @click="unlockSkill()" v-press.plain>
 								<td class="name unlockable" colspan="4">
 									<div class="skillName">
 										<img :src="getImgURL('icons', 'small_right')" alt="right" />

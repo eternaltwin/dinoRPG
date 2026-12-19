@@ -30,7 +30,7 @@
 		</div>
 	</div>
 	<div class="fight" v-if="!fightTransformed && opponent">
-		<div class="launch-fight" @click="launchFight()">
+		<div class="launch-fight" @click="launchFight()" v-press>
 			<img :src="getImgURL('icons', 'act_attack')" alt="" />
 			<span>{{ $t('fb_tournament.fight', { opponent: opponent.name }) }}</span>
 		</div>

@@ -16,7 +16,7 @@
 				/>
 			</template>
 			<MissionRewardModal v-if="missionReward" :missionReward="missionReward" @close="validateMission()" />
-			<Tippy tag="p" theme="small" class="follow" v-if="leaderDinoz" @click="goToLeader()">
+			<Tippy tag="p" theme="small" class="follow" v-if="leaderDinoz" @click="goToLeader()" v-press>
 				{{ $t('hud.following') }}
 				<template #content>
 					{{ $t(`hud.follow`, { leader: leaderDinoz.name }) }}
@@ -55,8 +55,9 @@
 				:key="action"
 				:id="action.imgName"
 				@click="launch(action)"
+				v-press
 			>
-				<img :src="getImgURL('icons', action.imgName)" :alt="action.imgName" />
+				<img :src="getImgURL('icons', action.imgName)" alt="" />
 				<p v-if="action.name === 'shop'">{{ $t(`shop.item.${shopNameList[action.prop ?? '']}.name`) }}</p>
 				<p v-else-if="action.name === 'npc'">{{ $t(`npc.name.${npcDisplayName(+(action.prop ?? '0'))}`) }}</p>
 				<p v-else-if="action.name === 'mission' && mission?.actionType === MissionEnum.FINISH_MISSION">

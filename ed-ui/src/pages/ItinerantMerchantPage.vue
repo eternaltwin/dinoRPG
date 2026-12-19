@@ -74,6 +74,7 @@
 				class="button"
 				v-html="formatContent($t('shop.item.sell', { gold: totalSell }))"
 				@click="sellIngredientPopinConfirmChoice()"
+				v-press
 			/>
 		</div>
 	</div>
@@ -84,6 +85,7 @@ import { IngredientFiche } from '@drpg/core/models/ingredient/IngredientFiche';
 import { ingredientNameList } from '@drpg/core/models/ingredient/IngredientNameList';
 import { ShopDTO } from '@drpg/core/models/shop/shopDTO';
 import { defineComponent } from 'vue';
+import { formatNumber } from '@drpg/core/utils/string';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import { itinerantShopNameList } from '../constants/index.js';
 import { IngredientsService } from '../services/IngredientsService';
@@ -111,7 +113,7 @@ export default defineComponent({
 	methods: {
 		async sellIngredientPopinConfirmChoice(): Promise<void> {
 			const res = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.sellIngredients', { gold: formatNumber(this.totalSell) }),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),

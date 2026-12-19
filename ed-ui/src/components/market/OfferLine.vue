@@ -211,7 +211,7 @@ export default defineComponent({
 			}
 
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.bid', { bid: this.bidValue }),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),

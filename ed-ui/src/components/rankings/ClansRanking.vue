@@ -78,7 +78,7 @@
 					</th>
 					<th class="castle" v-if="rankingType === ClanRankingType.WAR">{{ $t('ranking.th.castle') }}</th>
 				</tr>
-				<tr class="select" @click="changePage(-1)" v-if="page > 1">
+				<tr class="select" @click="changePage(-1)" v-press.plain v-if="page > 1">
 					<td class="pos" :colspan="rankingType === ClanRankingType.WAR ? 4 : 3" style="text-align: center">
 						{{ $t('ranking.page.previous') }}
 					</td>
@@ -87,6 +87,7 @@
 					v-for="(clan, index) in clansList"
 					:key="clan.id"
 					@click="goToClan({ value: clan.id, label: clan.name })"
+					v-press.plain
 					class="select"
 					:class="{
 						even: (index + 1) % 2 === 0
@@ -123,7 +124,7 @@
 					</td>
 				</tr>
 			</tbody>
-			<tr class="select" @click="changePage(1)" :class="{ hidden: clansList.length < 20 }">
+			<tr class="select" @click="changePage(1)" v-press.plain :class="{ hidden: clansList.length < 20 }">
 				<td class="pos" :colspan="rankingType === ClanRankingType.WAR ? 4 : 3" style="text-align: center">
 					{{ $t('ranking.page.next') }}
 				</td>

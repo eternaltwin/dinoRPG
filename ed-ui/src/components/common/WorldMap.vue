@@ -25,9 +25,10 @@
 						canGo: canGo(place.placeId)
 					}"
 					:src="getImgURL('map/icon', place.icon)"
-					:alt="place.icon"
+					:alt="$t(`place.name.${place.name}`)"
 					:style="{ left: place.posLeft + 'px', top: place.posTop + 'px' }"
 					@click="moveTo(place.placeId)"
+					v-press="canGo(place.placeId)"
 					@mouseenter="isHover(place.name, place.placeId, true)"
 					@mouseleave="isHover(place.name, place.placeId, false)"
 					v-tippy="{

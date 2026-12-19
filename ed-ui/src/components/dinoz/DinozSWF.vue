@@ -1,6 +1,6 @@
 <template>
 	<div>
-		<a @click="displayMe = !displayMe" class="asyncDinoz" v-if="shop && !displayMe">{{ $t(`alpha.shop`) }}</a>
+		<a @click="displayMe = !displayMe" v-press class="asyncDinoz" v-if="shop && !displayMe">{{ $t(`alpha.shop`) }}</a>
 		<div v-if="displayMe" class="swf" :class="shop ? 'shop' : ''">
 			<object type="application/x-shockwave-flash" :data="url" :width="width" :height="height">
 				<param name="movie" :value="url" />

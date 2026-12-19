@@ -12,11 +12,11 @@
 		</tr>
 	</DZTable>
 	<tr class="pagination-controls">
-		<button @click="previousPage" :disabled="currentPage === 1">
-			<img class="left" src="/src/assets/button/button-back-arrow.webp" />
+		<button @click="previousPage" :disabled="currentPage === 1" :aria-label="$t('button.previousPage')">
+			<img alt="" class="left" src="/src/assets/button/button-back-arrow.webp" />
 		</button>
-		<button @click="nextPage">
-			<img class="right" src="/src/assets/button/button-back-arrow.webp" />
+		<button @click="nextPage" :aria-label="$t('button.nextPage')">
+			<img alt="" class="right" src="/src/assets/button/button-back-arrow.webp" />
 		</button>
 	</tr>
 

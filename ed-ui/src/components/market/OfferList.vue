@@ -37,12 +37,12 @@
 		/>
 	</DZTable>
 	<tr class="pagination-controls">
-		<button @click="previousPage" :disabled="currentPage === 1">
-			<img class="left" src="/src/assets/button/button-back-arrow.webp" />
+		<button @click="previousPage" :disabled="currentPage === 1" :aria-label="$t('button.previousPage')">
+			<img alt="" class="left" src="/src/assets/button/button-back-arrow.webp" />
 		</button>
 		<span>{{ currentPage }} / {{ totalPages }}</span>
-		<button @click="nextPage" :disabled="currentPage === totalPages">
-			<img class="right" src="/src/assets/button/button-back-arrow.webp" />
+		<button @click="nextPage" :disabled="currentPage === totalPages" :aria-label="$t('button.nextPage')">
+			<img alt="" class="right" src="/src/assets/button/button-back-arrow.webp" />
 		</button>
 	</tr>
 	<DZDisclaimer help content="market.currency" />

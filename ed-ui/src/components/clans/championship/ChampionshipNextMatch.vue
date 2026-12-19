@@ -7,9 +7,9 @@
 		<p v-else>{{ $t('clanChampionship.status.live') }}</p>
 		<p v-if="match.placeId !== null">{{ $t('clanChampionship.matchPlace', { place: placeName }) }}</p>
 		<p v-else :title="formatDate(revealAt)">{{ $t('clanChampionship.placeRevealAt', countdown(revealIn)) }}</p>
-		<RouterLink v-if="match.status === 'live'" :to="{ name: 'ClanChampionshipMatch' }">
-			<DZButton>{{ $t('clanChampionship.viewBoard') }}</DZButton>
-		</RouterLink>
+		<DZButton v-if="match.status === 'live'" :to="{ name: 'ClanChampionshipMatch' }">{{
+			$t('clanChampionship.viewBoard')
+		}}</DZButton>
 	</div>
 </template>
 

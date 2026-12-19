@@ -1,5 +1,5 @@
 <template>
-	<Tippy v-if="!display" class="action" tag="div" id="act_follow" theme="normal" @click="displayFollow()">
+	<Tippy v-if="!display" class="action" tag="div" id="act_follow" theme="normal" @click="displayFollow()" v-press>
 		<img class="arrow" :src="getImgURL('icons', 'act_follow')" alt="act_follow" />
 		<p>
 			{{ $t(`action.name.follow`) }}
@@ -14,7 +14,7 @@
 				v-for="dinozToFollow in dinozAvailableToFollow"
 				:key="dinozToFollow"
 				class="dinoz-to-follow"
-				@click="followDinoz(dinozToFollow.id)"
+				@click="followDinoz(dinozToFollow.id)" v-press
 			>
 				<img :src="getImgURL('icons', 'small_follow')" alt="follow" />
 				{{ dinozToFollow.name }}
@@ -30,6 +30,7 @@
 				class="follower"
 				:display="dinozToFollow.display"
 				@click="followDinoz(dinozToFollow.id)"
+				v-press
 			/>
 		</template>
 	</div>

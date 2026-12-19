@@ -13,14 +13,13 @@
 	</ul>
 	<div class="wrapper tournament">
 		<div class="header">
-			<RouterLink
+			<DZButton
 				:to="{
 					name: 'FBTournament',
 					query: { id: tournamentId, group: 17 }
 				}"
+				>{{ $t('dojo.seeFinal') }}</DZButton
 			>
-				<DZButton>{{ $t('dojo.seeFinal') }}</DZButton>
-			</RouterLink>
 			<DZButton @click="viewAll()">{{ $t('dojo.markAsRead') }}</DZButton>
 		</div>
 		<div class="rounds">
@@ -32,6 +31,7 @@
 					v-if="team.show"
 					:class="{ me: team.player && team.player.id === playerStore.getPlayerId, lost: !team.won && team.watched }"
 					@click="goToPage('ReplayFight', { archive: team.fight })"
+					v-press
 				>
 					<DinozMini
 						:display="team.dinoz.display"
@@ -47,7 +47,14 @@
 						<p>{{ $t('dojo.seeFight', { playerA: team?.player?.name, playerB: team?.opponent?.name }) }}</p>
 					</template>
 				</Tippy>
-				<Tippy tag="div" theme="normal" class="dinoz" v-else @click="goToPage('ReplayFight', { archive: team.fight })">
+				<Tippy
+					tag="div"
+					theme="normal"
+					class="dinoz"
+					v-else
+					@click="goToPage('ReplayFight', { archive: team.fight })"
+					v-press
+				>
 					<span class="soon">{{ $t('dojo.soon') }}</span>
 
 					<template #content>

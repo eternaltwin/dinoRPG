@@ -6,7 +6,7 @@
 			<img :src="getImgURL('design', 'info_button')" alt="info_button" />
 		</h3>
 		<div class="allSite" v-if="general">
-			<div class="site" v-for="s in site" :key="s.siteId" @click="getSiteInfo(s.siteId, 'stat')">
+			<div class="site" v-for="s in site" :key="s.siteId" @click="getSiteInfo(s.siteId, 'stat')" v-press>
 				<div class="score">{{ s.npoints }}</div>
 				<div class="name">{{ $t(`myAccount.stat.${s.siteId}`) }}</div>
 			</div>

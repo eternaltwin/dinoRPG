@@ -18,6 +18,7 @@
 					class="clickable"
 					:class="{ selected: p.dinozId === selectedDinozId }"
 					@click="emit('select', p.dinozId)"
+					v-press
 				>
 					<DinozIcon :display="p.display" :size="32" />
 					<span class="name">{{ p.name }}</span>
@@ -41,6 +42,7 @@
 					class="clickable"
 					:class="{ selected: p.dinozId === selectedDinozId }"
 					@click="emit('select', p.dinozId)"
+					v-press
 				>
 					<DinozIcon :display="p.display" :size="32" />
 					<span class="name">{{ p.name }}</span>

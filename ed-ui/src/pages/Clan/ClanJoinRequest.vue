@@ -2,7 +2,7 @@
 	<DZDisclaimer class="join-request" v-if="joinRequest">
 		<p>
 			{{ $t('clanPages.request.info') }}
-			<a @click="goToClan(joinRequest.clan.id)" class="clan-name"> {{ joinRequest.clan.name }} </a>.
+			<a @click="goToClan(joinRequest.clan.id)" v-press class="clan-name"> {{ joinRequest.clan.name }} </a>.
 		</p>
 		<DZButton class="cancel-button" @click="cancelRequest(joinRequest)">{{ $t('clanPages.request.cancel') }}</DZButton>
 	</DZDisclaimer>

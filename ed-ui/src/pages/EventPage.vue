@@ -12,6 +12,7 @@
 				v-for="event in currentEvent.filter(e => e.participantCount < 256)"
 				:key="event.id"
 				@click="goToTournament(event.id)"
+				v-press.plain
 			>
 				<td>{{ $t(`race.name.${raceList[event.teamRace]}`) }}</td>
 				<td>{{ event.levelLimit }}</td>
@@ -28,6 +29,7 @@
 				v-for="event in currentEvent.filter(e => e.participantCount >= 256)"
 				:key="event.id"
 				@click="goToTournament(event.id)"
+				v-press.plain
 			>
 				<td>{{ $t(`race.name.${raceList[event.teamRace]}`) }}</td>
 				<td>{{ event.levelLimit }}</td>

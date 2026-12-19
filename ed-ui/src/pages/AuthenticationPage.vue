@@ -1,5 +1,5 @@
 <template>
-	<p v-if="!isLogged" @click="getRedirectUri()">
+	<p v-if="!isLogged" @click="getRedirectUri()" v-press>
 		{{ $t('alpha.login') }}
 	</p>
 </template>

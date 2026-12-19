@@ -87,6 +87,7 @@
 								alt="edit"
 								v-if="hasEditRight && !member.player?.leaderOf?.id"
 								@click="goToMemberEdit(member.id)"
+								v-press
 								v-tippy="{
 									content: $t('clansMembers.action.edit'),
 									theme: 'small'
@@ -97,6 +98,7 @@
 								alt="exclude"
 								v-if="hasExcludeRight && !member.player?.leaderOf?.id"
 								@click="excludeMember(member.id)"
+								v-press
 								v-tippy="{
 									content: $t('clansMembers.action.exclude'),
 									theme: 'small'
@@ -107,6 +109,7 @@
 								alt="crown"
 								v-if="isLeader && !member.player?.leaderOf?.id"
 								@click="transferLeadership(member)"
+								v-press
 								v-tippy="{
 									content: $t('clansMembers.action.transferLeadership'),
 									theme: 'small'
@@ -117,7 +120,7 @@
 				</tr>
 			</tbody>
 		</table>
-		<a class="button" @click="leaveClan()" v-if="selfMember && !selfMember?.player?.leaderOf?.id">
+		<a class="button" @click="leaveClan()" v-press v-if="selfMember && !selfMember?.player?.leaderOf?.id">
 			{{ $t('clansMembers.action.leave') }}
 		</a>
 	</div>
@@ -214,7 +217,9 @@ export default defineComponent({
 		},
 		async excludeMember(id: number): Promise<void> {
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.excludeMember', {
+					name: this.clanMembersList.find(member => member.id === id)?.player.name
+				}),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),
@@ -234,7 +239,7 @@ export default defineComponent({
 		},
 		async transferLeadership(newLeaderMember: ClanMember): Promise<void> {
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.transferLeadership', { name: newLeaderMember.player.name }),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),
@@ -254,7 +259,7 @@ export default defineComponent({
 		},
 		async leaveClan() {
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.leaveClan'),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),

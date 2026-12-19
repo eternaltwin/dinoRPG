@@ -72,6 +72,7 @@
 					:class="opponent.id && myFighter.id ? 'show' : 'hidden'"
 					v-html="sanitizeHtml($t('dojo.challenge.launch'))"
 					@click="launchChallenge()"
+					v-press
 				/>
 
 				<div class="dinozHolder right">

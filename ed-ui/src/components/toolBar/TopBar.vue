@@ -1,7 +1,7 @@
 <template>
 	<div id="topBar">
 		<div class="boxRoot">
-			<a v-if="playerStore.getPlayerId" class="connectLink" @click="openDinoz">
+			<a v-if="playerStore.getPlayerId" class="connectLink" @click="openDinoz" v-press>
 				<svg class="svgIcon" focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="AddIcon">
 					<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path>
 				</svg>
@@ -36,7 +36,7 @@
 		<div class="boxRoot">
 			<LocaleChange />
 			<hr class="separator" />
-			<a v-if="!playerStore.getPlayerId" class="connectLink" @click="getRedirectUri()">
+			<a v-if="!playerStore.getPlayerId" class="connectLink" @click="getRedirectUri()" v-press>
 				<button class="connectBadge">{{ $t('topBar.connexion') }}</button>
 			</a>
 			<span v-else class="playerLogged">

@@ -185,7 +185,7 @@ function send(): void {
 
 async function deleteMessage(msg: CreateClanMessage): Promise<void> {
 	const ok = await confirm({
-		message: t('popup.confirm'),
+		message: t('popup.deleteMessage'),
 		header: t('popup.attention'),
 		acceptLabel: t('popup.accept'),
 		rejectLabel: t('popup.reject'),

@@ -3,6 +3,7 @@
 		<template v-for="(item, index) in getInventory" :key="index">
 			<Tippy
 				@click="!readonly && unequip(item)"
+				v-press
 				:class="{ readonly }"
 				theme="normal"
 				tag="img"

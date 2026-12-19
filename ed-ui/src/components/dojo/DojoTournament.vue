@@ -10,9 +10,7 @@
 	<div class="container">
 		<div class="wrapper tournament" v-if="!displayFinal">
 			<div class="header">
-				<RouterLink :to="`/dojo/tournament/${tournamentId}/5`">
-					<DZButton>{{ $t('dojo.seeFinal') }}</DZButton>
-				</RouterLink>
+				<DZButton :to="`/dojo/tournament/${tournamentId}/5`">{{ $t('dojo.seeFinal') }}</DZButton>
 				<DZButton @click="viewAll()">{{ $t('dojo.markAsRead') }}</DZButton>
 			</div>
 			<div class="rounds">
@@ -25,6 +23,7 @@
 						v-else-if="team.show"
 						:class="{ me: team.player && team.player.id === playerStore.getPlayerId, lost: !team.won && team.watched }"
 						@click="goToPage('ReplayFight', { archive: team.fight })"
+						v-press
 					>
 						<DinozMini
 							v-if="team.dinoz"
@@ -47,6 +46,7 @@
 						class="dinoz"
 						v-else
 						@click="goToPage('ReplayFight', { archive: team.fight })"
+						v-press
 					>
 						<span class="soon">{{ $t('dojo.soon') }}</span>
 
@@ -60,9 +60,7 @@
 		</div>
 		<div class="wrapper final" v-if="displayFinal">
 			<div class="header">
-				<RouterLink :to="`/dojo/tournament/${tournamentId}/0`">
-					<DZButton>{{ $t('button.return') }}</DZButton>
-				</RouterLink>
+				<DZButton :to="`/dojo/tournament/${tournamentId}/0`">{{ $t('button.return') }}</DZButton>
 			</div>
 			<div class="rounds">
 				<template v-for="(team, count) in final" :key="`${count}${team?.fight ?? 'undefined'}`">
@@ -74,6 +72,7 @@
 						v-else-if="team.show"
 						:class="{ me: team.player && team.player.id === playerStore.getPlayerId, lost: !team.won && team.watched }"
 						@click="goToPage('ReplayFight', { archive: team.fight })"
+						v-press
 					>
 						<DinozMini v-if="team.dinoz" :display="team.dinoz.display" :width="50" :height="50" class="dinoz-display" />
 						<span class="name" v-if="team.dinoz">{{ team.player?.name ?? '???' }}</span>
@@ -89,6 +88,7 @@
 						class="dinoz"
 						v-else
 						@click="goToPage('ReplayFight', { archive: team.fight })"
+						v-press
 					>
 						<span class="soon">{{ $t('dojo.soon') }}</span>
 

@@ -8,10 +8,11 @@
 				:class="[$i18n.locale === lang.short ? 'selected' : '']"
 				class="flag"
 				@click="switchLocale(lang.short)"
+				v-press
 			/>
 		</template>
 		<template v-else>
-			<button class="locale-btn" @click="isOpen = !isOpen">
+			<button class="locale-btn" :aria-label="$t('layout.language')" :aria-expanded="isOpen" @click="isOpen = !isOpen">
 				<img :src="getImgURL('design', 'translate')" alt="" />
 			</button>
 			<div v-if="isOpen" class="locale-dropdown">
@@ -21,6 +22,7 @@
 					class="flag-list"
 					:class="[$i18n.locale === lang.short ? 'selected' : '']"
 					@click="switchLocale(lang.short)"
+					v-press
 				>
 					<Flag :lang="lang.short" :class="[$i18n.locale === lang.short ? 'selected' : '']" class="flag" />
 				</div>

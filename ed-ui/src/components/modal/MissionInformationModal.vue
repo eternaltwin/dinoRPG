@@ -5,10 +5,15 @@
 				<button class="modal-close" @click="$emit('close')">X</button>
 				<p v-html="formatContent($t(`missions.description.${missionName}`))" />
 				<div class="option">
-					<a v-if="mission?.status === 'ongoing'" class="button" @click="updateMission('stop')">
+					<a v-if="mission?.status === 'ongoing'" class="button" @click="updateMission('stop')" v-press>
 						{{ $t('missions.giveUp') }}
 					</a>
-					<a v-if="!dinoz?.missionId && mission?.status === 'available'" class="button" @click="updateMission('start')">
+					<a
+						v-if="!dinoz?.missionId && mission?.status === 'available'"
+						class="button"
+						@click="updateMission('start')"
+						v-press
+					>
 						{{ $t('missions.accept') }}
 					</a>
 					<p v-if="dinoz?.missionId && dinoz?.missionId !== mission?.missionId">

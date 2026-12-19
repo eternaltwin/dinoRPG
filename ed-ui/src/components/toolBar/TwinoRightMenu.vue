@@ -30,6 +30,7 @@
 							link: true
 						}"
 						@click="messagerie()"
+						v-press
 					>
 						<span v-if="playerStore.getNotifications.filter(n => n.severity === 'message').length > 0" class="badge">
 							{{ playerStore.getNotifications.filter(n => n.severity === 'message').length }}
@@ -204,7 +205,7 @@
 						<RouterLink v-if="notification.link" @click="cleanNotif(notification.id)" class="go" :to="notification.link"
 							>Go</RouterLink
 						>
-						<a v-else @click="cleanNotif(notification.id)" class="go">OK</a>
+						<a v-else @click="cleanNotif(notification.id)" v-press class="go">OK</a>
 					</div>
 				</div>
 			</div>

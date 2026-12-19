@@ -53,6 +53,7 @@
 							:alt="fight.favorite ? $t('replays.removeFavorite') : $t('replays.addFavorite')"
 							:data-testid="`favorite-${fight.id}`"
 							@click="toggleFavorite(fight)"
+							v-press
 							v-tippy="{
 								content: fight.favorite ? $t('replays.removeFavorite') : $t('replays.addFavorite'),
 								theme: 'small'
@@ -69,12 +70,12 @@
 				</tr>
 			</DZTable>
 			<div v-if="tab === 'mine' && totalPages > 1" class="pagination-controls">
-				<button @click="goToPage(page - 1)" :disabled="page === 1">
-					<img class="left" :src="getImgURL('button', 'button-back-arrow')" />
+				<button @click="goToPage(page - 1)" :disabled="page === 1" :aria-label="$t('button.previousPage')">
+					<img alt="" class="left" :src="getImgURL('button', 'button-back-arrow')" />
 				</button>
 				<span>{{ page }} / {{ totalPages }}</span>
-				<button @click="goToPage(page + 1)" :disabled="page === totalPages">
-					<img class="right" :src="getImgURL('button', 'button-back-arrow')" />
+				<button @click="goToPage(page + 1)" :disabled="page === totalPages" :aria-label="$t('button.nextPage')">
+					<img alt="" class="right" :src="getImgURL('button', 'button-back-arrow')" />
 				</button>
 			</div>
 		</template>

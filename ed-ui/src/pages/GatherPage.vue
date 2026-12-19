@@ -24,6 +24,8 @@
 					v-for="(box, boxNumber) in row"
 					:key="boxNumber"
 					@click="selectBox(rowNumber, boxNumber)"
+					v-press="box !== -1"
+					:aria-label="`${rowNumber + 1}, ${boxNumber + 1}`"
 					:class="[
 						{
 							selected: isSelected(rowNumber, boxNumber),

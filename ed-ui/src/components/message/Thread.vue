@@ -5,11 +5,11 @@
 			<p>{{ $t('messagerie.conversation') }}</p>
 		</div>
 		<div class="buttons">
-			<div class="clickable" @click="refresh()">
+			<div class="clickable" @click="refresh()" v-press>
 				<img :src="getImgURL('icons', 'refresh')" />
 				<p>{{ $t('messagerie.actualizeThread') }}</p>
 			</div>
-			<div @click="answerMsg()" class="clickable">
+			<div @click="answerMsg()" v-press class="clickable">
 				<img :src="getImgURL('icons', 'edit')" />
 				<p>{{ $t('messagerie.responseConv') }}</p>
 			</div>
@@ -25,7 +25,7 @@
 				<img :src="getImgURL('icons', 'small_delete')" />
 				<span>{{ $t('messagerie.deletedConv') }}</span>
 			</div>-->
-			<div class="clickable" @click="showParticipants = !showParticipants">
+			<div class="clickable" @click="showParticipants = !showParticipants" v-press>
 				<img :src="getImgURL('icons', 'player')" />
 				<p>{{ $t('messagerie.participantsConv') }}</p>
 			</div>

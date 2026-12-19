@@ -6,6 +6,7 @@
 				:key="dinoz.dinoz.id"
 				:class="['dinoz-button', { fighted: dinoz.fighted, featured: isFeatured(dinoz.dinoz) }]"
 				@click="toggleDinoz(dinoz)"
+				v-press
 			>
 				<span
 					v-if="isFeatured(dinoz.dinoz)"
@@ -27,6 +28,7 @@
 				:key="dinoz.dinoz.id"
 				:class="['dinoz-button', { fighted: dinoz.achieved, featured: isFeatured(dinoz.dinoz) }]"
 				@click="toggleEnnemyDinoz(dinoz)"
+				v-press
 			>
 				<span
 					v-if="isFeatured(dinoz.dinoz)"
@@ -40,6 +42,7 @@
 					:src="getImgURL('icons', 'small_delete')"
 					alt="skip"
 					@click.stop="skipOpponent(dinoz.dinoz.id)"
+					v-press
 				/>
 				<DinozWithoutFlash :display="dinoz.dinoz.display" :life="1" />
 
