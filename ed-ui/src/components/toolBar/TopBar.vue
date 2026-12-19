@@ -1,6 +1,6 @@
 <template>
 	<div id="topBar">
-		<div class="boxRoot">
+		<div class="boxRoot gamesBox">
 			<a v-if="playerStore.getPlayerId" class="connectLink" @click="openDinoz" v-press>
 				<svg class="svgIcon" focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="AddIcon">
 					<path d="M4 10.5h3v3H4zm0-6h3v3H4zm0 12h3v3H4zM9 5h11v2H9zm0 6h11v2H9zm0 6h11v2H9z"></path>
@@ -12,15 +12,15 @@
 				theme="normal"
 				v-for="game in eternaltwinGames"
 				:key="game.key"
-				:href="game.link"
+				:href="game.url"
 				target="_blank"
 				rel="noopener noreferrer"
 				class="eternaltwinGame"
 			>
-				<img :src="game.icon" :alt="$t(`topBar.gamesMenu.eternaltwinGames.${game.key}.name`)" class="logo" />
+				<img :src="game.favicon" :alt="game.name" class="logo" @error="replaceIcon" />
 				<template #content>
-					<h1>{{ $t(`topBar.gamesMenu.eternaltwinGames.${game.key}.name`) }}</h1>
-					<p>{{ $t(`topBar.gamesMenu.eternaltwinGames.${game.key}.description`) }}</p>
+					<h1>{{ game.name }}</h1>
+					<p v-if="game.description">{{ game.description }}</p>
 				</template>
 			</Tippy>
 		</div>
@@ -40,6 +40,7 @@
 			>
 		</div>
 		<div class="boxRoot">
+			<PlayerSearch v-if="playerStore.getPlayerId" class="barSearch" />
 			<LocaleChange />
 			<hr class="separator" />
 			<a v-if="!playerStore.getPlayerId" class="connectLink" @click="getRedirectUri()" v-press>
@@ -47,7 +48,9 @@
 			</a>
 			<span v-else class="playerLogged">
 				<button @click="openMenu" class="playerBadge">{{ $t('topBar.menu') }}</button>
-				<span class="notifications" v-if="notification > 0">{{ notification }}</span>
+				<span class="notifications" v-if="notification + social.badge > 0" data-testid="menu-badge">{{
+					notification + social.badge
+				}}</span>
 			</span>
 		</div>
 	</div>
@@ -55,31 +58,52 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { localStore, playerStore, sessionStore, useMenuStore } from '../../store';
-import { OauthService } from '../../services';
+import { localStore, playerStore, sessionStore, useEternaltwinStore, useMenuStore } from '../../store';
+import { EternaltwinSocialService, OauthService } from '../../services';
 import LocaleChange from '../utils/LocaleChange.vue';
 import { getEternaltwinGames } from '@drpg/core/models/games/eternaltwinGames';
+import type { EternaltwinGame } from '@drpg/core/models/eternaltwin/EternaltwinSocial';
+import { getImgURL } from '../../mixin/mixin';
+import PlayerSearch from './PlayerSearch.vue';
 import { formatNumber } from '@drpg/core/utils/string';
 import { clanSocket } from '../../services/clanSocket';
 import { notificationStream } from '../../services/notificationStream';
 import { SseData, SseDataEnum } from '@drpg/core/models/serverEvents/SseData';
 
+/** Eternaltwin asks not to count the messages more often. */
+const SUMMARY_INTERVAL_MS = 60_000;
+
 export default defineComponent({
 	name: 'TopBar',
-	components: { LocaleChange },
+	components: { LocaleChange, PlayerSearch },
 	data() {
 		return {
 			localStore: localStore(),
 			playerStore: playerStore(),
 			sessionStore: sessionStore(),
+			social: useEternaltwinStore(),
+			/** The games in the language of the page, `null` until Eternaltwin lists them. */
+			games: null as EternaltwinGame[] | null,
+			summaryTimer: undefined as ReturnType<typeof setInterval> | undefined,
+			summaryAt: 0,
 			time: '' as string,
 			notification: 0 as number,
 			stopListeningSse: null as (() => void) | null
 		};
 	},
 	computed: {
-		eternaltwinGames() {
-			return getEternaltwinGames().sort(() => Math.random() - 0.5);
+		eternaltwinGames(): EternaltwinGame[] {
+			const games =
+				this.games ??
+				// Eternaltwin does not answer: the games known when this page was built
+				getEternaltwinGames().map(({ key, link, icon }) => ({
+					key,
+					name: this.$t(`topBar.gamesMenu.eternaltwinGames.${key}.name`),
+					description: this.$t(`topBar.gamesMenu.eternaltwinGames.${key}.description`),
+					url: link,
+					favicon: icon
+				}));
+			return [...games].sort(() => Math.random() - 0.5);
 		},
 		// Player allowed to receive notifications. Login sets the id and the ToS flag in the same tick:
 		// one watcher on both opens a single SSE connection instead of two racing ones.
@@ -93,6 +117,27 @@ export default defineComponent({
 	},
 	methods: {
 		formatNumber,
+		async loadGames(): Promise<void> {
+			const locale = this.$i18n.locale;
+			try {
+				const games = await EternaltwinSocialService.getGames(locale);
+				if (locale === this.$i18n.locale && games.length > 0) this.games = games;
+			} catch {
+				// The list built in the page stays
+			}
+		},
+		/** A game without an icon, or out of reach. */
+		replaceIcon(event: Event) {
+			const image = event.target as HTMLImageElement;
+			const fallback = getImgURL('icons', 'small_eternaltwin');
+			if (!image.src.endsWith(fallback)) image.src = fallback;
+		},
+		/** Not while the tab is hidden: it catches up when it comes back. */
+		refreshSummary() {
+			if (this.ssePlayerId === null || document.hidden || Date.now() - this.summaryAt < SUMMARY_INTERVAL_MS) return;
+			this.summaryAt = Date.now();
+			void this.social.loadSummary();
+		},
 		async getRedirectUri(): Promise<void> {
 			const urlToRedirect = await OauthService.getRedirectUri();
 
@@ -126,6 +171,10 @@ export default defineComponent({
 						this.$toast.warning(this.$t(`toast.clan_prospector_penalty`, data.prospector));
 					}
 					break;
+				case SseDataEnum.ETERNALTWIN_MESSAGE:
+					this.$toast.info(this.$t('social.messages.received'));
+					void this.social.loadSummary();
+					break;
 				default:
 					console.error('Not handled SSE data type', data);
 					break;
@@ -133,6 +182,10 @@ export default defineComponent({
 		}
 	},
 	watch: {
+		'$i18n.locale': {
+			immediate: true,
+			handler: 'loadGames'
+		},
 		'playerStore.getNotificationsCounter': function (notification: number) {
 			this.notification = notification;
 		},
@@ -141,6 +194,9 @@ export default defineComponent({
 			immediate: true,
 			handler(playerId: string | null) {
 				notificationStream.follow(playerId);
+				this.social.reset();
+				this.summaryAt = 0;
+				this.refreshSummary();
 			}
 		},
 		socketClanId: {
@@ -154,12 +210,16 @@ export default defineComponent({
 		this.stopListeningSse = notificationStream.onMessage(this.handleSseData);
 	},
 	mounted() {
+		this.summaryTimer = setInterval(this.refreshSummary, SUMMARY_INTERVAL_MS);
+		document.addEventListener('visibilitychange', this.refreshSummary);
 		this.notification = this.playerStore.getNotificationsCounter;
 		setInterval(() => {
 			this.getTime();
 		}, 1000);
 	},
 	unmounted() {
+		clearInterval(this.summaryTimer);
+		document.removeEventListener('visibilitychange', this.refreshSummary);
 		this.stopListeningSse?.();
 		notificationStream.follow(null);
 		clanSocket.follow(null);
@@ -263,6 +323,18 @@ $orange: #fe7d00;
 
 		// Hide games from the 5th onwards on mobile
 		.eternaltwinGame:nth-child(n + 5) {
+			display: none;
+		}
+	}
+
+	// The games give way to the search and to the menu
+	&.gamesBox {
+		flex: 0 1 auto;
+		min-width: 0;
+		overflow: hidden;
+	}
+	.barSearch {
+		@media (max-width: 1024px) {
 			display: none;
 		}
 	}

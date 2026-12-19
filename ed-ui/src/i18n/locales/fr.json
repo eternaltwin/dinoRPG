@@ -92,9 +92,11 @@
 			"displayedNotifications": "Nombre de notifications affichées simultanément",
 			"connectedPlayers": "Joueurs connectés",
 			"totalDinoz": "Nombre total de Dinoz",
-			"totalPlayers": "Nombre total de joueurs"
+			"totalPlayers": "Nombre total de joueurs",
+			"friends": "Amis"
 		},
-		"myDinoz": "Mes Dinoz"
+		"myDinoz": "Mes Dinoz",
+		"searchPlayer": "Rechercher un joueur"
 	},
 	"toast": {
 		"deletedPlayer": "Le joueur a supprimé son compte",
@@ -2742,7 +2744,8 @@
 		"fb_tournament": "DinoRPG [ Tournoi de Forcebrut ]",
 		"skillTrees": "DinoRPG [ Arbres de Compétences ]",
 		"terms": "DinoRPG [ Conditions d'utilisation ]",
-		"notFound": "DinoRPG [ Introuvable ]"
+		"notFound": "DinoRPG [ Introuvable ]",
+		"friends": "DinoRPG [ Amis ]"
 	},
 	"gather": {
 		"action": {
@@ -6128,5 +6131,58 @@
 		"clan": "Ce clan n'existe pas ou a été dissous.",
 		"dinoz": "Ce Dinoz n'existe pas, ou vous n'y avez pas accès.",
 		"home": "Retour à l'accueil"
+	},
+	"social": {
+		"signIn": "Se reconnecter à Eternaltwin",
+		"retry": "Réessayer",
+		"searchMember": "Chercher un membre d'Eternaltwin...",
+		"friends": {
+			"title": "Mes amis Eternaltwin",
+			"players": "Ils jouent à DinoRPG",
+			"others": "Sur Eternaltwin",
+			"empty": "Tu n'as pas encore d'ami sur Eternaltwin.",
+			"add": "Ajouter un ami :",
+			"write": "Écrire",
+			"cancel": "Annuler la demande",
+			"manage": "Gérer mes amis sur Eternaltwin",
+			"received": "{count} demande d'ami reçue : y répondre sur Eternaltwin | {count} demandes d'ami reçues : y répondre sur Eternaltwin",
+			"requested": "Demande d'ami envoyée à {name}.",
+			"accepted": "{name} et toi êtes maintenant amis !",
+			"isFriend": "Vous êtes amis sur Eternaltwin.",
+			"isRequested": "Demande d'ami envoyée."
+		},
+		"messages": {
+			"tab": "Eternaltwin",
+			"archives": "Anciens messages",
+			"archivesHelp": "Ces conversations datent d'avant la messagerie Eternaltwin : elles restent consultables, mais on ne peut plus y répondre.",
+			"empty": "Aucune conversation.",
+			"more": "Voir plus de conversations",
+			"older": "Messages précédents",
+			"friends": "Mes amis :",
+			"recipients": "Destinataires :",
+			"remove": "Retirer {name}",
+			"refused": "Ces joueurs n'acceptent pas tes messages : {names}.",
+			"received": "Tu as reçu un nouveau message.",
+			"deletedAccount": "Compte supprimé",
+			"hidden": "Message masqué par la modération."
+		},
+		"error": {
+			"reauthorize": "Pour accéder à tes amis et à tes messages Eternaltwin, reconnecte-toi et autorise DinoRPG à les lire.",
+			"disabled": "Les amis et les messages Eternaltwin ne sont pas encore disponibles ici.",
+			"unavailable": "Eternaltwin ne répond pas. Réessaie dans un instant.",
+			"forbidden": "Eternaltwin a refusé cette action.",
+			"notFound": "Ce contenu ou ce joueur n'existe plus.",
+			"self": "Tu ne peux pas t'ajouter toi-même.",
+			"friendRefused": "Ce joueur n'accepte pas les demandes d'ami.",
+			"friendBlocked": "Tu as bloqué ce joueur sur Eternaltwin.",
+			"tooManyRequests": "Tu as déjà trop de demandes d'ami en attente.",
+			"messageRefused": "Ce joueur n'accepte pas tes messages.",
+			"tooFast": "Trop de messages à la suite : attends une réponse, ou quelques minutes.",
+			"tooManyRecipients": "Tu as écrit à trop de nouveaux joueurs aujourd'hui.",
+			"invalidTitle": "Le titre doit faire entre 3 et 64 caractères.",
+			"invalidBody": "Le message est trop court ou trop long.",
+			"muted": "Tu n'as pas le droit d'écrire pour le moment.",
+			"removed": "Tu ne fais plus partie de cette conversation."
+		}
 	}
 }

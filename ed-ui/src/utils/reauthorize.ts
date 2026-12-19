@@ -38,12 +38,14 @@ let pending: Promise<boolean> | null = null;
  * Starts the authorization again, unless one was started automatically a moment ago in this tab.
  *
  * @param returnTo Path to come back to after the callback, by default the current page
+ * @param manual The player asked for it: the delay between two automatic ones does not matter
  * @returns `false` if nothing was started: the caller falls back to the login page
  */
 export function reauthorize(
-	returnTo: string = window.location.pathname + window.location.search + window.location.hash
+	returnTo: string = window.location.pathname + window.location.search + window.location.hash,
+	manual = false
 ): Promise<boolean> {
-	pending ??= start(returnTo).then(started => {
+	pending ??= start(returnTo, manual).then(started => {
 		// Once started, the page is being left: late callers must not start or cancel anything.
 		if (!started) pending = null;
 		return started;
@@ -51,9 +53,9 @@ export function reauthorize(
 	return pending;
 }
 
-async function start(returnTo: string): Promise<boolean> {
+async function start(returnTo: string, manual: boolean): Promise<boolean> {
 	const last = Number(sessionStorage.getItem(LAST_AUTO_STORAGE_KEY));
-	if (Number.isFinite(last) && Date.now() - last < AUTO_REAUTHORIZE_DELAY_MS) {
+	if (!manual && Number.isFinite(last) && Date.now() - last < AUTO_REAUTHORIZE_DELAY_MS) {
 		return false;
 	}
 	let url: string;

@@ -1,4 +1,5 @@
 <template>
+	<!-- Read only: the messages are now written on Eternaltwin (EternaltwinThread.vue) -->
 	<div id="threadPannel">
 		<div class="title">
 			<img :src="getImgURL('icons', 'small_browse_next')" />
@@ -9,45 +10,14 @@
 				<img :src="getImgURL('icons', 'refresh')" />
 				<p>{{ $t('messagerie.actualizeThread') }}</p>
 			</div>
-			<div @click="answerMsg()" v-press class="clickable">
-				<img :src="getImgURL('icons', 'edit')" />
-				<p>{{ $t('messagerie.responseConv') }}</p>
-			</div>
-			<!--			<div
-				class="clickable"
-			>
-				<img :src="getImgURL('icons', 'pin')" />
-				<span>{{ $t('messagerie.pinnedConv') }}</span>
-			</div>
-			<div
-				class="clickable"
-			>
-				<img :src="getImgURL('icons', 'small_delete')" />
-				<span>{{ $t('messagerie.deletedConv') }}</span>
-			</div>-->
 			<div class="clickable" @click="showParticipants = !showParticipants" v-press>
 				<img :src="getImgURL('icons', 'player')" />
 				<p>{{ $t('messagerie.participantsConv') }}</p>
 			</div>
-			<!--			<div
-				class="clickable"
-			>
-				<img :src="getImgURL('icons', 'small_lock')" />
-				<span>{{ $t('messagerie.blockSender') }}</span>
-			</div>-->
 		</div>
 		<div id="participants" v-if="showParticipants && myThread">
 			<DZUser v-for="user in myThread.participants" :user="user.player" :key="user.player.id" />
 		</div>
-	</div>
-	<div v-if="answerMode" class="answer">
-		<MarktwinEditor
-			v-model="answer"
-			:grammar="PLAYER_MARKTWIN_GRAMMAR"
-			:maxlength="PLAYER_MESSAGE_MAX_LENGTH"
-			@submit="sendMessage()"
-		/>
-		<DZButton @click="sendMessage()">{{ $t('messagerie.newMsgSend') }}</DZButton>
 	</div>
 	<div v-if="myThread && myThread.pinnedMessage">
 		<Message :message="myThread.pinnedMessage" />
@@ -59,15 +29,12 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import DZButton from '../common/DZButton.vue';
 import { FullThread } from '@drpg/core/models/messagerie/threadsBasic';
 import { localStore } from '../../store/index.js';
 import Message from './Message.vue';
 import { MessagerieService } from '../../services/MessagerieService.js';
 import { errorHandler } from '../../utils/index.js';
 import DZUser from '../common/DZUser.vue';
-import MarktwinEditor from '../common/MarktwinEditor.vue';
-import { PLAYER_MARKTWIN_GRAMMAR, PLAYER_MESSAGE_MAX_LENGTH } from '@drpg/core/utils/marktwin';
 import { formatDate } from '../../utils/formatDateTime';
 
 export default defineComponent({
@@ -77,21 +44,14 @@ export default defineComponent({
 	},
 	data() {
 		return {
-			answerMode: false,
 			localStore: localStore(),
-			answer: '',
 			myThread: undefined as undefined | FullThread,
 			currentThreadPage: 1,
-			showParticipants: false,
-			PLAYER_MARKTWIN_GRAMMAR,
-			PLAYER_MESSAGE_MAX_LENGTH
+			showParticipants: false
 		};
 	},
-	components: { DZUser, Message, DZButton, MarktwinEditor },
+	components: { DZUser, Message },
 	methods: {
-		async answerMsg() {
-			this.answerMode = true;
-		},
 		async refresh() {
 			try {
 				this.myThread = undefined;
@@ -103,17 +63,6 @@ export default defineComponent({
 		formatDate(dateString: string) {
 			return formatDate(dateString);
 		},
-		async sendMessage() {
-			if (this.answer.trim().length === 0 || !this.myThread) return;
-			try {
-				const updatedThread = await MessagerieService.answerThread(this.myThread.id, this.answer);
-				this.myThread.messages = updatedThread.messages;
-				this.answer = '';
-				this.myThread = await MessagerieService.getThread(this.threadId);
-			} catch (e) {
-				errorHandler.handle(e, this.$toast);
-			}
-		},
 		onScroll(e) {
 			const { scrollTop, offsetHeight, scrollHeight } = e.target;
 			if (
@@ -122,7 +71,6 @@ export default defineComponent({
 				this.myThread.messages.length - 10 * this.currentThreadPage >= 0
 			) {
 				this.currentThreadPage++;
-				console.log(this.currentThreadPage);
 			}
 		}
 	},
@@ -190,17 +138,6 @@ export default defineComponent({
 		justify-content: space-around;
 		//flex justify-around
 	}
-}
-.answer {
-	//mb-[10px] ml-[-12px] flex h-auto w-full flex-col gap-2 border-2 border-[#704328] bg-[#cb7c49] p-[5px]
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	gap: 0.5rem;
-	background-color: #cb7c49;
-	border-color: #704328;
-	border-style: solid;
-	border-width: 2px;
 }
 #conversation {
 	display: flex;

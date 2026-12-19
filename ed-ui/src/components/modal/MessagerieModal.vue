@@ -1,5 +1,5 @@
 <template>
-	<dialog ref="messageRef">
+	<dialog ref="messageRef" @close="onClose()">
 		<div class="modal">
 			<div
 				class="menu"
@@ -8,13 +8,41 @@
 					leftHide: threadSelected
 				}"
 			>
+				<div class="tabs" role="tablist">
+					<button
+						type="button"
+						role="tab"
+						:aria-selected="!archives"
+						:class="{ active: !archives }"
+						@click="show(false)"
+					>
+						{{ $t('social.messages.tab') }}
+					</button>
+					<button
+						type="button"
+						role="tab"
+						:aria-selected="archives"
+						:class="{ active: archives }"
+						data-testid="old-messages"
+						@click="show(true)"
+					>
+						<img v-if="notifiedThreads.length > 0" :src="getImgURL('icons', 'small_notif')" alt="" />
+						{{ $t('social.messages.archives') }}
+					</button>
+				</div>
 				<div class="actions">
 					<div class="title">
 						<img :src="getImgURL('icons', 'small_browse_next')" />
 						<p>{{ $t('messagerie.actions') }}</p>
 					</div>
 					<div class="buttons">
-						<div @click="create()" v-press class="clickable" style="box-shadow: 0 0 3px rgba(0, 0, 0, 0.3)">
+						<div
+							v-if="!archives && !notice"
+							@click="create()"
+							v-press
+							class="clickable"
+							style="box-shadow: 0 0 3px rgba(0, 0, 0, 0.3)"
+						>
 							<img :src="getImgURL('icons', 'edit')" />
 							<span>{{ $t('messagerie.create') }}</span>
 						</div>
@@ -28,7 +56,13 @@
 					<div v-if="isSearchVisible">
 						<div>
 							<label for="conv_list_filter"><img :src="getImgURL('icons', 'search')" class="size-10" /></label>
-							<input v-model="searchQuery" id="conv_list_filter" :placeholder="$t('messagerie.search')" />
+							<input
+								v-model="searchQuery"
+								id="conv_list_filter"
+								maxlength="64"
+								:placeholder="$t('messagerie.search')"
+								@input="searchLater()"
+							/>
 						</div>
 					</div>
 				</div>
@@ -37,28 +71,54 @@
 						<img :src="getImgURL('icons', 'thread')" />
 						<span>{{ $t('messagerie.conversations') }}</span>
 					</div>
-					<div
-						class="thread"
-						v-for="thread in filteredThreads()"
-						:key="thread.id"
-						@click="selectThread(thread.id)"
-						v-press
-						:class="{
-							selected: thread.id === selectedThreadId
-						}"
-					>
-						<p class="name" :key="notifiedThreads.length">
-							<img v-if="notifiedThreads.includes(thread.id)" :src="getImgURL('icons', 'small_notif')" />
-							{{ thread.title }}
-						</p>
-						<div v-if="thread.createdBy">
-							<span>
-								<b class="creator">{{ thread.createdBy.name }}</b>
-								, {{ thread.participants.length }} {{ $t('messagerie.participants') }},
-							</span>
-							<span class="date">{{ formatDate(thread.updatedAt.toString()) }}</span>
+					<template v-if="archives">
+						<div
+							class="thread"
+							v-for="thread in filteredThreads()"
+							:key="thread.id"
+							@click="selectThread(thread.id)"
+							v-press
+							:class="{ selected: thread.id === selectedThreadId }"
+						>
+							<p class="name" :key="notifiedThreads.length">
+								<img v-if="notifiedThreads.includes(thread.id)" :src="getImgURL('icons', 'small_notif')" />
+								{{ thread.title }}
+							</p>
+							<div v-if="thread.createdBy">
+								<span>
+									<b class="creator">{{ thread.createdBy.name }}</b>
+									, {{ thread.participants.length }} {{ $t('messagerie.participants') }},
+								</span>
+								<span class="date">{{ formatDate(thread.updatedAt.toString()) }}</span>
+							</div>
 						</div>
-					</div>
+						<p v-if="filteredThreads().length === 0" class="none">{{ $t('social.messages.empty') }}</p>
+					</template>
+					<template v-else>
+						<div
+							class="thread"
+							v-for="thread in etwinThreads"
+							:key="thread.id"
+							:data-testid="`thread-${thread.id}`"
+							@click="selectThread(thread.id)"
+							v-press
+							:class="{ selected: thread.id === selectedThreadId }"
+						>
+							<p class="name">
+								<img v-if="thread.unreadCount > 0" :src="getImgURL('icons', 'small_notif')" :alt="$t('forum.unread')" />
+								<img v-if="thread.isPinned" :src="getImgURL('icons', 'pin')" :alt="$t('forum.pinned')" />
+								{{ thread.title }}
+							</p>
+							<div>
+								<span>{{ participantNames(thread) }}, </span>
+								<span class="date">{{ formatDate(thread.lastMessageAt) }}</span>
+							</div>
+						</div>
+						<p v-if="loaded && etwinThreads.length === 0" class="none">{{ $t('social.messages.empty') }}</p>
+						<DZButton v-if="etwinThreads.length < etwinCount" size="small" @click="loadThreads(etwinThreads.length)">
+							{{ $t('social.messages.more') }}
+						</DZButton>
+					</template>
 				</div>
 			</div>
 			<div
@@ -68,51 +128,16 @@
 					rightShow: threadSelected
 				}"
 			>
-				<DZButton class="mobile" back @click="unselect()">Retour</DZButton>
-				<DZDisclaimer help v-if="!threadSelected" content="messagerie.disclaimer" />
-				<div class="creationMode" v-if="creationMode">
-					<div class="title">
-						<p>{{ $t('messagerie.newMsg') }}</p>
-					</div>
-					<div class="messageTitle">
-						<label for="title">{{ $t('messagerie.newMsgTitle') }}</label>
-						<input type="text" id="title" v-model="newThread.title" :placeholder="$t('messagerie.title')" />
-					</div>
-					<div
-						class="search"
-						v-if="!newThread.participants || (newThread.participants && newThread.participants.length < 9)"
-					>
-						<label for="player">{{ $t('messagerie.newMsgParticipants') }}</label>
-						<SearchEntity
-							background
-							entityType="player"
-							place-holder="messagerie.addParticipants"
-							@entity="participantThead"
-						/>
-					</div>
-					<p v-else>{{ $t('toast.maxParticipantInThread') }}</p>
-					<div class="participants">
-						<template v-for="participant in newThread.participants" :key="participant.id">
-							<DZUser :user="participant" />
-						</template>
-					</div>
-					<div class="message">
-						<label for="message">{{ $t('messagerie.newMsgMessage') }}</label>
-						<MarktwinEditor
-							field-id="message"
-							v-model="newThread.message"
-							:grammar="PLAYER_MARKTWIN_GRAMMAR"
-							:maxlength="PLAYER_MESSAGE_MAX_LENGTH"
-							:placeholder="$t('messagerie.message')"
-							@submit="sendMessage()"
-						/>
-					</div>
-					<div class="send">
-						<DZButton @click="sendMessage">{{ $t('messagerie.newMsgSend') }}</DZButton>
-					</div>
-				</div>
-				<template v-if="!creationMode && selectedThreadId && threadSelected">
-					<Thread :thread-id="selectedThreadId" />
+				<DZButton class="mobile" back @click="unselect()">{{ $t('button.return') }}</DZButton>
+				<SocialNotice v-if="!archives && notice" :error="notice" @retry="loadThreads()" />
+				<template v-else>
+					<DZDisclaimer v-if="archives" help content="social.messages.archivesHelp" />
+					<DZDisclaimer help v-if="!threadSelected" content="messagerie.disclaimer" />
+					<EternaltwinNewThread v-if="creationMode" :key="recipient?.id" :to="recipient" @created="onCreated" />
+					<template v-else-if="selectedThreadId && threadSelected">
+						<Thread v-if="archives" :thread-id="selectedThreadId" />
+						<EternaltwinThreadView v-else :thread-id="selectedThreadId" @read="onRead" @sent="loadThreads()" />
+					</template>
 				</template>
 			</div>
 		</div>
@@ -121,104 +146,155 @@
 </template>
 
 <script lang="ts">
-import { FullThread, NewThread, ThreadsBasic } from '@drpg/core/models/messagerie/threadsBasic';
+import type { EternaltwinThread } from '@drpg/core/models/eternaltwin/EternaltwinSocial';
+import { ThreadsBasic } from '@drpg/core/models/messagerie/threadsBasic';
+import { NotificationSeverity } from '@drpg/prisma/enums';
 import { defineComponent } from 'vue';
 import EventBus from '../../events/index.js';
+import { EternaltwinSocialService } from '../../services/index.js';
 import { MessagerieService } from '../../services/MessagerieService.js';
-import { localStore, playerStore } from '../../store/index.js';
+import { localStore, playerStore, useEternaltwinStore } from '../../store/index.js';
 import DZButton from '../common/DZButton.vue';
 import DZDisclaimer from '../common/DZDisclaimer.vue';
-import DZUser from '../common/DZUser.vue';
 import Thread from '../message/Thread.vue';
-import SearchEntity from '../data/SearchEntity.vue';
-import MarktwinEditor from '../common/MarktwinEditor.vue';
-import { PLAYER_MARKTWIN_GRAMMAR, PLAYER_MESSAGE_MAX_LENGTH } from '@drpg/core/utils/marktwin';
-import { errorHandler } from '../../utils/index.js';
-import { SelectOption } from '../common/DZSelect.vue';
+import EternaltwinNewThread from '../message/EternaltwinNewThread.vue';
+import EternaltwinThreadView from '../message/EternaltwinThread.vue';
+import SocialNotice from '../social/SocialNotice.vue';
+import { errorHandler, handleSocialError, type SocialErrorCode, socialNotice } from '../../utils/index.js';
 import { formatDateTime } from '../../utils/formatDateTime';
 
+/** Names shown for a thread before "+ n". */
+const MAX_NAMES = 3;
+
+/**
+ * The private messages of Eternaltwin and, read only, the conversations written in the game before.
+ */
 export default defineComponent({
 	name: 'messagerie',
-	components: { DZDisclaimer, DZUser, DZButton, Thread, SearchEntity, MarktwinEditor },
+	components: { DZDisclaimer, DZButton, Thread, EternaltwinNewThread, EternaltwinThreadView, SocialNotice },
 	data() {
 		return {
 			localStore: localStore(),
+			playerStore: playerStore(),
+			social: useEternaltwinStore(),
 			messageRef: null as HTMLDialogElement | null,
-			recipientName: '' as string,
-			playerId: playerStore().getPlayerId as string,
-			threads: [] as ThreadsBasic[], // Liste des messages de la conversation
+			/** The conversations of the game are displayed, instead of those of Eternaltwin. */
+			archives: false,
+			threads: [] as ThreadsBasic[],
+			etwinThreads: [] as EternaltwinThread[],
+			etwinCount: 0,
+			loaded: false,
+			/** Last list asked for: an older answer is dropped. */
+			listing: 0,
+			notice: null as SocialErrorCode | null,
 			creationMode: false as boolean,
-			newThread: {} as NewThread,
-			PLAYER_MARKTWIN_GRAMMAR,
-			PLAYER_MESSAGE_MAX_LENGTH,
-			response: undefined as undefined | string,
+			recipient: undefined as { id: string; name: string } | undefined,
 			threadSelected: false as boolean,
 			selectedThreadId: null as string | null,
 			isSearchVisible: false,
 			searchQuery: '',
-			currentThread: undefined as undefined | FullThread,
-			notifiedThreads: [] as string[],
-			playerStore: playerStore()
+			searchTimer: undefined as ReturnType<typeof setTimeout> | undefined
 		};
 	},
+	computed: {
+		notifiedThreads(): string[] {
+			return this.playerStore.getNotifications
+				.filter(n => n.severity === NotificationSeverity.message)
+				.map(n => n.message);
+		}
+	},
 	methods: {
-		async create() {
+		create(recipient?: { id: string; name: string }) {
+			this.recipient = recipient;
 			this.creationMode = true;
 			this.threadSelected = true;
+			this.selectedThreadId = null;
 		},
 		unselect() {
 			this.threadSelected = false;
 			this.creationMode = false;
-			this.newThread = {} as NewThread;
+			this.selectedThreadId = null;
 		},
-		participantThead(p: SelectOption<string>) {
-			const participant = {
-				id: p.value,
-				name: p.label
-			};
-			if (!this.newThread.participants) {
-				this.newThread.participants = [participant];
-			} else if (
-				!this.newThread.participants.some(e => e.id === participant.id) &&
-				this.newThread.participants.length < 9
-			) {
-				this.newThread.participants.push(participant);
+		async show(archives: boolean) {
+			if (archives === this.archives) return;
+			this.archives = archives;
+			this.searchQuery = '';
+			this.unselect();
+			await this.load();
+		},
+		async load() {
+			if (!this.archives) return this.loadThreads();
+			try {
+				this.threads = await MessagerieService.getThreads();
+			} catch (err) {
+				errorHandler.handle(err, this.$toast);
 			}
+		},
+		/** The threads of Eternaltwin, from the start or after the `offset` first ones. */
+		async loadThreads(offset = 0) {
+			const listing = ++this.listing;
+			try {
+				const page = await EternaltwinSocialService.getThreads(this.searchQuery.trim(), offset);
+				if (listing !== this.listing) return;
+				// A thread may have moved from a page to the other meanwhile
+				const before = offset === 0 ? [] : this.etwinThreads.filter(t => !page.items.some(item => item.id === t.id));
+				this.etwinThreads = [...before, ...page.items];
+				this.etwinCount = page.items.length === 0 ? this.etwinThreads.length : page.count;
+				this.loaded = true;
+				this.notice = null;
+			} catch (err) {
+				if (listing !== this.listing) return;
+				this.notice = socialNotice(err);
+				if (this.notice === null) {
+					handleSocialError(err, this.$toast);
+				} else {
+					// The small screens only show one side: the one that explains
+					this.creationMode = false;
+					this.threadSelected = true;
+				}
+			}
+		},
+		searchLater() {
+			clearTimeout(this.searchTimer);
+			if (!this.archives) this.searchTimer = setTimeout(() => this.loadThreads(), 300);
 		},
 		close(): void {
-			if (this.messageRef) {
-				this.messageRef.close();
-				this.creationMode = false;
-				this.threadSelected = false;
-				this.selectedThreadId = null;
-				this.isSearchVisible = false;
-				this.newThread = {} as NewThread;
-			}
+			this.messageRef?.close();
 		},
-		async selectThread(id: string) {
+		onClose(): void {
+			this.unselect();
+			this.isSearchVisible = false;
+			this.searchQuery = '';
+			this.archives = false;
+			this.notice = null;
+		},
+		selectThread(id: string) {
 			this.creationMode = false;
 			this.threadSelected = true;
 			this.selectedThreadId = id;
-			this.notifiedThreads = this.notifiedThreads.filter(t => t !== id);
+			if (this.archives && this.notifiedThreads.includes(id)) {
+				// The server marks them as read when it returns the thread
+				this.playerStore.setNotifications(
+					this.playerStore.getNotifications.filter(n => n.severity !== NotificationSeverity.message || n.message !== id)
+				);
+			}
+		},
+		onRead(id: string) {
+			const thread = this.etwinThreads.find(t => t.id === id);
+			if (thread) thread.unreadCount = 0;
+			void this.social.loadSummary();
+		},
+		onCreated(thread: EternaltwinThread) {
+			this.selectThread(thread.id);
+			void this.loadThreads();
+		},
+		participantNames(thread: EternaltwinThread): string {
+			const others = thread.participants.filter(user => user.id !== this.playerStore.getPlayerId).map(u => u.name);
+			const names = others.slice(0, MAX_NAMES).join(', ');
+			return others.length > MAX_NAMES ? `${names} + ${others.length - MAX_NAMES}` : names;
 		},
 		formatDate(dateString: string) {
 			return formatDateTime(dateString);
-		},
-		async sendMessage() {
-			if (!this.newThread.message?.trim()) return;
-			try {
-				const participants = this.newThread.participants?.map(p => p.id);
-				const newThread = await MessagerieService.createThread(
-					participants,
-					this.newThread.title,
-					this.newThread.message
-				);
-				this.threads.unshift(newThread);
-				this.creationMode = false;
-				this.newThread = {} as NewThread;
-			} catch (error) {
-				errorHandler.handle(error, this.$toast);
-			}
 		},
 		toggleSearch() {
 			this.isSearchVisible = !this.isSearchVisible;
@@ -231,25 +307,14 @@ export default defineComponent({
 		}
 	},
 	mounted(): void {
-		EventBus.on('message', async e => {
-			if (this.messageRef && e) {
-				this.messageRef.close();
-				this.messageRef.showModal();
-			}
-			this.threads = await MessagerieService.getThreads();
-		});
-		EventBus.on('messageToPlayer', async (e: { name: string; id: string }) => {
-			this.creationMode = true;
-			this.threadSelected = true;
-			this.newThread.participants = [e];
-		});
 		this.messageRef = this.$refs.messageRef as HTMLDialogElement;
-		this.notifiedThreads = this.playerStore.getNotifications.map(n => n.message);
-	},
-	watch: {
-		'playerStore.getNotifications': function () {
-			this.notifiedThreads = this.playerStore.getNotifications.map(n => n.message);
-		}
+		EventBus.on('message', () => {
+			this.messageRef?.close();
+			this.onClose();
+			this.messageRef?.showModal();
+			void this.load();
+		});
+		EventBus.on('messageToPlayer', e => this.create({ id: e.id, name: e.name }));
 	}
 });
 </script>
@@ -286,6 +351,36 @@ dialog {
 		width: 30%;
 		padding: 5px;
 		gap: 15px;
+		.tabs {
+			display: flex;
+			gap: 2px;
+			button {
+				flex: 1;
+				padding: 6px 4px;
+				border: 2px solid rgb(112 67 40);
+				background-color: rgb(174 97 57);
+				color: #ffee92;
+				font: inherit;
+				font-size: 12px;
+				cursor: pointer;
+				&:hover {
+					filter: brightness(110%);
+				}
+				&.active {
+					background-color: rgb(112 67 40);
+					font-weight: bold;
+				}
+				img {
+					width: 12px;
+					height: 12px;
+				}
+			}
+		}
+		.none {
+			margin: 0;
+			padding: 8px;
+			font-style: italic;
+		}
 		.actions {
 			background-color: rgb(203 124 73);
 			border-color: rgb(112 67 40);
@@ -392,66 +487,6 @@ dialog {
 		display: flex;
 		flex-direction: column;
 		gap: 15px;
-		.creationMode {
-			display: flex;
-			flex-direction: column;
-			gap: 15px;
-			background-color: #cb7c49;
-			padding: 4px;
-			.title {
-				display: flex;
-				background-color: rgb(174 97 57);
-				align-items: center;
-				gap: 0.75rem;
-				padding: 4px;
-				box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
-			}
-			.messageTitle {
-				display: flex;
-				label {
-					width: 25%;
-				}
-				input {
-					background-color: #b05733;
-					outline: 1px solid transparent;
-					color: #ffee92;
-					font-weight: 400;
-					font-size: 16px;
-					outline-offset: 2px;
-					width: auto;
-					border: none;
-					padding-left: 4px;
-					&:focus {
-						transition: outline-color 0.5s;
-						outline-color: #efdba8;
-					}
-				}
-			}
-			.search {
-				display: flex;
-				label {
-					width: 25%;
-				}
-			}
-			.participants {
-				display: flex;
-				justify-content: center;
-				width: 100%;
-				gap: 3px;
-			}
-			.message {
-				display: flex;
-				flex-direction: column;
-				gap: 10px;
-				label {
-					width: 25%;
-				}
-			}
-			.send {
-				display: flex;
-				justify-content: end;
-			}
-		}
 	}
 }
 @media (max-width: 539px) {
@@ -464,20 +499,6 @@ dialog {
 		width: 40%;
 	}
 	.modal {
-		.conversations {
-			.creationMode {
-				.messageTitle {
-					label {
-						width: 40%;
-					}
-				}
-				.search {
-					label {
-						width: 40%;
-					}
-				}
-			}
-		}
 		.leftShow {
 			width: 100%;
 			transition: transform 0.3s ease-out;

@@ -15,6 +15,7 @@
 				</div>
 				<h2 class="name">{{ playerStore.getPlayerName }}</h2>
 			</div>
+			<PlayerSearch v-if="playerStore.getPlayerId" inline class="menuSearch" />
 			<div class="shortCutMenu">
 				<div class="shortCuts">
 					<RouterLink class="link" :to="`/player/${playerStore.getPlayerId}`">
@@ -29,12 +30,11 @@
 						:class="{
 							link: true
 						}"
+						data-testid="menu-messages"
 						@click="messagerie()"
 						v-press
 					>
-						<span v-if="playerStore.getNotifications.filter(n => n.severity === 'message').length > 0" class="badge">
-							{{ playerStore.getNotifications.filter(n => n.severity === 'message').length }}
-						</span>
+						<span v-if="unreadMessages > 0" class="badge" data-testid="unread-messages">{{ unreadMessages }}</span>
 						<svg class="svgLinkIcon" focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="PersonIcon">
 							<path
 								d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4-8 5-8-5V6l8 5 8-5z"
@@ -42,6 +42,15 @@
 						</svg>
 						<span>{{ $t('topBar.rightMenu.messagerie') }}</span>
 					</div>
+					<RouterLink class="link" :to="{ name: 'Friends' }" data-testid="menu-friends">
+						<span v-if="social.friendRequests > 0" class="badge">{{ social.friendRequests }}</span>
+						<svg class="svgLinkIcon" focusable="false" aria-hidden="true" viewBox="0 0 24 24">
+							<path
+								d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3m-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3m0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5m8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5"
+							></path>
+						</svg>
+						<span>{{ $t('topBar.rightMenu.friends') }}</span>
+					</RouterLink>
 					<RouterLink v-if="playerStore.getClanId" class="link" :to="`/clan/${playerStore.getClanId}`">
 						<svg class="svgLinkIcon" focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="InfoIcon">
 							<path
@@ -218,7 +227,7 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import EventBus from '../../events/index.js';
-import { localStore, playerStore, useDinozStore, useMenuStore } from '../../store';
+import { localStore, playerStore, useDinozStore, useEternaltwinStore, useMenuStore } from '../../store';
 import { Notification, translatedNotification } from '@drpg/core/models/notifications/notification';
 import { NotificationService, PlayerService } from '../../services';
 import { errorHandler } from '../../utils';
@@ -230,24 +239,31 @@ import { ScenarioDetails } from '@drpg/core/models/enums/Scenario';
 import PlayerOptions from './PlayerOptions.vue';
 import { CINEMA_LINK } from '../../utils/goTo.js';
 import LiveStats from './LiveStats.vue';
+import PlayerSearch from './PlayerSearch.vue';
 import { formatDateTime } from '../../utils/formatDateTime';
 import { NotificationSeverity, AdminRole } from '@drpg/prisma/enums';
 import { formatNumber } from '@drpg/core/utils/string';
 
 export default defineComponent({
 	name: 'TwinoRightMenu',
-	components: { LiveStats, PlayerOptions },
+	components: { LiveStats, PlayerOptions, PlayerSearch },
 	data() {
 		return {
 			localStore: localStore(),
 
 			playerStore: playerStore(),
+			social: useEternaltwinStore(),
 			notifications: [] as translatedNotification[],
 			CINEMA_LINK,
 			AdminRole: AdminRole
 		};
 	},
 	computed: {
+		/** Those of Eternaltwin, and the last ones received in the game before them. */
+		unreadMessages(): number {
+			const old = this.playerStore.getNotifications.filter(n => n.severity === NotificationSeverity.message).length;
+			return this.social.unreadThreads + old;
+		},
 		isTwinoidMenuOpened(): boolean {
 			return useMenuStore().isTwinoMenuOpened;
 		}
@@ -470,6 +486,16 @@ export default defineComponent({
 </script>
 
 <style scoped lang="scss">
+// On the wide screens, the search is in the top bar
+.menuSearch {
+	display: none;
+	box-sizing: border-box;
+	padding: 10px 16px 0;
+	background-color: rgb(29, 32, 40);
+	@media (max-width: 1024px) {
+		display: block;
+	}
+}
 .indice {
 	display: flex;
 	flex-flow: wrap;

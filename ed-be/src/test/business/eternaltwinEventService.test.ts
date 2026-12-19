@@ -12,7 +12,10 @@ vi.mock('../../context.js', () => ({
 	LOGGER: { error: vi.fn(), log: vi.fn() }
 }));
 vi.mock('../../dao/eternaltwinTokenDao.js', () => ({ deleteToken: vi.fn(), getToken: vi.fn() }));
-vi.mock('../../business/serverEventService.js', () => ({ kickPlayerFromAllWsChannels: vi.fn() }));
+vi.mock('../../business/serverEventService.js', () => ({
+	kickPlayerFromAllWsChannels: vi.fn(),
+	sendSseMessageToUserInChannel: vi.fn()
+}));
 vi.mock('../../dao/playerDao.js', () => ({
 	archiveOldUsername: vi.fn(),
 	getPlayerName: vi.fn(),
@@ -23,7 +26,7 @@ vi.mock('../../dao/sessionDao.js', () => ({ deletePlayerSessions: vi.fn() }));
 
 import { deleteToken, getToken } from '../../dao/eternaltwinTokenDao.js';
 import { deletePlayerSessions } from '../../dao/sessionDao.js';
-import { kickPlayerFromAllWsChannels } from '../../business/serverEventService.js';
+import { kickPlayerFromAllWsChannels, sendSseMessageToUserInChannel } from '../../business/serverEventService.js';
 import { archiveOldUsername, getPlayerName, setPlayer, updateUsernameOnRelatedTables } from '../../dao/playerDao.js';
 import { readUserStoreEvent, type UserStoreEvent } from '@eternaltwin/core/user/user-store-event';
 import { UserStoreEventKind } from '@eternaltwin/core/user/user-store-event-kind';
@@ -215,5 +218,15 @@ describe('handleSessionEndingEvent', () => {
 
 		expect(deletePlayerSessions).toHaveBeenCalledWith(USER_ID);
 		expect(deleteToken).toHaveBeenCalledWith(USER_ID);
+	});
+});
+
+describe('MessageReceived', () => {
+	it('tells the open pages of the player to count their messages again', async () => {
+		const event = readUserStoreEvent(body({ event: 'MessageReceived' }));
+		await handleEternaltwinEvent(event!);
+		expect(sendSseMessageToUserInChannel).toHaveBeenCalledWith(USER_ID, expect.anything(), {
+			type: 'eternaltwin_message'
+		});
 	});
 });

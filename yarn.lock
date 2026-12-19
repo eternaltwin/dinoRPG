@@ -836,11 +836,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/client-node@npm:^0.17.4":
-  version: 0.17.4
-  resolution: "@eternaltwin/client-node@npm:0.17.4"
+"@eternaltwin/client-node@npm:^0.17.7":
+  version: 0.17.7
+  resolution: "@eternaltwin/client-node@npm:0.17.7"
   dependencies:
-    "@eternaltwin/core": "npm:^0.17.4"
+    "@eternaltwin/core": "npm:^0.17.7"
     "@types/jsonwebtoken": "npm:^9.0.2"
     axios: "npm:^1.20.0"
     jsonwebtoken: "npm:^9.0.2"
@@ -849,13 +849,13 @@ __metadata:
     kryo-search-params: "npm:^0.16.1"
     tslib: "npm:^2.6.2"
     url-join: "npm:^5.0.0"
-  checksum: 10/6f6f1736e7ebe072f959025d866d0747458c06f352d4b2ade935dac22cba0b69fcde1ad3c4ccb02baf044ba4d22d7a64ef733581d4fb0bf987663c8505d1f1f6
+  checksum: 10/14d60621dd2620067af8f954c5866c3ee4b4195473b83ab79a501b2cfc8f8fe1d44b00c7580524d51056fd004539d5f3bc79e47dea7907a1e6137b4ecb4a2ea1
   languageName: node
   linkType: hard
 
-"@eternaltwin/core@npm:0.17.5, @eternaltwin/core@npm:^0.17.4, @eternaltwin/core@npm:^0.17.5":
-  version: 0.17.5
-  resolution: "@eternaltwin/core@npm:0.17.5"
+"@eternaltwin/core@npm:0.17.7, @eternaltwin/core@npm:^0.17.7":
+  version: 0.17.7
+  resolution: "@eternaltwin/core@npm:0.17.7"
   dependencies:
     "@types/jsonwebtoken": "npm:^9.0.2"
     jsonwebtoken: "npm:^9.0.2"
@@ -863,7 +863,7 @@ __metadata:
     kryo-json: "npm:^0.16.1"
     rxjs: "npm:^7.8.1"
     tslib: "npm:^2.6.2"
-  checksum: 10/dc801917512886fd41fae93a917d24eb274b8be3fa32c2bed770fd845071fbc17f0d82add18e017db8295b73183eeec7aea22d6eec146cd75baf669b8e99b814
+  checksum: 10/97b14f8ad66a6074345659d296d811ebb08a84b50fa981afc8c4173c9071c0401323541a8fc7a957345439c37a74436d45b56e93acb5900e81c897e17e9fbeca
   languageName: node
   linkType: hard
 
@@ -973,11 +973,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/oauth-client-http@npm:^0.17.5":
-  version: 0.17.5
-  resolution: "@eternaltwin/oauth-client-http@npm:0.17.5"
+"@eternaltwin/oauth-client-http@npm:^0.17.7":
+  version: 0.17.7
+  resolution: "@eternaltwin/oauth-client-http@npm:0.17.7"
   dependencies:
-    "@eternaltwin/core": "npm:0.17.5"
+    "@eternaltwin/core": "npm:0.17.7"
     "@types/auth-header": "npm:^1.0.6"
     "@types/jsonwebtoken": "npm:^9.0.10"
     "@types/jws": "npm:^3.2.11"
@@ -989,7 +989,7 @@ __metadata:
     kryo-json: "npm:^0.16.1"
     superagent: "npm:^10.3.0"
     tslib: "npm:^2.8.1"
-  checksum: 10/e85640cafd32f83e7391a78fff22d224077b481b10c7d84e15b916abb8b5d38f9c5d41d69a0b2bb947738a4cd2be5ab705bc317d8b369dd2c6e75f2f0700e8bd
+  checksum: 10/1f5fbe9ced72ed2a25b39e24beeba5ddd512388a0170e912f09e8885c08bde47042f4d0ed86de4261285890cee9ccda32b3305b4ba1f0ebdb12ee70b5b713dc3
   languageName: node
   linkType: hard
 
@@ -6588,10 +6588,10 @@ __metadata:
   dependencies:
     "@drpg/core": "workspace:^"
     "@drpg/renderer": "workspace:^"
-    "@eternaltwin/client-node": "npm:^0.17.4"
-    "@eternaltwin/core": "npm:^0.17.5"
+    "@eternaltwin/client-node": "npm:^0.17.7"
+    "@eternaltwin/core": "npm:^0.17.7"
     "@eternaltwin/marktwin": "npm:^0.6.1"
-    "@eternaltwin/oauth-client-http": "npm:^0.17.5"
+    "@eternaltwin/oauth-client-http": "npm:^0.17.7"
     "@opentelemetry/api": "npm:^1.9.0"
     "@opentelemetry/exporter-trace-otlp-proto": "npm:^0.223.2"
     "@opentelemetry/instrumentation": "npm:^0.223.2"
@@ -6654,7 +6654,7 @@ __metadata:
   resolution: "ed-ui@workspace:ed-ui"
   dependencies:
     "@drpg/core": "workspace:^"
-    "@eternaltwin/core": "npm:^0.17.5"
+    "@eternaltwin/core": "npm:^0.17.7"
     "@eternaltwin/dinorpg_animations": "npm:^1.1.1"
     "@eternaltwin/marktwin": "npm:^0.6.1"
     "@pixi/filter-drop-shadow": "npm:^5.2.0"
