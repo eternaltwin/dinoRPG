@@ -22,6 +22,7 @@ export const apiRoutes = {
 	testingRoute: '/api/v1/testing',
 	eternalTwinRoute: '/api/v1/eternaltwin',
 	eternalTwinEventsRoute: '/api/v1/eternaltwin/events',
+	eternaltwinSocial: '/api/v1/eternaltwin-social',
 	clanRoutes: '/api/v1/clan',
 	clanWarRoutes: '/api/v1/clan/war',
 	clanChampionshipRoutes: '/api/v1/clan/championship',

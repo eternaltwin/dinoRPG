@@ -902,15 +902,23 @@ export async function prepareConcentration(playerId: string) {
 	});
 }
 
+/** Among `ids`, those of the members of Eternaltwin who have an account in the game. */
+export async function getExistingPlayerIds(ids: string[]): Promise<Set<string>> {
+	if (ids.length === 0) return new Set();
+	const players = await prisma.player.findMany({ where: { id: { in: ids } }, select: { id: true } });
+	return new Set(players.map(player => player.id));
+}
+
 export async function searchPlayersByNameOrId(search: string) {
 	return withSpan(searchPlayersByNameOrId.name, async () => {
-		const sanitizedSearch = `%${search.replace(/%/g, '\\%').replace(/_/g, '\\_')}%`;
+		const sanitizedSearch = search.replace(/[\\%_]/g, '\\$&');
 
 		const players = await prisma.$queryRaw<{ id: string; name: string }[]>`
 		SELECT id, name
 		FROM "player"
 		WHERE name ILIKE ${`%${sanitizedSearch}%`} OR id::text ILIKE ${`%${sanitizedSearch}%`}
-		ORDER BY name ASC
+		-- The exact name, then those that start with it: the limit must not hide them
+		ORDER BY name ILIKE ${sanitizedSearch} DESC, name ILIKE ${`${sanitizedSearch}%`} DESC, name ASC
 		LIMIT 10;
 	`;
 

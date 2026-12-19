@@ -11,9 +11,9 @@ import {
 	EternaltwinAuthError,
 	EternaltwinConflictError,
 	EternaltwinForbiddenError,
-	EternaltwinForumClient,
 	EternaltwinNotFoundError
-} from '../../business/eternaltwinForumClient.js';
+} from '../../business/eternaltwinApiClient.js';
+import { EternaltwinForumClient } from '../../business/eternaltwinForumClient.js';
 import { postWire, revisionWire, sectionWire, threadWire } from '../helpers/eternaltwinForum.js';
 
 function jsonResponse(body: unknown, status = 200) {

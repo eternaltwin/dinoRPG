@@ -47,8 +47,8 @@ export const PlayerService = {
 		});
 		return res.data;
 	},
-	async searchPlayers(name: string): Promise<Array<PlayerSearch>> {
-		const res = await http().get(`/player/search/${name}`);
+	async searchPlayers(name: string, silent = false): Promise<Array<PlayerSearch>> {
+		const res = await http().get(`/player/search/${encodeURIComponent(name)}`, { silent });
 		return res.data;
 	},
 	async getPlayerMoney(): Promise<string> {

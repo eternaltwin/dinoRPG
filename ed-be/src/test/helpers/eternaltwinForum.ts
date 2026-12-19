@@ -90,7 +90,7 @@ export const threadWire = {
 				ctime: CTIME,
 				author,
 				revisions: { count: 1, last: revisionWire('5f2b3c4d-6e7f-4a8b-9c0d-1e2f3a4b5c6d') },
-				self: { can_edit: true, can_delete: false, can_report: false }
+				self: { can_edit: true, can_delete: false, can_report: false, is_unread: false }
 			}
 		]
 	},
