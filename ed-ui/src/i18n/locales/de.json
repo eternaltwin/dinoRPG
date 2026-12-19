@@ -328,7 +328,8 @@
 		"details": "Details",
 		"return": "Zurück",
 		"previousPage": "Vorherige Seite",
-		"nextPage": "Nächste Seite"
+		"nextPage": "Nächste Seite",
+		"language": "Sprache ändern"
 	},
 	"chooseDinoz": {
 		"information": "Bevor der Dinoz dir zur Verfügung steht, musst du ihm zunächst einen Namen geben.",
@@ -2656,8 +2657,7 @@
 		"shopButton": "Zur Boutique",
 		"clanButton": "Mein Klan",
 		"dojoButton": "Mein Dojo",
-		"cine": "Kino Paradino besuchen",
-		"language": "Sprache ändern"
+		"cine": "Kino Paradino besuchen"
 	},
 	"popup": {
 		"confirm": "Diese Aktion bestätigen?",

@@ -12,7 +12,7 @@
 			/>
 		</template>
 		<template v-else>
-			<button class="locale-btn" :aria-label="$t('layout.language')" :aria-expanded="isOpen" @click="isOpen = !isOpen">
+			<button class="locale-btn" :aria-label="$t('button.language')" :aria-expanded="isOpen" @click="isOpen = !isOpen">
 				<img :src="getImgURL('design', 'translate')" alt="" />
 			</button>
 			<div v-if="isOpen" class="locale-dropdown">

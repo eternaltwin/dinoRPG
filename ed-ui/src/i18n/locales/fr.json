@@ -328,7 +328,8 @@
 		"details": "Détails",
 		"return": "Retour",
 		"previousPage": "Page précédente",
-		"nextPage": "Page suivante"
+		"nextPage": "Page suivante",
+		"language": "Changer de langue"
 	},
 	"chooseDinoz": {
 		"information": "Avant de pouvoir contrôler ce Dinoz, il vous faut d'abord lui donner un nom.",
@@ -2656,8 +2657,7 @@
 		"shopButton": "Accéder à la boutique",
 		"clanButton": "Mon clan",
 		"dojoButton": "Mon dojo",
-		"cine": "Aller au cinema Paradino",
-		"language": "Changer de langue"
+		"cine": "Aller au cinema Paradino"
 	},
 	"popup": {
 		"confirm": "Confirmer cette action ?",
