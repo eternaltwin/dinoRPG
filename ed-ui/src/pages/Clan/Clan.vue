@@ -1,128 +1,126 @@
 <template>
 	<NotFound v-if="notFound" kind="clan" />
-	<template v-else>
-		<TitleHeader
-			v-if="clanStore.getClan"
-			:title="$t('pageTitle.clan', { clan: clanStore.getClan.name })"
-			:header="$t('clan.header.title', { name: clanStore.getClan.name })"
-		></TitleHeader>
-		<div class="wrapper">
-			<div class="filler">
-				<ClanHeader v-if="clanStore.getClan"></ClanHeader>
-			</div>
+	<TitleHeader
+		v-if="clanStore.getClan"
+		:title="$t('pageTitle.clan', { clan: clanStore.getClan.name })"
+		:header="$t('clan.header.title', { name: clanStore.getClan.name })"
+	></TitleHeader>
+	<div v-if="!notFound" class="wrapper">
+		<div class="filler">
+			<ClanHeader v-if="clanStore.getClan"></ClanHeader>
 		</div>
+	</div>
 
-		<!-- Pages du clan (à faire dans un composant à part)-->
-		<div class="dz-box pages topspace">
-			<h3>
-				<img :src="getImgURL('design', 'info_button')" alt="info_button" style="margin-right: 10px" />
-				{{ $t('clan.tabs.pages') }}
-				<img :src="getImgURL('design', 'info_button')" alt="info_button" style="margin-left: 10px" />
-			</h3>
-			<div class="tabs-list">
-				<RouterLink
-					class="tab"
-					:to="{ name: 'ClanPages', params: { id: clanStore.getClanId } }"
-					v-tippy="{
-						content: formatContent($t('clan.tabs.pages')),
-						theme: 'small'
-					}"
-				>
-					<img :src="getImgURL('icons', 'act_sun')" alt="Pages du clan" />
-				</RouterLink>
-				<RouterLink
-					class="tab"
-					:to="{ name: 'ClanMembers' }"
-					v-tippy="{
-						content: formatContent($t('clan.tabs.members')),
-						theme: 'small'
-					}"
-				>
-					<img :src="getImgURL('icons', 'act_clan')" alt="Liste des membres" />
-				</RouterLink>
-				<RouterLink
-					v-if="isClanMember"
-					class="tab"
-					:to="{ name: 'ClanTreasure' }"
-					v-tippy="{
-						content: formatContent($t('clan.tabs.treasure')),
-						theme: 'small'
-					}"
-				>
-					<img :src="getImgURL('icons', 'act_treasure')" alt="Trésor de clan" />
-				</RouterLink>
-				<RouterLink
-					v-if="war"
-					class="tab"
-					:to="{ name: 'ClanWar' }"
-					v-tippy="{
-						content: formatContent($t('clan.tabs.war')),
-						theme: 'small'
-					}"
-				>
-					<img :src="getImgURL('icons', 'act_attack')" alt="Infos de guerre" />
-				</RouterLink>
-				<RouterLink
-					v-if="hasChampionship"
-					class="tab"
-					:to="{ name: 'ClanChampionship' }"
-					v-tippy="{
-						content: formatContent($t('clan.tabs.championship')),
-						theme: 'small'
-					}"
-				>
-					<img :src="getImgURL('icons', 'act_fight')" :alt="$t('clan.tabs.championship')" />
-				</RouterLink>
-				<RouterLink
-					v-if="isClanMember && playerStore.playerOptions.hasPAC"
-					class="tab"
-					:to="{ name: 'ClanBuilds' }"
-					v-tippy="{
-						content: formatContent($t('clan.tabs.builds')),
-						theme: 'small'
-					}"
-				>
-					<img :src="getImgURL('icons', 'act_pac')" :alt="$t('clan.tabs.builds')" />
-				</RouterLink>
-				<RouterLink
-					v-if="isClanMember"
-					class="tab"
-					:to="{ name: 'ClanDiscussion' }"
-					v-tippy="{
-						content: formatContent($t('clan.tabs.discussion')),
-						theme: 'small'
-					}"
-				>
-					<img :src="getImgURL('icons', 'act_talk')" alt="Fil de discussion" />
-				</RouterLink>
-				<RouterLink
-					v-if="isClanMember"
-					class="tab"
-					:to="{ name: 'ClanHistory' }"
-					v-tippy="{
-						content: formatContent($t('clan.tabs.history')),
-						theme: 'small'
-					}"
-				>
-					<img :src="getImgURL('icons', 'act_save')" alt="Historique du clan" />
-				</RouterLink>
-				<RouterLink
-					v-if="isClanMember && hasBannerEditRight"
-					class="tab"
-					:to="{ name: 'ClanParameters' }"
-					v-tippy="{
-						content: formatContent($t('clan.tabs.parameters')),
-						theme: 'small'
-					}"
-				>
-					<img :src="getImgURL('icons', 'act_default')" alt="Paramètres du clan" />
-				</RouterLink>
-			</div>
-			<div class="clan-page">
-				<Router-view></Router-view>
-			</div>
+	<!-- Pages du clan (à faire dans un composant à part)-->
+	<div v-if="!notFound" class="dz-box pages topspace">
+		<h3>
+			<img :src="getImgURL('design', 'info_button')" alt="info_button" style="margin-right: 10px" />
+			{{ $t('clan.tabs.pages') }}
+			<img :src="getImgURL('design', 'info_button')" alt="info_button" style="margin-left: 10px" />
+		</h3>
+		<div class="tabs-list">
+			<RouterLink
+				class="tab"
+				:to="{ name: 'ClanPages', params: { id: clanStore.getClanId } }"
+				v-tippy="{
+					content: formatContent($t('clan.tabs.pages')),
+					theme: 'small'
+				}"
+			>
+				<img :src="getImgURL('icons', 'act_sun')" alt="Pages du clan" />
+			</RouterLink>
+			<RouterLink
+				class="tab"
+				:to="{ name: 'ClanMembers' }"
+				v-tippy="{
+					content: formatContent($t('clan.tabs.members')),
+					theme: 'small'
+				}"
+			>
+				<img :src="getImgURL('icons', 'act_clan')" alt="Liste des membres" />
+			</RouterLink>
+			<RouterLink
+				v-if="isClanMember"
+				class="tab"
+				:to="{ name: 'ClanTreasure' }"
+				v-tippy="{
+					content: formatContent($t('clan.tabs.treasure')),
+					theme: 'small'
+				}"
+			>
+				<img :src="getImgURL('icons', 'act_treasure')" alt="Trésor de clan" />
+			</RouterLink>
+			<RouterLink
+				v-if="war"
+				class="tab"
+				:to="{ name: 'ClanWar' }"
+				v-tippy="{
+					content: formatContent($t('clan.tabs.war')),
+					theme: 'small'
+				}"
+			>
+				<img :src="getImgURL('icons', 'act_attack')" alt="Infos de guerre" />
+			</RouterLink>
+			<RouterLink
+				v-if="hasChampionship"
+				class="tab"
+				:to="{ name: 'ClanChampionship' }"
+				v-tippy="{
+					content: formatContent($t('clan.tabs.championship')),
+					theme: 'small'
+				}"
+			>
+				<img :src="getImgURL('icons', 'act_fight')" :alt="$t('clan.tabs.championship')" />
+			</RouterLink>
+			<RouterLink
+				v-if="isClanMember && playerStore.playerOptions.hasPAC"
+				class="tab"
+				:to="{ name: 'ClanBuilds' }"
+				v-tippy="{
+					content: formatContent($t('clan.tabs.builds')),
+					theme: 'small'
+				}"
+			>
+				<img :src="getImgURL('icons', 'act_pac')" :alt="$t('clan.tabs.builds')" />
+			</RouterLink>
+			<RouterLink
+				v-if="isClanMember"
+				class="tab"
+				:to="{ name: 'ClanDiscussion' }"
+				v-tippy="{
+					content: formatContent($t('clan.tabs.discussion')),
+					theme: 'small'
+				}"
+			>
+				<img :src="getImgURL('icons', 'act_talk')" alt="Fil de discussion" />
+			</RouterLink>
+			<RouterLink
+				v-if="isClanMember"
+				class="tab"
+				:to="{ name: 'ClanHistory' }"
+				v-tippy="{
+					content: formatContent($t('clan.tabs.history')),
+					theme: 'small'
+				}"
+			>
+				<img :src="getImgURL('icons', 'act_save')" alt="Historique du clan" />
+			</RouterLink>
+			<RouterLink
+				v-if="isClanMember && hasBannerEditRight"
+				class="tab"
+				:to="{ name: 'ClanParameters' }"
+				v-tippy="{
+					content: formatContent($t('clan.tabs.parameters')),
+					theme: 'small'
+				}"
+			>
+				<img :src="getImgURL('icons', 'act_default')" alt="Paramètres du clan" />
+			</RouterLink>
 		</div>
-	</template>
+		<div class="clan-page">
+			<Router-view></Router-view>
+		</div>
+	</div>
 </template>
 
 <script lang="ts">
