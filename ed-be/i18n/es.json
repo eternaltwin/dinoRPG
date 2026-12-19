@@ -752,5 +752,6 @@
 		"unknownItem": "Tramo {{tier}}: objeto desconocido.",
 		"invalidQuantity": "Tramo {{tier}}: cantidad no válida.",
 		"duplicateItem": "Tramo {{tier}}: el mismo objeto aparece dos veces."
-	}
+	},
+	"cannotCreateClan": "Para crear un clan, necesitas al menos {{points}} puntos en la clasificación, {{cost}} de oro y no pertenecer a ningún clan."
 }

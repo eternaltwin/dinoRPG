@@ -752,5 +752,6 @@
 		"unknownItem": "Tranche {{tier}} : objet inconnu.",
 		"invalidQuantity": "Tranche {{tier}} : quantité invalide.",
 		"duplicateItem": "Tranche {{tier}} : le même objet est présent deux fois."
-	}
+	},
+	"cannotCreateClan": "Pour créer un clan, il vous faut au moins {{points}} points au classement, {{cost}} pièces d'or, et n'appartenir à aucun clan."
 }

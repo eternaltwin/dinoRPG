@@ -41,13 +41,27 @@ export default defineComponent({
 				}
 				this.loaded = true;
 				this.war = !!this.clanStore.clanEvent;
-				const championship = await ClanChampionshipService.getCurrent();
-				if (championship) {
-					this.cdc = true;
+				// The server refuses everything until the terms are accepted: wait for it (see the watcher)
+				if (this.playerStore.getTosAccepted) {
+					await this.loadChampionship();
 				}
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
 				return;
+			}
+		},
+		async loadChampionship() {
+			this.cdc = !!(await ClanChampionshipService.getCurrent());
+		}
+	},
+	watch: {
+		async 'playerStore.tosAccepted'(accepted: boolean) {
+			// Only for the terms accepted on this page: `firstLoad` handles the others
+			if (!accepted || !this.loaded) return;
+			try {
+				await this.loadChampionship();
+			} catch (err) {
+				errorHandler.handle(err, this.$toast);
 			}
 		}
 	},

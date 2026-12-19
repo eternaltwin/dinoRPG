@@ -162,7 +162,9 @@
 		"buildSaveError": "Es ist beim Speichern des Plans der Fähigkeiten ein Fehler aufgetreten",
 		"buildDeleted": "Plan der Fähigkeiten „{name}“ wurde gelöscht",
 		"buildAssigned": "Plan der Fähigkeiten „{name}“ wurde deinem Dinoz zugewiesen",
-		"buildCopied": "Es wurde eine Kopie des Plans der Fähigkeiten „{name}“ erstellt"
+		"buildCopied": "Es wurde eine Kopie des Plans der Fähigkeiten „{name}“ erstellt",
+		"invalidForm": "Einige Angaben fehlen oder sind ungültig. Überprüfe deine Eingaben und versuche es erneut.",
+		"serverUnreachable": "Der Server antwortet nicht. Überprüfe deine Verbindung und versuche es erneut."
 	},
 	"dig": {
 		"gold": "Dein Dinoz hat {gold} :gold: ausgegraben.",
@@ -4394,7 +4396,8 @@
 		"clan_langs": "Klansprachen",
 		"clan_description": "Klanbeschreibung",
 		"create_button": "Klan gründen",
-		"go_back_button": "Zurück zur Liste"
+		"go_back_button": "Zurück zur Liste",
+		"conditions": "Um einen Klan zu gründen, brauchst du mindestens **{points} Punkte** in der Rangliste und darfst keinem Klan angehören."
 	},
 	"fight": {
 		"pageName": "Kampf!",
