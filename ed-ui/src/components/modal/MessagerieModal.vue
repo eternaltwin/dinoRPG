@@ -14,11 +14,11 @@
 						<p>{{ $t('messagerie.actions') }}</p>
 					</div>
 					<div class="buttons">
-						<div @click="create()" class="clickable" style="box-shadow: 0 0 3px rgba(0, 0, 0, 0.3)">
+						<div @click="create()" v-press class="clickable" style="box-shadow: 0 0 3px rgba(0, 0, 0, 0.3)">
 							<img :src="getImgURL('icons', 'edit')" />
 							<span>{{ $t('messagerie.create') }}</span>
 						</div>
-						<div @click="toggleSearch()" class="clickable" style="box-shadow: 0 0 3px rgba(0, 0, 0, 0.3)">
+						<div @click="toggleSearch()" v-press class="clickable" style="box-shadow: 0 0 3px rgba(0, 0, 0, 0.3)">
 							<img :src="getImgURL('icons', 'search')" />
 							<span>{{ $t('messagerie.research') }}</span>
 						</div>
@@ -42,6 +42,7 @@
 						v-for="thread in filteredThreads()"
 						:key="thread.id"
 						@click="selectThread(thread.id)"
+						v-press
 						:class="{
 							selected: thread.id === selectedThreadId
 						}"
@@ -115,7 +116,7 @@
 				</template>
 			</div>
 		</div>
-		<div class="close" @click="close()">X</div>
+		<div class="close" @click="close()" v-press>X</div>
 	</dialog>
 </template>
 

@@ -329,7 +329,10 @@
 		"loading": "Chargement...",
 		"noResults": "Aucun résultat",
 		"details": "Détails",
-		"return": "Retour"
+		"return": "Retour",
+		"previousPage": "Page précédente",
+		"nextPage": "Page suivante",
+		"language": "Changer de langue"
 	},
 	"chooseDinoz": {
 		"information": "Avant de pouvoir contrôler ce Dinoz, il vous faut d'abord lui donner un nom.",
@@ -2669,7 +2672,23 @@
 		"accept": "Oui",
 		"reject": "Non",
 		"buildCastle": "Attention, construire votre château pour la première fois vous coûtera tout votre trésor de clan. Êtes-vous sûr de vouloir continuer ?",
-		"repairCastle": "Une fois réparer votre château pourra de nouveau être attaqué. Êtes-vous sûr de vouloir continuer ?"
+		"repairCastle": "Une fois réparer votre château pourra de nouveau être attaqué. Êtes-vous sûr de vouloir continuer ?",
+		"buyDinoz": "Acheter ce {race} pour {gold} or ?",
+		"sacrificeDinoz": "Sacrifier {name} contre {tickets} Tickets Démons ? Vous ne pourrez plus jouer avec ce Dinoz.",
+		"summonDinoz": "Invoquer ce {race} pour {tickets} Tickets Démons ?",
+		"resurrectDinoz": "Ressusciter ce {race} pour {tickets} Tickets Démons ? Le rituel dure 24 heures.",
+		"sellIngredients": "Vendre ces ingrédients pour {gold} or ?",
+		"deleteMessage": "Supprimer ce message ?",
+		"excludeMember": "Exclure {name} du clan ?",
+		"transferLeadership": "Céder la direction du clan à {name} ? Vous n'en serez plus le chef.",
+		"leaveClan": "Quitter votre clan ?",
+		"deleteClan": "Supprimer définitivement le clan {name} ?",
+		"deleteClanPage": "Supprimer la page « {name} » ?",
+		"resetAccount": "Réinitialiser votre compte ? Vos Dinoz et toute votre progression seront définitivement perdus.",
+		"bid": "Miser {bid} Bons du Trésor sur cette offre ?",
+		"declareWar": "Déclarer la guerre au clan {name} ?",
+		"forfeitWar": "Abandonner la guerre contre le clan {name} ?",
+		"startRepair": "Lancer cette réparation du château ? Les ingrédients affichés seront retirés du trésor du clan."
 	},
 	"tooltip": {
 		"gold": "L'or permet d'acheter de nouveaux **Dinoz** ou des **objets** en boutique.",

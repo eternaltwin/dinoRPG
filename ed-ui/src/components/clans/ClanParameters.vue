@@ -20,7 +20,7 @@
 			<h3>{{ $t('clanSettings.langs.title') }}</h3>
 			<LangSelector v-model="langs" @change="saveLangs" class="df" />
 		</div>
-		<a class="button" @click="deleteClan()">{{ $t('clanSettings.action.delete') }}</a>
+		<a class="button" @click="deleteClan()" v-press>{{ $t('clanSettings.action.delete') }}</a>
 		<!-- <input type="file" @change="onFileChanged($event)" accept="image/*" capture /> -->
 	</div>
 </template>
@@ -61,7 +61,7 @@ export default defineComponent({
 		},
 		async deleteClan(): Promise<void> {
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.deleteClan', { name: this.clanStore.getClan?.name }),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),

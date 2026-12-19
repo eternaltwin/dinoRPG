@@ -16,7 +16,7 @@
 				:placeholder="$t('clansMembers.edit.nickname')"
 			/>
 		</div>
-		<a class="button" @click="updateClanMember()">{{ $t('clansMembers.edit.save') }}</a>
+		<a class="button" @click="updateClanMember()" v-press>{{ $t('clansMembers.edit.save') }}</a>
 	</div>
 </template>
 

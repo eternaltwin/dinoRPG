@@ -8,7 +8,7 @@
 				<th class="status">{{ $t('missions.headers.status') }}</th>
 			</tr>
 			<tr v-for="mission in missionList" :key="mission.missionId" :class="mission.status">
-				<td class="name" @click="getInformation(mission)">
+				<td class="name" @click="getInformation(mission)" v-press.plain>
 					<img v-if="mission.status === 'ongoing'" :src="getImgURL('icons', `small_missAct`)" alt="small_missAct" />
 					<img v-if="mission.status === 'available'" :src="getImgURL('icons', `small_right`)" alt="small_missNew" />
 					<img v-if="mission.status === 'finished'" :src="getImgURL('icons', `small_missDone`)" alt="small_missDone" />

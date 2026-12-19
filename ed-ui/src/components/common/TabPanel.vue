@@ -1,14 +1,20 @@
 <template>
 	<div class="tabPanel">
-		<ul class="tabs">
-			<li :class="tabSelected === 1 ? 'active' : ''">
-				<a @click="sessionStore.setTab(1)">{{ $t('tabs.map') }}</a>
+		<ul class="tabs" role="tablist">
+			<li role="presentation" :class="tabSelected === 1 ? 'active' : ''">
+				<a @click="sessionStore.setTab(1)" v-press role="tab" :aria-selected="tabSelected === 1">{{
+					$t('tabs.map')
+				}}</a>
 			</li>
-			<li :class="tabSelected === 2 ? 'active' : ''">
-				<a @click="sessionStore.setTab(2)">{{ $t('tabs.inventory') }}</a>
+			<li role="presentation" :class="tabSelected === 2 ? 'active' : ''">
+				<a @click="sessionStore.setTab(2)" v-press role="tab" :aria-selected="tabSelected === 2">{{
+					$t('tabs.inventory')
+				}}</a>
 			</li>
-			<li :class="tabSelected === 3 ? 'active' : ''">
-				<a @click="sessionStore.setTab(3)">{{ $t('tabs.details') }}</a>
+			<li role="presentation" :class="tabSelected === 3 ? 'active' : ''">
+				<a @click="sessionStore.setTab(3)" v-press role="tab" :aria-selected="tabSelected === 3">{{
+					$t('tabs.details')
+				}}</a>
 			</li>
 		</ul>
 		<MapTab v-if="tabSelected === 1" :dinozData="dinozData" />

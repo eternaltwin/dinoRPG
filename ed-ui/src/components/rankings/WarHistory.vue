@@ -7,7 +7,7 @@
 				<th>{{ $t('ranking.th.warStart') }}</th>
 				<th>{{ $t('ranking.th.warResult') }}</th>
 			</tr>
-			<tr class="select" @click="changePage(-1)" v-if="page > 1">
+			<tr class="select" @click="changePage(-1)" v-press.plain v-if="page > 1">
 				<td colspan="4" style="text-align: center">{{ $t('ranking.page.previous') }}</td>
 			</tr>
 			<tr
@@ -16,6 +16,7 @@
 				class="select"
 				:class="{ even: (index + 1) % 2 === 0 }"
 				@click="$router.push({ name: 'Clan', params: { id: war.attacker.id } })"
+				v-press.plain
 			>
 				<td>{{ war.attacker.name }}</td>
 				<td>{{ war.defender.name }}</td>
@@ -26,7 +27,7 @@
 					}}</span>
 				</td>
 			</tr>
-			<tr class="select" @click="changePage(1)" :class="{ hidden: wars.length < 20 }">
+			<tr class="select" @click="changePage(1)" v-press.plain :class="{ hidden: wars.length < 20 }">
 				<td colspan="4" style="text-align: center">{{ $t('ranking.page.next') }}</td>
 			</tr>
 		</DZTable>

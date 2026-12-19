@@ -329,7 +329,10 @@
 		"loading": "Loading...",
 		"noResults": "No result",
 		"details": "Details",
-		"return": "Return"
+		"return": "Return",
+		"previousPage": "Previous page",
+		"nextPage": "Next page",
+		"language": "Change language"
 	},
 	"chooseDinoz": {
 		"information": "Before taking control of your Dinoz, you must first give it a name.",
@@ -2669,7 +2672,23 @@
 		"accept": "Yes",
 		"reject": "No",
 		"buildCastle": "Warning, building your castle for the first time will cost your clan its entire treasury. Do you confirm this action?",
-		"repairCastle": "Once repaired, your castle can be attacked again. Do you wish to continue with the repair?"
+		"repairCastle": "Once repaired, your castle can be attacked again. Do you wish to continue with the repair?",
+		"buyDinoz": "Buy this {race} for {gold} gold?",
+		"sacrificeDinoz": "Sacrifice {name} for {tickets} Demon Tickets? You will no longer be able to play this Dinoz.",
+		"summonDinoz": "Summon this {race} for {tickets} Demon Tickets?",
+		"resurrectDinoz": "Resurrect this {race} for {tickets} Demon Tickets? The ritual takes 24 hours.",
+		"sellIngredients": "Sell these ingredients for {gold} gold?",
+		"deleteMessage": "Delete this message?",
+		"excludeMember": "Exclude {name} from the clan?",
+		"transferLeadership": "Hand over the leadership of the clan to {name}? You will no longer be its leader.",
+		"leaveClan": "Leave your clan?",
+		"deleteClan": "Permanently delete the clan {name}?",
+		"deleteClanPage": "Delete the page \"{name}\"?",
+		"resetAccount": "Reset your account? Your Dinoz and all your progress will be permanently lost.",
+		"bid": "Bid {bid} Treasure Coupons on this offer?",
+		"declareWar": "Declare war on the clan {name}?",
+		"forfeitWar": "Forfeit the war against the clan {name}?",
+		"startRepair": "Start this repair of the castle? The displayed ingredients will be taken from the clan treasure."
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",

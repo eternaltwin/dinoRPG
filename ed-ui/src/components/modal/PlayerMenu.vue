@@ -8,7 +8,7 @@
 				<img :src="getImgURL('icons', 'small_eternaltwin')" alt="eternaltwinProfile" /><br />
 				{{ $t('playerMenu.gridMenu.pEternal') }}
 			</a>
-			<a class="link-block" @click="sendMessage()">
+			<a class="link-block" @click="sendMessage()" v-press>
 				<img :src="getImgURL('icons', 'mail')" alt="sendMessage" /><br />
 				{{ $t('playerMenu.gridMenu.sendMSG') }}
 			</a>
@@ -18,9 +18,9 @@
 			</a>
 		</div>
 		<div class="report">
-			<p @click="report()">{{ $t('playerMenu.report.signal') }}</p>
+			<p @click="report()" v-press>{{ $t('playerMenu.report.signal') }}</p>
 			<p>{{ $t('playerMenu.report.block') }}</p>
-			<p v-if="isAdmin" @click="banPlayer">Ban def user multi</p>
+			<p v-if="isAdmin" @click="banPlayer" v-press>Ban def user multi</p>
 		</div>
 		<span class="dashed"></span>
 		<div class="profil">

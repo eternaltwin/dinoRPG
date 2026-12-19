@@ -73,6 +73,13 @@ html {
 	font-size: 10px;
 }
 
+// Keyboard only: two colors, to be seen on the light pages as on the dark bars
+:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 1px;
+	box-shadow: 0 0 0 5px #1a4f9c;
+}
+
 .bold {
 	font-weight: 700;
 }

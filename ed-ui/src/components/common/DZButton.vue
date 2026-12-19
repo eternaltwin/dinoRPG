@@ -1,5 +1,8 @@
 <template>
-	<a
+	<component
+		:is="to ? 'RouterLink' : 'button'"
+		v-bind="to ? { to } : { type: 'button' }"
+		:aria-disabled="off || undefined"
 		:class="{
 			'button-component': true,
 			[size]: true,
@@ -8,19 +11,25 @@
 			inactive
 		}"
 	>
-		<img v-if="back && size === 'normal'" :src="getImgURL('button', 'button-back-arrow')" alt="button-back" />
+		<img v-if="back && size === 'normal'" :src="getImgURL('button', 'button-back-arrow')" alt="" />
 		<span class="content">
 			<slot />
 		</span>
-	</a>
+	</component>
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent, type PropType } from 'vue';
+import type { RouteLocationRaw } from 'vue-router';
 
 export default defineComponent({
 	name: 'DZButton',
 	props: {
+		/** Page to open: a link is rendered instead of a button, never wrap a DZButton in a RouterLink. */
+		to: {
+			type: [String, Object] as PropType<RouteLocationRaw>,
+			default: undefined
+		},
 		size: {
 			type: String,
 			default: 'normal'
@@ -46,6 +55,14 @@ export default defineComponent({
 <style lang="scss" scoped>
 .button-component {
 	position: relative;
+	// Reset of the native button
+	box-sizing: content-box;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+	font-family: inherit;
+	letter-spacing: inherit;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;

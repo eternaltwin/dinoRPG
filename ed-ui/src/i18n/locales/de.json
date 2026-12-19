@@ -329,7 +329,10 @@
 		"loading": "Wird geladen...",
 		"noResults": "Keine Ergebnisse",
 		"details": "Details",
-		"return": "Zurück"
+		"return": "Zurück",
+		"previousPage": "Vorherige Seite",
+		"nextPage": "Nächste Seite",
+		"language": "Sprache ändern"
 	},
 	"chooseDinoz": {
 		"information": "Bevor der Dinoz dir zur Verfügung steht, musst du ihm zunächst einen Namen geben.",
@@ -2669,7 +2672,23 @@
 		"accept": "Ja",
 		"reject": "Nein",
 		"buildCastle": "Achtung: Der erste Burgbau wird die gesamte Klanschatzkammer aufbrauchen. Diesen Vorgang wirklich durchführen?",
-		"repairCastle": "Sobald sie repariert ist, kann die Burg wieder angegriffen werden. Bist du sicher, dass du fortfahren möchtest?"
+		"repairCastle": "Sobald sie repariert ist, kann die Burg wieder angegriffen werden. Bist du sicher, dass du fortfahren möchtest?",
+		"buyDinoz": "Diesen {race} für {gold} Gold kaufen?",
+		"sacrificeDinoz": "{name} für {tickets} Dämonentickets opfern? Du kannst mit diesem Dinoz nicht mehr spielen.",
+		"summonDinoz": "Diesen {race} für {tickets} Dämonentickets beschwören?",
+		"resurrectDinoz": "Diesen {race} für {tickets} Dämonentickets wiederbeleben? Das Ritual dauert 24 Stunden.",
+		"sellIngredients": "Diese Zutaten für {gold} Gold verkaufen?",
+		"deleteMessage": "Diese Nachricht löschen?",
+		"excludeMember": "{name} aus dem Clan ausschließen?",
+		"transferLeadership": "Die Führung des Clans an {name} übergeben? Du bist dann nicht mehr der Anführer.",
+		"leaveClan": "Deinen Clan verlassen?",
+		"deleteClan": "Den Clan {name} endgültig löschen?",
+		"deleteClanPage": "Die Seite „{name}“ löschen?",
+		"resetAccount": "Dein Konto zurücksetzen? Deine Dinoz und dein gesamter Fortschritt gehen endgültig verloren.",
+		"bid": "{bid} Schatzbriefe auf dieses Angebot bieten?",
+		"declareWar": "Dem Clan {name} den Krieg erklären?",
+		"forfeitWar": "Den Krieg gegen den Clan {name} aufgeben?",
+		"startRepair": "Diese Reparatur der Burg starten? Die angezeigten Zutaten werden dem Clanschatz entnommen."
 	},
 	"tooltip": {
 		"gold": "Mit Gold kann man neue **Dinoz** oder **Gegenstände** in der Boutique kaufen.",

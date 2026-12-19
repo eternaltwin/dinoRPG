@@ -2,7 +2,7 @@
 	<div class="roadmap">
 		<h3>{{ $t('roadmap.title') }}</h3>
 		<ul class="timeline">
-			<li @click="showTable(1)">
+			<li @click="showTable(1)" v-press>
 				<a>
 					<small>{{ $t('roadmap.small') }}</small>
 					<strong>
@@ -11,7 +11,7 @@
 					</strong>
 				</a>
 			</li>
-			<li @click="showTable(2)">
+			<li @click="showTable(2)" v-press>
 				<a>
 					<small>{{ $t('roadmap.small') }}</small>
 					<strong>
@@ -20,7 +20,7 @@
 					</strong>
 				</a>
 			</li>
-			<li @click="showTable(3)">
+			<li @click="showTable(3)" v-press>
 				<a>
 					<small>{{ $t('roadmap.small') }}</small>
 					<strong>
@@ -29,7 +29,7 @@
 					</strong>
 				</a>
 			</li>
-			<li @click="showTable(4)">
+			<li @click="showTable(4)" v-press>
 				<a>
 					<small>{{ $t('roadmap.small') }}</small>
 					<strong>

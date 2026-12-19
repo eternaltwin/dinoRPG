@@ -21,6 +21,7 @@
 				<img
 					:src="getImgURL('icons', 'clipboard')"
 					@click="copyToClipBoard(fight.id)"
+					v-press
 					v-tippy="{
 						content: formatContent($t('dojo.history.copyLink')),
 						theme: 'small'
@@ -39,12 +40,12 @@
 		</tr>
 	</DZTable>
 	<tr class="pagination-controls">
-		<button @click="previousPage" :disabled="currentPage === 1">
-			<img class="left" :src="getImgURL('button', 'button-back-arrow')" />
+		<button @click="previousPage" :disabled="currentPage === 1" :aria-label="$t('button.previousPage')">
+			<img alt="" class="left" :src="getImgURL('button', 'button-back-arrow')" />
 		</button>
 		<span>{{ currentPage }} / {{ totalPages }}</span>
-		<button @click="nextPage" :disabled="currentPage === totalPages">
-			<img class="right" :src="getImgURL('button', 'button-back-arrow')" />
+		<button @click="nextPage" :disabled="currentPage === totalPages" :aria-label="$t('button.nextPage')">
+			<img alt="" class="right" :src="getImgURL('button', 'button-back-arrow')" />
 		</button>
 	</tr>
 </template>

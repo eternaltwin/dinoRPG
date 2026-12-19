@@ -23,7 +23,7 @@
 		<div class="footer"></div>
 		<ul id="answer" v-if="loaded && npcSpeech.playerChoice.length > 0">
 			<li v-for="choice in npcSpeech.playerChoice" :key="choice">
-				<a v-html="formatContent($t(`npc.${npcName}.playerChoice.${choice}`))" @click="choiseStep(choice)" />
+				<a v-html="formatContent($t(`npc.${npcName}.playerChoice.${choice}`))" @click="choiseStep(choice)" v-press />
 			</li>
 		</ul>
 	</div>

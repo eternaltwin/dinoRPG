@@ -34,14 +34,11 @@
 				@live="historyAt = null"
 			/>
 			<div v-if="board.status !== 'scheduled'" class="replay-link">
-				<RouterLink
+				<DZButton
 					:to="{ name: 'ClanChampionshipReplay', params: { id: route.params.id, matchId: board.matchId } }"
 					data-testid="board-replay-link"
+					>{{ $t(board.status === 'live' ? 'clanChampionship.watchLive' : 'clanChampionship.replayMatch') }}</DZButton
 				>
-					<DZButton>{{
-						$t(board.status === 'live' ? 'clanChampionship.watchLive' : 'clanChampionship.replayMatch')
-					}}</DZButton>
-				</RouterLink>
 			</div>
 			<ChampionshipTabs
 				:board="board"

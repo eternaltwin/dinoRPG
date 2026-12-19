@@ -6,6 +6,7 @@
 			:class="['dinoz-button', { 'not-selected': !selectedDinoz.includes(dinoz.id), featured: isFeatured(dinoz) }]"
 			:data-testid="`select-dinoz-${dinoz.id}`"
 			@click="toggleDinoz(dinoz.id)"
+			v-press
 		>
 			<div class="background">
 				<span

@@ -11,7 +11,7 @@
 					<th class="members">{{ $t('clansList.th.members') }}</th>
 					<th class="date">{{ $t('clansList.th.date') }}</th>
 				</tr>
-				<tr class="select" @click="changePage(-1)" v-if="page > 1">
+				<tr class="select" @click="changePage(-1)" v-press.plain v-if="page > 1">
 					<td class="pos" colspan="5" style="text-align: center">
 						{{ $t('ranking.page.previous') }}
 					</td>
@@ -22,6 +22,7 @@
 					class="select"
 					:class="(clan.id + 1) % 2 === 0 ? 'even' : ''"
 					@click="goToClan(clan.id)"
+					v-press.plain
 				>
 					<td class="name">
 						<Flags :langs="clan.langs" />
@@ -38,7 +39,7 @@
 					</td>
 				</tr>
 			</tbody>
-			<tr class="select" @click="changePage(1)" :class="{ hidden: clansList.length < 20 }">
+			<tr class="select" @click="changePage(1)" v-press.plain :class="{ hidden: clansList.length < 20 }">
 				<td class="pos" colspan="5" style="text-align: center">
 					{{ $t('ranking.page.next') }}
 				</td>
@@ -51,10 +52,10 @@
 				placeHolder="ranking.placeholder.searchClan"
 				@entity="goToSearchedClan"
 			/>
-			<a class="button bottom-element" @click="search()">
+			<a class="button bottom-element" @click="search()" v-press>
 				{{ $t('clansList.button.search') }}
 			</a>
-			<a v-if="!alreadyHasClan && canCreateClan" class="button bottom-element" @click="goToCreateClanPage()">
+			<a v-if="!alreadyHasClan && canCreateClan" class="button bottom-element" @click="goToCreateClanPage()" v-press>
 				{{ $t('clansList.button.create') }}</a
 			>
 			<div

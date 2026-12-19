@@ -10,6 +10,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import { formatNumber } from '@drpg/core/utils/string';
 import DZDisclaimer from '../components/common/DZDisclaimer.vue';
 import DZShop from '../components/common/DZShop.vue';
 import TitleHeader from '../components/utils/TitleHeader.vue';
@@ -39,7 +40,10 @@ export default defineComponent({
 	methods: {
 		async openPopinConfirmChoice(dinoz: DinozShopFiche): Promise<void> {
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.buyDinoz', {
+					race: this.$t(`race.name.${raceList[dinoz.raceId].name}`),
+					gold: formatNumber(dinoz.price)
+				}),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),

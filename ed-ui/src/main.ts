@@ -3,6 +3,7 @@ import App from './App.vue';
 import router from './router/index.js';
 import './css/main.scss';
 import { plugin as VueTippy } from 'vue-tippy';
+import { press } from './directives/press.js';
 import { safeTippy } from './directives/safeTippy.js';
 import { mixin } from './mixin/mixin.js';
 import { createPinia } from 'pinia';
@@ -44,6 +45,7 @@ app.use(ConfirmPlugin);
 app.mixin(mixin);
 app.use(VueTippy, vueTippyProps);
 app.directive('tippy', safeTippy);
+app.directive('press', press);
 app.use(
 	createToastPlugin({
 		position: 'bottom',

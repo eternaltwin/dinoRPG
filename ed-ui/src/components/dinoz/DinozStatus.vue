@@ -1,5 +1,5 @@
 <template>
-	<div class="fx" @click="displayStatus = !displayStatus">
+	<div class="fx" @click="displayStatus = !displayStatus" v-press>
 		<p>{{ $t('layout.fx') }}</p>
 		<div class="status" :class="displayStatus ? 'displayMe' : ''">
 			<template v-for="(status, index) in dinozStatus" :key="index">

@@ -97,6 +97,11 @@ const onIconClick = (e: MouseEvent) => {
 		line-height: 16px;
 	}
 
+	input:focus-visible + .icon {
+		outline: 2px solid #fff;
+		box-shadow: 0 0 0 4px #1a4f9c;
+	}
+
 	&:hover .icon {
 		filter: brightness(1.1);
 	}

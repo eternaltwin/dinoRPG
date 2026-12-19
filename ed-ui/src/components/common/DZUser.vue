@@ -7,6 +7,7 @@
 				friend: friend
 			}"
 			@click="toggleMenu"
+			v-press
 			v-click-outside="leave"
 		>
 			<img v-if="!leader" :src="getImgURL('design', 'small_member')" :alt="user.name" />

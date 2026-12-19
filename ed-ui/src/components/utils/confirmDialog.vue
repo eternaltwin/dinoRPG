@@ -1,38 +1,45 @@
 <template>
 	<div v-if="visible" class="simple-confirm-dialog-mask" @click="rejectDialog">
-		<div class="simple-confirm-dialog dz-box" @click.stop>
+		<div
+			ref="dialog"
+			class="simple-confirm-dialog dz-box"
+			role="alertdialog"
+			aria-modal="true"
+			aria-labelledby="confirm-dialog-title"
+			aria-describedby="confirm-dialog-message"
+			tabindex="-1"
+			@click.stop
+			@keydown.esc.stop.prevent="rejectDialog"
+			@keydown.tab="keepFocus"
+		>
 			<header class="simple-confirm-dialog-header">
-				<h3 class="simple-confirm-dialog-title">{{ header }}</h3>
+				<h3 id="confirm-dialog-title" class="simple-confirm-dialog-title">{{ header }}</h3>
+				<!-- For the mouse: the keyboard has Escape and the reject button -->
 				<img
 					class="simple-confirm-dialog-close"
 					:src="getImgURL('icons', 'small_delete')"
-					alt="close"
+					alt=""
 					@click="rejectDialog"
 				/>
 			</header>
 
 			<section class="simple-confirm-dialog-content">
 				<i v-if="icon" :class="icon" class="simple-confirm-dialog-icon"></i>
-				<p class="simple-confirm-dialog-message">{{ message }}</p>
+				<p id="confirm-dialog-message" class="simple-confirm-dialog-message">{{ message }}</p>
 			</section>
 
 			<footer class="simple-confirm-dialog-footer">
 				<DZButton v-if="rejectLabel" class="btn btn-reject" data-testid="confirm-reject" @click="rejectDialog">
-					<div class="btn-content">
-						<img :src="getImgURL('icons', 'small_delete')" alt="delete" />
+					<span class="btn-content">
+						<img :src="getImgURL('icons', 'small_delete')" alt="" />
 						<span>{{ rejectLabel }}</span>
-					</div>
+					</span>
 				</DZButton>
-				<DZButton
-					class="btn btn-accept"
-					data-testid="confirm-accept"
-					@click="acceptDialog"
-					@keydown.enter="acceptDialog"
-				>
-					<div class="btn-content">
-						<img :src="getImgURL('icons', 'small_right')" alt="right" />
+				<DZButton class="btn btn-accept" data-testid="confirm-accept" @click="acceptDialog">
+					<span class="btn-content">
+						<img :src="getImgURL('icons', 'small_right')" alt="" />
 						<span>{{ acceptLabel }}</span>
-					</div>
+					</span>
 				</DZButton>
 			</footer>
 		</div>
@@ -42,6 +49,14 @@
 <script lang="ts">
 import { getImgURL } from '../../mixin/mixin.js';
 import DZButton from '../common/DZButton.vue';
+
+interface DialogInstance {
+	previousFocus: HTMLElement | null;
+	$refs: { dialog?: HTMLElement };
+	$nextTick: () => Promise<void>;
+	focusables: () => HTMLElement[];
+}
+
 export default {
 	components: {
 		DZButton
@@ -54,6 +69,8 @@ export default {
 	],
 	data() {
 		return {
+			/** Element to give the focus back to. */
+			previousFocus: null as HTMLElement | null,
 			isDialogOpen: false,
 			currentMessage: '',
 			currentHeader: '',
@@ -73,7 +90,31 @@ export default {
 		onConfirm: Function,
 		onReject: Function
 	},
+	watch: {
+		async visible(this: DialogInstance, visible: boolean) {
+			if (visible) {
+				this.previousFocus = document.activeElement as HTMLElement | null;
+				await this.$nextTick();
+				// The reject button comes first: a key pressed by mistake confirms nothing
+				(this.focusables()[0] ?? this.$refs.dialog)?.focus();
+			} else {
+				this.previousFocus?.focus?.();
+				this.previousFocus = null;
+			}
+		}
+	},
 	methods: {
+		focusables(this: DialogInstance): HTMLElement[] {
+			return [...(this.$refs.dialog?.querySelectorAll<HTMLElement>('button') ?? [])];
+		},
+		/** Tab stays in the dialog: the page behind it cannot be used. */
+		keepFocus(this: DialogInstance, event: KeyboardEvent) {
+			const focusables = this.focusables();
+			const edge = event.shiftKey ? focusables[0] : focusables[focusables.length - 1];
+			if (focusables.length > 0 && document.activeElement !== edge) return;
+			event.preventDefault();
+			(event.shiftKey ? focusables[focusables.length - 1] : focusables[0])?.focus();
+		},
 		acceptDialog() {
 			if (this.onConfirm) {
 				this.onConfirm();

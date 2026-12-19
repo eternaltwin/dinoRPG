@@ -21,6 +21,7 @@
 						levelup: d.level < currentTournament.level
 					}"
 					@click="levelUp(d.id)"
+					v-press
 				>
 					<DinozWithoutFlash :display="d.display" :life="1" flip />
 					<div class="name">{{ d.name }}</div>

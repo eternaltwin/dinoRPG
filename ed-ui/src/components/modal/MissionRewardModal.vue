@@ -52,7 +52,7 @@
 					</template>
 				</ul>
 				<div class="option">
-					<a class="button" @click="$emit('close')">
+					<a class="button" @click="$emit('close')" v-press>
 						{{ $t('missions.continue') }}
 					</a>
 				</div>

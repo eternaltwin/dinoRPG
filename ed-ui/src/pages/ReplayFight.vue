@@ -9,13 +9,9 @@
 		/>
 		<FightFavoriteButton v-if="fighters.length > 0" :archiveId="archiveId" :fighters="fighters" showReplaysLink />
 		<div v-if="backTo" class="back">
-			<RouterLink :to="backTo"
-				><DZButton back>{{
-					$t(
-						backTo.includes('/championship/replay/') ? 'clanChampionship.backToReplay' : 'clanChampionship.backToBoard'
-					)
-				}}</DZButton></RouterLink
-			>
+			<DZButton :to="backTo" back>{{
+				$t(backTo.includes('/championship/replay/') ? 'clanChampionship.backToReplay' : 'clanChampionship.backToBoard')
+			}}</DZButton>
 		</div>
 		<template v-if="fightTransformed">
 			<div v-show="loaded" class="content">

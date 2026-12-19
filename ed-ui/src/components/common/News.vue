@@ -1,5 +1,11 @@
 <template>
-	<div :class="news.hide ? 'bloc hide' : 'bloc'" v-for="news in batch" :key="news.id" @click="news.hide = !news.hide">
+	<div
+		:class="news.hide ? 'bloc hide' : 'bloc'"
+		v-for="news in batch"
+		:key="news.id"
+		@click="news.hide = !news.hide"
+		v-press.plain
+	>
 		<div class="news">
 			<div class="newsTitle">
 				<div class="newsImg">
@@ -11,7 +17,7 @@
 					<span>{{ '' + formatCreatedDate(news.createdDate) }}</span>
 				</div>
 			</div>
-			<div class="newsLike" @click.stop="toggleLike(news)">
+			<div class="newsLike" @click.stop="toggleLike(news)" v-press>
 				<div class="newsCounter">
 					<img :src="getImgURL('icons', news.likedByMe ? 'miniIcon_on' : 'miniIcon_off')" alt="icon" />
 					<span class="newsCounter">{{ news.likes }}</span>
@@ -27,13 +33,13 @@
 		</div>
 		<Poll v-if="news.poll" :poll="news.poll" :totalVote="news.totalVote" @voted="getFirstNews()" />
 		<div class="newsFooter">
-			<a class="counter" @click.stop="toggleLike(news)">
+			<a class="counter" @click.stop="toggleLike(news)" v-press>
 				<img :src="getImgURL('icons', news.likedByMe ? 'miniIcon_on' : 'miniIcon_off')" alt="icon" />
 				<span class="newsCounter">{{ news.likes }}</span>
 			</a>
 		</div>
 	</div>
-	<a v-if="batch.length % 10 === 0" class="overload" @click="overload(page + 1)"> {{ $t('news.overload') }}</a>
+	<a v-if="batch.length % 10 === 0" class="overload" @click="overload(page + 1)" v-press> {{ $t('news.overload') }}</a>
 	<Roadmap></Roadmap>
 </template>
 

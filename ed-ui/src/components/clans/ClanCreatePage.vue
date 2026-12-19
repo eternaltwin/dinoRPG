@@ -16,9 +16,11 @@
 			</div>
 		</div>
 		<div class="df">
-			<a class="button" @click="createClanPage()" v-if="!editMode">{{ $t('clanPages.creation.action.create') }}</a>
-			<a class="button" @click="updateClanPage()" v-if="editMode">{{ $t('clanPages.creation.action.edit') }}</a>
-			<a class="button" @click="cancel()">{{ $t('clanPages.creation.action.cancel') }}</a>
+			<a class="button" @click="createClanPage()" v-press v-if="!editMode">{{
+				$t('clanPages.creation.action.create')
+			}}</a>
+			<a class="button" @click="updateClanPage()" v-press v-if="editMode">{{ $t('clanPages.creation.action.edit') }}</a>
+			<a class="button" @click="cancel()" v-press>{{ $t('clanPages.creation.action.cancel') }}</a>
 		</div>
 	</div>
 </template>

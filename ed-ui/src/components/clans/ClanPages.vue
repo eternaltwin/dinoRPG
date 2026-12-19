@@ -7,6 +7,7 @@
 				v-for="page in pages"
 				:key="page.id"
 				@click="goToClanPage(page.id)"
+				v-press
 			>
 				<img v-if="page.home" :src="getImgURL('icons', 'small_home')" alt="info_button" class="home-icon" />
 				{{ page.name }}
@@ -18,14 +19,15 @@
 	</div>
 	<div class="bottom-buttons">
 		<div v-if="hasPageManageRight">
-			<a class="button" @click="createClanPage()">{{ $t('clanPages.button.create') }}</a>
-			<a v-if="$route.params.pageId != undefined" class="button" @click="enterEditMode()">{{
+			<a class="button" @click="createClanPage()" v-press>{{ $t('clanPages.button.create') }}</a>
+			<a v-if="$route.params.pageId != undefined" class="button" @click="enterEditMode()" v-press>{{
 				$t('clanPages.button.edit')
 			}}</a>
 			<a
 				v-if="$route.params.pageId != undefined && homePageId != Number($route.params.pageId)"
 				class="button"
 				@click="deleteClanPage()"
+				v-press
 				>{{ $t('clanPages.button.delete') }}</a
 			>
 		</div>
@@ -36,7 +38,7 @@
 				theme: 'small'
 			}"
 		>
-			<a class="button" @click="joinClan()">
+			<a class="button" @click="joinClan()" v-press>
 				{{ $t('clanPages.button.join_clan') }}
 			</a>
 		</div>
@@ -44,6 +46,7 @@
 		<div
 			class="report-container"
 			@click="reportClan"
+			v-press
 			v-if="clanStore.getClan && playerStore.clanId !== clanStore.getClanId"
 		>
 			<a class="button">{{ $t('report.clan') }}</a>
@@ -130,7 +133,9 @@ export default defineComponent({
 		},
 		async deleteClanPage() {
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.deleteClanPage', {
+					name: this.pages.find(page => page.id === Number(this.$route.params.pageId))?.name
+				}),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),

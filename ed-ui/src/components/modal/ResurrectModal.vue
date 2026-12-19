@@ -8,7 +8,7 @@
 						<img :src="getImgURL('icons', 'act_default')" alt="icon" />
 						<p v-html="formatContent($t(`resurrection.choice1.name`))" />
 					</div>
-					<a class="button" @click="resurrect()">{{ $t(`resurrection.choice1.resurrect`) }}</a>
+					<a class="button" @click="resurrect()" v-press>{{ $t(`resurrection.choice1.resurrect`) }}</a>
 					<p>
 						{{ $t(`resurrection.choice1.explanation`) }}
 					</p>
@@ -23,11 +23,11 @@
 						<img :src="getImgURL('icons', 'act_angel')" alt="icon" />
 						<p v-html="formatContent($t(`resurrection.choice2.name`))" />
 					</div>
-					<a class="button" @click="useAngelPotion()">{{ $t(`resurrection.choice2.resurrect`) }}</a>
+					<a class="button" @click="useAngelPotion()" v-press>{{ $t(`resurrection.choice2.resurrect`) }}</a>
 					<p>
 						<i18n-t keypath="resurrection.choice2.explanation" tag="div" class="text">
 							<template v-slot:boutique>
-								<a class="link" @click="$router.push({ name: 'ItemShopPage', params: { name: 'flying' } })">
+								<a class="link" @click="$router.push({ name: 'ItemShopPage', params: { name: 'flying' } })" v-press>
 									boutique
 								</a>
 							</template>

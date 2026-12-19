@@ -7,6 +7,7 @@
 					v-for="(section, index) in helpPageSections"
 					:key="section.id"
 					@click="showContent(index)"
+					v-press
 					:class="{ selected: selectedSectionIndex === index }"
 				>
 					<img
@@ -35,9 +36,9 @@
 				<img :src="getImgURL('icons', 'small_page_down')" />
 				{{ $t(`guide.sections.${helpPageSections[selectedSectionIndex + 1].id}`) }}
 			</DZButton>
-			<RouterLink to="/news" class="link">
-				<DZButton class="next"><img :src="getImgURL('icons', 'small_delete')" />{{ $t('guide.text.stop') }}</DZButton>
-			</RouterLink>
+			<DZButton to="/news" class="next"
+				><img :src="getImgURL('icons', 'small_delete')" />{{ $t('guide.text.stop') }}</DZButton
+			>
 		</div>
 	</div>
 </template>

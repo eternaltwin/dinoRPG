@@ -332,8 +332,11 @@ export default defineComponent({
 			}
 		},
 		async declareWar(clanId: number) {
+			// From the page of the clan, or in answer to its attack
+			const target =
+				this.ongoingAttack.find(war => war.attacker.id === clanId)?.attacker.name ?? this.clanStore.getClan?.name;
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.declareWar', { name: target }),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),
@@ -350,7 +353,7 @@ export default defineComponent({
 		},
 		async forfeitWar(warId: number) {
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.forfeitWar', { name: this.ongoingAttack.find(war => war.id === warId)?.defender.name }),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),
@@ -382,7 +385,7 @@ export default defineComponent({
 		async startRepair() {
 			if (!this.repairCost?.canAfford) return;
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.startRepair'),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),

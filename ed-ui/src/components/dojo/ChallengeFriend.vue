@@ -14,6 +14,7 @@
 		<div
 			class="fight"
 			@click="startFight()"
+			v-press
 			v-if="myTeam.length > 0 && opponentTeam.length > 0"
 			v-html="formatContent($t('dojo.challengeFriend.startFight', { gold: fightCost }))"
 		/>

@@ -11,7 +11,7 @@
 					<th class="points">{{ $t('ranking.th.points') }}</th>
 					<th class="points">{{ $t('ranking.th.average') }}</th>
 				</tr>
-				<tr class="select" @click="changePage(-1)" v-if="page > 1">
+				<tr class="select" @click="changePage(-1)" v-press.plain v-if="page > 1">
 					<td class="pos" colspan="5" style="text-align: center">
 						{{ $t('ranking.page.previous') }}
 					</td>
@@ -24,6 +24,7 @@
 						even: (index + 1) % 2 === 0
 					}"
 					@click="selectedPlayer = ranking.player.id"
+					v-press.plain
 				>
 					<td class="pos">
 						{{ (page - 1) * 20 + (index + 1) }}
@@ -43,7 +44,7 @@
 				</tr>
 				<PlayerMenu v-if="seePlayer && selectedPlayer" :playerId="selectedPlayer" />
 			</tbody>
-			<tr class="select" @click="changePage(1)" :class="{ hidden: rankings.length < 20 }">
+			<tr class="select" @click="changePage(1)" v-press.plain :class="{ hidden: rankings.length < 20 }">
 				<td class="pos" colspan="5" style="text-align: center">
 					{{ $t('ranking.page.next') }}
 				</td>

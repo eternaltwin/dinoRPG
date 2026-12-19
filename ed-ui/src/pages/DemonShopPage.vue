@@ -55,7 +55,7 @@
 
 	<div v-if="tab === 'buy'" class="shop_view">
 		<div class="demon_sheets" :id="'demon_sheet_' + index" v-for="(dinoz, index) in demonShop.shop" :key="dinoz.id">
-			<DZShop :dinoz="dinoz" currency="demon" details="advanced" @action="confirmPurchase(dinoz.id)" />
+			<DZShop :dinoz="dinoz" currency="demon" details="advanced" @action="confirmPurchase" />
 		</div>
 	</div>
 
@@ -66,7 +66,7 @@
 			v-for="(dinoz, index) in demonShop.sacrificed"
 			:key="dinoz.id"
 		>
-			<DZShop :dinoz="dinoz" currency="demon" details="advanced" @action="confirmUnsacrifice(dinoz.id)" />
+			<DZShop :dinoz="dinoz" currency="demon" details="advanced" @action="confirmUnsacrifice" />
 		</div>
 		<div class="pagination">
 			<RouterLink
@@ -152,7 +152,10 @@ export default defineComponent({
 		},
 		async confirmSacrifice(sacrifice: DinozShopFiche): Promise<void> {
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.sacrificeDinoz', {
+					name: useDinozStore().getDinoz(sacrifice.id)?.name ?? this.$t(`race.name.${raceList[sacrifice.raceId].name}`),
+					tickets: sacrifice.price
+				}),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),
@@ -183,9 +186,13 @@ export default defineComponent({
 				}
 			}
 		},
-		async confirmPurchase(id: number): Promise<void> {
+		async confirmPurchase(dinoz: DinozShopFiche): Promise<void> {
+			const id = dinoz.id;
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.summonDinoz', {
+					race: this.$t(`race.name.${raceList[dinoz.raceId].name}`),
+					tickets: dinoz.price
+				}),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),
@@ -213,9 +220,13 @@ export default defineComponent({
 				}
 			}
 		},
-		async confirmUnsacrifice(id: number): Promise<void> {
+		async confirmUnsacrifice(dinoz: DinozShopFiche): Promise<void> {
+			const id = dinoz.id;
 			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
+				message: this.$t('popup.resurrectDinoz', {
+					race: this.$t(`race.name.${raceList[dinoz.raceId].name}`),
+					tickets: dinoz.price
+				}),
 				header: this.$t('popup.attention'),
 				acceptLabel: this.$t('popup.accept'),
 				rejectLabel: this.$t('popup.reject'),

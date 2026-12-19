@@ -16,7 +16,7 @@
 		</div>
 
 		<div class="button-land">
-			<a class="button" @click="createNewMessage()">{{ t('clanDiscussion.action.create') }}</a>
+			<a class="button" @click="createNewMessage()" v-press>{{ t('clanDiscussion.action.create') }}</a>
 		</div>
 	</div>
 
@@ -39,13 +39,25 @@
 
 		<div class="switch-page-container">
 			<div class="arrow-button">
-				<img src="\src\assets\icons\left.webp" alt="left" @click="changePage(-1)" v-if="page > 1" />
+				<img
+					src="\src\assets\icons\left.webp"
+					:alt="$t('button.previousPage')"
+					@click="changePage(-1)"
+					v-press
+					v-if="page > 1"
+				/>
 			</div>
 
 			<p>{{ t('clanDiscussion.pagination.page') }} {{ page }} / {{ maxPage }}</p>
 
 			<div class="arrow-button">
-				<img src="\src\assets\icons\right.webp" alt="right" @click="changePage(1)" v-if="messages.length >= 20" />
+				<img
+					src="\src\assets\icons\right.webp"
+					:alt="$t('button.nextPage')"
+					@click="changePage(1)"
+					v-press
+					v-if="messages.length >= 20"
+				/>
 			</div>
 		</div>
 		<div class="page-selector">
@@ -141,7 +153,7 @@ async function createNewMessage(): Promise<void> {
 async function deleteMessage(msg: CreateClanMessage): Promise<void> {
 	if (!canDeleteMessage(msg)) return;
 	const res = await confirm({
-		message: t('popup.confirm'),
+		message: t('popup.deleteMessage'),
 		header: t('popup.attention'),
 		acceptLabel: t('popup.accept'),
 		rejectLabel: t('popup.reject'),
