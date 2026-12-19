@@ -7,7 +7,7 @@ export interface Goal {
 	name: Record<Language, string>;
 	description?: Record<Language, string>;
 	rare: number;
-	hidden?: boolean;
+	hidden?: boolean; // Hidden from player who don't have it yet
 	unlocks: Unlock[];
 }
 export interface Unlock {

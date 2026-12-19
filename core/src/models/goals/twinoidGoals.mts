@@ -11,7 +11,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Perla de la Fuente'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -35,7 +35,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Trofeo de los Teroz'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -59,7 +59,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Trofeo de los Hippoclamp'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -83,7 +83,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Trofeo de los Rokkys'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -107,7 +107,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Trofeo de los Quetzu'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -131,7 +131,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Vuelta al mundo de Dinoland'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -155,7 +155,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'El ojo del Venerable'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -203,7 +203,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Sellos homologados'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -227,7 +227,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Trozo de Magnetita Negativa'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -251,7 +251,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Pluma Sideral'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -299,7 +299,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Pergamino del Demonio'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -395,7 +395,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Medalla Zen'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -443,7 +443,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Muñeco de Mandrágora'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -467,7 +467,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Medallón de 3 ojos'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -491,7 +491,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Trofeo de los Smogs'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -3068,7 +3068,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Tarjeta de Fidelidad Salchichas Deluxe'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,
@@ -3092,7 +3092,7 @@ export const twinoidGoals: Record<StatTracking, Goal> = {
 			es: 'Pergamino de Competencias Compiladas'
 		},
 		rare: 0,
-		hidden: true,
+		hidden: false,
 		unlocks: [
 			{
 				count: 1,

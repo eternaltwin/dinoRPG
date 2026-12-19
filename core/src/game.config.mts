@@ -33,7 +33,7 @@ const gameConfig: GameConfig = {
 			dinozNumber: 5
 		},
 		general: {
-			initialMoney: 200000,
+			initialMoney: 30000,
 			dailyGridRewards: 5
 		}
 	}
