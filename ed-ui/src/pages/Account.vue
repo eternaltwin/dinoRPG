@@ -1,5 +1,7 @@
 <template>
+	<NotFound v-if="notFound" kind="player" />
 	<TitleHeader
+		v-else-if="dataLoaded"
 		:title="`${$t('pageTitle.account')}`"
 		:header="`${$t('myAccount.title')} ${accountData.name}`"
 	></TitleHeader>
@@ -34,6 +36,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import axios from 'axios';
 import { PlayerService } from '../services/index.js';
 import { errorHandler } from '../utils/index.js';
 import { PlayerInfo } from '@drpg/core/models/player/PlayerInfo';
@@ -44,6 +47,7 @@ import Profile from '../components/data/Profile.vue';
 import EpicRewards from '../components/data/EpicRewards.vue';
 import TwinoidGoals from '../components/data/TwinoidGoals.vue';
 import DZButton from '../components/common/DZButton.vue';
+import NotFound from '../components/common/NotFound.vue';
 
 export default defineComponent({
 	name: 'Account',
@@ -52,10 +56,12 @@ export default defineComponent({
 			playerStore: playerStore(),
 			accountData: {} as PlayerInfo,
 			dataLoaded: false as boolean,
+			notFound: false as boolean,
 			displayArchivedStats: false
 		};
 	},
 	components: {
+		NotFound,
 		DZButton,
 		TitleHeader,
 		MyDinoz,
@@ -66,8 +72,9 @@ export default defineComponent({
 	methods: {
 		async checkAndLoadAccount(): Promise<void> {
 			const accountId = this.$route.params.id as string;
-			if (this.$route.name !== 'Account' || typeof accountId !== 'string' || accountId.length < 10) return;
+			if (this.$route.name !== 'Account' || typeof accountId !== 'string') return;
 			this.dataLoaded = false;
+			this.notFound = false;
 
 			try {
 				const data = await PlayerService.getPlayerData(accountId);
@@ -75,6 +82,11 @@ export default defineComponent({
 				data.stats.sort((a, b) => b.quantity - a.quantity);
 				this.dataLoaded = true;
 			} catch (err) {
+				// The server answered: there is nobody to display
+				if (axios.isAxiosError(err) && err.response) {
+					this.notFound = true;
+					return;
+				}
 				errorHandler.handle(err, this.$toast);
 			}
 		}

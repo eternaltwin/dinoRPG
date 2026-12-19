@@ -7,6 +7,10 @@
 				<Router-view />
 			</div>
 		</div>
+		<div v-else-if="failed" class="load-failed">
+			<p>{{ $t('layout.loadFailed') }}</p>
+			<DZButton @click="retry()">{{ $t('layout.retry') }}</DZButton>
+		</div>
 		<div id="prefoot" />
 	</div>
 </template>
@@ -15,23 +19,30 @@
 import { defineComponent } from 'vue';
 import { playerStore } from '../store/index.js';
 import { errorHandler } from '../utils/index.js';
+import DZButton from '../components/common/DZButton.vue';
 import LeftPanel from '../components/common/LeftPanel.vue';
 import { clanStore } from '../store/clanStore';
 import { ClanChampionshipService } from '../services';
 
 export default defineComponent({
 	name: 'MainPage',
-	components: { LeftPanel },
+	components: { DZButton, LeftPanel },
 	data() {
 		return {
 			playerStore: playerStore(),
 			loaded: false as boolean,
+			/** The first load failed: nothing can be displayed without the data of the player. */
+			failed: false as boolean,
 			clanStore: clanStore(),
 			war: false as boolean,
 			cdc: false as boolean
 		};
 	},
 	methods: {
+		async retry() {
+			this.failed = false;
+			await this.firstLoad();
+		},
 		async firstLoad() {
 			try {
 				// Set data in sessionStore
@@ -46,6 +57,7 @@ export default defineComponent({
 					await this.loadChampionship();
 				}
 			} catch (e) {
+				this.failed = !this.loaded;
 				errorHandler.handle(e, this.$toast);
 				return;
 			}
@@ -83,6 +95,14 @@ export default defineComponent({
 }
 .cdc_bg {
 	background-image: url('../assets/background/bg_ciel.webp');
+}
+.load-failed {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 15px;
+	padding: 80px 20px;
+	font-size: 1.1rem;
 }
 #centerHeader {
 	min-height: 100vh;

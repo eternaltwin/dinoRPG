@@ -197,6 +197,7 @@
 			</div>
 		</div>
 	</div>
+	<DZDisclaimer v-else round content="clan.war.none" />
 </template>
 
 <script lang="ts">
@@ -448,6 +449,7 @@ export default defineComponent({
 		},
 		async loadComponent() {
 			this.war = !!this.clanStore.clanEvent;
+			if (!this.war) return;
 			this.isClanMember = this.playerStore.clanId == +this.$route.params.id;
 			this.loadAttackCost();
 			if (this.isClanMember) {

@@ -2656,7 +2656,9 @@
 		"shopButton": "Zur Boutique",
 		"clanButton": "Mein Klan",
 		"dojoButton": "Mein Dojo",
-		"cine": "Kino Paradino besuchen"
+		"cine": "Kino Paradino besuchen",
+		"loadFailed": "Das Spiel konnte nicht geladen werden.",
+		"retry": "Erneut versuchen"
 	},
 	"popup": {
 		"confirm": "Diese Aktion bestätigen?",
@@ -2718,7 +2720,8 @@
 		"event": "Dino-RPG [ Ereignisse ]",
 		"fb_tournament": "Dino-RPG [ Rohkraft-Turnier ]",
 		"skillTrees": "Dino-RPG [ Baum der Fähigkeiten ]",
-		"terms": "Dino-RPG [ Nutzungsbedingungen ]"
+		"terms": "Dino-RPG [ Nutzungsbedingungen ]",
+		"notFound": "DinoRPG [ Nicht gefunden ]"
 	},
 	"gather": {
 		"action": {
@@ -4245,7 +4248,8 @@
 				"stackFull": "Höchstanzahl gleichzeitiger Reparaturen erreicht ({max}/{max})",
 				"castleDestroyed": "Eure Burg ist zerstört – diese muss zunächst wiederaufgebaut werden",
 				"castleFullLife": "Eure Burg hat bereits die maximalen Lebenspunkte"
-			}
+			},
+			"none": "Derzeit läuft kein Clankrieg."
 		},
 		"presence": {
 			"online": "Online",
@@ -4870,7 +4874,8 @@
 			"link": "Link",
 			"copyLink": "Link kopieren",
 			"tournamentType": "Turniertyp",
-			"startDate": "Startdatum"
+			"startDate": "Startdatum",
+			"empty": "Momentan gibt es kein beendetes Turnier."
 		},
 		"fightRecap": {
 			"hpLost": "Anzahl verlorener Lebenspunkte :pv:",
@@ -4940,7 +4945,8 @@
 				"poison": "Schade! Es ist dir nicht gelungen, deinen Gegner zu vergiften.",
 				"looseFight": "Es ist dir nicht gelungen, den Kampf zu gewinnen."
 			}
-		}
+		},
+		"noFight": "Hier hat noch kein Kampf stattgefunden."
 	},
 	"guide": {
 		"sections": {
@@ -5408,7 +5414,9 @@
 			"notFound": "Dieser Inhalt existiert nicht mehr.",
 			"conflict": "Dieser Inhalt hat sich zwischenzeitlich geändert. Lade die Seite neu, bevor du es erneut versuchst.",
 			"revisionUnavailable": "Die zu korrigierende Fassung konnte nicht gefunden werden."
-		}
+		},
+		"pinnedThreads": "Angeheftete Themen",
+		"goToLastPost": "Zum letzten Beitrag"
 	},
 	"messagerie": {
 		"actions": "Aktionen",
@@ -5545,7 +5553,9 @@
 		"tournament": {
 			"disclaimer": "Ein Ereignis der Stufe {level} des Rohkraft-Turniers, um den Sieger zu küren, ist im Gange. Du kannst während der dreitägigen Qualifikationsphase einen Dinoz pro Tag erstellen.&&Dein Dinoz kann kostenlos bis zur Höchststufe aufsteigen. Es werden nur die ersten 256 Dinoz der Höchststufe ausgewählt.&& &&Viel Glück, Dinoz-Meister!",
 			"progress": "Derzeit sind {qty} Dinoz auf Turnierstufe."
-		}
+		},
+		"none": "Derzeit läuft kein Event.",
+		"noneEnded": "Kein beendetes Event."
 	},
 	"fb_tournament": {
 		"title": "Rohkraft-Turnier",
@@ -6089,5 +6099,13 @@
 				"51311": "Lebhafter Wind"
 			}
 		}
+	},
+	"notFound": {
+		"header": "Nicht gefunden",
+		"page": "Diese Seite existiert nicht.",
+		"player": "Dieser Spieler existiert nicht oder sein Profil konnte nicht angezeigt werden.",
+		"clan": "Dieser Clan existiert nicht oder wurde aufgelöst.",
+		"dinoz": "Dieser Dinoz existiert nicht oder du hast keinen Zugriff darauf.",
+		"home": "Zurück zur Startseite"
 	}
 }
