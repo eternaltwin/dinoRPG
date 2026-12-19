@@ -156,16 +156,16 @@ ul {
 			cursor: pointer;
 			&:hover {
 				background-color: rgb(154 64 41);
-				color: black;
+				color: white;
 				em {
-					color: black;
+					color: white;
 				}
 			}
 
 			em {
 				font-variant: normal;
 				font-weight: normal;
-				color: #cf8a51;
+				color: #8e3e26;
 				font-size: 8pt;
 				line-height: 8pt;
 				display: block;

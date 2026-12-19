@@ -7,13 +7,8 @@
 					to="/dojo/challenge"
 					v-if="tournamentState && tournamentState.phase === TournamentPhase.QUALIFICATION"
 				>
-					<img
-						:src="getImgURL('icons', 'act_defi')"
-						v-tippy="{
-							content: formatContent($t('dojo.accessChallenges')),
-							theme: 'small'
-						}"
-					/>
+					<img :src="getImgURL('icons', 'act_defi')" alt="" />
+					<span>{{ $t('dojo.accessChallenges') }}</span>
 				</RouterLink>
 				<RouterLink
 					v-else-if="tournamentState"
@@ -22,49 +17,24 @@
 						params: { id: tournamentState.id, group: '0' }
 					}"
 				>
-					<img
-						:src="getImgURL('icons', 'act_tournament')"
-						v-tippy="{
-							content: formatContent($t('dojo.tournaments')),
-							theme: 'small'
-						}"
-					/>
+					<img :src="getImgURL('icons', 'act_tournament')" alt="" />
+					<span>{{ $t('dojo.tournaments') }}</span>
 				</RouterLink>
 				<RouterLink to="/dojo/friends/">
-					<img
-						:src="getImgURL('design', 'dojo_test')"
-						v-tippy="{
-							content: formatContent($t('dojo.testDinoz')),
-							theme: 'small'
-						}"
-					/>
+					<img :src="getImgURL('design', 'dojo_test')" alt="" />
+					<span>{{ $t('dojo.testDinoz') }}</span>
 				</RouterLink>
 				<RouterLink to="/dojo/history">
-					<img
-						:src="getImgURL('design', 'dojo_history')"
-						v-tippy="{
-							content: formatContent($t('dojo.fightHistory')),
-							theme: 'small'
-						}"
-					/>
+					<img :src="getImgURL('design', 'dojo_history')" alt="" />
+					<span>{{ $t('dojo.fightHistory') }}</span>
 				</RouterLink>
 				<RouterLink to="/dojo/ranking">
-					<img
-						:src="getImgURL('design', 'dojo_ranking')"
-						v-tippy="{
-							content: formatContent($t('dojo.ranking')),
-							theme: 'small'
-						}"
-					/>
+					<img :src="getImgURL('design', 'dojo_ranking')" alt="" />
+					<span>{{ $t('dojo.ranking') }}</span>
 				</RouterLink>
 				<RouterLink to="/dojo/tournaments">
-					<img
-						:src="getImgURL('design', 'dojo_history')"
-						v-tippy="{
-							content: formatContent($t('dojo.tournamentHistory')),
-							theme: 'small'
-						}"
-					/>
+					<img :src="getImgURL('icons', 'act_mission')" alt="" />
+					<span>{{ $t('dojo.tournamentHistory') }}</span>
 				</RouterLink>
 				<RouterLink
 					v-if="tournamentState && tournamentState.phase === TournamentPhase.QUALIFICATION"
@@ -72,13 +42,8 @@
 						name: 'TournamentInfo'
 					}"
 				>
-					<img
-						:src="getImgURL('icons', 'act_sun')"
-						v-tippy="{
-							content: formatContent($t('dojo.team')),
-							theme: 'small'
-						}"
-					/>
+					<img :src="getImgURL('icons', 'act_sun')" alt="" />
+					<span>{{ $t('dojo.team') }}</span>
 				</RouterLink>
 			</div>
 			<div class="header-text df jcsb">
@@ -197,11 +162,14 @@ export default defineComponent({
 		background-repeat: no-repeat;
 		align-items: center;
 
-		height: 288px;
+		min-height: 288px;
 		flex-direction: column-reverse;
 
 		.header-text {
 			width: 96%;
+			flex-wrap: wrap;
+			column-gap: 10px;
+			text-shadow: 0 0 3px #000;
 			padding: 4px;
 			//background-color: rgba(0, 0, 0, 0.5);
 			color: #fff;
@@ -216,8 +184,28 @@ export default defineComponent({
 		display: flex;
 		gap: 8px;
 		padding: 8px;
-		height: 47px;
-		align-self: baseline;
+		box-sizing: border-box;
+		width: 100%;
+		justify-content: space-around;
+		background-color: #4d2713;
+
+		a {
+			display: flex;
+			flex: 1 1 0;
+			min-width: 0;
+			flex-direction: column;
+			align-items: center;
+			gap: 4px;
+			color: #fce3bc;
+			font-size: 8pt;
+			text-align: center;
+			text-decoration: none;
+			overflow-wrap: anywhere;
+
+			&:hover {
+				color: white;
+			}
+		}
 
 		img {
 			display: block;

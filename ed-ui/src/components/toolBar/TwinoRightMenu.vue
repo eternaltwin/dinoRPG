@@ -683,7 +683,7 @@ export default defineComponent({
 			align-items: center;
 			width: 64px;
 			height: 64px;
-			color: rgb(108, 113, 136);
+			color: rgb(183, 185, 198);
 			border-radius: 3px;
 			text-decoration: none;
 			cursor: pointer;

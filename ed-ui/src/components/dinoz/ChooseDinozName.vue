@@ -16,8 +16,16 @@
 		</div>
 		<div class="naming">
 			<p class="name">{{ $t('chooseDinoz.nomDuDinoz') }}</p>
-			<DZInput type="text" v-model="dinozName" />
+			<DZInput
+				type="text"
+				v-model="dinozName"
+				:maxlength="DINOZ_NAME_MAX"
+				:aria-label="$t('chooseDinoz.nomDuDinoz')"
+				aria-describedby="dinoz-name-rule"
+				@keydown.enter="nameDinoz()"
+			/>
 			<DZButton @click="nameDinoz()">{{ $t('button.name') }}</DZButton>
+			<p id="dinoz-name-rule" class="rule">{{ $t('chooseDinoz.rule') }}</p>
 		</div>
 	</div>
 </template>
@@ -33,6 +41,9 @@ import DZDisclaimer from '../common/DZDisclaimer.vue';
 import DZButton from '../common/DZButton.vue';
 import DZInput from '../../components/common/DZInput.vue';
 
+/** Same limit as the server. */
+const DINOZ_NAME_MAX = 16;
+
 export default defineComponent({
 	name: 'ChooseDinozName',
 	components: {
@@ -44,6 +55,7 @@ export default defineComponent({
 	},
 	data() {
 		return {
+			DINOZ_NAME_MAX,
 			dinozName: undefined as string | undefined,
 			regexName: /^[a-zA-Z0-9éèêëÉÈÊËîïÎÏôÔûÛ\-']{3,16}$/
 		};
@@ -105,6 +117,12 @@ export default defineComponent({
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 10px;
+}
+.rule {
+	width: 100%;
+	color: #8e3e26;
+	font-size: 9pt;
+	text-align: center;
 }
 .name {
 	width: 95px;

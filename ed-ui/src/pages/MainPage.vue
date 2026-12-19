@@ -1,6 +1,10 @@
 <template>
 	<div class="dinorpg" :class="{ cdc_bg: cdc }">
-		<div id="centerHeader" :class="{ war: war, cdc: cdc, bg: !war && !cdc }" v-if="loaded">
+		<div
+			id="centerHeader"
+			:class="{ war: war, cdc: cdc, bg: !war && !cdc, compact: $route.name !== 'News' }"
+			v-if="loaded"
+		>
 			<RouterLink to="/" class="linkHome"></RouterLink>
 			<LeftPanel />
 			<div id="centerContent">
@@ -116,6 +120,21 @@ export default defineComponent({
 		display: flex;
 		align-items: center;
 		flex-direction: column;
+	}
+}
+
+// Phones: smaller header once inside the game, the content starts higher.
+// The whole picture is scaled to the width of the screen: the logo takes 540px of its 1495px
+@media (max-width: 540px) {
+	#centerHeader.compact {
+		padding-top: 1vw;
+		background-size: 268vw auto;
+		background-position-x: calc(50% + 44.3vw);
+		background-position-y: -3vw, 0;
+
+		.linkHome {
+			height: 20vw;
+		}
 	}
 }
 

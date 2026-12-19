@@ -93,7 +93,8 @@
 			"connectedPlayers": "Online Players",
 			"totalDinoz": "Total Number of Dinoz",
 			"totalPlayers": "Total Number of Players"
-		}
+		},
+		"myDinoz": "My Dinoz"
 	},
 	"toast": {
 		"deletedPlayer": "The player deleted its account",
@@ -331,7 +332,8 @@
 	"chooseDinoz": {
 		"information": "Before taking control of your Dinoz, you must first give it a name.",
 		"nomDuDinoz": "Dinoz name:",
-		"pageName": "Choose name"
+		"pageName": "Choose name",
+		"rule": "3 to 16 characters: letters, digits, hyphens and apostrophes, no spaces."
 	},
 	"inventory": {
 		"itemName": "Object name",
