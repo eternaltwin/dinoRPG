@@ -20,7 +20,8 @@
 			@change="changeFilter"
 		/>
 	</div>
-	<DZTable>
+	<DZDisclaimer v-if="loaded && offers.length === 0" round content="market.noOffer" />
+	<DZTable v-if="offers.length > 0">
 		<tr>
 			<th class="dinoz-header">{{ $t('market.dinoz') }}</th>
 			<th class="items-header">{{ $t('market.items') }}</th>
@@ -36,7 +37,7 @@
 			@bid="onBid"
 		/>
 	</DZTable>
-	<tr class="pagination-controls">
+	<div v-if="totalPages > 1" class="pagination-controls">
 		<button @click="previousPage" :disabled="currentPage === 1">
 			<img class="left" src="/src/assets/button/button-back-arrow.webp" />
 		</button>
@@ -44,7 +45,8 @@
 		<button @click="nextPage" :disabled="currentPage === totalPages">
 			<img class="right" src="/src/assets/button/button-back-arrow.webp" />
 		</button>
-	</tr>
+	</div>
+	<DZDisclaimer help content="market.payment" :params="{ days: MARKET_CLAIM_DAYS }" />
 	<DZDisclaimer help content="market.currency" />
 </template>
 
@@ -62,6 +64,7 @@ import { ingredientNameList } from '@drpg/core/models/ingredient/IngredientNameL
 import { InventoryService } from '../../services';
 import { Item } from '@drpg/core/models/item/ItemList';
 import { Tippy } from 'vue-tippy';
+import { MARKET_CLAIM_DAYS } from '@drpg/core/constants';
 import DZSelect from '../common/DZSelect.vue';
 
 export default defineComponent({
@@ -78,6 +81,9 @@ export default defineComponent({
 			offersPerPage: 10,
 			totalOffer: 0,
 			totalPages: 0,
+			/** Avoids announcing an empty list before the answer of the server. */
+			loaded: false,
+			MARKET_CLAIM_DAYS,
 			treasuryNotes: 0
 		};
 	},
@@ -106,6 +112,7 @@ export default defineComponent({
 				this.offers = this.formatOffers(offers);
 				this.totalOffer = total;
 				this.totalPages = Math.ceil(this.totalOffer / this.offersPerPage);
+				this.loaded = true;
 			} catch (error) {
 				errorHandler.handle(error, this.$toast);
 				return;

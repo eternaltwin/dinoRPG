@@ -4651,7 +4651,7 @@
 		"by": "von",
 		"details": "Details",
 		"time": "{days}T {hours}Std. {minutes}Min. {seconds}Sek.",
-		"currency": "Die **Schatzbriefe**, die zum Handeln auf dem Züchtermarkt benötigt werden, können bei der **Dinoländischen Bank** in einem Verhältnis von **1** :ticket: **= 1000** :gold: erworben werden.",
+		"currency": "Die **Schatzbriefe**, die zum Kaufen auf dem Züchtermarkt benötigt werden, sind in Dinoland auf verschiedene Weise erhältlich. Die **Dinoländische Bank** kauft sie dir zum Kurs von **1** :ticket: **= 1000** :gold: ab, gibt aber keine mehr aus.",
 		"bid": "Bieten",
 		"detail": "Details zeigen",
 		"yourTreasuryNotes": "Deine Schatzbriefe",
@@ -4664,7 +4664,9 @@
 			"minimalValueDisclaimer": "Dein Angebot muss einen Wert von MINDESTENS **{minValue}** :gold: haben, um gültig zu sein.",
 			"create": "Angebot erstellen",
 			"add": "Hinzufügen",
-			"remove": "Entfernen"
+			"remove": "Entfernen",
+			"sellDinozHelp": "Nur der ausgewählte Dinoz kann verkauft werden. Er muss sich auf dem Markt befinden und darf keine Gegenstände tragen. Während des Angebots ist er nicht verfügbar.",
+			"minimalBid": "Die Gebote beginnen bei **{bid}** :ticket:. Findet das Angebot einen Käufer, erhältst du mindestens **{gold}** :gold:."
 		},
 		"transactionView": {
 			"yourOngoingOffer": "Meine aktiven Angebote",
@@ -4672,19 +4674,28 @@
 			"myExpiredOffers": "Abgelaufene Angebote",
 			"claimExpired": "Artikel einsammeln",
 			"noOnGoingOffer": "Du hast keine laufenden Angebote.",
-			"noWonOffer": "Du hast keine Angebote zum Abholen",
+			"noWonOffer": "Du hast keine gewonnenen Auktionen zum Abholen.",
 			"claim": "Gewinn einsammeln",
 			"bid": "Angebot",
 			"noBidYet": "Noch keine Gebote erhalten.",
 			"cancel": "Abbrechen",
 			"yourActiveBids": "Meine aktiven Gebote",
-			"noActiveBid": "Du hast noch auf nichts geboten."
+			"noActiveBid": "Du hast noch auf nichts geboten.",
+			"pendingSales": "Deine Verkäufe, die auf den Käufer warten",
+			"pendingSale": "Du erhältst **{gold}** :gold:, sobald der Käufer seinen Gewinn abgeholt hat. Hat er das bis zum **{date}** nicht getan, wird der Verkauf storniert und du bekommst deine Ware zurück.",
+			"claimBefore": "Hole deinen Gewinn vor dem **{date}** ab. Danach wird der Verkauf storniert und du erhältst deine **{bid}** :ticket: zurück.",
+			"noExpiredOffer": "Du hast keine unverkauften Angebote zum Abholen."
 		},
 		"historyView": {
 			"lastOffers": "Hier sind letzten Verkäufe, die von Spielern abgeschlossen wurden:",
-			"yourOwnOffers": "Deine Gebote",
+			"yourOwnOffers": "Deine Verkäufe",
 			"yourOwnBids": "Deine Käufe"
-		}
+		},
+		"payment": "**Käufer bieten mit Schatzbriefen** :ticket:**, der Verkäufer wird aber immer in Gold bezahlt** :gold:: **1** gebotener :ticket: bringt **1000** :gold:.&&Das Gold wird ausgezahlt, sobald der Käufer seinen Gewinn abholt. Hat er das **{days} Tage** nach Auktionsende nicht getan, wird der Verkauf storniert: Der Verkäufer erhält seine Ware zurück, der Käufer seine Schatzbriefe.",
+		"noOffer": "Momentan gibt es keine Angebote.",
+		"endDate": "Auktionsende",
+		"soldFor": "Verkauft für",
+		"unsold": "Nicht verkauft"
 	},
 	"hud": {
 		"following": "Dieser Dinoz folgt seinem Gruppenführer.",
@@ -5497,8 +5508,8 @@
 			"other": "ein anderer Grund"
 		},
 		"offerExpired": "Es hat sich für dein Angebot kein Käufer gefunden.",
-		"offerEnded": "Du hast dein Angebot für {value} :ticket: verkauft",
-		"offerWon": "Du hast die Auktion für {value} :ticket: gewonnen",
+		"offerEnded": "Du hast dein Angebot für {value} :ticket: verkauft. Du wirst in :gold: bezahlt, sobald der Käufer es abgeholt hat.",
+		"offerWon": "Du hast die Auktion für {value} :ticket: gewonnen. Hole sie innerhalb von 7 Tagen ab, sonst wird der Verkauf storniert.",
 		"warning": "Achtung, du hast aufgrund von „{reason}“ eine Warnung erhalten.",
 		"ban": "Du wurdest aufgrund von „{reason}“ bis zum {date} gebannt.",
 		"reward": "Du hast {rewards} erhalten!",

@@ -1,24 +1,46 @@
 <template>
-	<template v-if="myExpiredOffers && myExpiredOffers.length">
-		<h4>{{ $t('market.transactionView.myExpiredOffers') }}</h4>
-		<table>
-			<tr>
-				<td>{{ $t('market.transactionView.bid') }}</td>
-				<td>
-					<DZButton @click="reclaimOffer(myExpiredOffers[0].id)">{{
-						$t('market.transactionView.claimExpired')
-					}}</DZButton>
-				</td>
-			</tr>
-		</table>
-		<DZTable>
-			<OfferLine :offer="myExpiredOffers[0]" :now="now" />
-		</DZTable>
+	<DZDisclaimer help content="market.payment" :params="{ days: MARKET_CLAIM_DAYS }" />
+	<template v-if="pendingSales.length">
+		<h4>{{ $t('market.transactionView.pendingSales') }}</h4>
+		<template v-for="offer in pendingSales" :key="offer.id">
+			<DZDisclaimer
+				timer
+				content="market.transactionView.pendingSale"
+				:params="{ gold: formatNumber(offer.bids[0].value * 1000), date: claimDeadline(offer) }"
+			/>
+			<DZTable>
+				<OfferLine :offer="offer" :now="now" />
+			</DZTable>
+		</template>
 	</template>
-	<DZDisclaimer v-else help content="market.transactionView.noWonOffer" />
+	<template v-if="myExpiredOffers.length">
+		<h4>{{ $t('market.transactionView.myExpiredOffers') }}</h4>
+		<template v-for="offer in myExpiredOffers" :key="offer.id">
+			<table>
+				<tbody>
+					<tr>
+						<td>{{ $t('market.transactionView.bid') }}</td>
+						<td>
+							<DZButton @click="reclaimOffer(offer.id)">{{ $t('market.transactionView.claimExpired') }}</DZButton>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<DZTable>
+				<OfferLine :offer="offer" :now="now" />
+			</DZTable>
+		</template>
+	</template>
+	<DZDisclaimer v-else-if="loaded" help content="market.transactionView.noExpiredOffer" />
 	<template v-if="wonOffers.length">
 		<h4>{{ $t('market.transactionView.yourWonOffer') }}</h4>
 		<template v-for="offer in wonOffers" :key="offer.id">
+			<DZDisclaimer
+				v-if="offer.bids.length && !offer.sellerPaid"
+				timer
+				content="market.transactionView.claimBefore"
+				:params="{ bid: offer.bids[0].value, date: claimDeadline(offer) }"
+			/>
 			<table>
 				<tr>
 					<td>{{ $t('market.transactionView.bid') }}</td>
@@ -39,7 +61,7 @@
 			</DZTable>
 		</template>
 	</template>
-	<DZDisclaimer v-else help content="market.transactionView.noWonOffer" />
+	<DZDisclaimer v-else-if="loaded" help content="market.transactionView.noWonOffer" />
 	<template v-if="ownOffer">
 		<h4>{{ $t('market.transactionView.yourOngoingOffer') }}</h4>
 		<table>
@@ -75,7 +97,7 @@
 			<OfferLine :offer="ownOffer" :now="now" />
 		</DZTable>
 	</template>
-	<DZDisclaimer v-else help content="market.transactionView.noOnGoingOffer" />
+	<DZDisclaimer v-else-if="loaded" help content="market.transactionView.noOnGoingOffer" />
 	<template v-if="offers.length">
 		<h4>{{ $t('market.transactionView.yourActiveBids') }}</h4>
 		<DZTable>
@@ -88,7 +110,7 @@
 			<OfferLine v-for="offer in offers" :key="offer.id" :offer="offer" :now="now" :updateOffer="updateOffer" />
 		</DZTable>
 	</template>
-	<DZDisclaimer v-else help content="market.transactionView.noActiveBid" />
+	<DZDisclaimer v-else-if="loaded" help content="market.transactionView.noActiveBid" />
 </template>
 
 <script lang="ts">
@@ -103,6 +125,10 @@ import { goTo } from '../../utils/goTo.js';
 import DZDisclaimer from '../common/DZDisclaimer.vue';
 import DZUser from '../common/DZUser.vue';
 import OfferLine from './OfferLine.vue';
+import dayjs from 'dayjs';
+import { MARKET_CLAIM_DAYS } from '@drpg/core/constants';
+import { formatNumber } from '@drpg/core/utils/string';
+import { formatDateTime } from '../../utils/formatDateTime';
 import { itemList } from '@drpg/core/models/item/ItemList';
 import { ingredientNameList } from '@drpg/core/models/ingredient/IngredientNameList';
 
@@ -115,7 +141,13 @@ export default defineComponent({
 			goTo,
 			now: Math.ceil(new Date().getTime() / 1000),
 			ownOffer: null as EnhancedOffer | null,
+			/** Ended without a buyer: the content waits for its seller. */
 			myExpiredOffers: [] as EnhancedOffer[],
+			/** Sold, but the buyer has not collected them yet: the seller is not paid until then. */
+			pendingSales: [] as EnhancedOffer[],
+			loaded: false,
+			MARKET_CLAIM_DAYS,
+			formatNumber,
 			offers: [] as EnhancedOffer[],
 			wonOffers: [] as EnhancedOffer[]
 		};
@@ -150,12 +182,21 @@ export default defineComponent({
 				[this.ownOffer] = this.formatOffers(ownOffers);
 				const { offers: wonOffers } = await OfferService.getList('all', null, userId, true, 1, true);
 				this.wonOffers = this.formatOffers(wonOffers);
-				const { offers: myExpiredOffers } = await OfferService.getList('all', userId, null, true, 1, true);
-				this.myExpiredOffers = this.formatOffers(myExpiredOffers);
+				const { offers: mySales } = await OfferService.getList('all', userId, null, true);
+				const endedSales = this.formatOffers(mySales).filter(offer => offer.status === 'ENDED');
+				// A winner who deleted their account leaves the content to the seller
+				const hasWinner = (offer: EnhancedOffer) => !!offer.bids[0]?.user;
+				this.myExpiredOffers = endedSales.filter(offer => !hasWinner(offer));
+				// `sellerPaid`: sold under the former rule, the gold was given when the auction ended
+				this.pendingSales = endedSales.filter(offer => hasWinner(offer) && !offer.sellerPaid);
+				this.loaded = true;
 			} catch (error) {
 				errorHandler.handle(error, this.$toast);
 				return;
 			}
+		},
+		claimDeadline(offer: EnhancedOffer): string {
+			return formatDateTime(dayjs(offer.endDate).add(MARKET_CLAIM_DAYS, 'day').toISOString());
 		},
 		async cancelOffer() {
 			if (!this.ownOffer) {
