@@ -64,9 +64,9 @@
 							<th class="lastMsg">{{ $t('forum.columns.lastPost') }}</th>
 						</tr>
 					</thead>
-					<tbody v-for="day in threads" :key="day.date.toDateString()">
+					<tbody v-for="day in threads" :key="day.date?.toDateString() ?? 'pinned'">
 						<tr>
-							<th colspan="3" class="dateSep">{{ formatDate(day.date) }}</th>
+							<th colspan="3" class="dateSep">{{ day.date ? formatDate(day.date) : $t('forum.pinnedThreads') }}</th>
 						</tr>
 						<tr
 							v-for="thread in day.threads"
@@ -88,8 +88,15 @@
 							<td class="posts">{{ thread.posts.count }}</td>
 							<td class="lastMsg">
 								<template v-if="thread.lastPost">
-									<span class="user">{{ authorName(thread.lastPost.author) }}</span>
-									{{ formatTime(thread.lastPost.ctime) }}
+									<RouterLink
+										:to="{ name: 'ForumThread', params: { threadId: thread.id, page: 'last' } }"
+										:title="$t('forum.goToLastPost')"
+										@click.stop
+									>
+										<span class="user">{{ authorName(thread.lastPost.author) }}</span>
+										<!-- The day is in the heading, except above the pinned threads -->
+										{{ day.date ? formatTime(thread.lastPost.ctime) : formatDate(thread.lastPost.ctime) }}
+									</RouterLink>
 								</template>
 							</td>
 						</tr>
@@ -127,9 +134,9 @@ import TitleHeader from '../components/utils/TitleHeader.vue';
 import ForumNewMessage from '../components/forum/ForumNewMessage.vue';
 import { formatDate, formatTime } from '../utils/formatDateTime';
 
-/** Threads whose latest post falls on the same day. */
+/** Threads whose latest post falls on the same day, or the pinned ones: these come first, whatever their day. */
 interface DatedThread {
-	date: Date;
+	date?: Date;
 	threads: ForumThreadMeta[];
 }
 
@@ -228,11 +235,13 @@ export default defineComponent({
 			for (const thread of section.threads.items) {
 				// Threads come ordered by their latest post, so that is the day they belong to.
 				const date = thread.lastPost?.ctime ?? thread.ctime;
-				const day = days.find(a => a.date.toLocaleDateString() === date.toLocaleDateString());
+				const day = days.find(a =>
+					thread.isPinned ? !a.date : a.date?.toLocaleDateString() === date.toLocaleDateString()
+				);
 				if (day) {
 					day.threads.push(thread);
 				} else {
-					days.push({ date, threads: [thread] });
+					days.push({ date: thread.isPinned ? undefined : date, threads: [thread] });
 				}
 			}
 

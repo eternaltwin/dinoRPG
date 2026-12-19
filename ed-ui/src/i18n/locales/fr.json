@@ -2654,7 +2654,9 @@
 		"shopButton": "Accéder à la boutique",
 		"clanButton": "Mon clan",
 		"dojoButton": "Mon dojo",
-		"cine": "Aller au cinema Paradino"
+		"cine": "Aller au cinema Paradino",
+		"loadFailed": "Le jeu n'a pas pu être chargé.",
+		"retry": "Réessayer"
 	},
 	"popup": {
 		"confirm": "Confirmer cette action ?",
@@ -2716,7 +2718,8 @@
 		"event": "DinoRPG [ Événements ]",
 		"fb_tournament": "DinoRPG [ Tournoi de Forcebrut ]",
 		"skillTrees": "DinoRPG [ Arbres de Compétences ]",
-		"terms": "DinoRPG [ Conditions d'utilisation ]"
+		"terms": "DinoRPG [ Conditions d'utilisation ]",
+		"notFound": "DinoRPG [ Introuvable ]"
 	},
 	"gather": {
 		"action": {
@@ -4243,7 +4246,8 @@
 				"stackFull": "Nombre maximum de réparations simultanées atteint ({max}/{max})",
 				"castleDestroyed": "Le château est détruit, reconstruisez-le d'abord",
 				"castleFullLife": "Le château est déjà complètement réparé."
-			}
+			},
+			"none": "Aucune guerre de clans n'est en cours."
 		},
 		"presence": {
 			"online": "En ligne",
@@ -4856,7 +4860,8 @@
 			"link": "Lien",
 			"copyLink": "Copier le lien",
 			"tournamentType": "Type de tournois",
-			"startDate": "Date du début"
+			"startDate": "Date du début",
+			"empty": "Aucun tournoi terminé pour le moment."
 		},
 		"fightRecap": {
 			"hpLost": "Quantité de points de vie perdus :pv:",
@@ -4926,7 +4931,8 @@
 				"poison": "Dommage, vous n'avez pas réussi à empoisonner votre adversaire.",
 				"looseFight": "Vous n'avez pas réussi à gagner le combat."
 			}
-		}
+		},
+		"noFight": "Aucun combat n'a encore eu lieu ici."
 	},
 	"guide": {
 		"sections": {
@@ -5394,7 +5400,9 @@
 			"notFound": "Ce contenu n'existe plus.",
 			"conflict": "Ce contenu a changé entre-temps. Recharge la page avant de recommencer.",
 			"revisionUnavailable": "Impossible de retrouver la version à corriger."
-		}
+		},
+		"pinnedThreads": "Sujets épinglés",
+		"goToLastPost": "Aller au dernier message"
 	},
 	"messagerie": {
 		"actions": "Actions",
@@ -5531,7 +5539,9 @@
 		"tournament": {
 			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un Dinoz par jour durant les trois jours de qualification.&&Votre Dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître Dinoz !",
 			"progress": "Actuellement {qty} Dinoz sont au niveau du tournois."
-		}
+		},
+		"none": "Aucun événement en cours.",
+		"noneEnded": "Aucun événement terminé."
 	},
 	"fb_tournament": {
 		"title": "Tournoi de Forcebrut",
@@ -6075,5 +6085,13 @@
 				"51311": "Vent vif"
 			}
 		}
+	},
+	"notFound": {
+		"header": "Introuvable",
+		"page": "Cette page n'existe pas.",
+		"player": "Ce joueur n'existe pas, ou son profil n'a pas pu être affiché.",
+		"clan": "Ce clan n'existe pas ou a été dissous.",
+		"dinoz": "Ce Dinoz n'existe pas, ou vous n'y avez pas accès.",
+		"home": "Retour à l'accueil"
 	}
 }

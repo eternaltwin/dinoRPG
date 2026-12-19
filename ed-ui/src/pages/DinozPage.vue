@@ -1,9 +1,15 @@
 <template>
-	<template v-if="nameChoosen === false">
+	<NotFound v-if="notFound" kind="dinoz" />
+	<template v-else-if="nameChoosen === false">
 		<ChooseDinozName :dinozData="dinozData" @setNameChoosen="setNameChoosen" />
 	</template>
-	<DinozDisplay v-if="nameChoosen === true" v-show="isReady" :dinozData="dinozData" :key="dinozData.display" />
-	<div class="dinozPanels" v-if="nameChoosen === true">
+	<DinozDisplay
+		v-if="nameChoosen === true && !notFound"
+		v-show="isReady"
+		:dinozData="dinozData"
+		:key="dinozData.display"
+	/>
+	<div class="dinozPanels" v-if="nameChoosen === true && !notFound">
 		<DinozActions
 			v-show="isReady"
 			:refresh-dinoz="refreshDinoz"
@@ -17,6 +23,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import axios from 'axios';
 import { errorHandler } from '../utils/index.js';
 import { DinozService } from '../services/index.js';
 import EventBus from '../events/index.js';
@@ -24,6 +31,7 @@ import { playerStore, useDinozStore } from '../store/index.js';
 import { DinozFiche } from '@drpg/core/models/dinoz/DinozFiche';
 import ChooseDinozName from '../components/dinoz/ChooseDinozName.vue';
 import DinozActions from '../components/dinoz/DinozActions.vue';
+import NotFound from '../components/common/NotFound.vue';
 import TabPanel from '../components/common/TabPanel.vue';
 import DinozDisplay from '../components/dinoz/DinozDisplay.vue';
 
@@ -34,10 +42,12 @@ export default defineComponent({
 			playerStore: playerStore(),
 			nameChoosen: undefined as boolean | undefined,
 			dinozData: {} as DinozFiche,
-			isReady: false as boolean
+			isReady: false as boolean,
+			notFound: false as boolean
 		};
 	},
 	components: {
+		NotFound,
 		ChooseDinozName,
 		DinozActions,
 		TabPanel,
@@ -70,6 +80,18 @@ export default defineComponent({
 			this.playerStore.setPlayerOptions({ ...this.playerStore.playerOptions });
 			this.isReady = true;
 		},
+		/** Displays the dinoz of the address, or says that there is none. */
+		async openDinoz(): Promise<void> {
+			this.notFound = false;
+			try {
+				await this.getFiche();
+			} catch (err) {
+				this.notFound = axios.isAxiosError(err) && !!err.response;
+				errorHandler.handle(err, this.$toast);
+				return;
+			}
+			this.nameChoosen = this.dinozData.name !== '?';
+		},
 		async refreshDinoz() {
 			try {
 				await this.getFiche();
@@ -86,14 +108,7 @@ export default defineComponent({
 				await this.refreshDinoz();
 			}
 		});
-		try {
-			await this.getFiche();
-		} catch (err) {
-			errorHandler.handle(err, this.$toast);
-			return;
-		}
-
-		this.nameChoosen = this.dinozData.name !== '?';
+		await this.openDinoz();
 	},
 	unmounted() {
 		EventBus.off('refreshDinoz');
@@ -102,7 +117,7 @@ export default defineComponent({
 		// Reload page if player go on another dinoz page
 		'$route.params.id': async function (to) {
 			if (to !== undefined && this.$route.name === 'DinozPage') {
-				await this.getFiche();
+				await this.openDinoz();
 			}
 		},
 		'dinozData.name': function () {

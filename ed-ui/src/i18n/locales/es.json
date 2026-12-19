@@ -2654,7 +2654,9 @@
 		"shopButton": "Ir a la tienda",
 		"clanButton": "Mi Clan",
 		"dojoButton": "Mi Dojo",
-		"cine": "Ir al Cine Paradino"
+		"cine": "Ir al Cine Paradino",
+		"loadFailed": "No se ha podido cargar el juego.",
+		"retry": "Reintentar"
 	},
 	"popup": {
 		"confirm": "¿Confirmas esta acción?",
@@ -2716,7 +2718,8 @@
 		"event": "DinoRPG [ Eventos ]",
 		"fb_tournament": "DinoRPG [ Torneo de Fuerzabruta ]",
 		"skillTrees": "DinoRPG [ Árbol de Competencias ]",
-		"terms": "DinoRPG [ Condiciones de uso ]"
+		"terms": "DinoRPG [ Condiciones de uso ]",
+		"notFound": "DinoRPG [ No encontrado ]"
 	},
 	"gather": {
 		"action": {
@@ -4243,7 +4246,8 @@
 				"stackFull": "Se alcanzó el número máximo de reparaciones simultáneas ({max}/{max})",
 				"castleDestroyed": "El castillo está destruido, primero debes reconstruirlo",
 				"castleFullLife": "El castillo ya está completamente reparado."
-			}
+			},
+			"none": "No hay ninguna guerra de clanes en curso."
 		},
 		"presence": {
 			"online": "En línea",
@@ -4856,7 +4860,8 @@
 			"link": "Link",
 			"copyLink": "Copiar el link",
 			"tournamentType": "Tipo de torneo",
-			"startDate": "Fecha de inicio"
+			"startDate": "Fecha de inicio",
+			"empty": "Ningún torneo terminado por el momento."
 		},
 		"fightRecap": {
 			"hpLost": "Cantidad de puntos de vida perdidos :pv:",
@@ -4926,7 +4931,8 @@
 				"poison": "Lástima, no lograste envenenar a tu adversario.",
 				"looseFight": "No lograste ganar el combate."
 			}
-		}
+		},
+		"noFight": "Todavía no se ha celebrado ningún combate aquí."
 	},
 	"guide": {
 		"sections": {
@@ -5394,7 +5400,9 @@
 			"notFound": "Este contenido ya no existe.",
 			"conflict": "Este contenido ha cambiado desde que lo cargaste. Recarga la página antes de volver a intentarlo.",
 			"revisionUnavailable": "No se ha podido encontrar la versión a corregir."
-		}
+		},
+		"pinnedThreads": "Temas fijados",
+		"goToLastPost": "Ir al último mensaje"
 	},
 	"messagerie": {
 		"actions": "Acciones",
@@ -5531,7 +5539,9 @@
 		"tournament": {
 			"disclaimer": "Está en curso un evento para la selección del campeón del nivel {level} para el torneo de Fuerzabruta. Puedes crear un Dino por día durante los tres días de clasificación.&&Tu Dino puede subir hasta el nivel máximo de forma gratuita. Solo se seleccionarán los 256 primeros Dinos que alcancen el nivel máximo.&& &&¡Buena suerte, maestro Dino!",
 			"progress": "Actualmente {qty} Dinos tienen el nivel necesario para el torneo."
-		}
+		},
+		"none": "Ningún evento en curso.",
+		"noneEnded": "Ningún evento terminado."
 	},
 	"fb_tournament": {
 		"title": "Torneo de Fuerzabruta",
@@ -6075,5 +6085,13 @@
 				"51311": "Viento vivo"
 			}
 		}
+	},
+	"notFound": {
+		"header": "No encontrado",
+		"page": "Esta página no existe.",
+		"player": "Este jugador no existe o no se ha podido mostrar su perfil.",
+		"clan": "Este clan no existe o ha sido disuelto.",
+		"dinoz": "Este Dino no existe o no tienes acceso a él.",
+		"home": "Volver al inicio"
 	}
 }

@@ -11,7 +11,8 @@
 			</RouterLink>
 		</li>
 	</ul>
-	<div class="wrapper tournament">
+	<DZDisclaimer v-if="loaded && dinozInFights.length === 0" round content="dojo.noFight" />
+	<div v-else class="wrapper tournament">
 		<div class="header">
 			<RouterLink
 				:to="{
@@ -58,7 +59,7 @@
 			</template>
 		</div>
 	</div>
-	<DZDisclaimer help :content="$t('dojo.tournamentInfo')" />
+	<DZDisclaimer v-if="dinozInFights.length > 0" help :content="$t('dojo.tournamentInfo')" />
 </template>
 
 <script lang="ts">
@@ -86,6 +87,7 @@ export default defineComponent({
 			playerStore: playerStore(),
 			GROUP_COUNT: 16 as number,
 			ALPHABET,
+			loaded: false as boolean,
 			dinozInFights: [] as Ensure<DisplayedLeader, 'dinoz'>[],
 			tournament: [] as PublicTournament[],
 			pool: [] as Ensure<DisplayedLeader, 'dinoz'>[]
@@ -179,6 +181,7 @@ export default defineComponent({
 					},
 					[] as Ensure<DisplayedLeader, 'dinoz'>[]
 				);
+				this.loaded = true;
 				const maxRound = Math.max(...this.dinozInFights.map(f => f.round));
 				this.dinozInFights.sort((d1, d2) => d1.matchNumber - d2.matchNumber);
 				this.dinozInFights.sort((d1, d2) => d1.round - d2.round);

@@ -7,6 +7,7 @@
 			</RouterLink>
 		</li>
 	</ul>
+	<DZDisclaimer v-if="isEmpty" round content="dojo.noFight" />
 	<div class="container">
 		<div class="wrapper tournament" v-if="!displayFinal">
 			<div class="header">
@@ -15,7 +16,7 @@
 				</RouterLink>
 				<DZButton @click="viewAll()">{{ $t('dojo.markAsRead') }}</DZButton>
 			</div>
-			<div class="rounds">
+			<div class="rounds" v-if="!isEmpty">
 				<template v-for="(team, count) in pool" :key="`${count}${team?.fight ?? 'undefined'}`">
 					<div v-if="!team"></div>
 					<Tippy
@@ -102,7 +103,7 @@
 		</div>
 	</div>
 
-	<DZDisclaimer help :content="$t('dojo.tournamentInfo')" />
+	<DZDisclaimer v-if="!isEmpty" help :content="$t('dojo.tournamentInfo')" />
 </template>
 
 <script lang="ts">
@@ -131,6 +132,7 @@ export default defineComponent({
 			playerStore: playerStore(),
 			GROUP_COUNT: 4 as number,
 			ALPHABET,
+			loaded: false as boolean,
 			dinozInFights: [] as DisplayedLeader[],
 			tournament: [] as PublicTournament[],
 			final: [] as (DisplayedLeader | undefined)[],
@@ -139,6 +141,11 @@ export default defineComponent({
 			displayFinal: false,
 			tournamentId: undefined as undefined | string
 		};
+	},
+	computed: {
+		isEmpty(): boolean {
+			return this.loaded && this.dinozInFights.length === 0;
+		}
 	},
 	methods: {
 		goToPage(pageName: string, params?: Record<string, string>) {
@@ -195,6 +202,8 @@ export default defineComponent({
 				this.GROUP_COUNT = 0;
 
 				this.final = this.dinozInFights;
+				this.loaded = true;
+				if (this.final.length === 0) return;
 				if (this.dinozInFights[this.dinozInFights.length - 1].round === 4) {
 					const winner1 = this.tournament[0].result
 						? this.formatDinoz(
@@ -392,6 +401,7 @@ export default defineComponent({
 
 					return acc;
 				}, [] as DisplayedLeader[]);
+				this.loaded = true;
 				const maxRound = Math.max(...this.dinozInFights.map(f => f.round));
 				this.dinozInFights.sort((d1, d2) => d1.matchNumber - d2.matchNumber);
 				this.dinozInFights.sort((d1, d2) => d1.round - d2.round);

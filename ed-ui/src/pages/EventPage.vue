@@ -2,33 +2,27 @@
 	<TitleHeader :title="$t('pageTitle.event')" :header="$t(`events.header`)" />
 	<div class="wrapper" v-if="show">
 		<DZDisclaimer round :content="$t('events.disclaimer')" />
-		<DZTable>
+		<DZDisclaimer v-if="loaded && ongoing.length === 0" help content="events.none" />
+		<DZTable v-if="ongoing.length > 0">
 			<tr>
 				<th class="items-header">{{ $t('events.races') }}</th>
 				<th class="items-header">{{ $t('events.level') }}</th>
 				<th class="dinoz-header">{{ $t('events.subscribed') }}</th>
 			</tr>
-			<tr
-				v-for="event in currentEvent.filter(e => e.participantCount < 256)"
-				:key="event.id"
-				@click="goToTournament(event.id)"
-			>
+			<tr v-for="event in ongoing" :key="event.id" @click="goToTournament(event.id)">
 				<td>{{ $t(`race.name.${raceList[event.teamRace]}`) }}</td>
 				<td>{{ event.levelLimit }}</td>
 				<td>{{ event.participantCount }} / 256</td>
 			</tr>
 		</DZTable>
 		<DZDisclaimer round :content="$t('events.disclaimerEnded')" />
-		<DZTable>
+		<DZDisclaimer v-if="loaded && ended.length === 0" help content="events.noneEnded" />
+		<DZTable v-if="ended.length > 0">
 			<tr>
 				<th class="items-header">{{ $t('events.races') }}</th>
 				<th class="items-header">{{ $t('events.level') }}</th>
 			</tr>
-			<tr
-				v-for="event in currentEvent.filter(e => e.participantCount >= 256)"
-				:key="event.id"
-				@click="goToTournament(event.id)"
-			>
+			<tr v-for="event in ended" :key="event.id" @click="goToTournament(event.id)">
 				<td>{{ $t(`race.name.${raceList[event.teamRace]}`) }}</td>
 				<td>{{ event.levelLimit }}</td>
 			</tr>
@@ -57,14 +51,24 @@ export default defineComponent({
 			currentEvent: [] as PublicEvent[],
 			localStore: localStore(),
 			raceList: raceList,
+			loaded: false,
 			show: true
 		};
+	},
+	computed: {
+		ongoing(): PublicEvent[] {
+			return this.currentEvent.filter(e => e.participantCount < 256);
+		},
+		ended(): PublicEvent[] {
+			return this.currentEvent.filter(e => e.participantCount >= 256);
+		}
 	},
 	methods: {
 		async getCurrentEvents() {
 			try {
 				this.currentEvent = await FBService.getCurrentEvent();
 				this.currentEvent.sort((a, b) => b.levelLimit - a.levelLimit);
+				this.loaded = true;
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
 			}

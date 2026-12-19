@@ -2654,7 +2654,9 @@
 		"shopButton": "Go to the shop",
 		"clanButton": "My clan",
 		"dojoButton": "My dojo",
-		"cine": "Go to the Paradino theater"
+		"cine": "Go to the Paradino theater",
+		"loadFailed": "The game could not be loaded.",
+		"retry": "Try again"
 	},
 	"popup": {
 		"confirm": "Confirm this action?",
@@ -2716,7 +2718,8 @@
 		"event": "DinoRPG [ Events ]",
 		"fb_tournament": "DinoRPG [ BrutForce Tournament ]",
 		"skillTrees": "DinoRPG [ Skill Trees ]",
-		"terms": "DinoRPG [ Terms of Service ]"
+		"terms": "DinoRPG [ Terms of Service ]",
+		"notFound": "DinoRPG [ Not found ]"
 	},
 	"gather": {
 		"action": {
@@ -4243,7 +4246,8 @@
 				"stackFull": "Maximum number of ongoing repairs reached ({max}/{max})",
 				"castleDestroyed": "Your castle is destroyed, build it back first.",
 				"castleFullLife": "Your castle is already fully repaired."
-			}
+			},
+			"none": "There is no clan war at the moment."
 		},
 		"presence": {
 			"online": "Online",
@@ -4856,7 +4860,8 @@
 			"link": "Link",
 			"copyLink": "Copy Link",
 			"tournamentType": "Type of Tournament",
-			"startDate": "Start Date"
+			"startDate": "Start Date",
+			"empty": "No finished tournament at the moment."
 		},
 		"fightRecap": {
 			"hpLost": "Quantity of health points lost :pv:",
@@ -4926,7 +4931,8 @@
 				"poison": "Too bad, you failed to poison your opponent.",
 				"looseFight": "You failed to win the fight."
 			}
-		}
+		},
+		"noFight": "No fight has taken place here yet."
 	},
 	"guide": {
 		"sections": {
@@ -5394,7 +5400,9 @@
 			"notFound": "This content no longer exists.",
 			"conflict": "This content changed in the meantime. Reload the page before trying again.",
 			"revisionUnavailable": "The revision to correct could not be found."
-		}
+		},
+		"pinnedThreads": "Pinned threads",
+		"goToLastPost": "Go to the last post"
 	},
 	"messagerie": {
 		"actions": "Actions",
@@ -5521,7 +5529,9 @@
 		"tournament": {
 			"disclaimer": "An event to select the champion of stage {level} for the BrutForce tournament has started. You can create a Dinoz per day during the three days of qualifiers. You don't get to keep the Dinoz.&&Your Dinoz has to reach the maximum level of the stage to be counted. Only the 256 first to reach that level will be selected.&& &&Good luck Dinoz master!",
 			"progress": "Current {qty} Dinoz are at the level of the tournament."
-		}
+		},
+		"none": "No event at the moment.",
+		"noneEnded": "No finished event."
 	},
 	"fb_tournament": {
 		"title": "Forcebrut Tournament",
@@ -6065,5 +6075,13 @@
 				"51311": "Vivacious Wind"
 			}
 		}
+	},
+	"notFound": {
+		"header": "Not found",
+		"page": "This page does not exist.",
+		"player": "This player does not exist, or their profile could not be displayed.",
+		"clan": "This clan does not exist or was disbanded.",
+		"dinoz": "This Dinoz does not exist, or you do not have access to it.",
+		"home": "Back to the home page"
 	}
 }
