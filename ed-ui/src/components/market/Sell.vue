@@ -1,5 +1,6 @@
 <template>
 	<DZDisclaimer help content="market.sellView.disclaimer" />
+	<DZDisclaimer help content="market.payment" :params="{ days: MARKET_CLAIM_DAYS }" />
 	<h4>{{ $t('market.sellView.prepareYourOffer') }}</h4>
 	<table>
 		<tbody>
@@ -12,7 +13,7 @@
 							{{ $t('market.sellView.sellYourDinoz') }}
 							{{ dinoz.name }}
 						</label>
-						<DZHelp title="TODO" content="TODO" />
+						<DZHelp :title="$t('market.sellView.sellYourDinoz')" :content="$t('market.sellView.sellDinozHelp')" />
 					</div>
 				</td>
 			</tr>
@@ -108,6 +109,11 @@
 					<div class="total">
 						<DZInput type="number" v-model="totalValue" />
 					</div>
+					<DZDisclaimer
+						v-if="totalValue >= MARKET_MIN_VALUE"
+						content="market.sellView.minimalBid"
+						:params="{ bid: minimalBid, gold: formatNumber(minimalBid * 1000) }"
+					/>
 				</td>
 			</tr>
 			<tr>
@@ -134,7 +140,8 @@ import { goTo } from '../../utils/goTo.js';
 import { DinozFiche } from '@drpg/core/models/dinoz/DinozFiche';
 import { Tippy } from 'vue-tippy';
 import DZHelp from '../common/DZHelp.vue';
-import { MARKET_MAX_ITEMS, MARKET_MIN_VALUE } from '@drpg/core/constants';
+import { formatNumber } from '@drpg/core/utils/string';
+import { MARKET_CLAIM_DAYS, MARKET_MAX_ITEMS, MARKET_MIN_VALUE } from '@drpg/core/constants';
 import { OfferService } from '../../services/OfferService.js';
 import DZInput from '../common/DZInput.vue';
 import { ingredientList } from '@drpg/core/models/ingredient/ingredientList';
@@ -151,6 +158,8 @@ export default defineComponent({
 			playerStore: playerStore(),
 
 			MARKET_MIN_VALUE,
+			MARKET_CLAIM_DAYS,
+			formatNumber,
 			dinoz: null as DinozFiche | null,
 			ingredients: [] as IngredientFiche[],
 			items: [] as ItemFiche[],
@@ -160,6 +169,12 @@ export default defineComponent({
 		};
 	},
 	components: { DZButton, DZDisclaimer, Tippy, DZHelp, DZInput, DZCheckbox },
+	computed: {
+		/** First accepted bid, in coupons: each is worth 1000 gold to the seller. */
+		minimalBid(): number {
+			return Math.ceil(this.totalValue / 1000);
+		}
+	},
 	methods: {
 		toggleSellDinoz() {
 			// Update total value
@@ -400,6 +415,27 @@ table {
 						outline-offset: -1px;
 					}
 				}
+			}
+		}
+	}
+}
+
+// Labels above the fields: side by side, they leave no room for the price
+@media (max-width: 540px) {
+	table,
+	table tbody,
+	table tr,
+	table td {
+		display: block;
+	}
+	table td {
+		margin-top: 4px;
+
+		&:first-child {
+			width: auto;
+
+			&.empty {
+				display: none;
 			}
 		}
 	}

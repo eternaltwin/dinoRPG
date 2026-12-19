@@ -4654,7 +4654,7 @@
 		"by": "by",
 		"details": "Details",
 		"time": "{days}d {hours}h {minutes}m {seconds}s",
-		"currency": "**Treasure Coupons** needed for purchases at the Tamer Market can be obtained for the equivalent of **1** :ticket: **= 1000** :gold: from the **Dinoland Bank**.",
+		"currency": "The **Treasure Coupons** needed to buy at the Tamer Market can be obtained in various ways in Dinoland. The **Dinoland Bank** can buy them back from you at a rate of **1** :ticket: **= 1000** :gold:, but it no longer issues any.",
 		"bid": "Bid",
 		"detail": "See Details",
 		"yourTreasuryNotes": "Your Treasure Coupons",
@@ -4667,7 +4667,9 @@
 			"minimalValueDisclaimer": "Your offer must have, at MINIMUM, a value of **{minValue}** :gold: to be validated.",
 			"create": "Create offer",
 			"add": "Add",
-			"remove": "Remove"
+			"remove": "Remove",
+			"sellDinozHelp": "Only the selected Dinoz can be put up for sale. It must be at the market and carry no equipped item. It is unavailable for the whole duration of the offer.",
+			"minimalBid": "Bids will start at **{bid}** :ticket:. If the offer finds a buyer, you will receive at least **{gold}** :gold:."
 		},
 		"transactionView": {
 			"yourOngoingOffer": "Your ongoing offer",
@@ -4675,19 +4677,28 @@
 			"myExpiredOffers": "Your expired offers",
 			"claimExpired": "Recover my offer",
 			"noOnGoingOffer": "You have no ongoing offer.",
-			"noWonOffer": "You have no ongoing offer.",
+			"noWonOffer": "You have no won auction to collect.",
 			"claim": "Collect my winnings",
 			"bid": "Bids",
 			"noBidYet": "No bet yet.",
 			"cancel": "Cancel",
 			"yourActiveBids": "Your active bids",
-			"noActiveBid": "You haven't bid on any offer yet."
+			"noActiveBid": "You haven't bid on any offer yet.",
+			"pendingSales": "Your sales waiting for the buyer",
+			"pendingSale": "You will receive **{gold}** :gold: once the buyer has collected what they won. If they have not done so by **{date}**, the sale will be cancelled and you will get back what you were selling.",
+			"claimBefore": "Collect what you won before **{date}**. After that, the sale is cancelled and your **{bid}** :ticket: are returned to you.",
+			"noExpiredOffer": "You have no unsold offer to recover."
 		},
 		"historyView": {
 			"lastOffers": "Here are the latest sales that were completed by players:",
-			"yourOwnOffers": "Your bids",
+			"yourOwnOffers": "Your sales",
 			"yourOwnBids": "Your Purchases"
-		}
+		},
+		"payment": "**Buyers bid with Treasure Coupons** :ticket:**, but the seller is always paid in gold** :gold:: **1** :ticket: bid earns **1000** :gold:.&&The gold is paid when the buyer collects what they won. If they have not done so **{days} days** after the end of the auction, the sale is cancelled: the seller gets back what they were selling, and the buyer their Treasure Coupons.",
+		"noOffer": "No offer at the moment.",
+		"endDate": "Auction end",
+		"soldFor": "Sold for",
+		"unsold": "Unsold"
 	},
 	"hud": {
 		"following": "This Dinoz is following his group leader.",
@@ -5490,8 +5501,8 @@
 			"other": "another reason"
 		},
 		"offerExpired": "Your offer did not have a buyer.",
-		"offerEnded": "You sold your offer for {value} :ticket:",
-		"offerWon": "You won the auction with {value} :ticket:",
+		"offerEnded": "You sold your offer for {value} :ticket:. You will be paid in :gold: once the buyer has collected it.",
+		"offerWon": "You won the auction with {value} :ticket:. Collect it within 7 days, or the sale is cancelled.",
 		"warning": "Attention, you have received a warning regarding {reason}.",
 		"ban": "You have been banned due to {reason} until {date}.",
 		"reward": "You received {rewards}",

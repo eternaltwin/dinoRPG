@@ -4654,7 +4654,7 @@
 		"by": "por",
 		"details": "Detalles",
 		"time": "{days}d {hours}h {minutes}m {seconds}s",
-		"currency": "Los **Bonos del Tesoro** necesarios para compras en el Mercado de los Maestros se pueden obtener por el equivalente de **1** :ticket: **= 1000** :gold: del **Banco de Dinoland**",
+		"currency": "Los **Bonos del Tesoro** necesarios para comprar en el Mercado de los Maestros se pueden obtener de varias formas en Dinoland. El **Banco de Dinoland** puede recomprártelos a razón de **1** :ticket: **= 1000** :gold:, pero ya no los emite.",
 		"bid": "Pujar",
 		"detail": "Ver detalles",
 		"yourTreasuryNotes": "Tus Bonos del Tesoro",
@@ -4667,7 +4667,9 @@
 			"minimalValueDisclaimer": "Su oferta debe tener, como MÍNIMO, un valor de **{minValue}** :gold: para ser validada.",
 			"create": "Crear oferta",
 			"add": "Añadir",
-			"remove": "Eliminar"
+			"remove": "Eliminar",
+			"sellDinozHelp": "Solo se puede vender el Dino seleccionado. Debe estar en el mercado y no llevar ningún objeto equipado. No estará disponible mientras dure la oferta.",
+			"minimalBid": "Las pujas empezarán en **{bid}** :ticket:. Si la oferta encuentra comprador, recibirás al menos **{gold}** :gold:."
 		},
 		"transactionView": {
 			"yourOngoingOffer": "Tu oferta en curso",
@@ -4675,19 +4677,28 @@
 			"myExpiredOffers": "Tus ventas expiradas",
 			"claimExpired": "Recuperar mi venta",
 			"noOnGoingOffer": "No tienes ninguna oferta en curso.",
-			"noWonOffer": "No tienes ofertas para reclamar",
+			"noWonOffer": "No tienes ningún lote ganado que recoger.",
 			"claim": "Reclamar oferta",
 			"bid": "Puja",
 			"noBidYet": "Aún no hay pujas.",
 			"cancel": "Cancelar",
 			"yourActiveBids": "Tus pujas activas",
-			"noActiveBid": "Aún no has pujado por ninguna oferta."
+			"noActiveBid": "Aún no has pujado por ninguna oferta.",
+			"pendingSales": "Tus ventas a la espera del comprador",
+			"pendingSale": "Recibirás **{gold}** :gold: cuando el comprador haya recogido su lote. Si no lo ha hecho el **{date}**, la venta se cancelará y recuperarás lo que vendías.",
+			"claimBefore": "Recoge tu lote antes del **{date}**. Pasado ese plazo, la venta se cancela y se te devuelven tus **{bid}** :ticket:.",
+			"noExpiredOffer": "No tienes ninguna venta que recuperar."
 		},
 		"historyView": {
 			"lastOffers": "Aquí están las últimas ventas que han realizado los jugadores:",
 			"yourOwnOffers": "Tus ventas",
 			"yourOwnBids": "Tus compras"
-		}
+		},
+		"payment": "**Los compradores pujan con Bonos del Tesoro** :ticket:**, pero el vendedor siempre cobra en oro** :gold:: cada **1** :ticket: pujado da **1000** :gold:.&&El oro se paga cuando el comprador recoge su lote. Si no lo ha hecho **{days} días** después del final de la subasta, la venta se cancela: el vendedor recupera lo que vendía y el comprador sus Bonos del Tesoro.",
+		"noOffer": "No hay ofertas por el momento.",
+		"endDate": "Fin de la subasta",
+		"soldFor": "Vendido por",
+		"unsold": "Sin vender"
 	},
 	"hud": {
 		"following": "Este Dino sigue a su líder de grupo.",
@@ -5500,8 +5511,8 @@
 			"other": "otro motivo"
 		},
 		"offerExpired": "Su oferta no encontró comprador.",
-		"offerEnded": "Tu oferta fue comprada por {value} :ticket:",
-		"offerWon": "Ganaste la subasta con {value} :ticket:",
+		"offerEnded": "Has vendido tu oferta por {value} :ticket:. Recibirás el pago en :gold: cuando el comprador la haya recogido.",
+		"offerWon": "Ganaste la subasta con {value} :ticket:. Recógela en un plazo de 7 días o la venta se cancelará.",
 		"warning": "Atención. Has recibido una advertencia relacionada con {reason}.",
 		"ban": "Has sido baneado por {reason} hasta el {date}.",
 		"reward": "Recibiste {rewards}",

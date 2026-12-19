@@ -63,6 +63,8 @@ export const missionXpMultiplier = (dinozLevel: number, missionLevel: number) =>
 export const MARKET_MIN_VALUE = 5000;
 export const MARKET_MAX_ITEMS = 5;
 export const MARKET_OFFER_DURATION = 2 * 24 * 60 * 60 * 1000; // 48h
+/** Days left to the winner to claim an ended offer. Then it is cancelled: content back to the seller, coupons to the winner. */
+export const MARKET_CLAIM_DAYS = 7;
 export const MARKET_OFFER_DURATION_DEBUG = 30 * 1000; // 30s
 
 export const SHORT_BAN_DURATION_MS = 24 * 60 * 60 * 1000; // 24h

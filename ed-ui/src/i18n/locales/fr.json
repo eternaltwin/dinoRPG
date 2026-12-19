@@ -4667,7 +4667,9 @@
 			"minimalValueDisclaimer": "Votre offre doit avoir, au MINIMUM, une valeur de **{minValue}** :gold: pour être validée.",
 			"create": "Créer l'offre",
 			"add": "Ajouter",
-			"remove": "Retirer"
+			"remove": "Retirer",
+			"sellDinozHelp": "Seul le Dinoz sélectionné peut être mis en vente. Il doit se trouver au marché et ne porter aucun objet. Il est indisponible pendant toute la durée de l'offre.",
+			"minimalBid": "Les enchères commenceront à **{bid}** :ticket:. Si l'offre trouve un acheteur, vous recevrez au moins **{gold}** :gold:."
 		},
 		"transactionView": {
 			"yourOngoingOffer": "Votre offre en cours",
@@ -4675,19 +4677,28 @@
 			"myExpiredOffers": "Vos ventes expirées",
 			"claimExpired": "Récupérer ma vente",
 			"noOnGoingOffer": "Vous n'avez aucune offre en cours.",
-			"noWonOffer": "Vous n'avez aucune offre à récupérer",
+			"noWonOffer": "Vous n'avez aucun lot gagné à récupérer.",
 			"claim": "Récupérer mes gains",
 			"bid": "Mise",
 			"noBidYet": "Aucune mise pour l'instant.",
 			"cancel": "Annuler",
 			"yourActiveBids": "Vos mises en cours",
-			"noActiveBid": "Vous n'avez enchéri sur aucune offre pour le moment."
+			"noActiveBid": "Vous n'avez enchéri sur aucune offre pour le moment.",
+			"pendingSales": "Vos ventes en attente de l'acheteur",
+			"pendingSale": "Vous recevrez **{gold}** :gold: quand l'acheteur aura récupéré son lot. S'il ne l'a pas fait le **{date}**, la vente sera annulée et vous retrouverez ce que vous vendiez.",
+			"claimBefore": "Récupérez votre lot avant le **{date}**. Passé ce délai, la vente est annulée et vos **{bid}** :ticket: vous sont rendus.",
+			"noExpiredOffer": "Vous n'avez aucune vente à récupérer."
 		},
 		"historyView": {
 			"lastOffers": "Voici les dernières ventes qui ont été effectuées par les joueurs :",
-			"yourOwnOffers": "Vos mises",
+			"yourOwnOffers": "Vos ventes",
 			"yourOwnBids": "Vos achats"
-		}
+		},
+		"payment": "**Les acheteurs misent des Bons du Trésor** :ticket:**, mais le vendeur est toujours payé en or** :gold: : **1** :ticket: misé rapporte **1000** :gold:.&&L'or est versé quand l'acheteur récupère son lot. S'il ne l'a pas fait **{days} jours** après la fin de l'enchère, la vente est annulée : le vendeur retrouve ce qu'il vendait et l'acheteur ses Bons du Trésor.",
+		"noOffer": "Aucune offre pour le moment.",
+		"endDate": "Fin de l'enchère",
+		"soldFor": "Vendu pour",
+		"unsold": "Invendu"
 	},
 	"hud": {
 		"following": "Ce Dinoz suit son chef de groupe.",
@@ -5500,8 +5511,8 @@
 			"other": "une autre raison"
 		},
 		"offerExpired": "Votre offre n'a pas trouvé d'acheteur.",
-		"offerEnded": "Vous avez vendu votre offre pour {value} :ticket:",
-		"offerWon": "Vous avez gagné l'enchère avec {value} :ticket:",
+		"offerEnded": "Vous avez vendu votre offre pour {value} :ticket:. Vous serez payé en :gold: quand l'acheteur aura récupéré son lot.",
+		"offerWon": "Vous avez gagné l'enchère avec {value} :ticket:. Récupérez votre lot dans les 7 jours, sinon la vente est annulée.",
 		"warning": "Attention vous avez reçu un avertissement concernant {reason}.",
 		"ban": "Vous avez été bannis à cause de {reason} jusqu'au {date}.",
 		"reward": "Vous avez obtenu {rewards}",

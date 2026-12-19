@@ -16,10 +16,13 @@
 			</li>
 		</ul>
 	</div>
-	<OfferList v-if="tab === 0" :changeTab="changeTab" />
-	<Transactions v-if="tab === 1" />
-	<Sell v-if="tab === 2" :changeTab="changeTab" />
-	<OfferHistory v-if="tab === 3" :changeTab="changeTab" />
+	<!-- The server refuses every list to a player without a dinoz at the market -->
+	<template v-if="ready">
+		<OfferList v-if="tab === 0" :changeTab="changeTab" />
+		<Transactions v-if="tab === 1" />
+		<Sell v-if="tab === 2" :changeTab="changeTab" />
+		<OfferHistory v-if="tab === 3" :changeTab="changeTab" />
+	</template>
 	<DZButton back @click="goBackToDinozPage">{{ $t('button.return') }}</DZButton>
 </template>
 
@@ -50,57 +53,42 @@ export default defineComponent({
 	data() {
 		return {
 			playerStore: playerStore(),
-			tab: 0
+			tab: 0,
+			ready: false
 		};
 	},
 	methods: {
 		changeTab(tab: number) {
 			this.tab = tab;
+			// Keeps the tab when the page is reloaded or shared
+			this.$router.replace({ name: 'MarketPage', params: { tab } });
 		},
 		goBackToDinozPage(): void {
 			goTo(this.$router, 'DinozPage', { params: { id: useDinozStore().currentDinozId } });
 		}
 	},
-	async mounted(): Promise<void> {
+	watch: {
+		// The notifications link to a tab while the page may already be displayed
+		'$route.params.tab'(tab?: string) {
+			if (tab !== undefined) this.tab = +tab;
+		}
+	},
+	mounted(): void {
 		this.tab = +this.$route.params.tab;
 
-		const currentDinozId = useDinozStore().getCurrentDinozId;
-
-		// Check if we have a dinoz selected
-		if (!currentDinozId) {
-			const dinozList = useDinozStore().dinozList.filter(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE);
-			if (dinozList.length >= 0) {
-				useDinozStore().setCurrentDinozId(dinozList[0].id);
-
-				return;
-			}
+		const dinozStore = useDinozStore();
+		const dinozAtMarket = dinozStore.dinozList.filter(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE);
+		if (dinozAtMarket.length === 0) {
 			this.$toast.open({ message: this.$t(`toast.selectADinozAtMarketFirst`), type: 'error' });
 			goTo(this.$router, 'News');
 			return;
 		}
 
-		// Check if the dinoz exists
-		const currentDinoz = useDinozStore().getDinoz(currentDinozId);
-		if (!currentDinoz) {
-			this.$toast.open({ message: this.$t(`toast.unknownDinoz`), type: 'error' });
-			goTo(this.$router, 'News');
-			return;
+		// Select a dinoz at the market unless the current one already is
+		if (!dinozAtMarket.some(d => d.id === dinozStore.getCurrentDinozId)) {
+			dinozStore.setCurrentDinozId(dinozAtMarket[0].id);
 		}
-
-		// Check if the dinoz is at the market
-		if (currentDinoz.placeId === PlaceEnum.PLACE_DU_MARCHE) {
-			return;
-		}
-		const dinozList = useDinozStore().dinozList.filter(d => d.placeId === PlaceEnum.PLACE_DU_MARCHE);
-		if (dinozList.length > 0) {
-			useDinozStore().setCurrentDinozId(dinozList[0].id);
-
-			return;
-		}
-
-		this.$toast.open({ message: this.$t(`toast.selectADinozAtMarketFirst`), type: 'error' });
-		goTo(this.$router, 'News');
-		return;
+		this.ready = true;
 	}
 });
 </script>

@@ -42,6 +42,7 @@ import { ClaimOfferData, OfferGetList } from '@drpg/core/returnTypes/Offer';
 import { computeUSkillsForPlayer } from './skillService.js';
 import NotificationSeverity = $Enums.NotificationSeverity;
 import dayjs from 'dayjs';
+import { MARKET_CLAIM_DAYS } from '@drpg/core/constants';
 import { gameConfig } from '../utils/gameConfig.js';
 
 /**
@@ -619,7 +620,7 @@ type RefundableOffer = Pick<Offer, 'id' | 'sellerId' | 'sellerPaid' | 'dinozId' 
 };
 
 /** The winner, or the seller of an unsold offer, has one week after the end of the offer to claim it. */
-const unclaimedOfferRefundDate = (endDate: Date) => dayjs(endDate).add(1, 'week').toDate();
+const unclaimedOfferRefundDate = (endDate: Date) => dayjs(endDate).add(MARKET_CLAIM_DAYS, 'day').toDate();
 
 /**
  * Cancels an offer still unclaimed. Never rejects: node-schedule would emit the error without a listener,
