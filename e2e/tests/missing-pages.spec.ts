@@ -74,10 +74,11 @@ test('an existing dinoz can be opened from a missing one, and its skills have th
 });
 
 test('the lists without content say so', async ({ page, db, player }) => {
+	// Three full page loads, one with the library of the fight animations
+	test.slow();
 	const clan = await db.clan.create({ data: { name: `clan-${player.name}`, leaderId: player.id } });
 
 	await page.goto(`/clan/${clan.id}/war`);
-	// This page loads the library of the fight animations: slow on its first visit
 	await expect(page.getByText("Aucune guerre de clans n'est en cours")).toBeVisible({ timeout: 20_000 });
 
 	await page.route('**/api/v1/dojo/tournament/**', route => route.fulfill({ json: [] }));
