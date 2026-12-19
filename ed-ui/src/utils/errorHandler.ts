@@ -6,6 +6,21 @@ import { WsRequestError } from './WsRequestError.js';
 import { translate } from '../i18n/index.js';
 import { reauthorize } from './reauthorize.js';
 
+/** Several requests usually fail together when the server is out of reach: a single message is enough. */
+const UNREACHABLE_TOAST_INTERVAL = 5000;
+let lastUnreachableToast = 0;
+
+/**
+ * Text of a refusal. Business errors are a string, already written for the player; anything else (the report of the
+ * validators for a 400, the page of a proxy) would be displayed as `[object Object]` or as raw HTML.
+ */
+function responseMessage(status: number, data: unknown): string {
+	if (typeof data === 'string' && data !== '' && !data.trimStart().startsWith('<')) {
+		return data;
+	}
+	return translate(status === 400 ? 'toast.invalidForm' : 'toast.basicError');
+}
+
 export const errorHandler = {
 	handle(err: unknown, ToastFunction: ToastPluginApi): void {
 		if (err instanceof WsRequestError) {
@@ -30,11 +45,19 @@ export const errorHandler = {
 				return;
 			}
 			ToastFunction.open({
-				message: err.response.data,
+				message: responseMessage(err.response.status, err.response.data),
 				type: 'error'
 			});
 
 			useLoadingStore().setLoaderOff();
+			return;
+		}
+		// No response: offline, server down or timeout. A cancelled request (page left) is not a failure.
+		if (axios.isAxiosError(err) && !axios.isCancel(err)) {
+			useLoadingStore().setLoaderOff();
+			if (Date.now() - lastUnreachableToast < UNREACHABLE_TOAST_INTERVAL) return;
+			lastUnreachableToast = Date.now();
+			ToastFunction.open({ message: translate('toast.serverUnreachable'), type: 'error' });
 		}
 	}
 };

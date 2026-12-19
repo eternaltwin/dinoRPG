@@ -163,7 +163,7 @@ describe('createClan', () => {
 	it('throws when cannot create', async () => {
 		vi.mocked(clansDao.searchClansByNameRequest).mockResolvedValue([] as never);
 		vi.mocked(canCreateClan).mockResolvedValue(false as never);
-		await expect(svc.createClan(req({}, { name: 'c' }))).rejects.toThrow("doesn't fill conditions");
+		await expect(svc.createClan(req({}, { name: 'c' }))).rejects.toThrow('cannotCreateClan');
 	});
 });
 

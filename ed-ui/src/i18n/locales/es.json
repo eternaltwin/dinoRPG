@@ -162,7 +162,9 @@
 		"buildSaveError": "Se produjo un error al guardar el plan de competencias",
 		"buildDeleted": "El plan de competencias \"{name}\" ha sido eliminado",
 		"buildAssigned": "El plan de competencias \"{name}\" ha sido asignado a tu Dino",
-		"buildCopied": "El plan de competencias \"{name}\" ha sido agregado a tus planes de competencias"
+		"buildCopied": "El plan de competencias \"{name}\" ha sido agregado a tus planes de competencias",
+		"invalidForm": "Falta información o es incorrecta. Revisa los datos introducidos e inténtalo de nuevo.",
+		"serverUnreachable": "El servidor no responde. Comprueba tu conexión e inténtalo de nuevo."
 	},
 	"dig": {
 		"gold": "Tu Dino encontró {gold} :gold: mientras cavaba aquí.",
@@ -4394,7 +4396,8 @@
 		"clan_langs": "Idiomas del Clan",
 		"clan_description": "Descripción del Clan",
 		"create_button": "Crear Clan",
-		"go_back_button": "Volver a la lista"
+		"go_back_button": "Volver a la lista",
+		"conditions": "Para crear un Clan, necesitas al menos **{points} puntos** en la clasificación y no pertenecer a ningún Clan."
 	},
 	"fight": {
 		"pageName": "Combate",

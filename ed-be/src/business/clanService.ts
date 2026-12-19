@@ -1,4 +1,9 @@
-import { CLAN_CREATE_MONEY, CLAN_JOIN_MONEY, CLAN_MAX_MEMBERS_AMOUNT } from '@drpg/core/constants';
+import {
+	CLAN_CREATE_MONEY,
+	CLAN_CREATE_RANKING_POINTS,
+	CLAN_JOIN_MONEY,
+	CLAN_MAX_MEMBERS_AMOUNT
+} from '@drpg/core/constants';
 import { ClanForSearch, ClanLite, PlayerClanJoinRequest } from '@drpg/core/models/clan/clan';
 import { ClanMemberRight } from '@drpg/core/models/enums/ClanMemberRight';
 import { ingredientList } from '@drpg/core/models/ingredient/ingredientList';
@@ -180,7 +185,9 @@ export async function createClan(req: Request) {
 
 	const canCreate: boolean = await canCreateClan(req);
 	if (!canCreate) {
-		throw new ExpectedError(`Player ${authed.name} doesn't fill conditions to create a clan`);
+		throw new ExpectedError(
+			translate('cannotCreateClan', authed, { points: CLAN_CREATE_RANKING_POINTS, cost: CLAN_CREATE_MONEY })
+		);
 	}
 
 	await removeMoney(authed.id, CLAN_CREATE_MONEY);

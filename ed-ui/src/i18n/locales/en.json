@@ -162,7 +162,9 @@
 		"buildSaveError": "An error occurred while saving the skill plan",
 		"buildDeleted": "The skill plan \"{name}\" has been deleted",
 		"buildAssigned": "The skill plan \"{name}\" has been assigned to your Dinoz",
-		"buildCopied": "The skill plan \"{name}\" has been copied to your skill plans"
+		"buildCopied": "The skill plan \"{name}\" has been copied to your skill plans",
+		"invalidForm": "Some information is missing or incorrect. Check what you entered and try again.",
+		"serverUnreachable": "The server is not responding. Check your connection and try again."
 	},
 	"dig": {
 		"gold": "Your Dinoz found {gold} :gold: by digging here.",
@@ -4394,7 +4396,8 @@
 		"clan_langs": "Clan Languages",
 		"clan_description": "Clan description",
 		"create_button": "Create clan",
-		"go_back_button": "Back to list"
+		"go_back_button": "Back to list",
+		"conditions": "To create a Clan, you need at least **{points} points** in the ranking and must not belong to a Clan."
 	},
 	"fight": {
 		"pageName": "Fight!",

@@ -40,8 +40,9 @@ export default defineComponent({
 	methods: {
 		async load() {
 			const clanId = this.playerStore.getClanId;
-			if (!clanId) {
-				this.$toast.open({ message: this.$t('toast.error'), type: 'error' });
+			// Only the members see the treasure: the others are sent to the pages of the clan, like for its history
+			if (!clanId || clanId !== Number(this.$route.params.id)) {
+				this.$router.replace({ name: 'Clan', params: { id: this.$route.params.id } });
 				return;
 			}
 			try {
@@ -49,7 +50,7 @@ export default defineComponent({
 				treasure.forEach(t => {
 					const ingredient = Object.values(ingredientList).find(i => i.ingredientId === t.ingredientId);
 					if (!ingredient) {
-						this.$toast.open({ message: this.$t('toast.error'), type: 'error' });
+						this.$toast.open({ message: this.$t('toast.basicError'), type: 'error' });
 						return;
 					}
 					this.treasure.push({ name: ingredient.name, quantity: t.quantity, price: ingredient.price });

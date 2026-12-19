@@ -752,5 +752,6 @@
 		"unknownItem": "Tier {{tier}}: unknown item.",
 		"invalidQuantity": "Tier {{tier}}: invalid quantity.",
 		"duplicateItem": "Tier {{tier}}: the same item is listed twice."
-	}
+	},
+	"cannotCreateClan": "To create a clan, you need at least {{points}} points in the ranking, {{cost}} gold, and you must not belong to a clan."
 }

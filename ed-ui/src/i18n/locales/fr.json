@@ -162,7 +162,9 @@
 		"buildSaveError": "Une erreur est survenue lors de l'enregistrement du plan de compétences",
 		"buildDeleted": "Le plan de compétences \"{name}\" a été supprimé",
 		"buildAssigned": "Le plan de compétences \"{name}\" a été assigné à votre Dinoz",
-		"buildCopied": "Le plan de compétences \"{name}\" a été copié dans vos plans de compétences"
+		"buildCopied": "Le plan de compétences \"{name}\" a été copié dans vos plans de compétences",
+		"invalidForm": "Certaines informations sont manquantes ou incorrectes. Vérifiez votre saisie puis réessayez.",
+		"serverUnreachable": "Le serveur ne répond pas. Vérifiez votre connexion puis réessayez."
 	},
 	"dig": {
 		"gold": "Votre Dinoz a trouvé {gold} :gold: en creusant ici.",
@@ -4394,7 +4396,8 @@
 		"clan_langs": "Langues du Clan",
 		"clan_description": "Description du Clan",
 		"create_button": "Créer le Clan",
-		"go_back_button": "Retour à la liste"
+		"go_back_button": "Retour à la liste",
+		"conditions": "Pour créer un Clan, il faut avoir au moins **{points} points** au classement et n'appartenir à aucun Clan."
 	},
 	"fight": {
 		"pageName": "Combat !",
