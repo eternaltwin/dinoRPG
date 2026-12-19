@@ -162,7 +162,9 @@
 		"buildSaveError": "Es ist beim Speichern des Plans der Fähigkeiten ein Fehler aufgetreten",
 		"buildDeleted": "Plan der Fähigkeiten „{name}“ wurde gelöscht",
 		"buildAssigned": "Plan der Fähigkeiten „{name}“ wurde deinem Dinoz zugewiesen",
-		"buildCopied": "Es wurde eine Kopie des Plans der Fähigkeiten „{name}“ erstellt"
+		"buildCopied": "Es wurde eine Kopie des Plans der Fähigkeiten „{name}“ erstellt",
+		"invalidForm": "Einige Angaben fehlen oder sind ungültig. Überprüfe deine Eingaben und versuche es erneut.",
+		"serverUnreachable": "Der Server antwortet nicht. Überprüfe deine Verbindung und versuche es erneut."
 	},
 	"dig": {
 		"gold": "Dein Dinoz hat {gold} :gold: ausgegraben.",
@@ -2657,7 +2659,9 @@
 		"shopButton": "Zur Boutique",
 		"clanButton": "Mein Klan",
 		"dojoButton": "Mein Dojo",
-		"cine": "Kino Paradino besuchen"
+		"cine": "Kino Paradino besuchen",
+		"loadFailed": "Das Spiel konnte nicht geladen werden.",
+		"retry": "Erneut versuchen"
 	},
 	"popup": {
 		"confirm": "Diese Aktion bestätigen?",
@@ -2735,7 +2739,8 @@
 		"event": "Dino-RPG [ Ereignisse ]",
 		"fb_tournament": "Dino-RPG [ Rohkraft-Turnier ]",
 		"skillTrees": "Dino-RPG [ Baum der Fähigkeiten ]",
-		"terms": "Dino-RPG [ Nutzungsbedingungen ]"
+		"terms": "Dino-RPG [ Nutzungsbedingungen ]",
+		"notFound": "DinoRPG [ Nicht gefunden ]"
 	},
 	"gather": {
 		"action": {
@@ -4262,7 +4267,8 @@
 				"stackFull": "Höchstanzahl gleichzeitiger Reparaturen erreicht ({max}/{max})",
 				"castleDestroyed": "Eure Burg ist zerstört – diese muss zunächst wiederaufgebaut werden",
 				"castleFullLife": "Eure Burg hat bereits die maximalen Lebenspunkte"
-			}
+			},
+			"none": "Derzeit läuft kein Clankrieg."
 		},
 		"presence": {
 			"online": "Online",
@@ -4413,7 +4419,8 @@
 		"clan_langs": "Klansprachen",
 		"clan_description": "Klanbeschreibung",
 		"create_button": "Klan gründen",
-		"go_back_button": "Zurück zur Liste"
+		"go_back_button": "Zurück zur Liste",
+		"conditions": "Um einen Klan zu gründen, brauchst du mindestens **{points} Punkte** in der Rangliste und darfst keinem Klan angehören."
 	},
 	"fight": {
 		"pageName": "Kampf!",
@@ -4670,7 +4677,7 @@
 		"by": "von",
 		"details": "Details",
 		"time": "{days}T {hours}Std. {minutes}Min. {seconds}Sek.",
-		"currency": "Die **Schatzbriefe**, die zum Handeln auf dem Züchtermarkt benötigt werden, können bei der **Dinoländischen Bank** in einem Verhältnis von **1** :ticket: **= 1000** :gold: erworben werden.",
+		"currency": "Die **Schatzbriefe**, die zum Kaufen auf dem Züchtermarkt benötigt werden, sind in Dinoland auf verschiedene Weise erhältlich. Die **Dinoländische Bank** kauft sie dir zum Kurs von **1** :ticket: **= 1000** :gold: ab, gibt aber keine mehr aus.",
 		"bid": "Bieten",
 		"detail": "Details zeigen",
 		"yourTreasuryNotes": "Deine Schatzbriefe",
@@ -4683,7 +4690,9 @@
 			"minimalValueDisclaimer": "Dein Angebot muss einen Wert von MINDESTENS **{minValue}** :gold: haben, um gültig zu sein.",
 			"create": "Angebot erstellen",
 			"add": "Hinzufügen",
-			"remove": "Entfernen"
+			"remove": "Entfernen",
+			"sellDinozHelp": "Nur der ausgewählte Dinoz kann verkauft werden. Er muss sich auf dem Markt befinden und darf keine Gegenstände tragen. Während des Angebots ist er nicht verfügbar.",
+			"minimalBid": "Die Gebote beginnen bei **{bid}** :ticket:. Findet das Angebot einen Käufer, erhältst du mindestens **{gold}** :gold:."
 		},
 		"transactionView": {
 			"yourOngoingOffer": "Meine aktiven Angebote",
@@ -4691,19 +4700,28 @@
 			"myExpiredOffers": "Abgelaufene Angebote",
 			"claimExpired": "Artikel einsammeln",
 			"noOnGoingOffer": "Du hast keine laufenden Angebote.",
-			"noWonOffer": "Du hast keine Angebote zum Abholen",
+			"noWonOffer": "Du hast keine gewonnenen Auktionen zum Abholen.",
 			"claim": "Gewinn einsammeln",
 			"bid": "Angebot",
 			"noBidYet": "Noch keine Gebote erhalten.",
 			"cancel": "Abbrechen",
 			"yourActiveBids": "Meine aktiven Gebote",
-			"noActiveBid": "Du hast noch auf nichts geboten."
+			"noActiveBid": "Du hast noch auf nichts geboten.",
+			"pendingSales": "Deine Verkäufe, die auf den Käufer warten",
+			"pendingSale": "Du erhältst **{gold}** :gold:, sobald der Käufer seinen Gewinn abgeholt hat. Hat er das bis zum **{date}** nicht getan, wird der Verkauf storniert und du bekommst deine Ware zurück.",
+			"claimBefore": "Hole deinen Gewinn vor dem **{date}** ab. Danach wird der Verkauf storniert und du erhältst deine **{bid}** :ticket: zurück.",
+			"noExpiredOffer": "Du hast keine unverkauften Angebote zum Abholen."
 		},
 		"historyView": {
 			"lastOffers": "Hier sind letzten Verkäufe, die von Spielern abgeschlossen wurden:",
-			"yourOwnOffers": "Deine Gebote",
+			"yourOwnOffers": "Deine Verkäufe",
 			"yourOwnBids": "Deine Käufe"
-		}
+		},
+		"payment": "**Käufer bieten mit Schatzbriefen** :ticket:**, der Verkäufer wird aber immer in Gold bezahlt** :gold:: **1** gebotener :ticket: bringt **1000** :gold:.&&Das Gold wird ausgezahlt, sobald der Käufer seinen Gewinn abholt. Hat er das **{days} Tage** nach Auktionsende nicht getan, wird der Verkauf storniert: Der Verkäufer erhält seine Ware zurück, der Käufer seine Schatzbriefe.",
+		"noOffer": "Momentan gibt es keine Angebote.",
+		"endDate": "Auktionsende",
+		"soldFor": "Verkauft für",
+		"unsold": "Nicht verkauft"
 	},
 	"hud": {
 		"following": "Dieser Dinoz folgt seinem Gruppenführer.",
@@ -4875,7 +4893,8 @@
 			"link": "Link",
 			"copyLink": "Link kopieren",
 			"tournamentType": "Turniertyp",
-			"startDate": "Startdatum"
+			"startDate": "Startdatum",
+			"empty": "Momentan gibt es kein beendetes Turnier."
 		},
 		"fightRecap": {
 			"hpLost": "Anzahl verlorener Lebenspunkte :pv:",
@@ -4945,7 +4964,8 @@
 				"poison": "Schade! Es ist dir nicht gelungen, deinen Gegner zu vergiften.",
 				"looseFight": "Es ist dir nicht gelungen, den Kampf zu gewinnen."
 			}
-		}
+		},
+		"noFight": "Hier hat noch kein Kampf stattgefunden."
 	},
 	"guide": {
 		"sections": {
@@ -5413,7 +5433,9 @@
 			"notFound": "Dieser Inhalt existiert nicht mehr.",
 			"conflict": "Dieser Inhalt hat sich zwischenzeitlich geändert. Lade die Seite neu, bevor du es erneut versuchst.",
 			"revisionUnavailable": "Die zu korrigierende Fassung konnte nicht gefunden werden."
-		}
+		},
+		"pinnedThreads": "Angeheftete Themen",
+		"goToLastPost": "Zum letzten Beitrag"
 	},
 	"messagerie": {
 		"actions": "Aktionen",
@@ -5516,8 +5538,8 @@
 			"other": "ein anderer Grund"
 		},
 		"offerExpired": "Es hat sich für dein Angebot kein Käufer gefunden.",
-		"offerEnded": "Du hast dein Angebot für {value} :ticket: verkauft",
-		"offerWon": "Du hast die Auktion für {value} :ticket: gewonnen",
+		"offerEnded": "Du hast dein Angebot für {value} :ticket: verkauft. Du wirst in :gold: bezahlt, sobald der Käufer es abgeholt hat.",
+		"offerWon": "Du hast die Auktion für {value} :ticket: gewonnen. Hole sie innerhalb von 7 Tagen ab, sonst wird der Verkauf storniert.",
 		"warning": "Achtung, du hast aufgrund von „{reason}“ eine Warnung erhalten.",
 		"ban": "Du wurdest aufgrund von „{reason}“ bis zum {date} gebannt.",
 		"reward": "Du hast {rewards} erhalten!",
@@ -5550,7 +5572,9 @@
 		"tournament": {
 			"disclaimer": "Ein Ereignis der Stufe {level} des Rohkraft-Turniers, um den Sieger zu küren, ist im Gange. Du kannst während der dreitägigen Qualifikationsphase einen Dinoz pro Tag erstellen.&&Dein Dinoz kann kostenlos bis zur Höchststufe aufsteigen. Es werden nur die ersten 256 Dinoz der Höchststufe ausgewählt.&& &&Viel Glück, Dinoz-Meister!",
 			"progress": "Derzeit sind {qty} Dinoz auf Turnierstufe."
-		}
+		},
+		"none": "Derzeit läuft kein Event.",
+		"noneEnded": "Kein beendetes Event."
 	},
 	"fb_tournament": {
 		"title": "Rohkraft-Turnier",
@@ -6094,5 +6118,13 @@
 				"51311": "Lebhafter Wind"
 			}
 		}
+	},
+	"notFound": {
+		"header": "Nicht gefunden",
+		"page": "Diese Seite existiert nicht.",
+		"player": "Dieser Spieler existiert nicht oder sein Profil konnte nicht angezeigt werden.",
+		"clan": "Dieser Clan existiert nicht oder wurde aufgelöst.",
+		"dinoz": "Dieser Dinoz existiert nicht oder du hast keinen Zugriff darauf.",
+		"home": "Zurück zur Startseite"
 	}
 }

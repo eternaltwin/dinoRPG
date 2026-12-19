@@ -151,11 +151,21 @@ export default defineComponent({
 			this.currentPage = Math.max(1, +this.$route.params.page || 1);
 			try {
 				const thread = await ForumService.getThread(this.threadId, this.currentPage);
+				const lastPage = Math.max(1, Math.ceil(thread.posts.count / thread.posts.limit));
+				// The links to the last post cannot know its page: only the thread tells how many posts a page holds
+				if (this.$route.params.page === 'last' && lastPage > 1) {
+					await this.$router.replace({
+						name: 'ForumThread',
+						params: { threadId: this.threadId, page: lastPage },
+						hash: this.$route.hash
+					});
+					return;
+				}
 				this.thread = thread;
 				this.reauthorize = false;
 				this.title = thread.title;
 				this.messages = thread.posts.items;
-				this.totalPages = Math.max(1, Math.ceil(thread.posts.count / thread.posts.limit));
+				this.totalPages = lastPage;
 			} catch (e) {
 				this.messages = [];
 				// The Eternaltwin token is gone (expired, revoked): ask for a new one, then come back here. Reading only:

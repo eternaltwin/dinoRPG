@@ -72,7 +72,8 @@ const router = createRouter({
 					component: () => import('../pages/Missions.vue')
 				},
 				{
-					path: '/dino/:id/skills',
+					// Same constraint on the id as the NPC route: without it, that route wins and looks for the NPC "skills"
+					path: '/dino/:id(\\d+)/skills',
 					name: 'DinozSkills',
 					component: () => import('../pages/SkillTrees.vue')
 				},
@@ -520,6 +521,11 @@ const router = createRouter({
 					path: '/createclan',
 					name: 'CreateClan',
 					component: () => import('../pages/Clan/CreateClan.vue')
+				},
+				{
+					path: '/:pathMatch(.*)*',
+					name: 'NotFound',
+					component: () => import('../components/common/NotFound.vue')
 				}
 			]
 		},
@@ -527,10 +533,6 @@ const router = createRouter({
 			path: '/authentication',
 			name: 'AuthenticationPage',
 			component: () => import('../pages/HomePage.vue')
-		},
-		{
-			path: '/:pathMatch(.*)',
-			redirect: '/'
 		}
 	]
 });

@@ -752,5 +752,6 @@
 		"unknownItem": "Stufe {{tier}}: unbekannter Gegenstand.",
 		"invalidQuantity": "Stufe {{tier}}: ungültige Menge.",
 		"duplicateItem": "Stufe {{tier}}: derselbe Gegenstand ist doppelt aufgeführt."
-	}
+	},
+	"cannotCreateClan": "Um einen Klan zu gründen, brauchst du mindestens {{points}} Punkte in der Rangliste, {{cost}} Gold und darfst keinem Klan angehören."
 }

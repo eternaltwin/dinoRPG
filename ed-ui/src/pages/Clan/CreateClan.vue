@@ -2,6 +2,7 @@
 	<TitleHeader :title="$t('pageTitle.createClan')" :header="$t('createClan.title')"></TitleHeader>
 	<div id="chooseClanName">
 		<DZDisclaimer help round :content="$t('createClan.information', { cost: creationCost })" />
+		<DZDisclaimer round :content="$t('createClan.conditions', { points: CLAN_CREATE_RANKING_POINTS })" />
 		<div class="middle-content">
 			<div class="grid">
 				<p>{{ $t('createClan.clan_name') }}</p>
@@ -32,7 +33,7 @@ import { defineComponent } from 'vue';
 import TitleHeader from '../../components/utils/TitleHeader.vue';
 import { errorHandler } from '../../utils/errorHandler.js';
 import { ClanService } from '../../services/ClanService.js';
-import { CLAN_CREATE_MONEY } from '@drpg/core/constants';
+import { CLAN_CREATE_MONEY, CLAN_CREATE_RANKING_POINTS } from '@drpg/core/constants';
 import { formatNumber } from '@drpg/core/utils/string';
 import { playerStore } from '../../store/index.js';
 import DZDisclaimer from '../../components/common/DZDisclaimer.vue';
@@ -54,6 +55,7 @@ export default defineComponent({
 			langs: [] as LocalesEnum[],
 			description: '' as string,
 			canCreateClan: false as boolean,
+			CLAN_CREATE_RANKING_POINTS,
 			creationCost: formatNumber(CLAN_CREATE_MONEY, '.'),
 			playerStore: playerStore()
 		};

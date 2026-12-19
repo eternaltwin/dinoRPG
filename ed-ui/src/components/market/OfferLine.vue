@@ -46,7 +46,11 @@
 				<span>{{ $t('market.seller') }}:</span>
 				<DZUser :user="offer.seller" v-if="offer.seller" />
 			</p>
-			<p>
+			<p v-if="isEnded()">
+				<span>{{ $t('market.endDate') }}:</span>
+				<span>{{ formatDateTime(offer.endDate.toISOString()) }}</span>
+			</p>
+			<p v-else>
 				<span>{{ $t('market.timeLeft') }}:</span>
 				<span class="time">
 					<img :src="getImgURL('design', 'small_chrono')" :alt="$t('market.timeLeft')" />
@@ -62,7 +66,7 @@
 				</span>
 			</p>
 			<p v-if="offer.bids.length">
-				<span>{{ $t('market.highestBid') }}:</span>
+				<span>{{ isEnded() ? $t('market.soldFor') : $t('market.highestBid') }}:</span>
 				<span>
 					<span class="bid-value">{{ offer.bids[offer.bids.length - 1].value }}</span>
 					<img :src="getImgURL('icons', 'ticket', true)" />
@@ -71,7 +75,9 @@
 				</span>
 			</p>
 			<p v-else>
-				<span>{{ $t('market.minimumPrice') }}:</span>
+				<span
+					>{{ isEnded() ? `${$t('market.unsold')} - ${$t('market.minimumPrice')}` : $t('market.minimumPrice') }}:</span
+				>
 				<span>
 					<span class="bid-value">{{ Math.ceil(offer.total / 1000) }}</span>
 					<img :src="getImgURL('icons', 'ticket', true)" />
@@ -135,6 +141,7 @@ import { defineComponent } from 'vue';
 import DZButton from '../common/DZButton.vue';
 import DZUser from '../common/DZUser.vue';
 import { errorHandler, secondsToDhms, simplifyDisplay } from '../../utils/index.js';
+import { formatDateTime } from '../../utils/formatDateTime';
 import { EnhancedOffer } from '@drpg/core/returnTypes/Offer';
 import { OfferService } from '../../services/OfferService.js';
 import { playerStore } from '../../store/index.js';
@@ -170,6 +177,7 @@ export default defineComponent({
 			playerStore: playerStore(),
 			secondsToDhms,
 			simplifyDisplay,
+			formatDateTime,
 			ingredientNameList,
 			getRace,
 			AssaultElement,
@@ -182,6 +190,10 @@ export default defineComponent({
 	},
 	components: { DinozMini, DZButton, DZUser, DZInput, SkillTooltip },
 	methods: {
+		/** Over for the server: sold or not, nobody can bid anymore. */
+		isEnded() {
+			return this.offer.status !== 'ONGOING';
+		},
 		isExpired() {
 			return this.offer.endDate.getTime() / 1000 <= this.now;
 		},

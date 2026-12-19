@@ -15,7 +15,8 @@
 			@change="changeFilter"
 		/>
 	</div>
-	<DZTable>
+	<DZDisclaimer v-if="loaded && offers.length === 0" round content="market.noOffer" />
+	<DZTable v-if="offers.length > 0">
 		<tr>
 			<th class="dinoz-header">{{ $t('market.dinoz') }}</th>
 			<th class="items-header">{{ $t('market.items') }}</th>
@@ -24,7 +25,7 @@
 		</tr>
 		<OfferLine v-for="offer in offers" :key="offer.id" :offer="offer" :now="now" />
 	</DZTable>
-	<tr class="pagination-controls">
+	<div v-if="totalPages > 1" class="pagination-controls">
 		<button @click="previousPage" :disabled="currentPage === 1" :aria-label="$t('button.previousPage')">
 			<img alt="" class="left" src="/src/assets/button/button-back-arrow.webp" />
 		</button>
@@ -32,7 +33,7 @@
 		<button @click="nextPage" :disabled="currentPage === totalPages" :aria-label="$t('button.nextPage')">
 			<img alt="" class="right" src="/src/assets/button/button-back-arrow.webp" />
 		</button>
-	</tr>
+	</div>
 </template>
 
 <script lang="ts">
@@ -63,6 +64,8 @@ export default defineComponent({
 			offersPerPage: 10,
 			totalOffer: 0,
 			totalPages: 0,
+			/** Avoids announcing an empty list before the answer of the server. */
+			loaded: false,
 			playerStore: playerStore()
 		};
 	},
@@ -100,6 +103,7 @@ export default defineComponent({
 				this.offers = this.formatOffers(offers);
 				this.totalOffer = total;
 				this.totalPages = Math.ceil(this.totalOffer / this.offersPerPage);
+				this.loaded = true;
 			} catch (error) {
 				errorHandler.handle(error, this.$toast);
 				return;

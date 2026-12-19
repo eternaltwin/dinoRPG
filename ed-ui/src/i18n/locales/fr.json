@@ -162,7 +162,9 @@
 		"buildSaveError": "Une erreur est survenue lors de l'enregistrement du plan de compétences",
 		"buildDeleted": "Le plan de compétences \"{name}\" a été supprimé",
 		"buildAssigned": "Le plan de compétences \"{name}\" a été assigné à votre Dinoz",
-		"buildCopied": "Le plan de compétences \"{name}\" a été copié dans vos plans de compétences"
+		"buildCopied": "Le plan de compétences \"{name}\" a été copié dans vos plans de compétences",
+		"invalidForm": "Certaines informations sont manquantes ou incorrectes. Vérifiez votre saisie puis réessayez.",
+		"serverUnreachable": "Le serveur ne répond pas. Vérifiez votre connexion puis réessayez."
 	},
 	"dig": {
 		"gold": "Votre Dinoz a trouvé {gold} :gold: en creusant ici.",
@@ -2657,7 +2659,9 @@
 		"shopButton": "Accéder à la boutique",
 		"clanButton": "Mon clan",
 		"dojoButton": "Mon dojo",
-		"cine": "Aller au cinema Paradino"
+		"cine": "Aller au cinema Paradino",
+		"loadFailed": "Le jeu n'a pas pu être chargé.",
+		"retry": "Réessayer"
 	},
 	"popup": {
 		"confirm": "Confirmer cette action ?",
@@ -2735,7 +2739,8 @@
 		"event": "DinoRPG [ Événements ]",
 		"fb_tournament": "DinoRPG [ Tournoi de Forcebrut ]",
 		"skillTrees": "DinoRPG [ Arbres de Compétences ]",
-		"terms": "DinoRPG [ Conditions d'utilisation ]"
+		"terms": "DinoRPG [ Conditions d'utilisation ]",
+		"notFound": "DinoRPG [ Introuvable ]"
 	},
 	"gather": {
 		"action": {
@@ -4262,7 +4267,8 @@
 				"stackFull": "Nombre maximum de réparations simultanées atteint ({max}/{max})",
 				"castleDestroyed": "Le château est détruit, reconstruisez-le d'abord",
 				"castleFullLife": "Le château est déjà complètement réparé."
-			}
+			},
+			"none": "Aucune guerre de clans n'est en cours."
 		},
 		"presence": {
 			"online": "En ligne",
@@ -4413,7 +4419,8 @@
 		"clan_langs": "Langues du Clan",
 		"clan_description": "Description du Clan",
 		"create_button": "Créer le Clan",
-		"go_back_button": "Retour à la liste"
+		"go_back_button": "Retour à la liste",
+		"conditions": "Pour créer un Clan, il faut avoir au moins **{points} points** au classement et n'appartenir à aucun Clan."
 	},
 	"fight": {
 		"pageName": "Combat !",
@@ -4683,7 +4690,9 @@
 			"minimalValueDisclaimer": "Votre offre doit avoir, au MINIMUM, une valeur de **{minValue}** :gold: pour être validée.",
 			"create": "Créer l'offre",
 			"add": "Ajouter",
-			"remove": "Retirer"
+			"remove": "Retirer",
+			"sellDinozHelp": "Seul le Dinoz sélectionné peut être mis en vente. Il doit se trouver au marché et ne porter aucun objet. Il est indisponible pendant toute la durée de l'offre.",
+			"minimalBid": "Les enchères commenceront à **{bid}** :ticket:. Si l'offre trouve un acheteur, vous recevrez au moins **{gold}** :gold:."
 		},
 		"transactionView": {
 			"yourOngoingOffer": "Votre offre en cours",
@@ -4691,19 +4700,28 @@
 			"myExpiredOffers": "Vos ventes expirées",
 			"claimExpired": "Récupérer ma vente",
 			"noOnGoingOffer": "Vous n'avez aucune offre en cours.",
-			"noWonOffer": "Vous n'avez aucune offre à récupérer",
+			"noWonOffer": "Vous n'avez aucun lot gagné à récupérer.",
 			"claim": "Récupérer mes gains",
 			"bid": "Mise",
 			"noBidYet": "Aucune mise pour l'instant.",
 			"cancel": "Annuler",
 			"yourActiveBids": "Vos mises en cours",
-			"noActiveBid": "Vous n'avez enchéri sur aucune offre pour le moment."
+			"noActiveBid": "Vous n'avez enchéri sur aucune offre pour le moment.",
+			"pendingSales": "Vos ventes en attente de l'acheteur",
+			"pendingSale": "Vous recevrez **{gold}** :gold: quand l'acheteur aura récupéré son lot. S'il ne l'a pas fait le **{date}**, la vente sera annulée et vous retrouverez ce que vous vendiez.",
+			"claimBefore": "Récupérez votre lot avant le **{date}**. Passé ce délai, la vente est annulée et vos **{bid}** :ticket: vous sont rendus.",
+			"noExpiredOffer": "Vous n'avez aucune vente à récupérer."
 		},
 		"historyView": {
 			"lastOffers": "Voici les dernières ventes qui ont été effectuées par les joueurs :",
-			"yourOwnOffers": "Vos mises",
+			"yourOwnOffers": "Vos ventes",
 			"yourOwnBids": "Vos achats"
-		}
+		},
+		"payment": "**Les acheteurs misent des Bons du Trésor** :ticket:**, mais le vendeur est toujours payé en or** :gold: : **1** :ticket: misé rapporte **1000** :gold:.&&L'or est versé quand l'acheteur récupère son lot. S'il ne l'a pas fait **{days} jours** après la fin de l'enchère, la vente est annulée : le vendeur retrouve ce qu'il vendait et l'acheteur ses Bons du Trésor.",
+		"noOffer": "Aucune offre pour le moment.",
+		"endDate": "Fin de l'enchère",
+		"soldFor": "Vendu pour",
+		"unsold": "Invendu"
 	},
 	"hud": {
 		"following": "Ce Dinoz suit son chef de groupe.",
@@ -4875,7 +4893,8 @@
 			"link": "Lien",
 			"copyLink": "Copier le lien",
 			"tournamentType": "Type de tournois",
-			"startDate": "Date du début"
+			"startDate": "Date du début",
+			"empty": "Aucun tournoi terminé pour le moment."
 		},
 		"fightRecap": {
 			"hpLost": "Quantité de points de vie perdus :pv:",
@@ -4945,7 +4964,8 @@
 				"poison": "Dommage, vous n'avez pas réussi à empoisonner votre adversaire.",
 				"looseFight": "Vous n'avez pas réussi à gagner le combat."
 			}
-		}
+		},
+		"noFight": "Aucun combat n'a encore eu lieu ici."
 	},
 	"guide": {
 		"sections": {
@@ -5413,7 +5433,9 @@
 			"notFound": "Ce contenu n'existe plus.",
 			"conflict": "Ce contenu a changé entre-temps. Recharge la page avant de recommencer.",
 			"revisionUnavailable": "Impossible de retrouver la version à corriger."
-		}
+		},
+		"pinnedThreads": "Sujets épinglés",
+		"goToLastPost": "Aller au dernier message"
 	},
 	"messagerie": {
 		"actions": "Actions",
@@ -5516,8 +5538,8 @@
 			"other": "une autre raison"
 		},
 		"offerExpired": "Votre offre n'a pas trouvé d'acheteur.",
-		"offerEnded": "Vous avez vendu votre offre pour {value} :ticket:",
-		"offerWon": "Vous avez gagné l'enchère avec {value} :ticket:",
+		"offerEnded": "Vous avez vendu votre offre pour {value} :ticket:. Vous serez payé en :gold: quand l'acheteur aura récupéré son lot.",
+		"offerWon": "Vous avez gagné l'enchère avec {value} :ticket:. Récupérez votre lot dans les 7 jours, sinon la vente est annulée.",
 		"warning": "Attention vous avez reçu un avertissement concernant {reason}.",
 		"ban": "Vous avez été bannis à cause de {reason} jusqu'au {date}.",
 		"reward": "Vous avez obtenu {rewards}",
@@ -5550,7 +5572,9 @@
 		"tournament": {
 			"disclaimer": "Un événement pour la sélection du champion du palier {level} pour le tournois de ForceBrute est en cours. Vous pouvez créer un Dinoz par jour durant les trois jours de qualification.&&Votre Dinoz peut monter jusqu'au niveau maximum du palier gratuitement. Seuls les 256 premiers au niveau maximum seront sélectionner.&& &&Bon courage maître Dinoz !",
 			"progress": "Actuellement {qty} Dinoz sont au niveau du tournois."
-		}
+		},
+		"none": "Aucun événement en cours.",
+		"noneEnded": "Aucun événement terminé."
 	},
 	"fb_tournament": {
 		"title": "Tournoi de Forcebrut",
@@ -6094,5 +6118,13 @@
 				"51311": "Vent vif"
 			}
 		}
+	},
+	"notFound": {
+		"header": "Introuvable",
+		"page": "Cette page n'existe pas.",
+		"player": "Ce joueur n'existe pas, ou son profil n'a pas pu être affiché.",
+		"clan": "Ce clan n'existe pas ou a été dissous.",
+		"dinoz": "Ce Dinoz n'existe pas, ou vous n'y avez pas accès.",
+		"home": "Retour à l'accueil"
 	}
 }

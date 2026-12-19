@@ -1,6 +1,7 @@
 <template>
 	<TitleHeader :title="$t('pageTitle.challengeFriend')" />
-	<DZTable>
+	<DZDisclaimer v-if="loaded && history.length === 0" round content="dojo.history.empty" />
+	<DZTable v-if="history.length > 0">
 		<tr>
 			<th class="dinoz-header">{{ $t('dojo.history.tournamentType') }}</th>
 			<th class="items-header">{{ $t('dojo.history.startDate') }}</th>
@@ -22,7 +23,7 @@
 			</td>
 		</tr>
 	</DZTable>
-	<tr class="pagination-controls">
+	<div v-if="totalPages > 1" class="pagination-controls">
 		<button @click="previousPage" :disabled="currentPage === 1" :aria-label="$t('button.previousPage')">
 			<img alt="" class="left" :src="getImgURL('button', 'button-back-arrow')" />
 		</button>
@@ -30,13 +31,14 @@
 		<button @click="nextPage" :disabled="currentPage === totalPages" :aria-label="$t('button.nextPage')">
 			<img alt="" class="right" :src="getImgURL('button', 'button-back-arrow')" />
 		</button>
-	</tr>
+	</div>
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
 import TitleHeader from '../utils/TitleHeader.vue';
 import { errorHandler } from '../../utils/index.js';
+import DZDisclaimer from '../common/DZDisclaimer.vue';
 import DZTable from '../common/DZTable.vue';
 import { DojoService } from '../../services/DojoService.js';
 import { TournamentHistory } from '@drpg/core/models/dojo/tournament';
@@ -45,13 +47,15 @@ export default defineComponent({
 	name: 'TournamentHistory',
 	components: {
 		TitleHeader,
+		DZDisclaimer,
 		DZTable
 	},
 	data() {
 		return {
 			currentPage: 1,
 			history: [] as TournamentHistory[],
-			totalPages: 0
+			totalPages: 0,
+			loaded: false
 		};
 	},
 	methods: {
@@ -68,6 +72,7 @@ export default defineComponent({
 				const archive = await DojoService.getTournamentHistory(this.currentPage);
 				this.history = archive.history;
 				this.totalPages = Math.ceil(archive.count / 10);
+				this.loaded = true;
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
 			}
