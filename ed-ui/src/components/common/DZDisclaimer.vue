@@ -32,7 +32,7 @@ withDefaults(defineProps<Props>(), {
 	padding: 5px;
 	color: #fce3bc;
 	font-size: 10pt;
-	background-color: #bc683c;
+	background-color: #9a4f2c;
 	background-position: 5px 8px;
 	background-repeat: no-repeat;
 

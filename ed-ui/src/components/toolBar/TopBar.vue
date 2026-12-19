@@ -3,8 +3,9 @@
 		<div class="boxRoot">
 			<a v-if="playerStore.getPlayerId" class="connectLink" @click="openDinoz">
 				<svg class="svgIcon" focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="AddIcon">
-					<path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"></path>
+					<path d="M4 10.5h3v3H4zm0-6h3v3H4zm0 12h3v3H4zM9 5h11v2H9zm0 6h11v2H9zm0 6h11v2H9z"></path>
 				</svg>
+				<span class="dinozLabel">{{ $t('topBar.myDinoz') }}</span>
 			</a>
 			<Tippy
 				tag="a"
@@ -23,7 +24,12 @@
 				</template>
 			</Tippy>
 		</div>
-		<div class="boxRoot">
+		<!-- The money box of the left panel is hidden on the small screens -->
+		<div v-if="playerStore.getPlayerId" class="boxRoot gold" data-testid="top-bar-gold">
+			{{ formatNumber(playerStore.getMoney) }}
+			<img :src="getImgURL('icons', 'small_gold')" :alt="$t('tooltip.gold')" />
+		</div>
+		<div class="boxRoot" :class="{ timeBox: playerStore.getPlayerId }">
 			<span
 				class="time"
 				v-tippy="{
@@ -53,6 +59,7 @@ import { localStore, playerStore, sessionStore, useMenuStore } from '../../store
 import { OauthService } from '../../services';
 import LocaleChange from '../utils/LocaleChange.vue';
 import { getEternaltwinGames } from '@drpg/core/models/games/eternaltwinGames';
+import { formatNumber } from '@drpg/core/utils/string';
 import { clanSocket } from '../../services/clanSocket';
 import { notificationStream } from '../../services/notificationStream';
 import { SseData, SseDataEnum } from '@drpg/core/models/serverEvents/SseData';
@@ -85,6 +92,7 @@ export default defineComponent({
 		}
 	},
 	methods: {
+		formatNumber,
 		async getRedirectUri(): Promise<void> {
 			const urlToRedirect = await OauthService.getRedirectUri();
 
@@ -259,6 +267,30 @@ $orange: #fe7d00;
 		}
 	}
 
+	&.gold {
+		display: none;
+		color: #ffee92;
+		font-size: 1.2rem;
+		font-weight: bold;
+		white-space: nowrap;
+
+		@media (max-width: 875px) {
+			display: flex;
+		}
+	}
+	@media (max-width: 500px) {
+		// Room for the gold
+		&.timeBox,
+		.eternaltwinGame:nth-child(n + 4) {
+			display: none;
+		}
+	}
+	@media (max-width: 380px) {
+		.eternaltwinGame:nth-child(n) {
+			display: none;
+		}
+	}
+
 	.eternaltwinGame {
 		display: flex;
 		padding: 1px;
@@ -308,6 +340,11 @@ $orange: #fe7d00;
 	overflow: visible;
 	transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 	color: rgb(254, 125, 0);
+}
+.dinozLabel {
+	margin-left: 4px;
+	font-family: arial, sans-serif;
+	white-space: nowrap;
 }
 .svgIcon {
 	user-select: none;

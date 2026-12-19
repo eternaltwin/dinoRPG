@@ -270,7 +270,7 @@ export default defineComponent({
 			align-items: center;
 			width: 64px;
 			height: 64px;
-			color: rgb(108, 113, 136);
+			color: rgb(183, 185, 198);
 			border-radius: 3px;
 			text-decoration: none;
 			cursor: pointer;
@@ -344,6 +344,7 @@ export default defineComponent({
 	line-height: 1.2;
 	font-weight: 600;
 	text-align: right;
+	color: rgb(17, 19, 23);
 	background-color: rgb(254, 125, 0);
 	-moz-box-flex: 1;
 	flex-grow: 1;
@@ -429,7 +430,7 @@ export default defineComponent({
 		display: grid;
 		grid-template-columns: 50px 3fr repeat(3, 1fr) 30px;
 		width: 100%;
-		color: rgb(108, 113, 136);
+		color: rgb(183, 185, 198);
 		text-decoration: none;
 		&:hover {
 			background-color: rgb(254, 125, 0);
@@ -498,14 +499,14 @@ export default defineComponent({
 	}
 
 	.group {
-		background-color: rgb(150, 114, 10);
+		background-color: rgb(138, 104, 8);
 		color: rgb(255, 255, 255);
 		box-shadow: rgb(150, 114, 10) 0px 0px 8px;
 	}
 
 	.selected {
 		background-color: rgb(193, 146, 12);
-		color: rgb(255, 255, 255);
+		color: rgb(17, 19, 23);
 		box-shadow: rgb(150, 114, 10) 0px 0px 8px;
 	}
 }

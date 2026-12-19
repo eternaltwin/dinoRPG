@@ -317,10 +317,10 @@ export default defineComponent({
 
 		a.active {
 			margin-top: 1px;
-			text-shadow: 1px 1px 0px #9a4029;
+			text-shadow: none;
 			background-color: #d69e68;
 			line-height: 16pt;
-			color: white;
+			color: #4d2713;
 			border-left-color: #ffe7aa;
 			border-top-color: #ffe7aa;
 			border-bottom: 1px solid #d69e68;

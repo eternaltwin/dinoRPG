@@ -42,6 +42,13 @@ export const Locales: Record<string, LangInfos> = {
 
 export const defaultLocale = LocalesEnum.FR;
 
+/** First language of the browser the game is translated in. */
+export const browserLocale = (languages: readonly string[] = navigator.languages): LocalesEnum =>
+	languages
+		.map(language => language.slice(0, 2).toLowerCase())
+		.find((language): language is LocalesEnum => Object.values<string>(LocalesEnum).includes(language)) ??
+	defaultLocale;
+
 const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 /**
@@ -55,8 +62,12 @@ export const escapeMissingKey = <T>(translated: T, key: string): T =>
 export const translate = (key: string): string => (i18n.global.t as (key: string) => string)(key);
 
 export const initI18n = async () => {
+	const store = localStore();
+	// Kept from the first visit: the dates and the messages read it too
+	if (!store.getLanguage) store.setLanguage(browserLocale());
+
 	i18n = createI18n({
-		locale: localStore().getLanguage || LocalesEnum.FR,
+		locale: store.getLanguage,
 		fallbackLocale: defaultLocale,
 		silentFallbackWarn: true,
 		silentTranslationWarn: true,
@@ -99,5 +110,7 @@ export const loadLanguage = async (locale: string): Promise<string> => {
 
 function setI18nLanguage(locale: string): string {
 	i18n.global.locale = locale;
+	// Read by the screen readers and the translation tools
+	document.documentElement.lang = locale;
 	return locale;
 }

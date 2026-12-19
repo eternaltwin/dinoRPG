@@ -52,7 +52,7 @@ export default defineComponent({
 	font-size: 9pt;
 	line-height: 10.5pt;
 	font-style: italic;
-	color: #fdf1c4;
+	color: #3d1e0e;
 	text-align: justify;
 	cursor: help;
 	background-color: #cd8956;
@@ -75,7 +75,7 @@ export default defineComponent({
 	font-size: 12pt;
 	font-variant: small-caps;
 	font-weight: bold;
-	background-color: #bc683c;
+	background-color: #9a4f2c;
 	border-radius: 0px;
 	text-align: justify;
 }
