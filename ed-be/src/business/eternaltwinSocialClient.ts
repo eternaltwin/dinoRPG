@@ -1,24 +1,31 @@
 import {
 	ETERNALTWIN_SOCIAL_ERROR_PREFIX,
-	type EternaltwinSocialError,
-	type FriendAction
+	type EternaltwinSocialError
 } from '@drpg/core/models/eternaltwin/EternaltwinSocial';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import { $ForumGrammar } from '@eternaltwin/core/forum/forum-grammar';
+import {
+	$FriendActionRequest,
+	$FriendActionResponse,
+	$FriendsForApp,
+	type FriendAction
+} from '@eternaltwin/core/friend/friend';
+import {
+	$CreatedMessageThread,
+	$CreateMessageThread,
+	$CreatePrivateMessage,
+	$MessageThreadListing,
+	$MessageThreadMeta,
+	$MessageThreadPage,
+	$PrivateMessage,
+	$UpdateMessageThread,
+	type CreateMessageThread
+} from '@eternaltwin/core/message/message';
+import { $TopbarMe } from '@eternaltwin/core/topbar/topbar';
 import type { IoType } from 'kryo';
+import { JSON_WRITER } from 'kryo-json/json-writer';
 import { LOGGER } from '../context.js';
 import { EternaltwinApiClient, EternaltwinAuthError } from './eternaltwinApiClient.js';
-import {
-	$FriendList,
-	$Relation,
-	$TopbarMe,
-	$WireCreatedThread,
-	$WireMessage,
-	$WireThread,
-	$WireThreadListing,
-	$WireThreadPage
-} from './eternaltwinSocialCodecs.js';
-
 /** The player would otherwise wait for as long as Eternaltwin hangs. */
 const TIMEOUT_MS = 10_000;
 
@@ -78,8 +85,8 @@ export class EternaltwinSocialClient extends EternaltwinApiClient {
 		throw new SocialError(REFUSALS[error] ?? (response.status === 404 ? 'notFound' : 'forbidden'));
 	}
 
-	#send<T>(method: string, path: string, resType: IoType<T>, body: unknown): Promise<T> {
-		return this.request(path, resType, { method, body: JSON.stringify(body) });
+	#send<T, B>(method: string, path: string, resType: IoType<T>, bodyType: IoType<B>, body: B): Promise<T> {
+		return this.request(path, resType, { method, body: bodyType.write(JSON_WRITER, body) });
 	}
 
 	public getSummary() {
@@ -88,23 +95,25 @@ export class EternaltwinSocialClient extends EternaltwinApiClient {
 
 	/** Every friend: those who use the game first, then the others, each group by name. */
 	public listFriends() {
-		return this.request('api/v1/friends/list', $FriendList);
+		return this.request('api/v1/friends/list', $FriendsForApp);
 	}
 
 	public updateRelation(userId: string, action: FriendAction) {
-		return this.#send('POST', `api/v1/friends/users/${userId}`, $Relation, { action });
+		return this.#send('POST', `api/v1/friends/users/${userId}`, $FriendActionResponse, $FriendActionRequest, {
+			action
+		});
 	}
 
 	/** The threads whose title contains `title`: the pinned ones, then the last ones written in. */
 	public listThreads(title: string, offset: number, limit: number) {
 		const query = `offset=${offset}&limit=${limit}${title === '' ? '' : `&title=${encodeURIComponent(title)}`}`;
-		return this.request(`api/v1/messages/threads?${query}`, $WireThreadListing);
+		return this.request(`api/v1/messages/threads?${query}`, $MessageThreadListing);
 	}
 
 	/** The last messages of a thread, or those before the message number `before`. */
 	public getThread(threadId: string, before: number | null, limit: number) {
 		const query = before === null ? `limit=${limit}` : `before=${before}&limit=${limit}`;
-		return this.request(`api/v1/messages/threads/${threadId}?${query}`, $WireThreadPage);
+		return this.request(`api/v1/messages/threads/${threadId}?${query}`, $MessageThreadPage);
 	}
 
 	/** The Marktwin allowed in a message. */
@@ -113,16 +122,19 @@ export class EternaltwinSocialClient extends EternaltwinApiClient {
 	}
 
 	public markThreadRead(threadId: string, readCount: number) {
-		return this.#send('PATCH', `api/v1/messages/threads/${threadId}`, $WireThread, { read_count: readCount });
+		return this.#send('PATCH', `api/v1/messages/threads/${threadId}`, $MessageThreadMeta, $UpdateMessageThread, {
+			readCount
+		});
 	}
 
-	/** `body` is Marktwin. */
-	public createThread(title: string, body: string, recipients: string[]) {
-		return this.#send('POST', 'api/v1/messages/threads', $WireCreatedThread, { title, body, recipients });
+	/** The body is Marktwin. */
+	public createThread(thread: CreateMessageThread) {
+		return this.#send('POST', 'api/v1/messages/threads', $CreatedMessageThread, $CreateMessageThread, thread);
 	}
 
 	/** `body` is Marktwin. */
 	public createMessage(threadId: string, body: string) {
-		return this.#send('POST', `api/v1/messages/threads/${threadId}/messages`, $WireMessage, { body });
+		const path = `api/v1/messages/threads/${threadId}/messages`;
+		return this.#send('POST', path, $PrivateMessage, $CreatePrivateMessage, { body });
 	}
 }

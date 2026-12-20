@@ -27,10 +27,10 @@
 	"dependencies": {
 		"@drpg/core": "workspace:^",
 		"@drpg/renderer": "workspace:^",
-		"@eternaltwin/client-node": "^0.17.7",
-		"@eternaltwin/core": "^0.17.7",
+		"@eternaltwin/client-node": "^0.17.8",
+		"@eternaltwin/core": "^0.17.8",
 		"@eternaltwin/marktwin": "^0.6.1",
-		"@eternaltwin/oauth-client-http": "^0.17.7",
+		"@eternaltwin/oauth-client-http": "^0.17.8",
 		"@opentelemetry/api": "^1.9.0",
 		"@opentelemetry/exporter-trace-otlp-proto": "^0.223.2",
 		"@opentelemetry/instrumentation": "^0.223.2",

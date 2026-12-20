@@ -1,7 +1,7 @@
 <template>
 	<div class="container" :class="{ pinned }">
 		<div class="sender">
-			<EternaltwinUserTag v-if="message.author" :user="message.author" />
+			<EternaltwinUserTag v-if="message.author" :user="message.author" :is-player="isPlayer" />
 			<em v-else>{{ $t('social.messages.deletedAccount') }}</em>
 			<div class="date">{{ formatDateTime(message.createdAt) }}</div>
 		</div>
@@ -17,12 +17,17 @@
 </template>
 
 <script setup lang="ts">
-import type { EternaltwinMessage } from '@drpg/core/models/eternaltwin/EternaltwinSocial';
+import type { PrivateMessage } from '@eternaltwin/core/message/message';
 import { formatDateTime } from '../../utils/formatDateTime';
 import { sanitizeHtml } from '../../utils/sanitizeHtml';
 import EternaltwinUserTag from '../social/EternaltwinUserTag.vue';
 
-defineProps<{ message: EternaltwinMessage; pinned?: boolean }>();
+defineProps<{
+	message: PrivateMessage;
+	/** Its author has a profile in the game. */
+	isPlayer: boolean;
+	pinned?: boolean;
+}>();
 </script>
 
 <style scoped lang="scss">

@@ -13,6 +13,7 @@
 <script lang="ts">
 import { EntitySearch } from '@drpg/core/models/rankings/EntitySearch';
 import { defineComponent } from 'vue';
+import { TOPBAR_USERS_MIN_LENGTH } from '@eternaltwin/core/topbar/topbar';
 import { ClanService, EternaltwinSocialService, PlayerService } from '../../services/index.js';
 import DZSelect, { SelectOption } from '../common/DZSelect.vue';
 
@@ -36,7 +37,7 @@ export default defineComponent({
 	methods: {
 		async searchEntity(query: string) {
 			if (this.entityType === 'eternaltwin') {
-				if (query.trim().length < 2) return [];
+				if (query.trim().length < TOPBAR_USERS_MIN_LENGTH) return [];
 				const users = await EternaltwinSocialService.searchUsers(query.trim());
 				return users.map(user => ({ value: user.id, label: user.name }));
 			}

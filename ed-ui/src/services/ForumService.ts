@@ -2,17 +2,7 @@ import { http } from '../utils/index.js';
 import { $ForumPost, type ForumPost } from '@eternaltwin/core/forum/forum-post';
 import { $ForumSection, type ForumSection } from '@eternaltwin/core/forum/forum-section';
 import { $ForumThread, type ForumThread } from '@eternaltwin/core/forum/forum-thread';
-import { type IoType, readOrThrow } from 'kryo';
-import { JSON_VALUE_READER } from 'kryo-json/json-value-reader';
-
-/**
- * The backend relays Eternaltwin's wire format; decoding it with the `@eternaltwin/core` codecs gives
- * the official types (camelCase, `Date`, `ObjectType` symbols) and rejects a payload that does not
- * match them.
- */
-function decode<T>(type: IoType<T>, data: unknown): T {
-	return readOrThrow(type, JSON_VALUE_READER, data as never);
-}
+import { decode } from '../utils/decode.js';
 
 export const ForumService = {
 	/**

@@ -1,22 +1,19 @@
+import type { ForumGrammar } from '@eternaltwin/core/forum/forum-grammar';
+import type { Listing } from '@eternaltwin/core/core/listing';
+import type { FriendActionResponse, FriendsForApp } from '@eternaltwin/core/friend/friend';
 import type {
-	CreatedEternaltwinThread,
-	EternaltwinMessage,
-	EternaltwinSummary,
-	EternaltwinThread,
-	EternaltwinThreadListing,
-	EternaltwinThreadPage,
-	EternaltwinUser,
-	FriendStatus
-} from '@drpg/core/models/eternaltwin/EternaltwinSocial';
-import type { MarktwinGrammar } from '@drpg/core/utils/marktwin';
-import type { ShortUser } from '@eternaltwin/core/user/short-user';
+	CreatedMessageThread,
+	MessageThreadMeta,
+	MessageThreadPage,
+	PrivateMessage
+} from '@eternaltwin/core/message/message';
+import type { TopbarMe, TopbarUser } from '@eternaltwin/core/topbar/topbar';
 import { Request } from 'express';
 import { GLOBAL, LOGGER } from '../context.js';
 import { getToken } from '../dao/eternaltwinTokenDao.js';
 import { auth, getExistingPlayerIds } from '../dao/playerDao.js';
 import { EternaltwinAuthError } from './eternaltwinApiClient.js';
 import { EternaltwinSocialClient, SocialError } from './eternaltwinSocialClient.js';
-import type { WireMessage, WireThread } from './eternaltwinSocialCodecs.js';
 import * as topbar from './eternaltwinTopbarService.js';
 
 const THREADS_PER_PAGE = 20;
@@ -53,152 +50,91 @@ async function clientFor(req: Request, needed: SocialScope): Promise<Eternaltwin
 	return new EternaltwinSocialClient(authed.id, token.accessToken);
 }
 
-/** Tells, for each member, whether they have a profile in the game. */
-async function userReader(users: (ShortUser | null)[]): Promise<(user: ShortUser) => EternaltwinUser> {
-	const ids = new Set(users.flatMap(user => (user === null ? [] : [user.id])));
-	const players = await getExistingPlayerIds([...ids]);
-	return user => ({ id: user.id, name: user.displayName.current.value, isPlayer: players.has(user.id) });
-}
-
-const threadUsers = (thread: WireThread) => thread.participants.map(participant => participant.user);
-
-function toThread(thread: WireThread, toUser: (user: ShortUser) => EternaltwinUser): EternaltwinThread {
-	return {
-		id: thread.id,
-		title: thread.title,
-		lastMessageAt: thread.lastMessageAt.toISOString(),
-		messageCount: thread.messageCount,
-		unreadCount: thread.self.unreadCount,
-		isPinned: thread.self.isPinned,
-		isArchived: thread.self.isArchived,
-		participants: thread.participants.filter(p => !p.isRemoved).map(p => toUser(p.user))
-	};
-}
-
-function toMessage(message: WireMessage, toUser: (user: ShortUser) => EternaltwinUser): EternaltwinMessage {
-	return {
-		id: message.id,
-		number: message.number,
-		author: message.author === null ? null : toUser(message.author),
-		createdAt: message.createdAt.toISOString(),
-		html: message.html
-	};
-}
-
 /**
  * The badges of the top bar. Asked for every minute by each page: without a usable token, or without
  * Eternaltwin, there are simply no badges.
  */
-export async function getSummary(req: Request): Promise<EternaltwinSummary> {
+export async function getSummary(req: Request): Promise<TopbarMe | null> {
 	const authed = await auth(req);
 	const token = await getToken(authed.id);
-	const scopes = token?.scope ?? '';
-	if (token === null || !(grants(scopes, 'messages:write') || grants(scopes, 'friends:list'))) {
-		return { unreadThreads: null, friendRequests: null };
+	if (token === null || !(grants(token.scope, 'messages:write') || grants(token.scope, 'friends:list'))) {
+		return null;
 	}
 	try {
-		const me = await new EternaltwinSocialClient(authed.id, token.accessToken).getSummary();
-		return {
-			unreadThreads: me.messages?.unreadThreadCount ?? null,
-			friendRequests: me.friends?.receivedRequestCount ?? null
-		};
+		return await new EternaltwinSocialClient(authed.id, token.accessToken).getSummary();
 	} catch {
 		// Already logged by the client.
-		return { unreadThreads: null, friendRequests: null };
+		return null;
 	}
 }
 
 /** Members of Eternaltwin, to befriend or to write to: they may not play DinoRPG. */
-export async function searchUsers(req: Request): Promise<EternaltwinUser[]> {
+export async function searchUsers(req: Request): Promise<TopbarUser[]> {
 	await auth(req);
-	let users: Awaited<ReturnType<typeof topbar.searchUsers>>;
 	try {
-		users = await topbar.searchUsers(String(req.query.q));
+		return await topbar.searchUsers(String(req.query.q));
 	} catch (error) {
 		LOGGER.error(`Failed to search the members of Eternaltwin: ${error}`);
 		throw new SocialError('unavailable');
 	}
-	const players = await getExistingPlayerIds(users.map(user => user.id));
-	return users.map(user => ({ id: user.id, name: user.name, isPlayer: players.has(user.id) }));
 }
 
-export async function getFriends(req: Request): Promise<EternaltwinUser[]> {
+export async function getFriends(req: Request): Promise<FriendsForApp> {
 	const client = await clientFor(req, 'friends:list');
-	const users = (await client.listFriends()).items.map(item => item.user);
-	const toUser = await userReader(users);
-	// `sort` is stable: the names stay in the order of Eternaltwin.
-	return users.map(toUser).sort((a, b) => Number(b.isPlayer) - Number(a.isPlayer));
+	return client.listFriends();
 }
 
-export async function updateFriend(req: Request): Promise<{ status: FriendStatus }> {
+export async function updateFriend(req: Request): Promise<FriendActionResponse> {
 	const client = await clientFor(req, 'friends:write');
 	return client.updateRelation(req.params.userId, req.body.action);
 }
 
-export async function getThreads(req: Request): Promise<EternaltwinThreadListing> {
+export async function getThreads(req: Request): Promise<Listing<MessageThreadMeta>> {
 	const client = await clientFor(req, 'messages:write');
-	const listing = await client.listThreads(
-		String(req.query.title ?? ''),
-		Number(req.query.offset ?? 0),
-		THREADS_PER_PAGE
-	);
-	const toUser = await userReader(listing.items.flatMap(threadUsers));
-	return { ...listing, items: listing.items.map(thread => toThread(thread, toUser)) };
+	return client.listThreads(String(req.query.title ?? ''), Number(req.query.offset ?? 0), THREADS_PER_PAGE);
 }
 
 /** The Marktwin the player may write in a new thread. */
-export async function getGrammar(req: Request): Promise<MarktwinGrammar> {
+export async function getGrammar(req: Request): Promise<ForumGrammar> {
 	const client = await clientFor(req, 'messages:write');
 	return client.getGrammar();
 }
 
 /**
- * The last messages of a thread, or those before a given one. Reading the last ones marks the thread
- * as read: a failure there is logged, and the thread still returned.
+ * The last messages of a thread, or those before a given one, and which of its members have a profile
+ * in the game. Reading the last ones marks the thread as read: a failure there is logged, and the
+ * thread still returned.
  */
-export async function getThread(req: Request): Promise<EternaltwinThreadPage> {
+export async function getThread(req: Request): Promise<{ page: MessageThreadPage; players: string[] }> {
 	const client = await clientFor(req, 'messages:write');
 	const before = req.query.before === undefined ? null : Number(req.query.before);
 	const page = await client.getThread(req.params.threadId, before, MESSAGES_PER_PAGE);
-	const toUser = await userReader([
-		...threadUsers(page.thread),
-		...page.messages.map(message => message.author),
-		page.pinned?.author ?? null
-	]);
-	const thread = toThread(page.thread, toUser);
-	const messages = page.messages.map(message => toMessage(message, toUser)).sort((a, b) => a.number - b.number);
 
-	const last = messages[messages.length - 1];
-	if (before === null && last !== undefined && thread.unreadCount > 0) {
+	const last = page.messages[page.messages.length - 1];
+	if (before === null && last !== undefined && page.thread.self.unreadCount > 0) {
 		try {
-			await client.markThreadRead(thread.id, last.number);
-			thread.unreadCount = 0;
+			page.thread = await client.markThreadRead(page.thread.id, last.number);
 		} catch (error) {
-			LOGGER.error(`Failed to mark the Eternaltwin thread ${thread.id} as read: ${error}`);
+			LOGGER.error(`Failed to mark the Eternaltwin thread ${page.thread.id} as read: ${error}`);
 		}
 	}
 
-	return {
-		thread,
-		pinned: page.pinned === null ? null : toMessage(page.pinned, toUser),
-		messages,
-		canWrite: page.canWrite,
-		grammar: page.grammar
-	};
+	const members = new Set(page.thread.participants.map(participant => participant.user.id));
+	for (const message of [...page.messages, page.pinned]) {
+		if (message?.author) members.add(message.author.id);
+	}
+	return { page, players: [...(await getExistingPlayerIds([...members]))] };
 }
 
 /** `body` is Marktwin: Eternaltwin renders it. */
-export async function createThread(req: Request): Promise<CreatedEternaltwinThread> {
+export async function createThread(req: Request): Promise<CreatedMessageThread> {
 	const client = await clientFor(req, 'messages:write');
 	const { title, body, recipients } = req.body;
-	const created = await client.createThread(title, body, recipients);
-	const toUser = await userReader([...threadUsers(created.thread), ...created.refused]);
-	return { thread: toThread(created.thread, toUser), refused: created.refused.map(toUser) };
+	return client.createThread({ title, body, recipients });
 }
 
 /** `body` is Marktwin: Eternaltwin renders it. */
-export async function createMessage(req: Request): Promise<EternaltwinMessage> {
+export async function createMessage(req: Request): Promise<PrivateMessage> {
 	const client = await clientFor(req, 'messages:write');
-	const message = await client.createMessage(req.params.threadId, req.body.body);
-	return toMessage(message, await userReader([message.author]));
+	return client.createMessage(req.params.threadId, req.body.body);
 }

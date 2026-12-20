@@ -1,5 +1,5 @@
 <template>
-	<DZUser v-if="user.isPlayer" :user="user" />
+	<DZUser v-if="isPlayer" :user="{ id: user.id, name: user.displayName.current.value }" />
 	<!-- No profile in the game -->
 	<a
 		v-else
@@ -10,17 +10,21 @@
 		rel="noopener noreferrer"
 	>
 		<img :src="getImgURL('icons', 'small_eternaltwin')" alt="" />
-		{{ user.name }}
+		{{ user.displayName.current.value }}
 	</a>
 </template>
 
 <script setup lang="ts">
-import type { EternaltwinUser } from '@drpg/core/models/eternaltwin/EternaltwinSocial';
+import type { ShortUser } from '@eternaltwin/core/user/short-user';
 import { getImgURL } from '../../mixin/mixin';
 import { ETERNALTWIN_URL } from '../../utils/goTo';
 import DZUser from '../common/DZUser.vue';
 
-defineProps<{ user: EternaltwinUser }>();
+defineProps<{
+	user: ShortUser;
+	/** They have a profile in the game. */
+	isPlayer: boolean;
+}>();
 </script>
 
 <style scoped lang="scss">
