@@ -101,19 +101,20 @@ describe('authorization', () => {
 });
 
 describe('friends', () => {
-	it('lists those who have a profile in the game first', async () => {
+	it('keeps the order of Eternaltwin: those who play the game first', async () => {
 		fetchMock.mockResolvedValue(
 			answer({
-				items: [user(ALICE, 'Alice'), user(ZOE, 'Zoe')].map(friend => ({
+				items: [user(ZOE, 'Zoe'), user(ALICE, 'Alice')].map(friend => ({
 					user: friend,
 					created_at: '2026-12-15T12:00:00.000Z',
-					uses_app: true
+					uses_app: friend.id === ZOE
 				}))
 			})
 		);
-		expect(await getFriends(request({}))).toEqual([
-			{ id: ZOE, name: 'Zoe', isPlayer: true },
-			{ id: ALICE, name: 'Alice', isPlayer: false }
+		const { items } = await getFriends(request({}));
+		expect(items.map(({ user, usesApp }) => [user.displayName.current.value, usesApp])).toEqual([
+			['Zoe', true],
+			['Alice', false]
 		]);
 		expect(call().url).toBe('http://et/api/v1/friends/list');
 		expect(call().init.headers.Authorization).toBe('Bearer tok');
@@ -149,33 +150,35 @@ describe('friends', () => {
 });
 
 describe('messages', () => {
-	it('lists the threads, without the removed members', async () => {
+	it('lists the threads', async () => {
 		fetchMock.mockResolvedValue(answer({ offset: 20, limit: 20, count: 21, items: [thread(1)] }));
 		const listing = await getThreads(request({ query: { offset: '20' } }));
 		expect(call().url).toBe('http://et/api/v1/messages/threads?offset=20&limit=20');
 		expect(listing.items[0]).toMatchObject({
 			id: THREAD,
-			unreadCount: 1,
-			participants: [{ id: ALICE, name: 'Alice', isPlayer: false }]
+			lastMessageAt: new Date('2026-12-17T12:05:00.000Z'),
+			self: { unreadCount: 1 }
 		});
 	});
 
 	it('marks as read up to the last message shown', async () => {
-		const page = { thread: thread(2), pinned: null, messages: [message(2), message(1)], can_write: true, grammar };
+		const page = { thread: thread(2), pinned: null, messages: [message(1), message(2)], can_write: true, grammar };
 		fetchMock.mockResolvedValueOnce(answer(page)).mockResolvedValueOnce(answer(thread(0)));
-		const read = await getThread(request({ params: { threadId: THREAD }, query: {} }));
-		expect(read.messages.map(m => [m.number, m.author?.name])).toEqual([
-			[1, 'Alice'],
+		const { page: read, players } = await getThread(request({ params: { threadId: THREAD }, query: {} }));
+		expect(read.messages.map(m => [m.number, m.author?.id])).toEqual([
+			[1, ALICE],
 			[2, undefined]
 		]);
-		expect(read.thread.unreadCount).toBe(0);
+		expect(read.thread.self.unreadCount).toBe(0);
+		expect(getExistingPlayerIds).toHaveBeenCalledWith([ALICE, ZOE]);
+		expect(players).toEqual([ZOE]);
 		expect(call(1)).toMatchObject({ method: 'PATCH', body: { read_count: 2 } });
 	});
 
 	it('still shows the thread when it cannot be marked as read', async () => {
 		const page = { thread: thread(1), pinned: null, messages: [message(1)], can_write: true, grammar };
 		fetchMock.mockResolvedValueOnce(answer(page)).mockResolvedValueOnce(answer({ error: 'internal error' }, 500));
-		expect((await getThread(request({ params: { threadId: THREAD }, query: {} }))).messages).toHaveLength(1);
+		expect((await getThread(request({ params: { threadId: THREAD }, query: {} }))).page.messages).toHaveLength(1);
 	});
 
 	it('does not mark anything when older messages are read', async () => {
@@ -189,9 +192,7 @@ describe('messages', () => {
 	it('writes, and says who was left out', async () => {
 		fetchMock.mockResolvedValueOnce(answer({ thread: thread(), refused: [user(ZOE, 'Zoe')] }));
 		const created = { title: 'Sunday', body: '**Hi**', recipients: [ALICE, ZOE] };
-		expect((await createThread(request({ body: created }))).refused).toEqual([
-			{ id: ZOE, name: 'Zoe', isPlayer: true }
-		]);
+		expect((await createThread(request({ body: created }))).refused.map(left => left.id)).toEqual([ZOE]);
 		expect(call()).toMatchObject({ method: 'POST', body: created });
 
 		fetchMock.mockResolvedValueOnce(answer({ error: 'too many messages in a row' }, 429));
@@ -205,29 +206,32 @@ describe('top bar', () => {
 	it('counts what awaits the player', async () => {
 		fetchMock.mockResolvedValue(
 			answer({
-				user: user(ALICE, 'Alice'),
+				user: { ...user(ALICE, 'Alice'), url: 'https://eternaltwin.org/users/x' },
 				notifications: null,
 				messages: { unread_thread_count: 3, url: 'https://eternaltwin.org/messages' },
 				friends: { received_request_count: 1, url: 'https://eternaltwin.org/friends' }
 			})
 		);
-		expect(await getSummary(request({}))).toEqual({ unreadThreads: 3, friendRequests: 1 });
+		expect(await getSummary(request({}))).toMatchObject({
+			messages: { unreadThreadCount: 3 },
+			friends: { receivedRequestCount: 1 }
+		});
 	});
 
 	it('has no badge without a token, the scopes or Eternaltwin', async () => {
-		const none = { unreadThreads: null, friendRequests: null };
 		vi.mocked(getToken).mockResolvedValueOnce(null);
-		expect(await getSummary(request({}))).toEqual(none);
+		expect(await getSummary(request({}))).toBeNull();
 		vi.mocked(getToken).mockResolvedValueOnce({ accessToken: 'tok', scope: 'forum:write' } as never);
-		expect(await getSummary(request({}))).toEqual(none);
+		expect(await getSummary(request({}))).toBeNull();
 		expect(fetchMock).not.toHaveBeenCalled();
 		fetchMock.mockRejectedValue(new TypeError('fetch failed'));
-		expect(await getSummary(request({}))).toEqual(none);
+		expect(await getSummary(request({}))).toBeNull();
 	});
 
 	it('searches the members of Eternaltwin without the token of the player', async () => {
-		fetchMock.mockResolvedValue(answer([{ id: ZOE, name: 'Zoe', url: 'https://eternaltwin.org/users/x' }]));
-		expect(await searchUsers(request({ query: { q: 'zo&e' } }))).toEqual([{ id: ZOE, name: 'Zoe', isPlayer: true }]);
+		const zoe = { id: ZOE, name: 'Zoe', url: 'https://eternaltwin.org/users/x' };
+		fetchMock.mockResolvedValue(answer([zoe]));
+		expect(await searchUsers(request({ query: { q: 'zo&e' } }))).toEqual([zoe]);
 		expect(call().url).toBe('http://et/api/v1/topbar/users?q=zo%26e');
 		expect(call().init.headers.Authorization).toBeUndefined();
 	});

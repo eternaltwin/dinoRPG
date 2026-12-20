@@ -1,9 +1,8 @@
-import type { EternaltwinGame } from '@drpg/core/models/eternaltwin/EternaltwinSocial';
+import { $TopbarGames, $TopbarUsers, type TopbarGame, type TopbarUser } from '@eternaltwin/core/topbar/topbar';
 import { type IoType, readOrThrow } from 'kryo';
 import { JSON_READER } from 'kryo-json/json-reader';
 import urlJoin from 'url-join';
 import { GLOBAL, LOGGER } from '../context.js';
-import { $TopbarGames, $TopbarUsers } from './eternaltwinSocialCodecs.js';
 
 /** The public part of the Eternaltwin top bar: no token is sent. */
 
@@ -13,7 +12,7 @@ const GAMES_TTL_MS = 5 * 60_000;
 const GAMES_RETRY_MS = 60_000;
 const TIMEOUT_MS = 5_000;
 
-const gamesCache = new Map<string, { games: Promise<EternaltwinGame[]>; expiresAt: number }>();
+const gamesCache = new Map<string, { games: Promise<TopbarGame[]>; expiresAt: number }>();
 
 async function get<T>(path: string, resType: IoType<T>): Promise<T> {
 	const uri = new URL(urlJoin(GLOBAL.config.eternaltwin.url, path));
@@ -36,7 +35,7 @@ function isWebUrl(url: string): boolean {
  * The public games of Eternaltwin but this one, named and described in `locale`. Empty when
  * Eternaltwin never answered: the interface then shows the list it was built with.
  */
-export function getGames(locale: string): Promise<EternaltwinGame[]> {
+export function getGames(locale: string): Promise<TopbarGame[]> {
 	const cached = gamesCache.get(locale);
 	if (cached !== undefined && Date.now() < cached.expiresAt) {
 		return cached.games;
@@ -58,6 +57,6 @@ export function getGames(locale: string): Promise<EternaltwinGame[]> {
 }
 
 /** Members of Eternaltwin by name: the exact name first, then those that start with it. */
-export function searchUsers(query: string) {
+export function searchUsers(query: string): Promise<TopbarUser[]> {
 	return get(`api/v1/topbar/users?q=${encodeURIComponent(query)}`, $TopbarUsers);
 }

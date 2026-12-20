@@ -62,7 +62,7 @@ import { localStore, playerStore, sessionStore, useEternaltwinStore, useMenuStor
 import { EternaltwinSocialService, OauthService } from '../../services';
 import LocaleChange from '../utils/LocaleChange.vue';
 import { getEternaltwinGames } from '@drpg/core/models/games/eternaltwinGames';
-import type { EternaltwinGame } from '@drpg/core/models/eternaltwin/EternaltwinSocial';
+import type { TopbarGame } from '@eternaltwin/core/topbar/topbar';
 import { getImgURL } from '../../mixin/mixin';
 import PlayerSearch from './PlayerSearch.vue';
 import { formatNumber } from '@drpg/core/utils/string';
@@ -83,7 +83,7 @@ export default defineComponent({
 			sessionStore: sessionStore(),
 			social: useEternaltwinStore(),
 			/** The games in the language of the page, `null` until Eternaltwin lists them. */
-			games: null as EternaltwinGame[] | null,
+			games: null as TopbarGame[] | null,
 			summaryTimer: undefined as ReturnType<typeof setInterval> | undefined,
 			summaryAt: 0,
 			time: '' as string,
@@ -92,7 +92,7 @@ export default defineComponent({
 		};
 	},
 	computed: {
-		eternaltwinGames(): EternaltwinGame[] {
+		eternaltwinGames(): TopbarGame[] {
 			const games =
 				this.games ??
 				// Eternaltwin does not answer: the games known when this page was built

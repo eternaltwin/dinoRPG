@@ -81,7 +81,7 @@ export default defineComponent({
 			this.sending = true;
 			try {
 				const action = this.isRequested ? 'Cancel' : 'Request';
-				const status = await this.social.updateFriend({ id, name, isPlayer: true }, action);
+				const status = await this.social.updateFriend(id, action);
 				if (action === 'Request') {
 					const key = status === 'Friend' ? 'social.friends.accepted' : 'social.friends.requested';
 					this.$toast.open({ message: this.$t(key, { name }), type: 'success' });
