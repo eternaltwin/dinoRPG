@@ -17,27 +17,37 @@
 				</div>
 				<div class="clickable" @click="showParticipants = !showParticipants" v-press>
 					<img :src="getImgURL('icons', 'player')" alt="" />
-					<p>{{ $t('messagerie.participantsConv') }} ({{ page.thread.participants.length }})</p>
+					<p>{{ $t('messagerie.participantsConv') }} ({{ participants.length }})</p>
 				</div>
 			</div>
 			<div v-if="showParticipants" class="participants">
-				<EternaltwinUserTag v-for="user in page.thread.participants" :key="user.id" :user="user" />
+				<EternaltwinUserTag
+					v-for="{ user } in participants"
+					:key="user.id"
+					:user="user"
+					:is-player="players.has(user.id)"
+				/>
 			</div>
 		</div>
 		<div v-if="answering && page.canWrite" class="answer">
 			<MarktwinEditor
 				v-model="answer"
 				:grammar="page.grammar"
-				:maxlength="LIMITS.bodyMax"
+				:maxlength="BODY_MAX_LENGTH"
 				:disabled="sending"
 				@submit="send()"
 			/>
 			<DZButton :off="!canSend" @click="send()">{{ $t('messagerie.newMsgSend') }}</DZButton>
 		</div>
 		<div class="messages" data-testid="etwin-messages">
-			<EternaltwinMessageItem v-if="page.pinned" :message="page.pinned" pinned />
+			<EternaltwinMessageItem v-if="page.pinned" :message="page.pinned" :is-player="isPlayer(page.pinned)" pinned />
 			<!-- The last one first, as in the archives -->
-			<EternaltwinMessageItem v-for="message in messages" :key="message.id" :message="message" />
+			<EternaltwinMessageItem
+				v-for="message in messages"
+				:key="message.id"
+				:message="message"
+				:is-player="isPlayer(message)"
+			/>
 			<DZButton v-if="hasOlder" :off="loadingOlder" @click="loadOlder()">{{ $t('social.messages.older') }}</DZButton>
 		</div>
 	</template>
@@ -46,9 +56,11 @@
 
 <script setup lang="ts">
 import {
-	ETERNALTWIN_MESSAGE_LIMITS as LIMITS,
-	type EternaltwinThreadPage
-} from '@drpg/core/models/eternaltwin/EternaltwinSocial';
+	BODY_MAX_LENGTH,
+	BODY_MIN_LENGTH,
+	type MessageThreadPage,
+	type PrivateMessage
+} from '@eternaltwin/core/message/message';
 import { computed, ref, watch } from 'vue';
 import { useGameToast } from '../../composables/gameToast';
 import { getImgURL } from '../../mixin/mixin';
@@ -69,7 +81,9 @@ const emit = defineEmits<{
 
 const toast = useGameToast();
 
-const page = ref<EternaltwinThreadPage | null>(null);
+const page = ref<MessageThreadPage | null>(null);
+/** The members who have a profile in the game. */
+const players = ref(new Set<string>());
 const notice = ref<SocialErrorCode | null>(null);
 const answering = ref(false);
 const answer = ref('');
@@ -78,15 +92,21 @@ const loadingOlder = ref(false);
 const showParticipants = ref(false);
 
 const messages = computed(() => [...(page.value?.messages ?? [])].reverse());
+const participants = computed(() => (page.value?.thread.participants ?? []).filter(member => !member.isRemoved));
 const hasOlder = computed(() => (page.value?.messages[0]?.number ?? 1) > 1);
-const canSend = computed(() => !sending.value && answer.value.trim().length >= LIMITS.bodyMin);
+const canSend = computed(() => !sending.value && answer.value.trim().length >= BODY_MIN_LENGTH);
+
+function isPlayer(message: PrivateMessage): boolean {
+	return message.author !== null && players.value.has(message.author.id);
+}
 
 async function load() {
 	const id = props.threadId;
 	try {
 		const loaded = await EternaltwinSocialService.getThread(id);
 		if (id !== props.threadId) return;
-		page.value = loaded;
+		page.value = loaded.page;
+		players.value = new Set(loaded.players);
 		notice.value = null;
 		emit('read', id);
 	} catch (err) {
@@ -103,7 +123,9 @@ async function loadOlder() {
 	try {
 		const older = await EternaltwinSocialService.getThread(current.thread.id, current.messages[0].number);
 		// Refreshed or left meanwhile
-		if (page.value === current) current.messages.unshift(...older.messages);
+		if (page.value !== current) return;
+		current.messages.unshift(...older.page.messages);
+		players.value = new Set([...players.value, ...older.players]);
 	} catch (err) {
 		handleSocialError(err, toast);
 	} finally {

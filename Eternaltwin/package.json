@@ -10,7 +10,7 @@
     "git": false
   },
   "devDependencies": {
-    "@eternaltwin/cli": "^0.17.7"
+    "@eternaltwin/cli": "^0.17.8"
   },
   "packageManager": "yarn@4.1.0"
 }

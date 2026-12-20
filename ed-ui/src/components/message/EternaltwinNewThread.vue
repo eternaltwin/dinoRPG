@@ -9,7 +9,7 @@
 				id="title"
 				v-model="title"
 				type="text"
-				:maxlength="LIMITS.titleMax"
+				:maxlength="TITLE_MAX_LENGTH"
 				:placeholder="$t('messagerie.title')"
 			/>
 		</div>
@@ -46,7 +46,7 @@
 				field-id="message"
 				v-model="body"
 				:grammar="grammar"
-				:maxlength="LIMITS.bodyMax"
+				:maxlength="BODY_MAX_LENGTH"
 				:disabled="sending"
 				:placeholder="$t('messagerie.message')"
 				@submit="send()"
@@ -59,11 +59,15 @@
 </template>
 
 <script setup lang="ts">
+import type { ForumGrammar } from '@eternaltwin/core/forum/forum-grammar';
 import {
-	ETERNALTWIN_MESSAGE_LIMITS as LIMITS,
-	type EternaltwinThread
-} from '@drpg/core/models/eternaltwin/EternaltwinSocial';
-import type { MarktwinGrammar } from '@drpg/core/utils/marktwin';
+	BODY_MAX_LENGTH,
+	BODY_MIN_LENGTH,
+	MAX_PARTICIPANTS,
+	type MessageThreadMeta,
+	TITLE_MAX_LENGTH,
+	TITLE_MIN_LENGTH
+} from '@eternaltwin/core/message/message';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useGameToast } from '../../composables/gameToast';
@@ -80,7 +84,7 @@ type Recipient = { id: string; name: string };
 const MAX_FRIENDS = 20;
 
 const props = defineProps<{ to?: Recipient }>();
-const emit = defineEmits<{ created: [thread: EternaltwinThread] }>();
+const emit = defineEmits<{ created: [thread: MessageThreadMeta] }>();
 
 const { t } = useI18n();
 const toast = useGameToast();
@@ -89,24 +93,27 @@ const social = useEternaltwinStore();
 const title = ref('');
 const body = ref('');
 const recipients = ref<Recipient[]>(props.to ? [props.to] : []);
-const grammar = ref<MarktwinGrammar | undefined>();
+const grammar = ref<ForumGrammar | undefined>();
 const sending = ref(false);
 
 const friendsLeft = computed(() =>
-	(social.friends ?? []).filter(friend => !recipients.value.some(r => r.id === friend.id)).slice(0, MAX_FRIENDS)
+	(social.friends ?? [])
+		.map(({ user }) => ({ id: user.id, name: user.displayName.current.value }))
+		.filter(friend => !recipients.value.some(r => r.id === friend.id))
+		.slice(0, MAX_FRIENDS)
 );
 const canSend = computed(
 	() =>
 		!sending.value &&
 		recipients.value.length > 0 &&
-		title.value.trim().length >= LIMITS.titleMin &&
-		body.value.trim().length >= LIMITS.bodyMin
+		title.value.trim().length >= TITLE_MIN_LENGTH &&
+		body.value.trim().length >= BODY_MIN_LENGTH
 );
 
 function add(recipient: Recipient) {
 	if (recipient.id === playerStore().getPlayerId || recipients.value.some(r => r.id === recipient.id)) return;
 	// The player is a member too
-	if (recipients.value.length < LIMITS.members - 1) recipients.value.push({ id: recipient.id, name: recipient.name });
+	if (recipients.value.length < MAX_PARTICIPANTS - 1) recipients.value.push({ id: recipient.id, name: recipient.name });
 }
 
 function addMember(option: { value: string; label: string }) {
@@ -121,13 +128,13 @@ async function send() {
 	if (!canSend.value) return;
 	sending.value = true;
 	try {
-		const { thread, refused } = await EternaltwinSocialService.createThread(
-			title.value.trim(),
-			body.value.trim(),
-			recipients.value.map(recipient => recipient.id)
-		);
+		const { thread, refused } = await EternaltwinSocialService.createThread({
+			title: title.value.trim(),
+			body: body.value.trim(),
+			recipients: recipients.value.map(recipient => recipient.id)
+		});
 		if (refused.length > 0) {
-			const names = refused.map(user => user.name).join(', ');
+			const names = refused.map(user => user.displayName.current.value).join(', ');
 			toast.open({ message: t('social.messages.refused', { names }), type: 'warning' });
 		}
 		emit('created', thread);

@@ -105,8 +105,12 @@
 							:class="{ selected: thread.id === selectedThreadId }"
 						>
 							<p class="name">
-								<img v-if="thread.unreadCount > 0" :src="getImgURL('icons', 'small_notif')" :alt="$t('forum.unread')" />
-								<img v-if="thread.isPinned" :src="getImgURL('icons', 'pin')" :alt="$t('forum.pinned')" />
+								<img
+									v-if="thread.self.unreadCount > 0"
+									:src="getImgURL('icons', 'small_notif')"
+									:alt="$t('forum.unread')"
+								/>
+								<img v-if="thread.self.isPinned" :src="getImgURL('icons', 'pin')" :alt="$t('forum.pinned')" />
 								{{ thread.title }}
 							</p>
 							<div>
@@ -146,7 +150,7 @@
 </template>
 
 <script lang="ts">
-import type { EternaltwinThread } from '@drpg/core/models/eternaltwin/EternaltwinSocial';
+import type { MessageThreadMeta } from '@eternaltwin/core/message/message';
 import { ThreadsBasic } from '@drpg/core/models/messagerie/threadsBasic';
 import { NotificationSeverity } from '@drpg/prisma/enums';
 import { defineComponent } from 'vue';
@@ -181,7 +185,7 @@ export default defineComponent({
 			/** The conversations of the game are displayed, instead of those of Eternaltwin. */
 			archives: false,
 			threads: [] as ThreadsBasic[],
-			etwinThreads: [] as EternaltwinThread[],
+			etwinThreads: [] as MessageThreadMeta[],
 			etwinCount: 0,
 			loaded: false,
 			/** Last list asked for: an older answer is dropped. */
@@ -281,20 +285,22 @@ export default defineComponent({
 		},
 		onRead(id: string) {
 			const thread = this.etwinThreads.find(t => t.id === id);
-			if (thread) thread.unreadCount = 0;
+			if (thread) thread.self.unreadCount = 0;
 			void this.social.loadSummary();
 		},
-		onCreated(thread: EternaltwinThread) {
+		onCreated(thread: MessageThreadMeta) {
 			this.selectThread(thread.id);
 			void this.loadThreads();
 		},
-		participantNames(thread: EternaltwinThread): string {
-			const others = thread.participants.filter(user => user.id !== this.playerStore.getPlayerId).map(u => u.name);
+		participantNames(thread: MessageThreadMeta): string {
+			const others = thread.participants
+				.filter(({ user, isRemoved }) => !isRemoved && user.id !== this.playerStore.getPlayerId)
+				.map(({ user }) => user.displayName.current.value);
 			const names = others.slice(0, MAX_NAMES).join(', ');
 			return others.length > MAX_NAMES ? `${names} + ${others.length - MAX_NAMES}` : names;
 		},
-		formatDate(dateString: string) {
-			return formatDateTime(dateString);
+		formatDate(date: string | Date) {
+			return formatDateTime(date);
 		},
 		toggleSearch() {
 			this.isSearchVisible = !this.isSearchVisible;
