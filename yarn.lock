@@ -823,16 +823,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/cli@npm:^0.17.3":
-  version: 0.17.3
-  resolution: "@eternaltwin/cli@npm:0.17.3"
+"@eternaltwin/cli@npm:^0.17.7":
+  version: 0.17.7
+  resolution: "@eternaltwin/cli@npm:0.17.7"
   dependencies:
-    "@eternaltwin/exe": "npm:0.17.3"
+    "@eternaltwin/exe": "npm:0.17.7"
     foreground-child: "npm:^3.1.1"
     tslib: "npm:^2.6.2"
   bin:
     eternaltwin: ./bin/eternaltwin.mjs
-  checksum: 10/9da80af6212cfc5544367028128b44699828f0598a30d8980dab8184d6d7393d650acfaa7a19663f71df4a74a7bc3f91298334ee47a815a5ffe00a5d72fc657a
+  checksum: 10/4db786cdc9729761f27c17c21d15f01355c02fbd4b0a3fb6236aede296db9a18127a785fac8316db92bbf077163f0b3be7d74c1b7945ce758361bf868fbfb6c2
   languageName: node
   linkType: hard
 
@@ -907,50 +907,50 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/exe-x86_64-apple-darwin@npm:0.17.3":
-  version: 0.17.3
-  resolution: "@eternaltwin/exe-x86_64-apple-darwin@npm:0.17.3"
+"@eternaltwin/exe-x86_64-apple-darwin@npm:0.17.7":
+  version: 0.17.7
+  resolution: "@eternaltwin/exe-x86_64-apple-darwin@npm:0.17.7"
   bin:
     eternaltwin-x86_64-apple-darwin: ./eternaltwin
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@eternaltwin/exe-x86_64-pc-windows-gnu@npm:0.17.3":
-  version: 0.17.3
-  resolution: "@eternaltwin/exe-x86_64-pc-windows-gnu@npm:0.17.3"
+"@eternaltwin/exe-x86_64-pc-windows-gnu@npm:0.17.7":
+  version: 0.17.7
+  resolution: "@eternaltwin/exe-x86_64-pc-windows-gnu@npm:0.17.7"
   bin:
     eternaltwin-x86_64-pc-windows-gnu: ./eternaltwin.exe
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@eternaltwin/exe-x86_64-unknown-linux-gnu@npm:0.17.3":
-  version: 0.17.3
-  resolution: "@eternaltwin/exe-x86_64-unknown-linux-gnu@npm:0.17.3"
+"@eternaltwin/exe-x86_64-unknown-linux-gnu@npm:0.17.7":
+  version: 0.17.7
+  resolution: "@eternaltwin/exe-x86_64-unknown-linux-gnu@npm:0.17.7"
   bin:
     eternaltwin-x86_64-unknown-linux-gnu: ./eternaltwin
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"@eternaltwin/exe-x86_64-unknown-linux-musl@npm:0.17.3":
-  version: 0.17.3
-  resolution: "@eternaltwin/exe-x86_64-unknown-linux-musl@npm:0.17.3"
+"@eternaltwin/exe-x86_64-unknown-linux-musl@npm:0.17.7":
+  version: 0.17.7
+  resolution: "@eternaltwin/exe-x86_64-unknown-linux-musl@npm:0.17.7"
   bin:
     eternaltwin-x86_64-unknown-linux-musl: ./eternaltwin
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"@eternaltwin/exe@npm:0.17.3":
-  version: 0.17.3
-  resolution: "@eternaltwin/exe@npm:0.17.3"
+"@eternaltwin/exe@npm:0.17.7":
+  version: 0.17.7
+  resolution: "@eternaltwin/exe@npm:0.17.7"
   dependencies:
-    "@eternaltwin/exe-x86_64-apple-darwin": "npm:0.17.3"
-    "@eternaltwin/exe-x86_64-pc-windows-gnu": "npm:0.17.3"
-    "@eternaltwin/exe-x86_64-unknown-linux-gnu": "npm:0.17.3"
-    "@eternaltwin/exe-x86_64-unknown-linux-musl": "npm:0.17.3"
+    "@eternaltwin/exe-x86_64-apple-darwin": "npm:0.17.7"
+    "@eternaltwin/exe-x86_64-pc-windows-gnu": "npm:0.17.7"
+    "@eternaltwin/exe-x86_64-unknown-linux-gnu": "npm:0.17.7"
+    "@eternaltwin/exe-x86_64-unknown-linux-musl": "npm:0.17.7"
     furi: "npm:^3.0.0"
     tslib: "npm:^2.6.2"
   dependenciesMeta:
@@ -962,7 +962,7 @@ __metadata:
       optional: true
     "@eternaltwin/exe-x86_64-unknown-linux-musl":
       optional: true
-  checksum: 10/e4a6f5a80966c462781a354d3747818c3c47fcfd6335ae2fa9f84f902a9ea99cd3443ce753c4d3a812ed98278ad6382bde1919792dd4c1927f5d9491fe4085bc
+  checksum: 10/5e36e414bc782a1f8dd59c61db3181a709272227751e0316fa16ae0f1f52b6782008a86cb2f4fb0872876cd27a0d15efbdac8e7c607a29d40e785a43da05c436
   languageName: node
   linkType: hard
 
@@ -7369,7 +7369,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "eternal-twin@workspace:Eternaltwin"
   dependencies:
-    "@eternaltwin/cli": "npm:^0.17.3"
+    "@eternaltwin/cli": "npm:^0.17.7"
   languageName: unknown
   linkType: soft
 
