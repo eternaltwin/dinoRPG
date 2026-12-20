@@ -287,3 +287,12 @@ locale = "fr-FR"
 [seed.forum_section.popotamo_main]
 display_name = "[Popotamo] Le mot le plus long"
 locale = "fr-FR"
+
+# Required to start, even if nobody signs in with Discord or GitLab: any value will do.
+[discord]
+client_id = "0"
+secret = "dev"
+
+[gitlab]
+client_id = "0"
+secret = "dev"
