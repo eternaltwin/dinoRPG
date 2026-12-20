@@ -18,9 +18,9 @@
 			<template v-for="group in groups" :key="group.title">
 				<h3>{{ $t(group.title) }} ({{ group.friends.length }})</h3>
 				<ul>
-					<li v-for="friend in group.friends" :key="friend.id" :data-testid="`friend-${friend.id}`">
-						<EternaltwinUserTag :user="friend" />
-						<DZButton size="small" @click="write(friend)">{{ $t('social.friends.write') }}</DZButton>
+					<li v-for="friend in group.friends" :key="friend.user.id" :data-testid="`friend-${friend.user.id}`">
+						<EternaltwinUserTag :user="friend.user" :is-player="friend.usesApp" />
+						<DZButton size="small" @click="write(friend.user)">{{ $t('social.friends.write') }}</DZButton>
 					</li>
 				</ul>
 			</template>
@@ -36,7 +36,7 @@
 </template>
 
 <script setup lang="ts">
-import type { EternaltwinUser } from '@drpg/core/models/eternaltwin/EternaltwinSocial';
+import type { ShortUser } from '@eternaltwin/core/user/short-user';
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useGameToast } from '../composables/gameToast';
@@ -57,8 +57,8 @@ const notice = ref<SocialErrorCode | null>(null);
 
 const groups = computed(() =>
 	[
-		{ title: 'social.friends.players', friends: (store.friends ?? []).filter(friend => friend.isPlayer) },
-		{ title: 'social.friends.others', friends: (store.friends ?? []).filter(friend => !friend.isPlayer) }
+		{ title: 'social.friends.players', friends: (store.friends ?? []).filter(friend => friend.usesApp) },
+		{ title: 'social.friends.others', friends: (store.friends ?? []).filter(friend => !friend.usesApp) }
 	].filter(group => group.friends.length > 0)
 );
 
@@ -74,21 +74,18 @@ async function load() {
 }
 
 async function addFriend(option: { value: string; label: string }) {
-	const user: EternaltwinUser = { id: option.value, name: option.label, isPlayer: false };
 	try {
-		const status = await store.updateFriend(user, 'Request');
+		const status = await store.updateFriend(option.value, 'Request');
 		const key = status === 'Friend' ? 'social.friends.accepted' : 'social.friends.requested';
-		toast.open({ message: t(key, { name: user.name }), type: 'success' });
-		// Tells whether they play
-		if (status === 'Friend') await load();
+		toast.open({ message: t(key, { name: option.label }), type: 'success' });
 	} catch (err) {
 		handleSocialError(err, toast);
 	}
 }
 
-function write(friend: EternaltwinUser) {
+function write(friend: ShortUser) {
 	EventBus.emit('message', true);
-	EventBus.emit('messageToPlayer', friend);
+	EventBus.emit('messageToPlayer', { id: friend.id, name: friend.displayName.current.value });
 }
 
 onMounted(() => {

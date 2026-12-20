@@ -1,4 +1,4 @@
-import type { EternaltwinUser, FriendStatus } from '@drpg/core/models/eternaltwin/EternaltwinSocial';
+import type { AppFriend, FriendStatus } from '@eternaltwin/core/friend/friend';
 import { defineStore } from 'pinia';
 import { computed, ref } from 'vue';
 import { EternaltwinSocialService } from '../services/EternaltwinSocialService.js';
@@ -6,7 +6,7 @@ import { EternaltwinSocialService } from '../services/EternaltwinSocialService.j
 /** The friends and the unread messages of the player on Eternaltwin, kept as long as the page. */
 export const useEternaltwinStore = defineStore('eternaltwin', () => {
 	/** `null` until they are read. */
-	const friends = ref<EternaltwinUser[] | null>(null);
+	const friends = ref<AppFriend[] | null>(null);
 	/** Requests sent from this page: Eternaltwin does not tell a game about the others. */
 	const requested = ref<string[]>([]);
 	const unreadThreads = ref(0);
@@ -21,8 +21,8 @@ export const useEternaltwinStore = defineStore('eternaltwin', () => {
 		try {
 			const summary = await EternaltwinSocialService.getSummary();
 			if (asked !== generation) return;
-			unreadThreads.value = summary.unreadThreads ?? 0;
-			friendRequests.value = summary.friendRequests ?? 0;
+			unreadThreads.value = summary?.messages?.unreadThreadCount ?? 0;
+			friendRequests.value = summary?.friends?.receivedRequestCount ?? 0;
 		} catch {
 			// Only badges: the next minute tries again
 		}
@@ -35,15 +35,16 @@ export const useEternaltwinStore = defineStore('eternaltwin', () => {
 	}
 
 	function isFriend(userId: string): boolean {
-		return friends.value?.some(friend => friend.id === userId) ?? false;
+		return friends.value?.some(friend => friend.user.id === userId) ?? false;
 	}
 
 	/** Sends a friend request, or withdraws it. Both accounts are friends at once if they asked too. */
-	async function updateFriend(user: EternaltwinUser, action: 'Request' | 'Cancel'): Promise<FriendStatus> {
-		const status = await EternaltwinSocialService.updateFriend(user.id, action);
-		requested.value = requested.value.filter(id => id !== user.id);
-		if (status === 'RequestSent') requested.value.push(user.id);
-		if (status === 'Friend' && friends.value !== null && !isFriend(user.id)) friends.value.push(user);
+	async function updateFriend(userId: string, action: 'Request' | 'Cancel'): Promise<FriendStatus> {
+		const status = await EternaltwinSocialService.updateFriend(userId, action);
+		requested.value = requested.value.filter(id => id !== userId);
+		if (status === 'RequestSent') requested.value.push(userId);
+		// Not worth an error: the request went through
+		if (status === 'Friend' && !isFriend(userId)) await loadFriends().catch(() => undefined);
 		return status;
 	}
 

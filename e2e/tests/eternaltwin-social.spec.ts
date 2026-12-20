@@ -6,8 +6,19 @@ import { expect, test } from '../support/fixtures.js';
 const SOCIAL = '**/api/v1/eternaltwin-social';
 const CORS = { 'access-control-allow-origin': FRONT_URL, 'access-control-allow-credentials': 'true' };
 const PHONE = { width: 360, height: 740 };
-const BOBBY = { id: '28dbb0bf-0fdc-40fe-ae5a-dde193f9fea8', name: 'Bobby', isPlayer: false };
-const GRAMMAR = { depth: 4, emphasis: true, icons: [], links: ['https'], strong: true };
+const user = (id: string, name: string) => ({ type: 'User', id, display_name: { current: { value: name } } });
+const BOBBY = user('28dbb0bf-0fdc-40fe-ae5a-dde193f9fea8', 'Bobby');
+const FRIENDS = { items: [{ user: BOBBY, created_at: '2026-12-01T10:00:00.000Z', uses_app: false }] };
+const GRAMMAR = {
+	...Object.fromEntries(
+		'admin animation announcement bad big code collapse emphasis list mod quote rp sidenote spoiler strong strikethrough underline user'
+			.split(' ')
+			.map(flag => [flag, true])
+	),
+	depth: 4,
+	icons: [],
+	links: ['https']
+};
 
 /** Answers `handler`, and the preflight requests before it. */
 async function answer(
@@ -78,10 +89,17 @@ test('on a phone, the search is in the menu', async ({ page, player: _player, cr
 
 test('the friends are listed, and a member can be added', async ({ page, player: _player }) => {
 	const actions: unknown[] = [];
-	await answer(page, '/friends', () => ({ json: [BOBBY] }));
-	await answer(page, '/summary', () => ({ json: { unreadThreads: 2, friendRequests: 1 } }));
+	await answer(page, '/friends', () => ({ json: FRIENDS }));
+	await answer(page, '/summary', () => ({
+		json: {
+			user: { ...BOBBY, url: 'https://eternaltwin.org/users/x' },
+			notifications: null,
+			messages: { unread_thread_count: 2, url: 'https://eternaltwin.org/messages' },
+			friends: { received_request_count: 1, url: 'https://eternaltwin.org/friends' }
+		}
+	}));
 	await answer(page, '/users?*', () => ({
-		json: [{ ...BOBBY, id: 'aaaaaaaa-0000-4000-8000-000000000001', name: 'Zoe' }]
+		json: [{ id: 'aaaaaaaa-0000-4000-8000-000000000001', name: 'Zoe', url: 'https://eternaltwin.org/users/x' }]
 	}));
 	await answer(page, '/friends/*', route => {
 		actions.push(route.request().postDataJSON());
@@ -101,19 +119,22 @@ test('the friends are listed, and a member can be added', async ({ page, player:
 });
 
 test('a message is written on Eternaltwin, and what others wrote carries no script', async ({ page, player }) => {
-	const me = { id: player.id, name: player.name, isPlayer: true };
 	const thread = {
 		id: 'bbbbbbbb-0000-4000-8000-000000000001',
 		title: 'Salut',
-		lastMessageAt: '2026-12-01T10:00:00.000Z',
-		messageCount: 1,
-		unreadCount: 0,
-		isPinned: false,
-		isArchived: false,
-		participants: [me, BOBBY]
+		created_at: '2026-12-01T10:00:00.000Z',
+		last_message_at: '2026-12-01T10:00:00.000Z',
+		message_count: 1,
+		// Not the name of the player: `-` is not allowed in those of Eternaltwin
+		participants: [user(player.id, 'Alice'), BOBBY].map((member, i) => ({
+			user: member,
+			is_founder: i === 0,
+			is_removed: false
+		})),
+		self: { is_founder: true, is_removed: false, is_archived: false, is_pinned: false, unread_count: 0 }
 	};
 	const created: unknown[] = [];
-	await answer(page, '/friends', () => ({ json: [BOBBY] }));
+	await answer(page, '/friends', () => ({ json: FRIENDS }));
 	await answer(page, '/grammar', () => ({ json: GRAMMAR }));
 	await answer(page, '/threads*', route => {
 		if (route.request().method() === 'GET') {
@@ -124,19 +145,24 @@ test('a message is written on Eternaltwin, and what others wrote carries no scri
 	});
 	await answer(page, `/threads/${thread.id}`, () => ({
 		json: {
-			thread,
-			pinned: null,
-			canWrite: true,
-			grammar: GRAMMAR,
-			messages: [
-				{
-					id: 'cccccccc-0000-4000-8000-000000000001',
-					number: 1,
-					author: BOBBY,
-					createdAt: thread.lastMessageAt,
-					html: '<strong>Coucou</strong><img src=x onerror="window.hacked = true">'
-				}
-			]
+			players: [player.id],
+			page: {
+				thread,
+				pinned: null,
+				can_write: true,
+				grammar: GRAMMAR,
+				messages: [
+					{
+						id: 'cccccccc-0000-4000-8000-000000000001',
+						number: 1,
+						author: BOBBY,
+						created_at: thread.last_message_at,
+						html: '<strong>Coucou</strong><img src=x onerror="window.hacked = true">',
+						is_pinned: false,
+						is_collapsed: false
+					}
+				]
+			}
 		}
 	}));
 	await page.goto('/friends');
