@@ -332,7 +332,7 @@
 		"21": "Kabuki",
 		"22": "Dämonen-Kabuki",
 		"23": "Mahamuti",
-		"24": "Wespel",
+		"24": "Zeppel",
 		"25": "Tofufu",
 		"26": "Quetzu",
 		"27": "Smog",
@@ -348,7 +348,7 @@
 	"item": {
 		"name": {
 			"void_sphere": "Leerensphäre | Leerensphären",
-			"souffet_egg": "Wespel-Ei | Wespel-Eier",
+			"souffet_egg": "Zeppel-Ei | Zeppel-Eier",
 			"toufufu_baby": "Tofufu-Junges | Tofufu-Jungen",
 			"toufufu_baby_rare": "Seltenes Tofufu-Junges | Seltene Tofufu-Jungen",
 			"golden_napodino": "Gold-Napodino | Gold-Napodinos",
