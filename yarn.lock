@@ -823,24 +823,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/cli@npm:^0.17.7":
-  version: 0.17.7
-  resolution: "@eternaltwin/cli@npm:0.17.7"
+"@eternaltwin/cli@npm:^0.17.9":
+  version: 0.17.9
+  resolution: "@eternaltwin/cli@npm:0.17.9"
   dependencies:
-    "@eternaltwin/exe": "npm:0.17.7"
+    "@eternaltwin/exe": "npm:0.17.9"
     foreground-child: "npm:^3.1.1"
     tslib: "npm:^2.6.2"
   bin:
-    eternaltwin: ./bin/eternaltwin.mjs
-  checksum: 10/4db786cdc9729761f27c17c21d15f01355c02fbd4b0a3fb6236aede296db9a18127a785fac8316db92bbf077163f0b3be7d74c1b7945ce758361bf868fbfb6c2
+    eternaltwin: bin/eternaltwin.mjs
+  checksum: 10/cb857a680ea371e70aa3bc61192bdb1e289ba09f74a7d4e70422b8fd307bdf82f078c031a2a734dc40de23d4d66983a6fc8b819f38936413119a556c7eeca2c7
   languageName: node
   linkType: hard
 
-"@eternaltwin/client-node@npm:^0.17.7":
-  version: 0.17.7
-  resolution: "@eternaltwin/client-node@npm:0.17.7"
+"@eternaltwin/client-node@npm:^0.17.9":
+  version: 0.17.9
+  resolution: "@eternaltwin/client-node@npm:0.17.9"
   dependencies:
-    "@eternaltwin/core": "npm:^0.17.7"
+    "@eternaltwin/core": "npm:^0.17.9"
     "@types/jsonwebtoken": "npm:^9.0.2"
     axios: "npm:^1.20.0"
     jsonwebtoken: "npm:^9.0.2"
@@ -849,13 +849,13 @@ __metadata:
     kryo-search-params: "npm:^0.16.1"
     tslib: "npm:^2.6.2"
     url-join: "npm:^5.0.0"
-  checksum: 10/14d60621dd2620067af8f954c5866c3ee4b4195473b83ab79a501b2cfc8f8fe1d44b00c7580524d51056fd004539d5f3bc79e47dea7907a1e6137b4ecb4a2ea1
+  checksum: 10/191ec15b08286b12a2f1faa79bccb2e0ac018531cebdc2370111560dc9271a5459addfc60f899422ee5e2ded9bd83183fbb303177f9f51c73601f9b5e185f57a
   languageName: node
   linkType: hard
 
-"@eternaltwin/core@npm:0.17.7, @eternaltwin/core@npm:^0.17.7":
-  version: 0.17.7
-  resolution: "@eternaltwin/core@npm:0.17.7"
+"@eternaltwin/core@npm:0.17.9, @eternaltwin/core@npm:^0.17.9":
+  version: 0.17.9
+  resolution: "@eternaltwin/core@npm:0.17.9"
   dependencies:
     "@types/jsonwebtoken": "npm:^9.0.2"
     jsonwebtoken: "npm:^9.0.2"
@@ -863,7 +863,7 @@ __metadata:
     kryo-json: "npm:^0.16.1"
     rxjs: "npm:^7.8.1"
     tslib: "npm:^2.6.2"
-  checksum: 10/97b14f8ad66a6074345659d296d811ebb08a84b50fa981afc8c4173c9071c0401323541a8fc7a957345439c37a74436d45b56e93acb5900e81c897e17e9fbeca
+  checksum: 10/0d6c7d8880bf61b4a36e8ca17a64fd974f7dfa57b032af8b346f64bd16b8cfb6a227f32d921dd83267f63d64691baaaab3668cce985b6f6e17c07dd97600d30d
   languageName: node
   linkType: hard
 
@@ -907,50 +907,50 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/exe-x86_64-apple-darwin@npm:0.17.7":
-  version: 0.17.7
-  resolution: "@eternaltwin/exe-x86_64-apple-darwin@npm:0.17.7"
+"@eternaltwin/exe-x86_64-apple-darwin@npm:0.17.9":
+  version: 0.17.9
+  resolution: "@eternaltwin/exe-x86_64-apple-darwin@npm:0.17.9"
   bin:
-    eternaltwin-x86_64-apple-darwin: ./eternaltwin
+    eternaltwin-x86_64-apple-darwin: eternaltwin
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@eternaltwin/exe-x86_64-pc-windows-gnu@npm:0.17.7":
-  version: 0.17.7
-  resolution: "@eternaltwin/exe-x86_64-pc-windows-gnu@npm:0.17.7"
+"@eternaltwin/exe-x86_64-pc-windows-gnu@npm:0.17.9":
+  version: 0.17.9
+  resolution: "@eternaltwin/exe-x86_64-pc-windows-gnu@npm:0.17.9"
   bin:
-    eternaltwin-x86_64-pc-windows-gnu: ./eternaltwin.exe
+    eternaltwin-x86_64-pc-windows-gnu: eternaltwin.exe
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@eternaltwin/exe-x86_64-unknown-linux-gnu@npm:0.17.7":
-  version: 0.17.7
-  resolution: "@eternaltwin/exe-x86_64-unknown-linux-gnu@npm:0.17.7"
+"@eternaltwin/exe-x86_64-unknown-linux-gnu@npm:0.17.9":
+  version: 0.17.9
+  resolution: "@eternaltwin/exe-x86_64-unknown-linux-gnu@npm:0.17.9"
   bin:
-    eternaltwin-x86_64-unknown-linux-gnu: ./eternaltwin
+    eternaltwin-x86_64-unknown-linux-gnu: eternaltwin
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"@eternaltwin/exe-x86_64-unknown-linux-musl@npm:0.17.7":
-  version: 0.17.7
-  resolution: "@eternaltwin/exe-x86_64-unknown-linux-musl@npm:0.17.7"
+"@eternaltwin/exe-x86_64-unknown-linux-musl@npm:0.17.9":
+  version: 0.17.9
+  resolution: "@eternaltwin/exe-x86_64-unknown-linux-musl@npm:0.17.9"
   bin:
-    eternaltwin-x86_64-unknown-linux-musl: ./eternaltwin
+    eternaltwin-x86_64-unknown-linux-musl: eternaltwin
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"@eternaltwin/exe@npm:0.17.7":
-  version: 0.17.7
-  resolution: "@eternaltwin/exe@npm:0.17.7"
+"@eternaltwin/exe@npm:0.17.9":
+  version: 0.17.9
+  resolution: "@eternaltwin/exe@npm:0.17.9"
   dependencies:
-    "@eternaltwin/exe-x86_64-apple-darwin": "npm:0.17.7"
-    "@eternaltwin/exe-x86_64-pc-windows-gnu": "npm:0.17.7"
-    "@eternaltwin/exe-x86_64-unknown-linux-gnu": "npm:0.17.7"
-    "@eternaltwin/exe-x86_64-unknown-linux-musl": "npm:0.17.7"
+    "@eternaltwin/exe-x86_64-apple-darwin": "npm:0.17.9"
+    "@eternaltwin/exe-x86_64-pc-windows-gnu": "npm:0.17.9"
+    "@eternaltwin/exe-x86_64-unknown-linux-gnu": "npm:0.17.9"
+    "@eternaltwin/exe-x86_64-unknown-linux-musl": "npm:0.17.9"
     furi: "npm:^3.0.0"
     tslib: "npm:^2.6.2"
   dependenciesMeta:
@@ -962,7 +962,7 @@ __metadata:
       optional: true
     "@eternaltwin/exe-x86_64-unknown-linux-musl":
       optional: true
-  checksum: 10/5e36e414bc782a1f8dd59c61db3181a709272227751e0316fa16ae0f1f52b6782008a86cb2f4fb0872876cd27a0d15efbdac8e7c607a29d40e785a43da05c436
+  checksum: 10/9ed977beb86a1022f49d10429984dc5cc38a104116d410759ce7d564f0de95ca91c8e5758512bdeb7a0e621b01e44b7ea086dc3579812b24a4ca11f2cb6e2b13
   languageName: node
   linkType: hard
 
@@ -973,11 +973,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eternaltwin/oauth-client-http@npm:^0.17.7":
-  version: 0.17.7
-  resolution: "@eternaltwin/oauth-client-http@npm:0.17.7"
+"@eternaltwin/oauth-client-http@npm:^0.17.9":
+  version: 0.17.9
+  resolution: "@eternaltwin/oauth-client-http@npm:0.17.9"
   dependencies:
-    "@eternaltwin/core": "npm:0.17.7"
+    "@eternaltwin/core": "npm:0.17.9"
     "@types/auth-header": "npm:^1.0.6"
     "@types/jsonwebtoken": "npm:^9.0.10"
     "@types/jws": "npm:^3.2.11"
@@ -989,7 +989,7 @@ __metadata:
     kryo-json: "npm:^0.16.1"
     superagent: "npm:^10.3.0"
     tslib: "npm:^2.8.1"
-  checksum: 10/1f5fbe9ced72ed2a25b39e24beeba5ddd512388a0170e912f09e8885c08bde47042f4d0ed86de4261285890cee9ccda32b3305b4ba1f0ebdb12ee70b5b713dc3
+  checksum: 10/3c2f9ec3fafa850486cf4b0cb71b544e51933307735af099b3595fae412e1cf74074e7987aad8dfec1f783aab6fde67099f88824bda9309387c058e5d9b727d4
   languageName: node
   linkType: hard
 
@@ -6588,10 +6588,10 @@ __metadata:
   dependencies:
     "@drpg/core": "workspace:^"
     "@drpg/renderer": "workspace:^"
-    "@eternaltwin/client-node": "npm:^0.17.7"
-    "@eternaltwin/core": "npm:^0.17.7"
+    "@eternaltwin/client-node": "npm:^0.17.9"
+    "@eternaltwin/core": "npm:^0.17.9"
     "@eternaltwin/marktwin": "npm:^0.6.1"
-    "@eternaltwin/oauth-client-http": "npm:^0.17.7"
+    "@eternaltwin/oauth-client-http": "npm:^0.17.9"
     "@opentelemetry/api": "npm:^1.9.0"
     "@opentelemetry/exporter-trace-otlp-proto": "npm:^0.223.2"
     "@opentelemetry/instrumentation": "npm:^0.223.2"
@@ -6654,7 +6654,7 @@ __metadata:
   resolution: "ed-ui@workspace:ed-ui"
   dependencies:
     "@drpg/core": "workspace:^"
-    "@eternaltwin/core": "npm:^0.17.7"
+    "@eternaltwin/core": "npm:^0.17.9"
     "@eternaltwin/dinorpg_animations": "npm:^1.1.1"
     "@eternaltwin/marktwin": "npm:^0.6.1"
     "@pixi/filter-drop-shadow": "npm:^5.2.0"
@@ -7369,7 +7369,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "eternal-twin@workspace:Eternaltwin"
   dependencies:
-    "@eternaltwin/cli": "npm:^0.17.7"
+    "@eternaltwin/cli": "npm:^0.17.9"
   languageName: unknown
   linkType: soft
 
