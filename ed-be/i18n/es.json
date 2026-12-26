@@ -4,6 +4,16 @@
 	"clanEvent": {
 		"overlap": "Ya hay otro evento de clan en curso o programado."
 	},
+	"clanWarEvent": {
+		"rosterLocked": "La guerra de clanes llega a su fin: los miembros de este clan ya no pueden cambiar hasta que termine el evento.",
+		"donationsClosed": "Solo puedes dar ingredientes a tu clan durante una guerra de clanes.",
+		"noPlaces": "Selecciona al menos un lugar de guerra válido.",
+		"invalidDates": "La fecha de inicio o la duración no es válida, o el evento ya habría terminado.",
+		"invalidReward": "Esta recompensa no es una recompensa de guerra de clanes.",
+		"invalidSetting": "Ajuste {{setting}} no válido: debe ser un número entero entre {{min}} y {{max}}.",
+		"rebuildLifeTooHigh": "La vida de un castillo reconstruido no puede superar la de un castillo nuevo ({{max}}).",
+		"tooShort": "El evento es demasiado corto: una guerra dura {{hours}} horas, preparación incluida."
+	},
 	"clanChampionship": {
 		"notMonday": "El campeonato debe empezar un lunes.",
 		"noActive": "No hay ningún Campeonato de Clanes activo.",
@@ -107,7 +117,17 @@
 		"sameClan": "No puedes declarar la guerra a tu propio clan.",
 		"castleAlreadyBuilt": "El castillo de tu clan ya está construido.",
 		"notInDefense": "Este Dino no forma parte de la defensa del castillo.",
-		"outdatedDefense": "Defensa desactualizada"
+		"outdatedDefense": "Defensa desactualizada",
+		"noEvent": "No hay ninguna guerra de clanes en curso.",
+		"tooLate": "Es demasiado tarde para declarar una guerra: no terminaría antes del final del evento.",
+		"alreadyAtWar": "Tu clan ya está llevando a cabo un ataque.",
+		"truce": "Este clan acaba de reconstruir su castillo: una tregua lo protege durante {{hours}} h más.",
+		"assaultsNotStarted": "Tu clan todavía se está preparando: los asaltos comienzan en menos de {{hours}} h.",
+		"newMember": "Acabas de unirte a este clan: podrás atacar por él en menos de {{hours}} h.",
+		"warNotFound": "Esta guerra no existe.",
+		"notEnoughIngredientsForCastle": "Este castillo cuesta {{cost}} :gold:. Tu clan no tiene suficientes ingredientes en su tesoro para construirlo.",
+		"notEnoughIngredientsForScout": "Enviar exploradores cuesta {{cost}} :gold:. Tu clan no tiene suficientes ingredientes en su tesoro.",
+		"nothingToScout": "Tus exploradores ya no pueden reducir más la búsqueda."
 	},
 	"error": {
 		"notYourDinoz": "Este Dino no es tuyo.",

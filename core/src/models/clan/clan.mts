@@ -30,9 +30,10 @@ export type PlayerClanJoinRequest = Pick<ClanJoinRequest, 'id' | 'date'> & {
 };
 
 export interface AttackStatus {
-	id: number;
+	id: string;
+	/** End of the preparation: no assault before this date */
+	assaultsStartAt: string;
 	endsAt: string;
-	points: number;
 	defender: {
 		id: number;
 		name: string;
@@ -47,7 +48,10 @@ export interface Castle {
 	maxLife: number;
 	currentLife: number;
 	defender: Defender[];
+	/** Repairs in progress */
 	repairs: ClanCastleRepair[];
+	/** Truce after a rebuild */
+	protectedUntil: Date | null;
 	nextProspectorVisit: Date | null; // ISO datetime of the next prospector visit, member-only
 }
 

@@ -259,6 +259,11 @@ export type ClanJoinRequest = $Result.DefaultSelection<Prisma.$ClanJoinRequestPa
  */
 export type ClanWar = $Result.DefaultSelection<Prisma.$ClanWarPayload>
 /**
+ * Model ClanWarAssault
+ * 
+ */
+export type ClanWarAssault = $Result.DefaultSelection<Prisma.$ClanWarAssaultPayload>
+/**
  * Model ClanWarRanking
  * 
  */
@@ -595,6 +600,8 @@ export const LogType: {
   ClanWarCastleAttacked: 'ClanWarCastleAttacked',
   ClanWarCastleRepaired: 'ClanWarCastleRepaired',
   ClanWarResolved: 'ClanWarResolved',
+  ClanWarScouted: 'ClanWarScouted',
+  ClanWarEventClosed: 'ClanWarEventClosed',
   BypassGatheringGridUpdated: 'BypassGatheringGridUpdated'
 };
 
@@ -1362,6 +1369,16 @@ export class PrismaClient<
     * ```
     */
   get clanWar(): Prisma.ClanWarDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.clanWarAssault`: Exposes CRUD operations for the **ClanWarAssault** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ClanWarAssaults
+    * const clanWarAssaults = await prisma.clanWarAssault.findMany()
+    * ```
+    */
+  get clanWarAssault(): Prisma.ClanWarAssaultDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.clanWarRanking`: Exposes CRUD operations for the **ClanWarRanking** model.
@@ -2177,6 +2194,7 @@ export namespace Prisma {
     ClanCastleRepair: 'ClanCastleRepair',
     ClanJoinRequest: 'ClanJoinRequest',
     ClanWar: 'ClanWar',
+    ClanWarAssault: 'ClanWarAssault',
     ClanWarRanking: 'ClanWarRanking',
     ClanEvent: 'ClanEvent',
     ClanChampionshipRegistration: 'ClanChampionshipRegistration',
@@ -2224,7 +2242,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerSession" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "eventClosure" | "eventClanRanking" | "rankRewardTier" | "serverState" | "dungeonRun" | "dungeon"
+      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerSession" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarAssault" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "eventClosure" | "eventClanRanking" | "rankRewardTier" | "serverState" | "dungeonRun" | "dungeon"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5780,6 +5798,80 @@ export namespace Prisma {
           }
         }
       }
+      ClanWarAssault: {
+        payload: Prisma.$ClanWarAssaultPayload<ExtArgs>
+        fields: Prisma.ClanWarAssaultFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ClanWarAssaultFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ClanWarAssaultFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload>
+          }
+          findFirst: {
+            args: Prisma.ClanWarAssaultFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ClanWarAssaultFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload>
+          }
+          findMany: {
+            args: Prisma.ClanWarAssaultFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload>[]
+          }
+          create: {
+            args: Prisma.ClanWarAssaultCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload>
+          }
+          createMany: {
+            args: Prisma.ClanWarAssaultCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ClanWarAssaultCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload>[]
+          }
+          delete: {
+            args: Prisma.ClanWarAssaultDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload>
+          }
+          update: {
+            args: Prisma.ClanWarAssaultUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload>
+          }
+          deleteMany: {
+            args: Prisma.ClanWarAssaultDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ClanWarAssaultUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ClanWarAssaultUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload>[]
+          }
+          upsert: {
+            args: Prisma.ClanWarAssaultUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ClanWarAssaultPayload>
+          }
+          aggregate: {
+            args: Prisma.ClanWarAssaultAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateClanWarAssault>
+          }
+          groupBy: {
+            args: Prisma.ClanWarAssaultGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ClanWarAssaultGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ClanWarAssaultCountArgs<ExtArgs>
+            result: $Utils.Optional<ClanWarAssaultCountAggregateOutputType> | number
+          }
+        }
+      }
       ClanWarRanking: {
         payload: Prisma.$ClanWarRankingPayload<ExtArgs>
         fields: Prisma.ClanWarRankingFieldRefs
@@ -8319,6 +8411,7 @@ export namespace Prisma {
     clanCastleRepair?: ClanCastleRepairOmit
     clanJoinRequest?: ClanJoinRequestOmit
     clanWar?: ClanWarOmit
+    clanWarAssault?: ClanWarAssaultOmit
     clanWarRanking?: ClanWarRankingOmit
     clanEvent?: ClanEventOmit
     clanChampionshipRegistration?: ClanChampionshipRegistrationOmit
@@ -8811,6 +8904,7 @@ export namespace Prisma {
 
   export type PlayerCountOutputType = {
     ClanHistory: number
+    clanWarAssaults: number
     createdConversations: number
     Conversation: number
     logs: number
@@ -8849,6 +8943,7 @@ export namespace Prisma {
 
   export type PlayerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     ClanHistory?: boolean | PlayerCountOutputTypeCountClanHistoryArgs
+    clanWarAssaults?: boolean | PlayerCountOutputTypeCountClanWarAssaultsArgs
     createdConversations?: boolean | PlayerCountOutputTypeCountCreatedConversationsArgs
     Conversation?: boolean | PlayerCountOutputTypeCountConversationArgs
     logs?: boolean | PlayerCountOutputTypeCountLogsArgs
@@ -8901,6 +8996,13 @@ export namespace Prisma {
    */
   export type PlayerCountOutputTypeCountClanHistoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClanHistoryWhereInput
+  }
+
+  /**
+   * PlayerCountOutputType without action
+   */
+  export type PlayerCountOutputTypeCountClanWarAssaultsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClanWarAssaultWhereInput
   }
 
   /**
@@ -9474,6 +9576,37 @@ export namespace Prisma {
    */
   export type ClanCastleCountOutputTypeCountRepairsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClanCastleRepairWhereInput
+  }
+
+
+  /**
+   * Count Type ClanWarCountOutputType
+   */
+
+  export type ClanWarCountOutputType = {
+    assaults: number
+  }
+
+  export type ClanWarCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    assaults?: boolean | ClanWarCountOutputTypeCountAssaultsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ClanWarCountOutputType without action
+   */
+  export type ClanWarCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarCountOutputType
+     */
+    select?: ClanWarCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ClanWarCountOutputType without action
+   */
+  export type ClanWarCountOutputTypeCountAssaultsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClanWarAssaultWhereInput
   }
 
 
@@ -29620,6 +29753,7 @@ export namespace Prisma {
     ClanHistory?: boolean | Player$ClanHistoryArgs<ExtArgs>
     ClanJoinRequest?: boolean | Player$ClanJoinRequestArgs<ExtArgs>
     ClanMember?: boolean | Player$ClanMemberArgs<ExtArgs>
+    clanWarAssaults?: boolean | Player$clanWarAssaultsArgs<ExtArgs>
     createdConversations?: boolean | Player$createdConversationsArgs<ExtArgs>
     Conversation?: boolean | Player$ConversationArgs<ExtArgs>
     logs?: boolean | Player$logsArgs<ExtArgs>
@@ -29780,6 +29914,7 @@ export namespace Prisma {
     ClanHistory?: boolean | Player$ClanHistoryArgs<ExtArgs>
     ClanJoinRequest?: boolean | Player$ClanJoinRequestArgs<ExtArgs>
     ClanMember?: boolean | Player$ClanMemberArgs<ExtArgs>
+    clanWarAssaults?: boolean | Player$clanWarAssaultsArgs<ExtArgs>
     createdConversations?: boolean | Player$createdConversationsArgs<ExtArgs>
     Conversation?: boolean | Player$ConversationArgs<ExtArgs>
     logs?: boolean | Player$logsArgs<ExtArgs>
@@ -29837,6 +29972,7 @@ export namespace Prisma {
       ClanHistory: Prisma.$ClanHistoryPayload<ExtArgs>[]
       ClanJoinRequest: Prisma.$ClanJoinRequestPayload<ExtArgs> | null
       ClanMember: Prisma.$ClanMemberPayload<ExtArgs> | null
+      clanWarAssaults: Prisma.$ClanWarAssaultPayload<ExtArgs>[]
       createdConversations: Prisma.$ConversationPayload<ExtArgs>[]
       Conversation: Prisma.$ConversationPayload<ExtArgs>[]
       logs: Prisma.$LogPayload<ExtArgs>[]
@@ -30309,6 +30445,7 @@ export namespace Prisma {
     ClanHistory<T extends Player$ClanHistoryArgs<ExtArgs> = {}>(args?: Subset<T, Player$ClanHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     ClanJoinRequest<T extends Player$ClanJoinRequestArgs<ExtArgs> = {}>(args?: Subset<T, Player$ClanJoinRequestArgs<ExtArgs>>): Prisma__ClanJoinRequestClient<$Result.GetResult<Prisma.$ClanJoinRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     ClanMember<T extends Player$ClanMemberArgs<ExtArgs> = {}>(args?: Subset<T, Player$ClanMemberArgs<ExtArgs>>): Prisma__ClanMemberClient<$Result.GetResult<Prisma.$ClanMemberPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    clanWarAssaults<T extends Player$clanWarAssaultsArgs<ExtArgs> = {}>(args?: Subset<T, Player$clanWarAssaultsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     createdConversations<T extends Player$createdConversationsArgs<ExtArgs> = {}>(args?: Subset<T, Player$createdConversationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     Conversation<T extends Player$ConversationArgs<ExtArgs> = {}>(args?: Subset<T, Player$ConversationArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     logs<T extends Player$logsArgs<ExtArgs> = {}>(args?: Subset<T, Player$logsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -30916,6 +31053,30 @@ export namespace Prisma {
      */
     include?: ClanMemberInclude<ExtArgs> | null
     where?: ClanMemberWhereInput
+  }
+
+  /**
+   * Player.clanWarAssaults
+   */
+  export type Player$clanWarAssaultsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    where?: ClanWarAssaultWhereInput
+    orderBy?: ClanWarAssaultOrderByWithRelationInput | ClanWarAssaultOrderByWithRelationInput[]
+    cursor?: ClanWarAssaultWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ClanWarAssaultScalarFieldEnum | ClanWarAssaultScalarFieldEnum[]
   }
 
   /**
@@ -62867,6 +63028,7 @@ export namespace Prisma {
     maxLife: number | null
     currentLife: number | null
     defenseOrder: number | null
+    alertsSent: number | null
   }
 
   export type ClanCastleSumAggregateOutputType = {
@@ -62876,6 +63038,7 @@ export namespace Prisma {
     maxLife: number | null
     currentLife: number | null
     defenseOrder: number[]
+    alertsSent: number[]
   }
 
   export type ClanCastleMinAggregateOutputType = {
@@ -62884,6 +63047,7 @@ export namespace Prisma {
     placeId: number | null
     maxLife: number | null
     currentLife: number | null
+    protectedUntil: Date | null
   }
 
   export type ClanCastleMaxAggregateOutputType = {
@@ -62892,6 +63056,7 @@ export namespace Prisma {
     placeId: number | null
     maxLife: number | null
     currentLife: number | null
+    protectedUntil: Date | null
   }
 
   export type ClanCastleCountAggregateOutputType = {
@@ -62901,6 +63066,8 @@ export namespace Prisma {
     maxLife: number
     currentLife: number
     defenseOrder: number
+    protectedUntil: number
+    alertsSent: number
     _all: number
   }
 
@@ -62912,6 +63079,7 @@ export namespace Prisma {
     maxLife?: true
     currentLife?: true
     defenseOrder?: true
+    alertsSent?: true
   }
 
   export type ClanCastleSumAggregateInputType = {
@@ -62921,6 +63089,7 @@ export namespace Prisma {
     maxLife?: true
     currentLife?: true
     defenseOrder?: true
+    alertsSent?: true
   }
 
   export type ClanCastleMinAggregateInputType = {
@@ -62929,6 +63098,7 @@ export namespace Prisma {
     placeId?: true
     maxLife?: true
     currentLife?: true
+    protectedUntil?: true
   }
 
   export type ClanCastleMaxAggregateInputType = {
@@ -62937,6 +63107,7 @@ export namespace Prisma {
     placeId?: true
     maxLife?: true
     currentLife?: true
+    protectedUntil?: true
   }
 
   export type ClanCastleCountAggregateInputType = {
@@ -62946,6 +63117,8 @@ export namespace Prisma {
     maxLife?: true
     currentLife?: true
     defenseOrder?: true
+    protectedUntil?: true
+    alertsSent?: true
     _all?: true
   }
 
@@ -63042,6 +63215,8 @@ export namespace Prisma {
     maxLife: number
     currentLife: number
     defenseOrder: number[]
+    protectedUntil: Date | null
+    alertsSent: number[]
     _count: ClanCastleCountAggregateOutputType | null
     _avg: ClanCastleAvgAggregateOutputType | null
     _sum: ClanCastleSumAggregateOutputType | null
@@ -63070,6 +63245,8 @@ export namespace Prisma {
     maxLife?: boolean
     currentLife?: boolean
     defenseOrder?: boolean
+    protectedUntil?: boolean
+    alertsSent?: boolean
     clan?: boolean | ClanDefaultArgs<ExtArgs>
     defender?: boolean | ClanCastle$defenderArgs<ExtArgs>
     repairs?: boolean | ClanCastle$repairsArgs<ExtArgs>
@@ -63083,6 +63260,8 @@ export namespace Prisma {
     maxLife?: boolean
     currentLife?: boolean
     defenseOrder?: boolean
+    protectedUntil?: boolean
+    alertsSent?: boolean
     clan?: boolean | ClanDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clanCastle"]>
 
@@ -63093,6 +63272,8 @@ export namespace Prisma {
     maxLife?: boolean
     currentLife?: boolean
     defenseOrder?: boolean
+    protectedUntil?: boolean
+    alertsSent?: boolean
     clan?: boolean | ClanDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clanCastle"]>
 
@@ -63103,9 +63284,11 @@ export namespace Prisma {
     maxLife?: boolean
     currentLife?: boolean
     defenseOrder?: boolean
+    protectedUntil?: boolean
+    alertsSent?: boolean
   }
 
-  export type ClanCastleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clanId" | "placeId" | "maxLife" | "currentLife" | "defenseOrder", ExtArgs["result"]["clanCastle"]>
+  export type ClanCastleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clanId" | "placeId" | "maxLife" | "currentLife" | "defenseOrder" | "protectedUntil" | "alertsSent", ExtArgs["result"]["clanCastle"]>
   export type ClanCastleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     clan?: boolean | ClanDefaultArgs<ExtArgs>
     defender?: boolean | ClanCastle$defenderArgs<ExtArgs>
@@ -63133,6 +63316,14 @@ export namespace Prisma {
       maxLife: number
       currentLife: number
       defenseOrder: number[]
+      /**
+       * Truce after a rebuild: nobody can declare war on the clan before this date
+       */
+      protectedUntil: Date | null
+      /**
+       * Life thresholds (percent) already notified to the clan, reset when the castle is rebuilt
+       */
+      alertsSent: number[]
     }, ExtArgs["result"]["clanCastle"]>
     composites: {}
   }
@@ -63565,6 +63756,8 @@ export namespace Prisma {
     readonly maxLife: FieldRef<"ClanCastle", 'Int'>
     readonly currentLife: FieldRef<"ClanCastle", 'Int'>
     readonly defenseOrder: FieldRef<"ClanCastle", 'Int[]'>
+    readonly protectedUntil: FieldRef<"ClanCastle", 'DateTime'>
+    readonly alertsSent: FieldRef<"ClanCastle", 'Int[]'>
   }
     
 
@@ -64080,6 +64273,7 @@ export namespace Prisma {
     frequency: number | null
     totalTicks: number | null
     appliedTicks: number | null
+    finishedAt: Date | null
   }
 
   export type ClanCastleRepairMaxAggregateOutputType = {
@@ -64091,6 +64285,7 @@ export namespace Prisma {
     frequency: number | null
     totalTicks: number | null
     appliedTicks: number | null
+    finishedAt: Date | null
   }
 
   export type ClanCastleRepairCountAggregateOutputType = {
@@ -64102,6 +64297,7 @@ export namespace Prisma {
     frequency: number
     totalTicks: number
     appliedTicks: number
+    finishedAt: number
     _all: number
   }
 
@@ -64133,6 +64329,7 @@ export namespace Prisma {
     frequency?: true
     totalTicks?: true
     appliedTicks?: true
+    finishedAt?: true
   }
 
   export type ClanCastleRepairMaxAggregateInputType = {
@@ -64144,6 +64341,7 @@ export namespace Prisma {
     frequency?: true
     totalTicks?: true
     appliedTicks?: true
+    finishedAt?: true
   }
 
   export type ClanCastleRepairCountAggregateInputType = {
@@ -64155,6 +64353,7 @@ export namespace Prisma {
     frequency?: true
     totalTicks?: true
     appliedTicks?: true
+    finishedAt?: true
     _all?: true
   }
 
@@ -64253,6 +64452,7 @@ export namespace Prisma {
     frequency: number
     totalTicks: number
     appliedTicks: number
+    finishedAt: Date | null
     _count: ClanCastleRepairCountAggregateOutputType | null
     _avg: ClanCastleRepairAvgAggregateOutputType | null
     _sum: ClanCastleRepairSumAggregateOutputType | null
@@ -64283,6 +64483,7 @@ export namespace Prisma {
     frequency?: boolean
     totalTicks?: boolean
     appliedTicks?: boolean
+    finishedAt?: boolean
     castle?: boolean | ClanCastleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clanCastleRepair"]>
 
@@ -64295,6 +64496,7 @@ export namespace Prisma {
     frequency?: boolean
     totalTicks?: boolean
     appliedTicks?: boolean
+    finishedAt?: boolean
     castle?: boolean | ClanCastleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clanCastleRepair"]>
 
@@ -64307,6 +64509,7 @@ export namespace Prisma {
     frequency?: boolean
     totalTicks?: boolean
     appliedTicks?: boolean
+    finishedAt?: boolean
     castle?: boolean | ClanCastleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clanCastleRepair"]>
 
@@ -64319,9 +64522,10 @@ export namespace Prisma {
     frequency?: boolean
     totalTicks?: boolean
     appliedTicks?: boolean
+    finishedAt?: boolean
   }
 
-  export type ClanCastleRepairOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "castleId" | "startedAt" | "endsAt" | "hpPerTick" | "frequency" | "totalTicks" | "appliedTicks", ExtArgs["result"]["clanCastleRepair"]>
+  export type ClanCastleRepairOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "castleId" | "startedAt" | "endsAt" | "hpPerTick" | "frequency" | "totalTicks" | "appliedTicks" | "finishedAt", ExtArgs["result"]["clanCastleRepair"]>
   export type ClanCastleRepairInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     castle?: boolean | ClanCastleDefaultArgs<ExtArgs>
   }
@@ -64346,6 +64550,10 @@ export namespace Prisma {
       frequency: number
       totalTicks: number
       appliedTicks: number
+      /**
+       * Set when the repair stops, whatever the reason. Null = in progress
+       */
+      finishedAt: Date | null
     }, ExtArgs["result"]["clanCastleRepair"]>
     composites: {}
   }
@@ -64778,6 +64986,7 @@ export namespace Prisma {
     readonly frequency: FieldRef<"ClanCastleRepair", 'Int'>
     readonly totalTicks: FieldRef<"ClanCastleRepair", 'Int'>
     readonly appliedTicks: FieldRef<"ClanCastleRepair", 'Int'>
+    readonly finishedAt: FieldRef<"ClanCastleRepair", 'DateTime'>
   }
     
 
@@ -66326,12 +66535,20 @@ export namespace Prisma {
   export type ClanWarAvgAggregateOutputType = {
     attackerClanId: number | null
     defenderClanId: number | null
+    scoutedPlaces: number | null
+    cost: number | null
+    attackerPoints: number | null
+    defenderPoints: number | null
     winnerClanId: number | null
   }
 
   export type ClanWarSumAggregateOutputType = {
     attackerClanId: number | null
     defenderClanId: number | null
+    scoutedPlaces: number[]
+    cost: number | null
+    attackerPoints: number | null
+    defenderPoints: number | null
     winnerClanId: number | null
   }
 
@@ -66341,7 +66558,13 @@ export namespace Prisma {
     attackerClanId: number | null
     defenderClanId: number | null
     startedAt: Date | null
+    assaultsStartAt: Date | null
     endsAt: Date | null
+    endReason: string | null
+    cost: number | null
+    attackerPoints: number | null
+    defenderPoints: number | null
+    endingAlertSent: boolean | null
     isCastleDestroyed: boolean | null
     winnerClanId: number | null
   }
@@ -66352,7 +66575,13 @@ export namespace Prisma {
     attackerClanId: number | null
     defenderClanId: number | null
     startedAt: Date | null
+    assaultsStartAt: Date | null
     endsAt: Date | null
+    endReason: string | null
+    cost: number | null
+    attackerPoints: number | null
+    defenderPoints: number | null
+    endingAlertSent: boolean | null
     isCastleDestroyed: boolean | null
     winnerClanId: number | null
   }
@@ -66363,7 +66592,14 @@ export namespace Prisma {
     attackerClanId: number
     defenderClanId: number
     startedAt: number
+    assaultsStartAt: number
     endsAt: number
+    endReason: number
+    scoutedPlaces: number
+    cost: number
+    attackerPoints: number
+    defenderPoints: number
+    endingAlertSent: number
     isCastleDestroyed: number
     winnerClanId: number
     _all: number
@@ -66373,12 +66609,20 @@ export namespace Prisma {
   export type ClanWarAvgAggregateInputType = {
     attackerClanId?: true
     defenderClanId?: true
+    scoutedPlaces?: true
+    cost?: true
+    attackerPoints?: true
+    defenderPoints?: true
     winnerClanId?: true
   }
 
   export type ClanWarSumAggregateInputType = {
     attackerClanId?: true
     defenderClanId?: true
+    scoutedPlaces?: true
+    cost?: true
+    attackerPoints?: true
+    defenderPoints?: true
     winnerClanId?: true
   }
 
@@ -66388,7 +66632,13 @@ export namespace Prisma {
     attackerClanId?: true
     defenderClanId?: true
     startedAt?: true
+    assaultsStartAt?: true
     endsAt?: true
+    endReason?: true
+    cost?: true
+    attackerPoints?: true
+    defenderPoints?: true
+    endingAlertSent?: true
     isCastleDestroyed?: true
     winnerClanId?: true
   }
@@ -66399,7 +66649,13 @@ export namespace Prisma {
     attackerClanId?: true
     defenderClanId?: true
     startedAt?: true
+    assaultsStartAt?: true
     endsAt?: true
+    endReason?: true
+    cost?: true
+    attackerPoints?: true
+    defenderPoints?: true
+    endingAlertSent?: true
     isCastleDestroyed?: true
     winnerClanId?: true
   }
@@ -66410,7 +66666,14 @@ export namespace Prisma {
     attackerClanId?: true
     defenderClanId?: true
     startedAt?: true
+    assaultsStartAt?: true
     endsAt?: true
+    endReason?: true
+    scoutedPlaces?: true
+    cost?: true
+    attackerPoints?: true
+    defenderPoints?: true
+    endingAlertSent?: true
     isCastleDestroyed?: true
     winnerClanId?: true
     _all?: true
@@ -66508,7 +66771,14 @@ export namespace Prisma {
     attackerClanId: number
     defenderClanId: number
     startedAt: Date
+    assaultsStartAt: Date
     endsAt: Date
+    endReason: string | null
+    scoutedPlaces: number[]
+    cost: number
+    attackerPoints: number
+    defenderPoints: number
+    endingAlertSent: boolean
     isCastleDestroyed: boolean
     winnerClanId: number | null
     _count: ClanWarCountAggregateOutputType | null
@@ -66538,13 +66808,22 @@ export namespace Prisma {
     attackerClanId?: boolean
     defenderClanId?: boolean
     startedAt?: boolean
+    assaultsStartAt?: boolean
     endsAt?: boolean
+    endReason?: boolean
+    scoutedPlaces?: boolean
+    cost?: boolean
+    attackerPoints?: boolean
+    defenderPoints?: boolean
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: boolean
     event?: boolean | ClanEventDefaultArgs<ExtArgs>
     attacker?: boolean | ClanDefaultArgs<ExtArgs>
     defender?: boolean | ClanDefaultArgs<ExtArgs>
+    assaults?: boolean | ClanWar$assaultsArgs<ExtArgs>
     winner?: boolean | ClanWar$winnerArgs<ExtArgs>
+    _count?: boolean | ClanWarCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clanWar"]>
 
   export type ClanWarSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -66553,7 +66832,14 @@ export namespace Prisma {
     attackerClanId?: boolean
     defenderClanId?: boolean
     startedAt?: boolean
+    assaultsStartAt?: boolean
     endsAt?: boolean
+    endReason?: boolean
+    scoutedPlaces?: boolean
+    cost?: boolean
+    attackerPoints?: boolean
+    defenderPoints?: boolean
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: boolean
     event?: boolean | ClanEventDefaultArgs<ExtArgs>
@@ -66568,7 +66854,14 @@ export namespace Prisma {
     attackerClanId?: boolean
     defenderClanId?: boolean
     startedAt?: boolean
+    assaultsStartAt?: boolean
     endsAt?: boolean
+    endReason?: boolean
+    scoutedPlaces?: boolean
+    cost?: boolean
+    attackerPoints?: boolean
+    defenderPoints?: boolean
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: boolean
     event?: boolean | ClanEventDefaultArgs<ExtArgs>
@@ -66583,17 +66876,26 @@ export namespace Prisma {
     attackerClanId?: boolean
     defenderClanId?: boolean
     startedAt?: boolean
+    assaultsStartAt?: boolean
     endsAt?: boolean
+    endReason?: boolean
+    scoutedPlaces?: boolean
+    cost?: boolean
+    attackerPoints?: boolean
+    defenderPoints?: boolean
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: boolean
   }
 
-  export type ClanWarOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "attackerClanId" | "defenderClanId" | "startedAt" | "endsAt" | "isCastleDestroyed" | "winnerClanId", ExtArgs["result"]["clanWar"]>
+  export type ClanWarOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "attackerClanId" | "defenderClanId" | "startedAt" | "assaultsStartAt" | "endsAt" | "endReason" | "scoutedPlaces" | "cost" | "attackerPoints" | "defenderPoints" | "endingAlertSent" | "isCastleDestroyed" | "winnerClanId", ExtArgs["result"]["clanWar"]>
   export type ClanWarInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | ClanEventDefaultArgs<ExtArgs>
     attacker?: boolean | ClanDefaultArgs<ExtArgs>
     defender?: boolean | ClanDefaultArgs<ExtArgs>
+    assaults?: boolean | ClanWar$assaultsArgs<ExtArgs>
     winner?: boolean | ClanWar$winnerArgs<ExtArgs>
+    _count?: boolean | ClanWarCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClanWarIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | ClanEventDefaultArgs<ExtArgs>
@@ -66614,6 +66916,7 @@ export namespace Prisma {
       event: Prisma.$ClanEventPayload<ExtArgs>
       attacker: Prisma.$ClanPayload<ExtArgs>
       defender: Prisma.$ClanPayload<ExtArgs>
+      assaults: Prisma.$ClanWarAssaultPayload<ExtArgs>[]
       winner: Prisma.$ClanPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -66622,7 +66925,29 @@ export namespace Prisma {
       attackerClanId: number
       defenderClanId: number
       startedAt: Date
+      /**
+       * End of the preparation: no assault before this date
+       */
+      assaultsStartAt: Date
       endsAt: Date
+      /**
+       * castleDestroyed | expiration | forfeit | stolen | eventClosed. Null on the wars resolved before this column
+       */
+      endReason: string | null
+      /**
+       * Places the attacker knows not to hold the castle (scouts)
+       */
+      scoutedPlaces: number[]
+      /**
+       * Treasure value paid to declare the war, for the partial refund
+       */
+      cost: number
+      /**
+       * Reputation points won by each side at the resolution
+       */
+      attackerPoints: number
+      defenderPoints: number
+      endingAlertSent: boolean
       isCastleDestroyed: boolean
       winnerClanId: number | null
     }, ExtArgs["result"]["clanWar"]>
@@ -67022,6 +67347,7 @@ export namespace Prisma {
     event<T extends ClanEventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClanEventDefaultArgs<ExtArgs>>): Prisma__ClanEventClient<$Result.GetResult<Prisma.$ClanEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     attacker<T extends ClanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClanDefaultArgs<ExtArgs>>): Prisma__ClanClient<$Result.GetResult<Prisma.$ClanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     defender<T extends ClanDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClanDefaultArgs<ExtArgs>>): Prisma__ClanClient<$Result.GetResult<Prisma.$ClanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    assaults<T extends ClanWar$assaultsArgs<ExtArgs> = {}>(args?: Subset<T, ClanWar$assaultsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     winner<T extends ClanWar$winnerArgs<ExtArgs> = {}>(args?: Subset<T, ClanWar$winnerArgs<ExtArgs>>): Prisma__ClanClient<$Result.GetResult<Prisma.$ClanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -67057,7 +67383,14 @@ export namespace Prisma {
     readonly attackerClanId: FieldRef<"ClanWar", 'Int'>
     readonly defenderClanId: FieldRef<"ClanWar", 'Int'>
     readonly startedAt: FieldRef<"ClanWar", 'DateTime'>
+    readonly assaultsStartAt: FieldRef<"ClanWar", 'DateTime'>
     readonly endsAt: FieldRef<"ClanWar", 'DateTime'>
+    readonly endReason: FieldRef<"ClanWar", 'String'>
+    readonly scoutedPlaces: FieldRef<"ClanWar", 'Int[]'>
+    readonly cost: FieldRef<"ClanWar", 'Int'>
+    readonly attackerPoints: FieldRef<"ClanWar", 'Int'>
+    readonly defenderPoints: FieldRef<"ClanWar", 'Int'>
+    readonly endingAlertSent: FieldRef<"ClanWar", 'Boolean'>
     readonly isCastleDestroyed: FieldRef<"ClanWar", 'Boolean'>
     readonly winnerClanId: FieldRef<"ClanWar", 'Int'>
   }
@@ -67470,6 +67803,30 @@ export namespace Prisma {
   }
 
   /**
+   * ClanWar.assaults
+   */
+  export type ClanWar$assaultsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    where?: ClanWarAssaultWhereInput
+    orderBy?: ClanWarAssaultOrderByWithRelationInput | ClanWarAssaultOrderByWithRelationInput[]
+    cursor?: ClanWarAssaultWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ClanWarAssaultScalarFieldEnum | ClanWarAssaultScalarFieldEnum[]
+  }
+
+  /**
    * ClanWar.winner
    */
   export type ClanWar$winnerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -67508,6 +67865,1214 @@ export namespace Prisma {
 
 
   /**
+   * Model ClanWarAssault
+   */
+
+  export type AggregateClanWarAssault = {
+    _count: ClanWarAssaultCountAggregateOutputType | null
+    _avg: ClanWarAssaultAvgAggregateOutputType | null
+    _sum: ClanWarAssaultSumAggregateOutputType | null
+    _min: ClanWarAssaultMinAggregateOutputType | null
+    _max: ClanWarAssaultMaxAggregateOutputType | null
+  }
+
+  export type ClanWarAssaultAvgAggregateOutputType = {
+    id: number | null
+    damage: number | null
+    castleLifeAfter: number | null
+  }
+
+  export type ClanWarAssaultSumAggregateOutputType = {
+    id: number | null
+    damage: number | null
+    castleLifeAfter: number | null
+  }
+
+  export type ClanWarAssaultMinAggregateOutputType = {
+    id: number | null
+    warId: string | null
+    playerId: string | null
+    playerName: string | null
+    victory: boolean | null
+    damage: number | null
+    castleLifeAfter: number | null
+    archiveId: string | null
+    createdAt: Date | null
+  }
+
+  export type ClanWarAssaultMaxAggregateOutputType = {
+    id: number | null
+    warId: string | null
+    playerId: string | null
+    playerName: string | null
+    victory: boolean | null
+    damage: number | null
+    castleLifeAfter: number | null
+    archiveId: string | null
+    createdAt: Date | null
+  }
+
+  export type ClanWarAssaultCountAggregateOutputType = {
+    id: number
+    warId: number
+    playerId: number
+    playerName: number
+    victory: number
+    damage: number
+    castleLifeAfter: number
+    archiveId: number
+    defenderIds: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ClanWarAssaultAvgAggregateInputType = {
+    id?: true
+    damage?: true
+    castleLifeAfter?: true
+  }
+
+  export type ClanWarAssaultSumAggregateInputType = {
+    id?: true
+    damage?: true
+    castleLifeAfter?: true
+  }
+
+  export type ClanWarAssaultMinAggregateInputType = {
+    id?: true
+    warId?: true
+    playerId?: true
+    playerName?: true
+    victory?: true
+    damage?: true
+    castleLifeAfter?: true
+    archiveId?: true
+    createdAt?: true
+  }
+
+  export type ClanWarAssaultMaxAggregateInputType = {
+    id?: true
+    warId?: true
+    playerId?: true
+    playerName?: true
+    victory?: true
+    damage?: true
+    castleLifeAfter?: true
+    archiveId?: true
+    createdAt?: true
+  }
+
+  export type ClanWarAssaultCountAggregateInputType = {
+    id?: true
+    warId?: true
+    playerId?: true
+    playerName?: true
+    victory?: true
+    damage?: true
+    castleLifeAfter?: true
+    archiveId?: true
+    defenderIds?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ClanWarAssaultAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ClanWarAssault to aggregate.
+     */
+    where?: ClanWarAssaultWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClanWarAssaults to fetch.
+     */
+    orderBy?: ClanWarAssaultOrderByWithRelationInput | ClanWarAssaultOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ClanWarAssaultWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClanWarAssaults from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClanWarAssaults.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ClanWarAssaults
+    **/
+    _count?: true | ClanWarAssaultCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ClanWarAssaultAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ClanWarAssaultSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ClanWarAssaultMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ClanWarAssaultMaxAggregateInputType
+  }
+
+  export type GetClanWarAssaultAggregateType<T extends ClanWarAssaultAggregateArgs> = {
+        [P in keyof T & keyof AggregateClanWarAssault]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateClanWarAssault[P]>
+      : GetScalarType<T[P], AggregateClanWarAssault[P]>
+  }
+
+
+
+
+  export type ClanWarAssaultGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ClanWarAssaultWhereInput
+    orderBy?: ClanWarAssaultOrderByWithAggregationInput | ClanWarAssaultOrderByWithAggregationInput[]
+    by: ClanWarAssaultScalarFieldEnum[] | ClanWarAssaultScalarFieldEnum
+    having?: ClanWarAssaultScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ClanWarAssaultCountAggregateInputType | true
+    _avg?: ClanWarAssaultAvgAggregateInputType
+    _sum?: ClanWarAssaultSumAggregateInputType
+    _min?: ClanWarAssaultMinAggregateInputType
+    _max?: ClanWarAssaultMaxAggregateInputType
+  }
+
+  export type ClanWarAssaultGroupByOutputType = {
+    id: number
+    warId: string
+    playerId: string | null
+    playerName: string
+    victory: boolean
+    damage: number
+    castleLifeAfter: number
+    archiveId: string | null
+    defenderIds: string[]
+    createdAt: Date
+    _count: ClanWarAssaultCountAggregateOutputType | null
+    _avg: ClanWarAssaultAvgAggregateOutputType | null
+    _sum: ClanWarAssaultSumAggregateOutputType | null
+    _min: ClanWarAssaultMinAggregateOutputType | null
+    _max: ClanWarAssaultMaxAggregateOutputType | null
+  }
+
+  type GetClanWarAssaultGroupByPayload<T extends ClanWarAssaultGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ClanWarAssaultGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ClanWarAssaultGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ClanWarAssaultGroupByOutputType[P]>
+            : GetScalarType<T[P], ClanWarAssaultGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ClanWarAssaultSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    warId?: boolean
+    playerId?: boolean
+    playerName?: boolean
+    victory?: boolean
+    damage?: boolean
+    castleLifeAfter?: boolean
+    archiveId?: boolean
+    defenderIds?: boolean
+    createdAt?: boolean
+    war?: boolean | ClanWarDefaultArgs<ExtArgs>
+    player?: boolean | ClanWarAssault$playerArgs<ExtArgs>
+  }, ExtArgs["result"]["clanWarAssault"]>
+
+  export type ClanWarAssaultSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    warId?: boolean
+    playerId?: boolean
+    playerName?: boolean
+    victory?: boolean
+    damage?: boolean
+    castleLifeAfter?: boolean
+    archiveId?: boolean
+    defenderIds?: boolean
+    createdAt?: boolean
+    war?: boolean | ClanWarDefaultArgs<ExtArgs>
+    player?: boolean | ClanWarAssault$playerArgs<ExtArgs>
+  }, ExtArgs["result"]["clanWarAssault"]>
+
+  export type ClanWarAssaultSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    warId?: boolean
+    playerId?: boolean
+    playerName?: boolean
+    victory?: boolean
+    damage?: boolean
+    castleLifeAfter?: boolean
+    archiveId?: boolean
+    defenderIds?: boolean
+    createdAt?: boolean
+    war?: boolean | ClanWarDefaultArgs<ExtArgs>
+    player?: boolean | ClanWarAssault$playerArgs<ExtArgs>
+  }, ExtArgs["result"]["clanWarAssault"]>
+
+  export type ClanWarAssaultSelectScalar = {
+    id?: boolean
+    warId?: boolean
+    playerId?: boolean
+    playerName?: boolean
+    victory?: boolean
+    damage?: boolean
+    castleLifeAfter?: boolean
+    archiveId?: boolean
+    defenderIds?: boolean
+    createdAt?: boolean
+  }
+
+  export type ClanWarAssaultOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "warId" | "playerId" | "playerName" | "victory" | "damage" | "castleLifeAfter" | "archiveId" | "defenderIds" | "createdAt", ExtArgs["result"]["clanWarAssault"]>
+  export type ClanWarAssaultInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    war?: boolean | ClanWarDefaultArgs<ExtArgs>
+    player?: boolean | ClanWarAssault$playerArgs<ExtArgs>
+  }
+  export type ClanWarAssaultIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    war?: boolean | ClanWarDefaultArgs<ExtArgs>
+    player?: boolean | ClanWarAssault$playerArgs<ExtArgs>
+  }
+  export type ClanWarAssaultIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    war?: boolean | ClanWarDefaultArgs<ExtArgs>
+    player?: boolean | ClanWarAssault$playerArgs<ExtArgs>
+  }
+
+  export type $ClanWarAssaultPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ClanWarAssault"
+    objects: {
+      war: Prisma.$ClanWarPayload<ExtArgs>
+      player: Prisma.$PlayerPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      warId: string
+      playerId: string | null
+      /**
+       * Snapshot, kept when the player is deleted
+       */
+      playerName: string
+      victory: boolean
+      damage: number
+      castleLifeAfter: number
+      archiveId: string | null
+      /**
+       * Owners of the dinoz that defended
+       */
+      defenderIds: string[]
+      createdAt: Date
+    }, ExtArgs["result"]["clanWarAssault"]>
+    composites: {}
+  }
+
+  type ClanWarAssaultGetPayload<S extends boolean | null | undefined | ClanWarAssaultDefaultArgs> = $Result.GetResult<Prisma.$ClanWarAssaultPayload, S>
+
+  type ClanWarAssaultCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ClanWarAssaultFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: ClanWarAssaultCountAggregateInputType | true
+    }
+
+  export interface ClanWarAssaultDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ClanWarAssault'], meta: { name: 'ClanWarAssault' } }
+    /**
+     * Find zero or one ClanWarAssault that matches the filter.
+     * @param {ClanWarAssaultFindUniqueArgs} args - Arguments to find a ClanWarAssault
+     * @example
+     * // Get one ClanWarAssault
+     * const clanWarAssault = await prisma.clanWarAssault.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ClanWarAssaultFindUniqueArgs>(args: SelectSubset<T, ClanWarAssaultFindUniqueArgs<ExtArgs>>): Prisma__ClanWarAssaultClient<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ClanWarAssault that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ClanWarAssaultFindUniqueOrThrowArgs} args - Arguments to find a ClanWarAssault
+     * @example
+     * // Get one ClanWarAssault
+     * const clanWarAssault = await prisma.clanWarAssault.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ClanWarAssaultFindUniqueOrThrowArgs>(args: SelectSubset<T, ClanWarAssaultFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ClanWarAssaultClient<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ClanWarAssault that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClanWarAssaultFindFirstArgs} args - Arguments to find a ClanWarAssault
+     * @example
+     * // Get one ClanWarAssault
+     * const clanWarAssault = await prisma.clanWarAssault.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ClanWarAssaultFindFirstArgs>(args?: SelectSubset<T, ClanWarAssaultFindFirstArgs<ExtArgs>>): Prisma__ClanWarAssaultClient<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ClanWarAssault that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClanWarAssaultFindFirstOrThrowArgs} args - Arguments to find a ClanWarAssault
+     * @example
+     * // Get one ClanWarAssault
+     * const clanWarAssault = await prisma.clanWarAssault.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ClanWarAssaultFindFirstOrThrowArgs>(args?: SelectSubset<T, ClanWarAssaultFindFirstOrThrowArgs<ExtArgs>>): Prisma__ClanWarAssaultClient<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ClanWarAssaults that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClanWarAssaultFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ClanWarAssaults
+     * const clanWarAssaults = await prisma.clanWarAssault.findMany()
+     * 
+     * // Get first 10 ClanWarAssaults
+     * const clanWarAssaults = await prisma.clanWarAssault.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const clanWarAssaultWithIdOnly = await prisma.clanWarAssault.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ClanWarAssaultFindManyArgs>(args?: SelectSubset<T, ClanWarAssaultFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ClanWarAssault.
+     * @param {ClanWarAssaultCreateArgs} args - Arguments to create a ClanWarAssault.
+     * @example
+     * // Create one ClanWarAssault
+     * const ClanWarAssault = await prisma.clanWarAssault.create({
+     *   data: {
+     *     // ... data to create a ClanWarAssault
+     *   }
+     * })
+     * 
+     */
+    create<T extends ClanWarAssaultCreateArgs>(args: SelectSubset<T, ClanWarAssaultCreateArgs<ExtArgs>>): Prisma__ClanWarAssaultClient<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ClanWarAssaults.
+     * @param {ClanWarAssaultCreateManyArgs} args - Arguments to create many ClanWarAssaults.
+     * @example
+     * // Create many ClanWarAssaults
+     * const clanWarAssault = await prisma.clanWarAssault.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ClanWarAssaultCreateManyArgs>(args?: SelectSubset<T, ClanWarAssaultCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ClanWarAssaults and returns the data saved in the database.
+     * @param {ClanWarAssaultCreateManyAndReturnArgs} args - Arguments to create many ClanWarAssaults.
+     * @example
+     * // Create many ClanWarAssaults
+     * const clanWarAssault = await prisma.clanWarAssault.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ClanWarAssaults and only return the `id`
+     * const clanWarAssaultWithIdOnly = await prisma.clanWarAssault.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ClanWarAssaultCreateManyAndReturnArgs>(args?: SelectSubset<T, ClanWarAssaultCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ClanWarAssault.
+     * @param {ClanWarAssaultDeleteArgs} args - Arguments to delete one ClanWarAssault.
+     * @example
+     * // Delete one ClanWarAssault
+     * const ClanWarAssault = await prisma.clanWarAssault.delete({
+     *   where: {
+     *     // ... filter to delete one ClanWarAssault
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ClanWarAssaultDeleteArgs>(args: SelectSubset<T, ClanWarAssaultDeleteArgs<ExtArgs>>): Prisma__ClanWarAssaultClient<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ClanWarAssault.
+     * @param {ClanWarAssaultUpdateArgs} args - Arguments to update one ClanWarAssault.
+     * @example
+     * // Update one ClanWarAssault
+     * const clanWarAssault = await prisma.clanWarAssault.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ClanWarAssaultUpdateArgs>(args: SelectSubset<T, ClanWarAssaultUpdateArgs<ExtArgs>>): Prisma__ClanWarAssaultClient<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ClanWarAssaults.
+     * @param {ClanWarAssaultDeleteManyArgs} args - Arguments to filter ClanWarAssaults to delete.
+     * @example
+     * // Delete a few ClanWarAssaults
+     * const { count } = await prisma.clanWarAssault.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ClanWarAssaultDeleteManyArgs>(args?: SelectSubset<T, ClanWarAssaultDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ClanWarAssaults.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClanWarAssaultUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ClanWarAssaults
+     * const clanWarAssault = await prisma.clanWarAssault.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ClanWarAssaultUpdateManyArgs>(args: SelectSubset<T, ClanWarAssaultUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ClanWarAssaults and returns the data updated in the database.
+     * @param {ClanWarAssaultUpdateManyAndReturnArgs} args - Arguments to update many ClanWarAssaults.
+     * @example
+     * // Update many ClanWarAssaults
+     * const clanWarAssault = await prisma.clanWarAssault.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ClanWarAssaults and only return the `id`
+     * const clanWarAssaultWithIdOnly = await prisma.clanWarAssault.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ClanWarAssaultUpdateManyAndReturnArgs>(args: SelectSubset<T, ClanWarAssaultUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ClanWarAssault.
+     * @param {ClanWarAssaultUpsertArgs} args - Arguments to update or create a ClanWarAssault.
+     * @example
+     * // Update or create a ClanWarAssault
+     * const clanWarAssault = await prisma.clanWarAssault.upsert({
+     *   create: {
+     *     // ... data to create a ClanWarAssault
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ClanWarAssault we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ClanWarAssaultUpsertArgs>(args: SelectSubset<T, ClanWarAssaultUpsertArgs<ExtArgs>>): Prisma__ClanWarAssaultClient<$Result.GetResult<Prisma.$ClanWarAssaultPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ClanWarAssaults.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClanWarAssaultCountArgs} args - Arguments to filter ClanWarAssaults to count.
+     * @example
+     * // Count the number of ClanWarAssaults
+     * const count = await prisma.clanWarAssault.count({
+     *   where: {
+     *     // ... the filter for the ClanWarAssaults we want to count
+     *   }
+     * })
+    **/
+    count<T extends ClanWarAssaultCountArgs>(
+      args?: Subset<T, ClanWarAssaultCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ClanWarAssaultCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ClanWarAssault.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClanWarAssaultAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ClanWarAssaultAggregateArgs>(args: Subset<T, ClanWarAssaultAggregateArgs>): Prisma.PrismaPromise<GetClanWarAssaultAggregateType<T>>
+
+    /**
+     * Group by ClanWarAssault.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ClanWarAssaultGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ClanWarAssaultGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ClanWarAssaultGroupByArgs['orderBy'] }
+        : { orderBy?: ClanWarAssaultGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ClanWarAssaultGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetClanWarAssaultGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ClanWarAssault model
+   */
+  readonly fields: ClanWarAssaultFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ClanWarAssault.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ClanWarAssaultClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    war<T extends ClanWarDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClanWarDefaultArgs<ExtArgs>>): Prisma__ClanWarClient<$Result.GetResult<Prisma.$ClanWarPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    player<T extends ClanWarAssault$playerArgs<ExtArgs> = {}>(args?: Subset<T, ClanWarAssault$playerArgs<ExtArgs>>): Prisma__PlayerClient<$Result.GetResult<Prisma.$PlayerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ClanWarAssault model
+   */
+  interface ClanWarAssaultFieldRefs {
+    readonly id: FieldRef<"ClanWarAssault", 'Int'>
+    readonly warId: FieldRef<"ClanWarAssault", 'String'>
+    readonly playerId: FieldRef<"ClanWarAssault", 'String'>
+    readonly playerName: FieldRef<"ClanWarAssault", 'String'>
+    readonly victory: FieldRef<"ClanWarAssault", 'Boolean'>
+    readonly damage: FieldRef<"ClanWarAssault", 'Int'>
+    readonly castleLifeAfter: FieldRef<"ClanWarAssault", 'Int'>
+    readonly archiveId: FieldRef<"ClanWarAssault", 'String'>
+    readonly defenderIds: FieldRef<"ClanWarAssault", 'String[]'>
+    readonly createdAt: FieldRef<"ClanWarAssault", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ClanWarAssault findUnique
+   */
+  export type ClanWarAssaultFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    /**
+     * Filter, which ClanWarAssault to fetch.
+     */
+    where: ClanWarAssaultWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * ClanWarAssault findUniqueOrThrow
+   */
+  export type ClanWarAssaultFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    /**
+     * Filter, which ClanWarAssault to fetch.
+     */
+    where: ClanWarAssaultWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * ClanWarAssault findFirst
+   */
+  export type ClanWarAssaultFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    /**
+     * Filter, which ClanWarAssault to fetch.
+     */
+    where?: ClanWarAssaultWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClanWarAssaults to fetch.
+     */
+    orderBy?: ClanWarAssaultOrderByWithRelationInput | ClanWarAssaultOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ClanWarAssaults.
+     */
+    cursor?: ClanWarAssaultWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClanWarAssaults from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClanWarAssaults.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ClanWarAssaults.
+     */
+    distinct?: ClanWarAssaultScalarFieldEnum | ClanWarAssaultScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * ClanWarAssault findFirstOrThrow
+   */
+  export type ClanWarAssaultFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    /**
+     * Filter, which ClanWarAssault to fetch.
+     */
+    where?: ClanWarAssaultWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClanWarAssaults to fetch.
+     */
+    orderBy?: ClanWarAssaultOrderByWithRelationInput | ClanWarAssaultOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ClanWarAssaults.
+     */
+    cursor?: ClanWarAssaultWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClanWarAssaults from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClanWarAssaults.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ClanWarAssaults.
+     */
+    distinct?: ClanWarAssaultScalarFieldEnum | ClanWarAssaultScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * ClanWarAssault findMany
+   */
+  export type ClanWarAssaultFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    /**
+     * Filter, which ClanWarAssaults to fetch.
+     */
+    where?: ClanWarAssaultWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ClanWarAssaults to fetch.
+     */
+    orderBy?: ClanWarAssaultOrderByWithRelationInput | ClanWarAssaultOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ClanWarAssaults.
+     */
+    cursor?: ClanWarAssaultWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ClanWarAssaults from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ClanWarAssaults.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ClanWarAssaults.
+     */
+    distinct?: ClanWarAssaultScalarFieldEnum | ClanWarAssaultScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * ClanWarAssault create
+   */
+  export type ClanWarAssaultCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ClanWarAssault.
+     */
+    data: XOR<ClanWarAssaultCreateInput, ClanWarAssaultUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * ClanWarAssault createMany
+   */
+  export type ClanWarAssaultCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ClanWarAssaults.
+     */
+    data: ClanWarAssaultCreateManyInput | ClanWarAssaultCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ClanWarAssault createManyAndReturn
+   */
+  export type ClanWarAssaultCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * The data used to create many ClanWarAssaults.
+     */
+    data: ClanWarAssaultCreateManyInput | ClanWarAssaultCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ClanWarAssault update
+   */
+  export type ClanWarAssaultUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ClanWarAssault.
+     */
+    data: XOR<ClanWarAssaultUpdateInput, ClanWarAssaultUncheckedUpdateInput>
+    /**
+     * Choose, which ClanWarAssault to update.
+     */
+    where: ClanWarAssaultWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * ClanWarAssault updateMany
+   */
+  export type ClanWarAssaultUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ClanWarAssaults.
+     */
+    data: XOR<ClanWarAssaultUpdateManyMutationInput, ClanWarAssaultUncheckedUpdateManyInput>
+    /**
+     * Filter which ClanWarAssaults to update
+     */
+    where?: ClanWarAssaultWhereInput
+    /**
+     * Limit how many ClanWarAssaults to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ClanWarAssault updateManyAndReturn
+   */
+  export type ClanWarAssaultUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * The data used to update ClanWarAssaults.
+     */
+    data: XOR<ClanWarAssaultUpdateManyMutationInput, ClanWarAssaultUncheckedUpdateManyInput>
+    /**
+     * Filter which ClanWarAssaults to update
+     */
+    where?: ClanWarAssaultWhereInput
+    /**
+     * Limit how many ClanWarAssaults to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ClanWarAssault upsert
+   */
+  export type ClanWarAssaultUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ClanWarAssault to update in case it exists.
+     */
+    where: ClanWarAssaultWhereUniqueInput
+    /**
+     * In case the ClanWarAssault found by the `where` argument doesn't exist, create a new ClanWarAssault with this data.
+     */
+    create: XOR<ClanWarAssaultCreateInput, ClanWarAssaultUncheckedCreateInput>
+    /**
+     * In case the ClanWarAssault was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ClanWarAssaultUpdateInput, ClanWarAssaultUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * ClanWarAssault delete
+   */
+  export type ClanWarAssaultDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+    /**
+     * Filter which ClanWarAssault to delete.
+     */
+    where: ClanWarAssaultWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * ClanWarAssault deleteMany
+   */
+  export type ClanWarAssaultDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ClanWarAssaults to delete
+     */
+    where?: ClanWarAssaultWhereInput
+    /**
+     * Limit how many ClanWarAssaults to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ClanWarAssault.player
+   */
+  export type ClanWarAssault$playerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Player
+     */
+    select?: PlayerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Player
+     */
+    omit?: PlayerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PlayerInclude<ExtArgs> | null
+    where?: PlayerWhereInput
+  }
+
+  /**
+   * ClanWarAssault without action
+   */
+  export type ClanWarAssaultDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClanWarAssault
+     */
+    select?: ClanWarAssaultSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClanWarAssault
+     */
+    omit?: ClanWarAssaultOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClanWarAssaultInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model ClanWarRanking
    */
 
@@ -67528,6 +69093,7 @@ export namespace Prisma {
     castleDownStreak: number | null
     totalPWin: number | null
     totalPLost: number | null
+    repelledAssaults: number | null
   }
 
   export type ClanWarRankingSumAggregateOutputType = {
@@ -67539,6 +69105,7 @@ export namespace Prisma {
     castleDownStreak: number | null
     totalPWin: number | null
     totalPLost: number | null
+    repelledAssaults: number | null
   }
 
   export type ClanWarRankingMinAggregateOutputType = {
@@ -67551,6 +69118,7 @@ export namespace Prisma {
     castleDownStreak: number | null
     totalPWin: number | null
     totalPLost: number | null
+    repelledAssaults: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -67565,6 +69133,7 @@ export namespace Prisma {
     castleDownStreak: number | null
     totalPWin: number | null
     totalPLost: number | null
+    repelledAssaults: number | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -67579,6 +69148,7 @@ export namespace Prisma {
     castleDownStreak: number
     totalPWin: number
     totalPLost: number
+    repelledAssaults: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -67594,6 +69164,7 @@ export namespace Prisma {
     castleDownStreak?: true
     totalPWin?: true
     totalPLost?: true
+    repelledAssaults?: true
   }
 
   export type ClanWarRankingSumAggregateInputType = {
@@ -67605,6 +69176,7 @@ export namespace Prisma {
     castleDownStreak?: true
     totalPWin?: true
     totalPLost?: true
+    repelledAssaults?: true
   }
 
   export type ClanWarRankingMinAggregateInputType = {
@@ -67617,6 +69189,7 @@ export namespace Prisma {
     castleDownStreak?: true
     totalPWin?: true
     totalPLost?: true
+    repelledAssaults?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -67631,6 +69204,7 @@ export namespace Prisma {
     castleDownStreak?: true
     totalPWin?: true
     totalPLost?: true
+    repelledAssaults?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -67645,6 +69219,7 @@ export namespace Prisma {
     castleDownStreak?: true
     totalPWin?: true
     totalPLost?: true
+    repelledAssaults?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -67746,6 +69321,7 @@ export namespace Prisma {
     castleDownStreak: number
     totalPWin: number
     totalPLost: number
+    repelledAssaults: number
     createdAt: Date
     updatedAt: Date
     _count: ClanWarRankingCountAggregateOutputType | null
@@ -67779,6 +69355,7 @@ export namespace Prisma {
     castleDownStreak?: boolean
     totalPWin?: boolean
     totalPLost?: boolean
+    repelledAssaults?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     clan?: boolean | ClanDefaultArgs<ExtArgs>
@@ -67795,6 +69372,7 @@ export namespace Prisma {
     castleDownStreak?: boolean
     totalPWin?: boolean
     totalPLost?: boolean
+    repelledAssaults?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     clan?: boolean | ClanDefaultArgs<ExtArgs>
@@ -67811,6 +69389,7 @@ export namespace Prisma {
     castleDownStreak?: boolean
     totalPWin?: boolean
     totalPLost?: boolean
+    repelledAssaults?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     clan?: boolean | ClanDefaultArgs<ExtArgs>
@@ -67827,11 +69406,12 @@ export namespace Prisma {
     castleDownStreak?: boolean
     totalPWin?: boolean
     totalPLost?: boolean
+    repelledAssaults?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ClanWarRankingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clanId" | "eventId" | "reputation" | "downtimeCount" | "castleStandingStreak" | "castleDownStreak" | "totalPWin" | "totalPLost" | "createdAt" | "updatedAt", ExtArgs["result"]["clanWarRanking"]>
+  export type ClanWarRankingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clanId" | "eventId" | "reputation" | "downtimeCount" | "castleStandingStreak" | "castleDownStreak" | "totalPWin" | "totalPLost" | "repelledAssaults" | "createdAt" | "updatedAt", ExtArgs["result"]["clanWarRanking"]>
   export type ClanWarRankingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     clan?: boolean | ClanDefaultArgs<ExtArgs>
     event?: boolean | ClanEventDefaultArgs<ExtArgs>
@@ -67861,6 +69441,10 @@ export namespace Prisma {
       castleDownStreak: number
       totalPWin: number
       totalPLost: number
+      /**
+       * Assaults repelled by the clan, one reputation point each (capped per war)
+       */
+      repelledAssaults: number
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["clanWarRanking"]>
@@ -68297,6 +69881,7 @@ export namespace Prisma {
     readonly castleDownStreak: FieldRef<"ClanWarRanking", 'Int'>
     readonly totalPWin: FieldRef<"ClanWarRanking", 'Int'>
     readonly totalPLost: FieldRef<"ClanWarRanking", 'Int'>
+    readonly repelledAssaults: FieldRef<"ClanWarRanking", 'Int'>
     readonly createdAt: FieldRef<"ClanWarRanking", 'DateTime'>
     readonly updatedAt: FieldRef<"ClanWarRanking", 'DateTime'>
   }
@@ -68743,6 +70328,8 @@ export namespace Prisma {
     startDate: Date | null
     endDate: Date | null
     config: string | null
+    closedAt: Date | null
+    results: string | null
   }
 
   export type ClanEventMaxAggregateOutputType = {
@@ -68751,6 +70338,8 @@ export namespace Prisma {
     startDate: Date | null
     endDate: Date | null
     config: string | null
+    closedAt: Date | null
+    results: string | null
   }
 
   export type ClanEventCountAggregateOutputType = {
@@ -68759,6 +70348,8 @@ export namespace Prisma {
     startDate: number
     endDate: number
     config: number
+    closedAt: number
+    results: number
     _all: number
   }
 
@@ -68769,6 +70360,8 @@ export namespace Prisma {
     startDate?: true
     endDate?: true
     config?: true
+    closedAt?: true
+    results?: true
   }
 
   export type ClanEventMaxAggregateInputType = {
@@ -68777,6 +70370,8 @@ export namespace Prisma {
     startDate?: true
     endDate?: true
     config?: true
+    closedAt?: true
+    results?: true
   }
 
   export type ClanEventCountAggregateInputType = {
@@ -68785,6 +70380,8 @@ export namespace Prisma {
     startDate?: true
     endDate?: true
     config?: true
+    closedAt?: true
+    results?: true
     _all?: true
   }
 
@@ -68866,6 +70463,8 @@ export namespace Prisma {
     startDate: Date
     endDate: Date
     config: string
+    closedAt: Date | null
+    results: string | null
     _count: ClanEventCountAggregateOutputType | null
     _min: ClanEventMinAggregateOutputType | null
     _max: ClanEventMaxAggregateOutputType | null
@@ -68891,6 +70490,8 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     config?: boolean
+    closedAt?: boolean
+    results?: boolean
     clanWarRankings?: boolean | ClanEvent$clanWarRankingsArgs<ExtArgs>
     clanWars?: boolean | ClanEvent$clanWarsArgs<ExtArgs>
     championshipRegistrations?: boolean | ClanEvent$championshipRegistrationsArgs<ExtArgs>
@@ -68904,6 +70505,8 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     config?: boolean
+    closedAt?: boolean
+    results?: boolean
   }, ExtArgs["result"]["clanEvent"]>
 
   export type ClanEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -68912,6 +70515,8 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     config?: boolean
+    closedAt?: boolean
+    results?: boolean
   }, ExtArgs["result"]["clanEvent"]>
 
   export type ClanEventSelectScalar = {
@@ -68920,9 +70525,11 @@ export namespace Prisma {
     startDate?: boolean
     endDate?: boolean
     config?: boolean
+    closedAt?: boolean
+    results?: boolean
   }
 
-  export type ClanEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventType" | "startDate" | "endDate" | "config", ExtArgs["result"]["clanEvent"]>
+  export type ClanEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventType" | "startDate" | "endDate" | "config" | "closedAt" | "results", ExtArgs["result"]["clanEvent"]>
   export type ClanEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     clanWarRankings?: boolean | ClanEvent$clanWarRankingsArgs<ExtArgs>
     clanWars?: boolean | ClanEvent$clanWarsArgs<ExtArgs>
@@ -68947,6 +70554,14 @@ export namespace Prisma {
       startDate: Date
       endDate: Date
       config: string
+      /**
+       * Set once by the closure of a war event (final ranking frozen, rewards paid, castles reset)
+       */
+      closedAt: Date | null
+      /**
+       * Hall of fame of a closed war event: JSON text of WarHallOfFame
+       */
+      results: string | null
     }, ExtArgs["result"]["clanEvent"]>
     composites: {}
   }
@@ -69379,6 +70994,8 @@ export namespace Prisma {
     readonly startDate: FieldRef<"ClanEvent", 'DateTime'>
     readonly endDate: FieldRef<"ClanEvent", 'DateTime'>
     readonly config: FieldRef<"ClanEvent", 'String'>
+    readonly closedAt: FieldRef<"ClanEvent", 'DateTime'>
+    readonly results: FieldRef<"ClanEvent", 'String'>
   }
     
 
@@ -106409,7 +108026,9 @@ export namespace Prisma {
     placeId: 'placeId',
     maxLife: 'maxLife',
     currentLife: 'currentLife',
-    defenseOrder: 'defenseOrder'
+    defenseOrder: 'defenseOrder',
+    protectedUntil: 'protectedUntil',
+    alertsSent: 'alertsSent'
   };
 
   export type ClanCastleScalarFieldEnum = (typeof ClanCastleScalarFieldEnum)[keyof typeof ClanCastleScalarFieldEnum]
@@ -106423,7 +108042,8 @@ export namespace Prisma {
     hpPerTick: 'hpPerTick',
     frequency: 'frequency',
     totalTicks: 'totalTicks',
-    appliedTicks: 'appliedTicks'
+    appliedTicks: 'appliedTicks',
+    finishedAt: 'finishedAt'
   };
 
   export type ClanCastleRepairScalarFieldEnum = (typeof ClanCastleRepairScalarFieldEnum)[keyof typeof ClanCastleRepairScalarFieldEnum]
@@ -106445,12 +108065,35 @@ export namespace Prisma {
     attackerClanId: 'attackerClanId',
     defenderClanId: 'defenderClanId',
     startedAt: 'startedAt',
+    assaultsStartAt: 'assaultsStartAt',
     endsAt: 'endsAt',
+    endReason: 'endReason',
+    scoutedPlaces: 'scoutedPlaces',
+    cost: 'cost',
+    attackerPoints: 'attackerPoints',
+    defenderPoints: 'defenderPoints',
+    endingAlertSent: 'endingAlertSent',
     isCastleDestroyed: 'isCastleDestroyed',
     winnerClanId: 'winnerClanId'
   };
 
   export type ClanWarScalarFieldEnum = (typeof ClanWarScalarFieldEnum)[keyof typeof ClanWarScalarFieldEnum]
+
+
+  export const ClanWarAssaultScalarFieldEnum: {
+    id: 'id',
+    warId: 'warId',
+    playerId: 'playerId',
+    playerName: 'playerName',
+    victory: 'victory',
+    damage: 'damage',
+    castleLifeAfter: 'castleLifeAfter',
+    archiveId: 'archiveId',
+    defenderIds: 'defenderIds',
+    createdAt: 'createdAt'
+  };
+
+  export type ClanWarAssaultScalarFieldEnum = (typeof ClanWarAssaultScalarFieldEnum)[keyof typeof ClanWarAssaultScalarFieldEnum]
 
 
   export const ClanWarRankingScalarFieldEnum: {
@@ -106463,6 +108106,7 @@ export namespace Prisma {
     castleDownStreak: 'castleDownStreak',
     totalPWin: 'totalPWin',
     totalPLost: 'totalPLost',
+    repelledAssaults: 'repelledAssaults',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -106475,7 +108119,9 @@ export namespace Prisma {
     eventType: 'eventType',
     startDate: 'startDate',
     endDate: 'endDate',
-    config: 'config'
+    config: 'config',
+    closedAt: 'closedAt',
+    results: 'results'
   };
 
   export type ClanEventScalarFieldEnum = (typeof ClanEventScalarFieldEnum)[keyof typeof ClanEventScalarFieldEnum]
@@ -108515,6 +110161,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryListRelationFilter
     ClanJoinRequest?: XOR<ClanJoinRequestNullableScalarRelationFilter, ClanJoinRequestWhereInput> | null
     ClanMember?: XOR<ClanMemberNullableScalarRelationFilter, ClanMemberWhereInput> | null
+    clanWarAssaults?: ClanWarAssaultListRelationFilter
     createdConversations?: ConversationListRelationFilter
     Conversation?: ConversationListRelationFilter
     logs?: LogListRelationFilter
@@ -108594,6 +110241,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryOrderByRelationAggregateInput
     ClanJoinRequest?: ClanJoinRequestOrderByWithRelationInput
     ClanMember?: ClanMemberOrderByWithRelationInput
+    clanWarAssaults?: ClanWarAssaultOrderByRelationAggregateInput
     createdConversations?: ConversationOrderByRelationAggregateInput
     Conversation?: ConversationOrderByRelationAggregateInput
     logs?: LogOrderByRelationAggregateInput
@@ -108676,6 +110324,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryListRelationFilter
     ClanJoinRequest?: XOR<ClanJoinRequestNullableScalarRelationFilter, ClanJoinRequestWhereInput> | null
     ClanMember?: XOR<ClanMemberNullableScalarRelationFilter, ClanMemberWhereInput> | null
+    clanWarAssaults?: ClanWarAssaultListRelationFilter
     createdConversations?: ConversationListRelationFilter
     Conversation?: ConversationListRelationFilter
     logs?: LogListRelationFilter
@@ -110474,6 +112123,8 @@ export namespace Prisma {
     maxLife?: IntFilter<"ClanCastle"> | number
     currentLife?: IntFilter<"ClanCastle"> | number
     defenseOrder?: IntNullableListFilter<"ClanCastle">
+    protectedUntil?: DateTimeNullableFilter<"ClanCastle"> | Date | string | null
+    alertsSent?: IntNullableListFilter<"ClanCastle">
     clan?: XOR<ClanScalarRelationFilter, ClanWhereInput>
     defender?: DinozListRelationFilter
     repairs?: ClanCastleRepairListRelationFilter
@@ -110486,6 +112137,8 @@ export namespace Prisma {
     maxLife?: SortOrder
     currentLife?: SortOrder
     defenseOrder?: SortOrder
+    protectedUntil?: SortOrderInput | SortOrder
+    alertsSent?: SortOrder
     clan?: ClanOrderByWithRelationInput
     defender?: DinozOrderByRelationAggregateInput
     repairs?: ClanCastleRepairOrderByRelationAggregateInput
@@ -110501,6 +112154,8 @@ export namespace Prisma {
     maxLife?: IntFilter<"ClanCastle"> | number
     currentLife?: IntFilter<"ClanCastle"> | number
     defenseOrder?: IntNullableListFilter<"ClanCastle">
+    protectedUntil?: DateTimeNullableFilter<"ClanCastle"> | Date | string | null
+    alertsSent?: IntNullableListFilter<"ClanCastle">
     clan?: XOR<ClanScalarRelationFilter, ClanWhereInput>
     defender?: DinozListRelationFilter
     repairs?: ClanCastleRepairListRelationFilter
@@ -110513,6 +112168,8 @@ export namespace Prisma {
     maxLife?: SortOrder
     currentLife?: SortOrder
     defenseOrder?: SortOrder
+    protectedUntil?: SortOrderInput | SortOrder
+    alertsSent?: SortOrder
     _count?: ClanCastleCountOrderByAggregateInput
     _avg?: ClanCastleAvgOrderByAggregateInput
     _max?: ClanCastleMaxOrderByAggregateInput
@@ -110530,6 +112187,8 @@ export namespace Prisma {
     maxLife?: IntWithAggregatesFilter<"ClanCastle"> | number
     currentLife?: IntWithAggregatesFilter<"ClanCastle"> | number
     defenseOrder?: IntNullableListFilter<"ClanCastle">
+    protectedUntil?: DateTimeNullableWithAggregatesFilter<"ClanCastle"> | Date | string | null
+    alertsSent?: IntNullableListFilter<"ClanCastle">
   }
 
   export type ClanCastleRepairWhereInput = {
@@ -110544,6 +112203,7 @@ export namespace Prisma {
     frequency?: IntFilter<"ClanCastleRepair"> | number
     totalTicks?: IntFilter<"ClanCastleRepair"> | number
     appliedTicks?: IntFilter<"ClanCastleRepair"> | number
+    finishedAt?: DateTimeNullableFilter<"ClanCastleRepair"> | Date | string | null
     castle?: XOR<ClanCastleScalarRelationFilter, ClanCastleWhereInput>
   }
 
@@ -110556,6 +112216,7 @@ export namespace Prisma {
     frequency?: SortOrder
     totalTicks?: SortOrder
     appliedTicks?: SortOrder
+    finishedAt?: SortOrderInput | SortOrder
     castle?: ClanCastleOrderByWithRelationInput
   }
 
@@ -110571,6 +112232,7 @@ export namespace Prisma {
     frequency?: IntFilter<"ClanCastleRepair"> | number
     totalTicks?: IntFilter<"ClanCastleRepair"> | number
     appliedTicks?: IntFilter<"ClanCastleRepair"> | number
+    finishedAt?: DateTimeNullableFilter<"ClanCastleRepair"> | Date | string | null
     castle?: XOR<ClanCastleScalarRelationFilter, ClanCastleWhereInput>
   }, "id">
 
@@ -110583,6 +112245,7 @@ export namespace Prisma {
     frequency?: SortOrder
     totalTicks?: SortOrder
     appliedTicks?: SortOrder
+    finishedAt?: SortOrderInput | SortOrder
     _count?: ClanCastleRepairCountOrderByAggregateInput
     _avg?: ClanCastleRepairAvgOrderByAggregateInput
     _max?: ClanCastleRepairMaxOrderByAggregateInput
@@ -110602,6 +112265,7 @@ export namespace Prisma {
     frequency?: IntWithAggregatesFilter<"ClanCastleRepair"> | number
     totalTicks?: IntWithAggregatesFilter<"ClanCastleRepair"> | number
     appliedTicks?: IntWithAggregatesFilter<"ClanCastleRepair"> | number
+    finishedAt?: DateTimeNullableWithAggregatesFilter<"ClanCastleRepair"> | Date | string | null
   }
 
   export type ClanJoinRequestWhereInput = {
@@ -110668,12 +112332,20 @@ export namespace Prisma {
     attackerClanId?: IntFilter<"ClanWar"> | number
     defenderClanId?: IntFilter<"ClanWar"> | number
     startedAt?: DateTimeFilter<"ClanWar"> | Date | string
+    assaultsStartAt?: DateTimeFilter<"ClanWar"> | Date | string
     endsAt?: DateTimeFilter<"ClanWar"> | Date | string
+    endReason?: StringNullableFilter<"ClanWar"> | string | null
+    scoutedPlaces?: IntNullableListFilter<"ClanWar">
+    cost?: IntFilter<"ClanWar"> | number
+    attackerPoints?: IntFilter<"ClanWar"> | number
+    defenderPoints?: IntFilter<"ClanWar"> | number
+    endingAlertSent?: BoolFilter<"ClanWar"> | boolean
     isCastleDestroyed?: BoolFilter<"ClanWar"> | boolean
     winnerClanId?: IntNullableFilter<"ClanWar"> | number | null
     event?: XOR<ClanEventScalarRelationFilter, ClanEventWhereInput>
     attacker?: XOR<ClanScalarRelationFilter, ClanWhereInput>
     defender?: XOR<ClanScalarRelationFilter, ClanWhereInput>
+    assaults?: ClanWarAssaultListRelationFilter
     winner?: XOR<ClanNullableScalarRelationFilter, ClanWhereInput> | null
   }
 
@@ -110683,12 +112355,20 @@ export namespace Prisma {
     attackerClanId?: SortOrder
     defenderClanId?: SortOrder
     startedAt?: SortOrder
+    assaultsStartAt?: SortOrder
     endsAt?: SortOrder
+    endReason?: SortOrderInput | SortOrder
+    scoutedPlaces?: SortOrder
+    cost?: SortOrder
+    attackerPoints?: SortOrder
+    defenderPoints?: SortOrder
+    endingAlertSent?: SortOrder
     isCastleDestroyed?: SortOrder
     winnerClanId?: SortOrderInput | SortOrder
     event?: ClanEventOrderByWithRelationInput
     attacker?: ClanOrderByWithRelationInput
     defender?: ClanOrderByWithRelationInput
+    assaults?: ClanWarAssaultOrderByRelationAggregateInput
     winner?: ClanOrderByWithRelationInput
   }
 
@@ -110701,12 +112381,20 @@ export namespace Prisma {
     attackerClanId?: IntFilter<"ClanWar"> | number
     defenderClanId?: IntFilter<"ClanWar"> | number
     startedAt?: DateTimeFilter<"ClanWar"> | Date | string
+    assaultsStartAt?: DateTimeFilter<"ClanWar"> | Date | string
     endsAt?: DateTimeFilter<"ClanWar"> | Date | string
+    endReason?: StringNullableFilter<"ClanWar"> | string | null
+    scoutedPlaces?: IntNullableListFilter<"ClanWar">
+    cost?: IntFilter<"ClanWar"> | number
+    attackerPoints?: IntFilter<"ClanWar"> | number
+    defenderPoints?: IntFilter<"ClanWar"> | number
+    endingAlertSent?: BoolFilter<"ClanWar"> | boolean
     isCastleDestroyed?: BoolFilter<"ClanWar"> | boolean
     winnerClanId?: IntNullableFilter<"ClanWar"> | number | null
     event?: XOR<ClanEventScalarRelationFilter, ClanEventWhereInput>
     attacker?: XOR<ClanScalarRelationFilter, ClanWhereInput>
     defender?: XOR<ClanScalarRelationFilter, ClanWhereInput>
+    assaults?: ClanWarAssaultListRelationFilter
     winner?: XOR<ClanNullableScalarRelationFilter, ClanWhereInput> | null
   }, "id">
 
@@ -110716,7 +112404,14 @@ export namespace Prisma {
     attackerClanId?: SortOrder
     defenderClanId?: SortOrder
     startedAt?: SortOrder
+    assaultsStartAt?: SortOrder
     endsAt?: SortOrder
+    endReason?: SortOrderInput | SortOrder
+    scoutedPlaces?: SortOrder
+    cost?: SortOrder
+    attackerPoints?: SortOrder
+    defenderPoints?: SortOrder
+    endingAlertSent?: SortOrder
     isCastleDestroyed?: SortOrder
     winnerClanId?: SortOrderInput | SortOrder
     _count?: ClanWarCountOrderByAggregateInput
@@ -110735,9 +112430,101 @@ export namespace Prisma {
     attackerClanId?: IntWithAggregatesFilter<"ClanWar"> | number
     defenderClanId?: IntWithAggregatesFilter<"ClanWar"> | number
     startedAt?: DateTimeWithAggregatesFilter<"ClanWar"> | Date | string
+    assaultsStartAt?: DateTimeWithAggregatesFilter<"ClanWar"> | Date | string
     endsAt?: DateTimeWithAggregatesFilter<"ClanWar"> | Date | string
+    endReason?: StringNullableWithAggregatesFilter<"ClanWar"> | string | null
+    scoutedPlaces?: IntNullableListFilter<"ClanWar">
+    cost?: IntWithAggregatesFilter<"ClanWar"> | number
+    attackerPoints?: IntWithAggregatesFilter<"ClanWar"> | number
+    defenderPoints?: IntWithAggregatesFilter<"ClanWar"> | number
+    endingAlertSent?: BoolWithAggregatesFilter<"ClanWar"> | boolean
     isCastleDestroyed?: BoolWithAggregatesFilter<"ClanWar"> | boolean
     winnerClanId?: IntNullableWithAggregatesFilter<"ClanWar"> | number | null
+  }
+
+  export type ClanWarAssaultWhereInput = {
+    AND?: ClanWarAssaultWhereInput | ClanWarAssaultWhereInput[]
+    OR?: ClanWarAssaultWhereInput[]
+    NOT?: ClanWarAssaultWhereInput | ClanWarAssaultWhereInput[]
+    id?: IntFilter<"ClanWarAssault"> | number
+    warId?: UuidFilter<"ClanWarAssault"> | string
+    playerId?: UuidNullableFilter<"ClanWarAssault"> | string | null
+    playerName?: StringFilter<"ClanWarAssault"> | string
+    victory?: BoolFilter<"ClanWarAssault"> | boolean
+    damage?: IntFilter<"ClanWarAssault"> | number
+    castleLifeAfter?: IntFilter<"ClanWarAssault"> | number
+    archiveId?: StringNullableFilter<"ClanWarAssault"> | string | null
+    defenderIds?: StringNullableListFilter<"ClanWarAssault">
+    createdAt?: DateTimeFilter<"ClanWarAssault"> | Date | string
+    war?: XOR<ClanWarScalarRelationFilter, ClanWarWhereInput>
+    player?: XOR<PlayerNullableScalarRelationFilter, PlayerWhereInput> | null
+  }
+
+  export type ClanWarAssaultOrderByWithRelationInput = {
+    id?: SortOrder
+    warId?: SortOrder
+    playerId?: SortOrderInput | SortOrder
+    playerName?: SortOrder
+    victory?: SortOrder
+    damage?: SortOrder
+    castleLifeAfter?: SortOrder
+    archiveId?: SortOrderInput | SortOrder
+    defenderIds?: SortOrder
+    createdAt?: SortOrder
+    war?: ClanWarOrderByWithRelationInput
+    player?: PlayerOrderByWithRelationInput
+  }
+
+  export type ClanWarAssaultWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: ClanWarAssaultWhereInput | ClanWarAssaultWhereInput[]
+    OR?: ClanWarAssaultWhereInput[]
+    NOT?: ClanWarAssaultWhereInput | ClanWarAssaultWhereInput[]
+    warId?: UuidFilter<"ClanWarAssault"> | string
+    playerId?: UuidNullableFilter<"ClanWarAssault"> | string | null
+    playerName?: StringFilter<"ClanWarAssault"> | string
+    victory?: BoolFilter<"ClanWarAssault"> | boolean
+    damage?: IntFilter<"ClanWarAssault"> | number
+    castleLifeAfter?: IntFilter<"ClanWarAssault"> | number
+    archiveId?: StringNullableFilter<"ClanWarAssault"> | string | null
+    defenderIds?: StringNullableListFilter<"ClanWarAssault">
+    createdAt?: DateTimeFilter<"ClanWarAssault"> | Date | string
+    war?: XOR<ClanWarScalarRelationFilter, ClanWarWhereInput>
+    player?: XOR<PlayerNullableScalarRelationFilter, PlayerWhereInput> | null
+  }, "id">
+
+  export type ClanWarAssaultOrderByWithAggregationInput = {
+    id?: SortOrder
+    warId?: SortOrder
+    playerId?: SortOrderInput | SortOrder
+    playerName?: SortOrder
+    victory?: SortOrder
+    damage?: SortOrder
+    castleLifeAfter?: SortOrder
+    archiveId?: SortOrderInput | SortOrder
+    defenderIds?: SortOrder
+    createdAt?: SortOrder
+    _count?: ClanWarAssaultCountOrderByAggregateInput
+    _avg?: ClanWarAssaultAvgOrderByAggregateInput
+    _max?: ClanWarAssaultMaxOrderByAggregateInput
+    _min?: ClanWarAssaultMinOrderByAggregateInput
+    _sum?: ClanWarAssaultSumOrderByAggregateInput
+  }
+
+  export type ClanWarAssaultScalarWhereWithAggregatesInput = {
+    AND?: ClanWarAssaultScalarWhereWithAggregatesInput | ClanWarAssaultScalarWhereWithAggregatesInput[]
+    OR?: ClanWarAssaultScalarWhereWithAggregatesInput[]
+    NOT?: ClanWarAssaultScalarWhereWithAggregatesInput | ClanWarAssaultScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ClanWarAssault"> | number
+    warId?: UuidWithAggregatesFilter<"ClanWarAssault"> | string
+    playerId?: UuidNullableWithAggregatesFilter<"ClanWarAssault"> | string | null
+    playerName?: StringWithAggregatesFilter<"ClanWarAssault"> | string
+    victory?: BoolWithAggregatesFilter<"ClanWarAssault"> | boolean
+    damage?: IntWithAggregatesFilter<"ClanWarAssault"> | number
+    castleLifeAfter?: IntWithAggregatesFilter<"ClanWarAssault"> | number
+    archiveId?: StringNullableWithAggregatesFilter<"ClanWarAssault"> | string | null
+    defenderIds?: StringNullableListFilter<"ClanWarAssault">
+    createdAt?: DateTimeWithAggregatesFilter<"ClanWarAssault"> | Date | string
   }
 
   export type ClanWarRankingWhereInput = {
@@ -110753,6 +112540,7 @@ export namespace Prisma {
     castleDownStreak?: IntFilter<"ClanWarRanking"> | number
     totalPWin?: IntFilter<"ClanWarRanking"> | number
     totalPLost?: IntFilter<"ClanWarRanking"> | number
+    repelledAssaults?: IntFilter<"ClanWarRanking"> | number
     createdAt?: DateTimeFilter<"ClanWarRanking"> | Date | string
     updatedAt?: DateTimeFilter<"ClanWarRanking"> | Date | string
     clan?: XOR<ClanScalarRelationFilter, ClanWhereInput>
@@ -110769,6 +112557,7 @@ export namespace Prisma {
     castleDownStreak?: SortOrder
     totalPWin?: SortOrder
     totalPLost?: SortOrder
+    repelledAssaults?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     clan?: ClanOrderByWithRelationInput
@@ -110789,6 +112578,7 @@ export namespace Prisma {
     castleDownStreak?: IntFilter<"ClanWarRanking"> | number
     totalPWin?: IntFilter<"ClanWarRanking"> | number
     totalPLost?: IntFilter<"ClanWarRanking"> | number
+    repelledAssaults?: IntFilter<"ClanWarRanking"> | number
     createdAt?: DateTimeFilter<"ClanWarRanking"> | Date | string
     updatedAt?: DateTimeFilter<"ClanWarRanking"> | Date | string
     clan?: XOR<ClanScalarRelationFilter, ClanWhereInput>
@@ -110805,6 +112595,7 @@ export namespace Prisma {
     castleDownStreak?: SortOrder
     totalPWin?: SortOrder
     totalPLost?: SortOrder
+    repelledAssaults?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ClanWarRankingCountOrderByAggregateInput
@@ -110827,6 +112618,7 @@ export namespace Prisma {
     castleDownStreak?: IntWithAggregatesFilter<"ClanWarRanking"> | number
     totalPWin?: IntWithAggregatesFilter<"ClanWarRanking"> | number
     totalPLost?: IntWithAggregatesFilter<"ClanWarRanking"> | number
+    repelledAssaults?: IntWithAggregatesFilter<"ClanWarRanking"> | number
     createdAt?: DateTimeWithAggregatesFilter<"ClanWarRanking"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"ClanWarRanking"> | Date | string
   }
@@ -110840,6 +112632,8 @@ export namespace Prisma {
     startDate?: DateTimeFilter<"ClanEvent"> | Date | string
     endDate?: DateTimeFilter<"ClanEvent"> | Date | string
     config?: StringFilter<"ClanEvent"> | string
+    closedAt?: DateTimeNullableFilter<"ClanEvent"> | Date | string | null
+    results?: StringNullableFilter<"ClanEvent"> | string | null
     clanWarRankings?: ClanWarRankingListRelationFilter
     clanWars?: ClanWarListRelationFilter
     championshipRegistrations?: ClanChampionshipRegistrationListRelationFilter
@@ -110852,6 +112646,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     config?: SortOrder
+    closedAt?: SortOrderInput | SortOrder
+    results?: SortOrderInput | SortOrder
     clanWarRankings?: ClanWarRankingOrderByRelationAggregateInput
     clanWars?: ClanWarOrderByRelationAggregateInput
     championshipRegistrations?: ClanChampionshipRegistrationOrderByRelationAggregateInput
@@ -110867,6 +112663,8 @@ export namespace Prisma {
     startDate?: DateTimeFilter<"ClanEvent"> | Date | string
     endDate?: DateTimeFilter<"ClanEvent"> | Date | string
     config?: StringFilter<"ClanEvent"> | string
+    closedAt?: DateTimeNullableFilter<"ClanEvent"> | Date | string | null
+    results?: StringNullableFilter<"ClanEvent"> | string | null
     clanWarRankings?: ClanWarRankingListRelationFilter
     clanWars?: ClanWarListRelationFilter
     championshipRegistrations?: ClanChampionshipRegistrationListRelationFilter
@@ -110879,6 +112677,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     config?: SortOrder
+    closedAt?: SortOrderInput | SortOrder
+    results?: SortOrderInput | SortOrder
     _count?: ClanEventCountOrderByAggregateInput
     _max?: ClanEventMaxOrderByAggregateInput
     _min?: ClanEventMinOrderByAggregateInput
@@ -110893,6 +112693,8 @@ export namespace Prisma {
     startDate?: DateTimeWithAggregatesFilter<"ClanEvent"> | Date | string
     endDate?: DateTimeWithAggregatesFilter<"ClanEvent"> | Date | string
     config?: StringWithAggregatesFilter<"ClanEvent"> | string
+    closedAt?: DateTimeNullableWithAggregatesFilter<"ClanEvent"> | Date | string | null
+    results?: StringNullableWithAggregatesFilter<"ClanEvent"> | string | null
   }
 
   export type ClanChampionshipRegistrationWhereInput = {
@@ -114414,6 +116216,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -114492,6 +116295,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -114568,6 +116372,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -114646,6 +116451,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -116360,6 +118166,8 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
+    protectedUntil?: Date | string | null
+    alertsSent?: ClanCastleCreatealertsSentInput | number[]
     clan: ClanCreateNestedOneWithoutCastleInput
     defender?: DinozCreateNestedManyWithoutCastleInput
     repairs?: ClanCastleRepairCreateNestedManyWithoutCastleInput
@@ -116372,6 +118180,8 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
+    protectedUntil?: Date | string | null
+    alertsSent?: ClanCastleCreatealertsSentInput | number[]
     defender?: DinozUncheckedCreateNestedManyWithoutCastleInput
     repairs?: ClanCastleRepairUncheckedCreateNestedManyWithoutCastleInput
   }
@@ -116381,6 +118191,8 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
+    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     clan?: ClanUpdateOneRequiredWithoutCastleNestedInput
     defender?: DinozUpdateManyWithoutCastleNestedInput
     repairs?: ClanCastleRepairUpdateManyWithoutCastleNestedInput
@@ -116393,6 +118205,8 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
+    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     defender?: DinozUncheckedUpdateManyWithoutCastleNestedInput
     repairs?: ClanCastleRepairUncheckedUpdateManyWithoutCastleNestedInput
   }
@@ -116404,6 +118218,8 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
+    protectedUntil?: Date | string | null
+    alertsSent?: ClanCastleCreatealertsSentInput | number[]
   }
 
   export type ClanCastleUpdateManyMutationInput = {
@@ -116411,6 +118227,8 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
+    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    alertsSent?: ClanCastleUpdatealertsSentInput | number[]
   }
 
   export type ClanCastleUncheckedUpdateManyInput = {
@@ -116420,6 +118238,8 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
+    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    alertsSent?: ClanCastleUpdatealertsSentInput | number[]
   }
 
   export type ClanCastleRepairCreateInput = {
@@ -116429,6 +118249,7 @@ export namespace Prisma {
     frequency: number
     totalTicks: number
     appliedTicks?: number
+    finishedAt?: Date | string | null
     castle: ClanCastleCreateNestedOneWithoutRepairsInput
   }
 
@@ -116441,6 +118262,7 @@ export namespace Prisma {
     frequency: number
     totalTicks: number
     appliedTicks?: number
+    finishedAt?: Date | string | null
   }
 
   export type ClanCastleRepairUpdateInput = {
@@ -116450,6 +118272,7 @@ export namespace Prisma {
     frequency?: IntFieldUpdateOperationsInput | number
     totalTicks?: IntFieldUpdateOperationsInput | number
     appliedTicks?: IntFieldUpdateOperationsInput | number
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     castle?: ClanCastleUpdateOneRequiredWithoutRepairsNestedInput
   }
 
@@ -116462,6 +118285,7 @@ export namespace Prisma {
     frequency?: IntFieldUpdateOperationsInput | number
     totalTicks?: IntFieldUpdateOperationsInput | number
     appliedTicks?: IntFieldUpdateOperationsInput | number
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ClanCastleRepairCreateManyInput = {
@@ -116473,6 +118297,7 @@ export namespace Prisma {
     frequency: number
     totalTicks: number
     appliedTicks?: number
+    finishedAt?: Date | string | null
   }
 
   export type ClanCastleRepairUpdateManyMutationInput = {
@@ -116482,6 +118307,7 @@ export namespace Prisma {
     frequency?: IntFieldUpdateOperationsInput | number
     totalTicks?: IntFieldUpdateOperationsInput | number
     appliedTicks?: IntFieldUpdateOperationsInput | number
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ClanCastleRepairUncheckedUpdateManyInput = {
@@ -116493,6 +118319,7 @@ export namespace Prisma {
     frequency?: IntFieldUpdateOperationsInput | number
     totalTicks?: IntFieldUpdateOperationsInput | number
     appliedTicks?: IntFieldUpdateOperationsInput | number
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ClanJoinRequestCreateInput = {
@@ -116542,11 +118369,19 @@ export namespace Prisma {
   export type ClanWarCreateInput = {
     id?: string
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     event: ClanEventCreateNestedOneWithoutClanWarsInput
     attacker: ClanCreateNestedOneWithoutAttackingWarsInput
     defender: ClanCreateNestedOneWithoutDefendingWarsInput
+    assaults?: ClanWarAssaultCreateNestedManyWithoutWarInput
     winner?: ClanCreateNestedOneWithoutWarWonInput
   }
 
@@ -116556,19 +118391,35 @@ export namespace Prisma {
     attackerClanId: number
     defenderClanId: number
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: number | null
+    assaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutWarInput
   }
 
   export type ClanWarUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     event?: ClanEventUpdateOneRequiredWithoutClanWarsNestedInput
     attacker?: ClanUpdateOneRequiredWithoutAttackingWarsNestedInput
     defender?: ClanUpdateOneRequiredWithoutDefendingWarsNestedInput
+    assaults?: ClanWarAssaultUpdateManyWithoutWarNestedInput
     winner?: ClanUpdateOneWithoutWarWonNestedInput
   }
 
@@ -116578,9 +118429,17 @@ export namespace Prisma {
     attackerClanId?: IntFieldUpdateOperationsInput | number
     defenderClanId?: IntFieldUpdateOperationsInput | number
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
+    assaults?: ClanWarAssaultUncheckedUpdateManyWithoutWarNestedInput
   }
 
   export type ClanWarCreateManyInput = {
@@ -116589,7 +118448,14 @@ export namespace Prisma {
     attackerClanId: number
     defenderClanId: number
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: number | null
   }
@@ -116597,7 +118463,14 @@ export namespace Prisma {
   export type ClanWarUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
   }
 
@@ -116607,9 +118480,102 @@ export namespace Prisma {
     attackerClanId?: IntFieldUpdateOperationsInput | number
     defenderClanId?: IntFieldUpdateOperationsInput | number
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type ClanWarAssaultCreateInput = {
+    playerName: string
+    victory: boolean
+    damage: number
+    castleLifeAfter: number
+    archiveId?: string | null
+    defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
+    createdAt?: Date | string
+    war: ClanWarCreateNestedOneWithoutAssaultsInput
+    player?: PlayerCreateNestedOneWithoutClanWarAssaultsInput
+  }
+
+  export type ClanWarAssaultUncheckedCreateInput = {
+    id?: number
+    warId: string
+    playerId?: string | null
+    playerName: string
+    victory: boolean
+    damage: number
+    castleLifeAfter: number
+    archiveId?: string | null
+    defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
+    createdAt?: Date | string
+  }
+
+  export type ClanWarAssaultUpdateInput = {
+    playerName?: StringFieldUpdateOperationsInput | string
+    victory?: BoolFieldUpdateOperationsInput | boolean
+    damage?: IntFieldUpdateOperationsInput | number
+    castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    archiveId?: NullableStringFieldUpdateOperationsInput | string | null
+    defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    war?: ClanWarUpdateOneRequiredWithoutAssaultsNestedInput
+    player?: PlayerUpdateOneWithoutClanWarAssaultsNestedInput
+  }
+
+  export type ClanWarAssaultUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    warId?: StringFieldUpdateOperationsInput | string
+    playerId?: NullableStringFieldUpdateOperationsInput | string | null
+    playerName?: StringFieldUpdateOperationsInput | string
+    victory?: BoolFieldUpdateOperationsInput | boolean
+    damage?: IntFieldUpdateOperationsInput | number
+    castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    archiveId?: NullableStringFieldUpdateOperationsInput | string | null
+    defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClanWarAssaultCreateManyInput = {
+    id?: number
+    warId: string
+    playerId?: string | null
+    playerName: string
+    victory: boolean
+    damage: number
+    castleLifeAfter: number
+    archiveId?: string | null
+    defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
+    createdAt?: Date | string
+  }
+
+  export type ClanWarAssaultUpdateManyMutationInput = {
+    playerName?: StringFieldUpdateOperationsInput | string
+    victory?: BoolFieldUpdateOperationsInput | boolean
+    damage?: IntFieldUpdateOperationsInput | number
+    castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    archiveId?: NullableStringFieldUpdateOperationsInput | string | null
+    defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClanWarAssaultUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    warId?: StringFieldUpdateOperationsInput | string
+    playerId?: NullableStringFieldUpdateOperationsInput | string | null
+    playerName?: StringFieldUpdateOperationsInput | string
+    victory?: BoolFieldUpdateOperationsInput | boolean
+    damage?: IntFieldUpdateOperationsInput | number
+    castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    archiveId?: NullableStringFieldUpdateOperationsInput | string | null
+    defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ClanWarRankingCreateInput = {
@@ -116619,6 +118585,7 @@ export namespace Prisma {
     castleDownStreak?: number
     totalPWin?: number
     totalPLost?: number
+    repelledAssaults?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     clan: ClanCreateNestedOneWithoutClanWarRankingInput
@@ -116635,6 +118602,7 @@ export namespace Prisma {
     castleDownStreak?: number
     totalPWin?: number
     totalPLost?: number
+    repelledAssaults?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -116646,6 +118614,7 @@ export namespace Prisma {
     castleDownStreak?: IntFieldUpdateOperationsInput | number
     totalPWin?: IntFieldUpdateOperationsInput | number
     totalPLost?: IntFieldUpdateOperationsInput | number
+    repelledAssaults?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clan?: ClanUpdateOneRequiredWithoutClanWarRankingNestedInput
@@ -116662,6 +118631,7 @@ export namespace Prisma {
     castleDownStreak?: IntFieldUpdateOperationsInput | number
     totalPWin?: IntFieldUpdateOperationsInput | number
     totalPLost?: IntFieldUpdateOperationsInput | number
+    repelledAssaults?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -116676,6 +118646,7 @@ export namespace Prisma {
     castleDownStreak?: number
     totalPWin?: number
     totalPLost?: number
+    repelledAssaults?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -116687,6 +118658,7 @@ export namespace Prisma {
     castleDownStreak?: IntFieldUpdateOperationsInput | number
     totalPWin?: IntFieldUpdateOperationsInput | number
     totalPLost?: IntFieldUpdateOperationsInput | number
+    repelledAssaults?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -116701,6 +118673,7 @@ export namespace Prisma {
     castleDownStreak?: IntFieldUpdateOperationsInput | number
     totalPWin?: IntFieldUpdateOperationsInput | number
     totalPLost?: IntFieldUpdateOperationsInput | number
+    repelledAssaults?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -116711,6 +118684,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
     clanWarRankings?: ClanWarRankingCreateNestedManyWithoutEventInput
     clanWars?: ClanWarCreateNestedManyWithoutEventInput
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutEventInput
@@ -116723,6 +118698,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
     clanWarRankings?: ClanWarRankingUncheckedCreateNestedManyWithoutEventInput
     clanWars?: ClanWarUncheckedCreateNestedManyWithoutEventInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutEventInput
@@ -116735,6 +118712,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
     clanWarRankings?: ClanWarRankingUpdateManyWithoutEventNestedInput
     clanWars?: ClanWarUpdateManyWithoutEventNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutEventNestedInput
@@ -116747,6 +118726,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
     clanWarRankings?: ClanWarRankingUncheckedUpdateManyWithoutEventNestedInput
     clanWars?: ClanWarUncheckedUpdateManyWithoutEventNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutEventNestedInput
@@ -116759,6 +118740,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
   }
 
   export type ClanEventUpdateManyMutationInput = {
@@ -116767,6 +118750,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ClanEventUncheckedUpdateManyInput = {
@@ -116775,6 +118760,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type ClanChampionshipRegistrationCreateInput = {
@@ -120583,6 +122570,12 @@ export namespace Prisma {
     isNot?: ClanMemberWhereInput | null
   }
 
+  export type ClanWarAssaultListRelationFilter = {
+    every?: ClanWarAssaultWhereInput
+    some?: ClanWarAssaultWhereInput
+    none?: ClanWarAssaultWhereInput
+  }
+
   export type ConversationListRelationFilter = {
     every?: ConversationWhereInput
     some?: ConversationWhereInput
@@ -120748,6 +122741,10 @@ export namespace Prisma {
   }
 
   export type ClanHistoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ClanWarAssaultOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -122281,6 +124278,8 @@ export namespace Prisma {
     maxLife?: SortOrder
     currentLife?: SortOrder
     defenseOrder?: SortOrder
+    protectedUntil?: SortOrder
+    alertsSent?: SortOrder
   }
 
   export type ClanCastleAvgOrderByAggregateInput = {
@@ -122290,6 +124289,7 @@ export namespace Prisma {
     maxLife?: SortOrder
     currentLife?: SortOrder
     defenseOrder?: SortOrder
+    alertsSent?: SortOrder
   }
 
   export type ClanCastleMaxOrderByAggregateInput = {
@@ -122298,6 +124298,7 @@ export namespace Prisma {
     placeId?: SortOrder
     maxLife?: SortOrder
     currentLife?: SortOrder
+    protectedUntil?: SortOrder
   }
 
   export type ClanCastleMinOrderByAggregateInput = {
@@ -122306,6 +124307,7 @@ export namespace Prisma {
     placeId?: SortOrder
     maxLife?: SortOrder
     currentLife?: SortOrder
+    protectedUntil?: SortOrder
   }
 
   export type ClanCastleSumOrderByAggregateInput = {
@@ -122315,6 +124317,7 @@ export namespace Prisma {
     maxLife?: SortOrder
     currentLife?: SortOrder
     defenseOrder?: SortOrder
+    alertsSent?: SortOrder
   }
 
   export type ClanCastleScalarRelationFilter = {
@@ -122331,6 +124334,7 @@ export namespace Prisma {
     frequency?: SortOrder
     totalTicks?: SortOrder
     appliedTicks?: SortOrder
+    finishedAt?: SortOrder
   }
 
   export type ClanCastleRepairAvgOrderByAggregateInput = {
@@ -122351,6 +124355,7 @@ export namespace Prisma {
     frequency?: SortOrder
     totalTicks?: SortOrder
     appliedTicks?: SortOrder
+    finishedAt?: SortOrder
   }
 
   export type ClanCastleRepairMinOrderByAggregateInput = {
@@ -122362,6 +124367,7 @@ export namespace Prisma {
     frequency?: SortOrder
     totalTicks?: SortOrder
     appliedTicks?: SortOrder
+    finishedAt?: SortOrder
   }
 
   export type ClanCastleRepairSumOrderByAggregateInput = {
@@ -122415,7 +124421,14 @@ export namespace Prisma {
     attackerClanId?: SortOrder
     defenderClanId?: SortOrder
     startedAt?: SortOrder
+    assaultsStartAt?: SortOrder
     endsAt?: SortOrder
+    endReason?: SortOrder
+    scoutedPlaces?: SortOrder
+    cost?: SortOrder
+    attackerPoints?: SortOrder
+    defenderPoints?: SortOrder
+    endingAlertSent?: SortOrder
     isCastleDestroyed?: SortOrder
     winnerClanId?: SortOrder
   }
@@ -122423,6 +124436,10 @@ export namespace Prisma {
   export type ClanWarAvgOrderByAggregateInput = {
     attackerClanId?: SortOrder
     defenderClanId?: SortOrder
+    scoutedPlaces?: SortOrder
+    cost?: SortOrder
+    attackerPoints?: SortOrder
+    defenderPoints?: SortOrder
     winnerClanId?: SortOrder
   }
 
@@ -122432,7 +124449,13 @@ export namespace Prisma {
     attackerClanId?: SortOrder
     defenderClanId?: SortOrder
     startedAt?: SortOrder
+    assaultsStartAt?: SortOrder
     endsAt?: SortOrder
+    endReason?: SortOrder
+    cost?: SortOrder
+    attackerPoints?: SortOrder
+    defenderPoints?: SortOrder
+    endingAlertSent?: SortOrder
     isCastleDestroyed?: SortOrder
     winnerClanId?: SortOrder
   }
@@ -122443,7 +124466,13 @@ export namespace Prisma {
     attackerClanId?: SortOrder
     defenderClanId?: SortOrder
     startedAt?: SortOrder
+    assaultsStartAt?: SortOrder
     endsAt?: SortOrder
+    endReason?: SortOrder
+    cost?: SortOrder
+    attackerPoints?: SortOrder
+    defenderPoints?: SortOrder
+    endingAlertSent?: SortOrder
     isCastleDestroyed?: SortOrder
     winnerClanId?: SortOrder
   }
@@ -122451,7 +124480,65 @@ export namespace Prisma {
   export type ClanWarSumOrderByAggregateInput = {
     attackerClanId?: SortOrder
     defenderClanId?: SortOrder
+    scoutedPlaces?: SortOrder
+    cost?: SortOrder
+    attackerPoints?: SortOrder
+    defenderPoints?: SortOrder
     winnerClanId?: SortOrder
+  }
+
+  export type ClanWarScalarRelationFilter = {
+    is?: ClanWarWhereInput
+    isNot?: ClanWarWhereInput
+  }
+
+  export type ClanWarAssaultCountOrderByAggregateInput = {
+    id?: SortOrder
+    warId?: SortOrder
+    playerId?: SortOrder
+    playerName?: SortOrder
+    victory?: SortOrder
+    damage?: SortOrder
+    castleLifeAfter?: SortOrder
+    archiveId?: SortOrder
+    defenderIds?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClanWarAssaultAvgOrderByAggregateInput = {
+    id?: SortOrder
+    damage?: SortOrder
+    castleLifeAfter?: SortOrder
+  }
+
+  export type ClanWarAssaultMaxOrderByAggregateInput = {
+    id?: SortOrder
+    warId?: SortOrder
+    playerId?: SortOrder
+    playerName?: SortOrder
+    victory?: SortOrder
+    damage?: SortOrder
+    castleLifeAfter?: SortOrder
+    archiveId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClanWarAssaultMinOrderByAggregateInput = {
+    id?: SortOrder
+    warId?: SortOrder
+    playerId?: SortOrder
+    playerName?: SortOrder
+    victory?: SortOrder
+    damage?: SortOrder
+    castleLifeAfter?: SortOrder
+    archiveId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ClanWarAssaultSumOrderByAggregateInput = {
+    id?: SortOrder
+    damage?: SortOrder
+    castleLifeAfter?: SortOrder
   }
 
   export type FloatFilter<$PrismaModel = never> = {
@@ -122480,6 +124567,7 @@ export namespace Prisma {
     castleDownStreak?: SortOrder
     totalPWin?: SortOrder
     totalPLost?: SortOrder
+    repelledAssaults?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -122493,6 +124581,7 @@ export namespace Prisma {
     castleDownStreak?: SortOrder
     totalPWin?: SortOrder
     totalPLost?: SortOrder
+    repelledAssaults?: SortOrder
   }
 
   export type ClanWarRankingMaxOrderByAggregateInput = {
@@ -122505,6 +124594,7 @@ export namespace Prisma {
     castleDownStreak?: SortOrder
     totalPWin?: SortOrder
     totalPLost?: SortOrder
+    repelledAssaults?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -122519,6 +124609,7 @@ export namespace Prisma {
     castleDownStreak?: SortOrder
     totalPWin?: SortOrder
     totalPLost?: SortOrder
+    repelledAssaults?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -122532,6 +124623,7 @@ export namespace Prisma {
     castleDownStreak?: SortOrder
     totalPWin?: SortOrder
     totalPLost?: SortOrder
+    repelledAssaults?: SortOrder
   }
 
   export type FloatWithAggregatesFilter<$PrismaModel = never> = {
@@ -122563,6 +124655,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     config?: SortOrder
+    closedAt?: SortOrder
+    results?: SortOrder
   }
 
   export type ClanEventMaxOrderByAggregateInput = {
@@ -122571,6 +124665,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     config?: SortOrder
+    closedAt?: SortOrder
+    results?: SortOrder
   }
 
   export type ClanEventMinOrderByAggregateInput = {
@@ -122579,6 +124675,8 @@ export namespace Prisma {
     startDate?: SortOrder
     endDate?: SortOrder
     config?: SortOrder
+    closedAt?: SortOrder
+    results?: SortOrder
   }
 
   export type EnumClanEventTypeWithAggregatesFilter<$PrismaModel = never> = {
@@ -125889,6 +127987,13 @@ export namespace Prisma {
     connect?: ClanMemberWhereUniqueInput
   }
 
+  export type ClanWarAssaultCreateNestedManyWithoutPlayerInput = {
+    create?: XOR<ClanWarAssaultCreateWithoutPlayerInput, ClanWarAssaultUncheckedCreateWithoutPlayerInput> | ClanWarAssaultCreateWithoutPlayerInput[] | ClanWarAssaultUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: ClanWarAssaultCreateOrConnectWithoutPlayerInput | ClanWarAssaultCreateOrConnectWithoutPlayerInput[]
+    createMany?: ClanWarAssaultCreateManyPlayerInputEnvelope
+    connect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+  }
+
   export type ConversationCreateNestedManyWithoutCreatedByInput = {
     create?: XOR<ConversationCreateWithoutCreatedByInput, ConversationUncheckedCreateWithoutCreatedByInput> | ConversationCreateWithoutCreatedByInput[] | ConversationUncheckedCreateWithoutCreatedByInput[]
     connectOrCreate?: ConversationCreateOrConnectWithoutCreatedByInput | ConversationCreateOrConnectWithoutCreatedByInput[]
@@ -126174,6 +128279,13 @@ export namespace Prisma {
     create?: XOR<ClanMemberCreateWithoutPlayerInput, ClanMemberUncheckedCreateWithoutPlayerInput>
     connectOrCreate?: ClanMemberCreateOrConnectWithoutPlayerInput
     connect?: ClanMemberWhereUniqueInput
+  }
+
+  export type ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput = {
+    create?: XOR<ClanWarAssaultCreateWithoutPlayerInput, ClanWarAssaultUncheckedCreateWithoutPlayerInput> | ClanWarAssaultCreateWithoutPlayerInput[] | ClanWarAssaultUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: ClanWarAssaultCreateOrConnectWithoutPlayerInput | ClanWarAssaultCreateOrConnectWithoutPlayerInput[]
+    createMany?: ClanWarAssaultCreateManyPlayerInputEnvelope
+    connect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
   }
 
   export type ConversationUncheckedCreateNestedManyWithoutCreatedByInput = {
@@ -126497,6 +128609,20 @@ export namespace Prisma {
     delete?: ClanMemberWhereInput | boolean
     connect?: ClanMemberWhereUniqueInput
     update?: XOR<XOR<ClanMemberUpdateToOneWithWhereWithoutPlayerInput, ClanMemberUpdateWithoutPlayerInput>, ClanMemberUncheckedUpdateWithoutPlayerInput>
+  }
+
+  export type ClanWarAssaultUpdateManyWithoutPlayerNestedInput = {
+    create?: XOR<ClanWarAssaultCreateWithoutPlayerInput, ClanWarAssaultUncheckedCreateWithoutPlayerInput> | ClanWarAssaultCreateWithoutPlayerInput[] | ClanWarAssaultUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: ClanWarAssaultCreateOrConnectWithoutPlayerInput | ClanWarAssaultCreateOrConnectWithoutPlayerInput[]
+    upsert?: ClanWarAssaultUpsertWithWhereUniqueWithoutPlayerInput | ClanWarAssaultUpsertWithWhereUniqueWithoutPlayerInput[]
+    createMany?: ClanWarAssaultCreateManyPlayerInputEnvelope
+    set?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    disconnect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    delete?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    connect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    update?: ClanWarAssaultUpdateWithWhereUniqueWithoutPlayerInput | ClanWarAssaultUpdateWithWhereUniqueWithoutPlayerInput[]
+    updateMany?: ClanWarAssaultUpdateManyWithWhereWithoutPlayerInput | ClanWarAssaultUpdateManyWithWhereWithoutPlayerInput[]
+    deleteMany?: ClanWarAssaultScalarWhereInput | ClanWarAssaultScalarWhereInput[]
   }
 
   export type ConversationUpdateManyWithoutCreatedByNestedInput = {
@@ -127057,6 +129183,20 @@ export namespace Prisma {
     delete?: ClanMemberWhereInput | boolean
     connect?: ClanMemberWhereUniqueInput
     update?: XOR<XOR<ClanMemberUpdateToOneWithWhereWithoutPlayerInput, ClanMemberUpdateWithoutPlayerInput>, ClanMemberUncheckedUpdateWithoutPlayerInput>
+  }
+
+  export type ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput = {
+    create?: XOR<ClanWarAssaultCreateWithoutPlayerInput, ClanWarAssaultUncheckedCreateWithoutPlayerInput> | ClanWarAssaultCreateWithoutPlayerInput[] | ClanWarAssaultUncheckedCreateWithoutPlayerInput[]
+    connectOrCreate?: ClanWarAssaultCreateOrConnectWithoutPlayerInput | ClanWarAssaultCreateOrConnectWithoutPlayerInput[]
+    upsert?: ClanWarAssaultUpsertWithWhereUniqueWithoutPlayerInput | ClanWarAssaultUpsertWithWhereUniqueWithoutPlayerInput[]
+    createMany?: ClanWarAssaultCreateManyPlayerInputEnvelope
+    set?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    disconnect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    delete?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    connect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    update?: ClanWarAssaultUpdateWithWhereUniqueWithoutPlayerInput | ClanWarAssaultUpdateWithWhereUniqueWithoutPlayerInput[]
+    updateMany?: ClanWarAssaultUpdateManyWithWhereWithoutPlayerInput | ClanWarAssaultUpdateManyWithWhereWithoutPlayerInput[]
+    deleteMany?: ClanWarAssaultScalarWhereInput | ClanWarAssaultScalarWhereInput[]
   }
 
   export type ConversationUncheckedUpdateManyWithoutCreatedByNestedInput = {
@@ -129102,6 +131242,10 @@ export namespace Prisma {
     set: number[]
   }
 
+  export type ClanCastleCreatealertsSentInput = {
+    set: number[]
+  }
+
   export type ClanCreateNestedOneWithoutCastleInput = {
     create?: XOR<ClanCreateWithoutCastleInput, ClanUncheckedCreateWithoutCastleInput>
     connectOrCreate?: ClanCreateOrConnectWithoutCastleInput
@@ -129137,6 +131281,11 @@ export namespace Prisma {
   }
 
   export type ClanCastleUpdatedefenseOrderInput = {
+    set?: number[]
+    push?: number | number[]
+  }
+
+  export type ClanCastleUpdatealertsSentInput = {
     set?: number[]
     push?: number | number[]
   }
@@ -129247,6 +131396,10 @@ export namespace Prisma {
     update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutClanJoinRequestInput, PlayerUpdateWithoutClanJoinRequestInput>, PlayerUncheckedUpdateWithoutClanJoinRequestInput>
   }
 
+  export type ClanWarCreatescoutedPlacesInput = {
+    set: number[]
+  }
+
   export type ClanEventCreateNestedOneWithoutClanWarsInput = {
     create?: XOR<ClanEventCreateWithoutClanWarsInput, ClanEventUncheckedCreateWithoutClanWarsInput>
     connectOrCreate?: ClanEventCreateOrConnectWithoutClanWarsInput
@@ -129265,10 +131418,29 @@ export namespace Prisma {
     connect?: ClanWhereUniqueInput
   }
 
+  export type ClanWarAssaultCreateNestedManyWithoutWarInput = {
+    create?: XOR<ClanWarAssaultCreateWithoutWarInput, ClanWarAssaultUncheckedCreateWithoutWarInput> | ClanWarAssaultCreateWithoutWarInput[] | ClanWarAssaultUncheckedCreateWithoutWarInput[]
+    connectOrCreate?: ClanWarAssaultCreateOrConnectWithoutWarInput | ClanWarAssaultCreateOrConnectWithoutWarInput[]
+    createMany?: ClanWarAssaultCreateManyWarInputEnvelope
+    connect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+  }
+
   export type ClanCreateNestedOneWithoutWarWonInput = {
     create?: XOR<ClanCreateWithoutWarWonInput, ClanUncheckedCreateWithoutWarWonInput>
     connectOrCreate?: ClanCreateOrConnectWithoutWarWonInput
     connect?: ClanWhereUniqueInput
+  }
+
+  export type ClanWarAssaultUncheckedCreateNestedManyWithoutWarInput = {
+    create?: XOR<ClanWarAssaultCreateWithoutWarInput, ClanWarAssaultUncheckedCreateWithoutWarInput> | ClanWarAssaultCreateWithoutWarInput[] | ClanWarAssaultUncheckedCreateWithoutWarInput[]
+    connectOrCreate?: ClanWarAssaultCreateOrConnectWithoutWarInput | ClanWarAssaultCreateOrConnectWithoutWarInput[]
+    createMany?: ClanWarAssaultCreateManyWarInputEnvelope
+    connect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+  }
+
+  export type ClanWarUpdatescoutedPlacesInput = {
+    set?: number[]
+    push?: number | number[]
   }
 
   export type ClanEventUpdateOneRequiredWithoutClanWarsNestedInput = {
@@ -129295,6 +131467,20 @@ export namespace Prisma {
     update?: XOR<XOR<ClanUpdateToOneWithWhereWithoutDefendingWarsInput, ClanUpdateWithoutDefendingWarsInput>, ClanUncheckedUpdateWithoutDefendingWarsInput>
   }
 
+  export type ClanWarAssaultUpdateManyWithoutWarNestedInput = {
+    create?: XOR<ClanWarAssaultCreateWithoutWarInput, ClanWarAssaultUncheckedCreateWithoutWarInput> | ClanWarAssaultCreateWithoutWarInput[] | ClanWarAssaultUncheckedCreateWithoutWarInput[]
+    connectOrCreate?: ClanWarAssaultCreateOrConnectWithoutWarInput | ClanWarAssaultCreateOrConnectWithoutWarInput[]
+    upsert?: ClanWarAssaultUpsertWithWhereUniqueWithoutWarInput | ClanWarAssaultUpsertWithWhereUniqueWithoutWarInput[]
+    createMany?: ClanWarAssaultCreateManyWarInputEnvelope
+    set?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    disconnect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    delete?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    connect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    update?: ClanWarAssaultUpdateWithWhereUniqueWithoutWarInput | ClanWarAssaultUpdateWithWhereUniqueWithoutWarInput[]
+    updateMany?: ClanWarAssaultUpdateManyWithWhereWithoutWarInput | ClanWarAssaultUpdateManyWithWhereWithoutWarInput[]
+    deleteMany?: ClanWarAssaultScalarWhereInput | ClanWarAssaultScalarWhereInput[]
+  }
+
   export type ClanUpdateOneWithoutWarWonNestedInput = {
     create?: XOR<ClanCreateWithoutWarWonInput, ClanUncheckedCreateWithoutWarWonInput>
     connectOrCreate?: ClanCreateOrConnectWithoutWarWonInput
@@ -129303,6 +131489,59 @@ export namespace Prisma {
     delete?: ClanWhereInput | boolean
     connect?: ClanWhereUniqueInput
     update?: XOR<XOR<ClanUpdateToOneWithWhereWithoutWarWonInput, ClanUpdateWithoutWarWonInput>, ClanUncheckedUpdateWithoutWarWonInput>
+  }
+
+  export type ClanWarAssaultUncheckedUpdateManyWithoutWarNestedInput = {
+    create?: XOR<ClanWarAssaultCreateWithoutWarInput, ClanWarAssaultUncheckedCreateWithoutWarInput> | ClanWarAssaultCreateWithoutWarInput[] | ClanWarAssaultUncheckedCreateWithoutWarInput[]
+    connectOrCreate?: ClanWarAssaultCreateOrConnectWithoutWarInput | ClanWarAssaultCreateOrConnectWithoutWarInput[]
+    upsert?: ClanWarAssaultUpsertWithWhereUniqueWithoutWarInput | ClanWarAssaultUpsertWithWhereUniqueWithoutWarInput[]
+    createMany?: ClanWarAssaultCreateManyWarInputEnvelope
+    set?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    disconnect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    delete?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    connect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
+    update?: ClanWarAssaultUpdateWithWhereUniqueWithoutWarInput | ClanWarAssaultUpdateWithWhereUniqueWithoutWarInput[]
+    updateMany?: ClanWarAssaultUpdateManyWithWhereWithoutWarInput | ClanWarAssaultUpdateManyWithWhereWithoutWarInput[]
+    deleteMany?: ClanWarAssaultScalarWhereInput | ClanWarAssaultScalarWhereInput[]
+  }
+
+  export type ClanWarAssaultCreatedefenderIdsInput = {
+    set: string[]
+  }
+
+  export type ClanWarCreateNestedOneWithoutAssaultsInput = {
+    create?: XOR<ClanWarCreateWithoutAssaultsInput, ClanWarUncheckedCreateWithoutAssaultsInput>
+    connectOrCreate?: ClanWarCreateOrConnectWithoutAssaultsInput
+    connect?: ClanWarWhereUniqueInput
+  }
+
+  export type PlayerCreateNestedOneWithoutClanWarAssaultsInput = {
+    create?: XOR<PlayerCreateWithoutClanWarAssaultsInput, PlayerUncheckedCreateWithoutClanWarAssaultsInput>
+    connectOrCreate?: PlayerCreateOrConnectWithoutClanWarAssaultsInput
+    connect?: PlayerWhereUniqueInput
+  }
+
+  export type ClanWarAssaultUpdatedefenderIdsInput = {
+    set?: string[]
+    push?: string | string[]
+  }
+
+  export type ClanWarUpdateOneRequiredWithoutAssaultsNestedInput = {
+    create?: XOR<ClanWarCreateWithoutAssaultsInput, ClanWarUncheckedCreateWithoutAssaultsInput>
+    connectOrCreate?: ClanWarCreateOrConnectWithoutAssaultsInput
+    upsert?: ClanWarUpsertWithoutAssaultsInput
+    connect?: ClanWarWhereUniqueInput
+    update?: XOR<XOR<ClanWarUpdateToOneWithWhereWithoutAssaultsInput, ClanWarUpdateWithoutAssaultsInput>, ClanWarUncheckedUpdateWithoutAssaultsInput>
+  }
+
+  export type PlayerUpdateOneWithoutClanWarAssaultsNestedInput = {
+    create?: XOR<PlayerCreateWithoutClanWarAssaultsInput, PlayerUncheckedCreateWithoutClanWarAssaultsInput>
+    connectOrCreate?: PlayerCreateOrConnectWithoutClanWarAssaultsInput
+    upsert?: PlayerUpsertWithoutClanWarAssaultsInput
+    disconnect?: PlayerWhereInput | boolean
+    delete?: PlayerWhereInput | boolean
+    connect?: PlayerWhereUniqueInput
+    update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutClanWarAssaultsInput, PlayerUpdateWithoutClanWarAssaultsInput>, PlayerUncheckedUpdateWithoutClanWarAssaultsInput>
   }
 
   export type ClanCreateNestedOneWithoutClanWarRankingInput = {
@@ -132356,6 +134595,8 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
+    protectedUntil?: Date | string | null
+    alertsSent?: ClanCastleCreatealertsSentInput | number[]
     clan: ClanCreateNestedOneWithoutCastleInput
     repairs?: ClanCastleRepairCreateNestedManyWithoutCastleInput
   }
@@ -132367,6 +134608,8 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
+    protectedUntil?: Date | string | null
+    alertsSent?: ClanCastleCreatealertsSentInput | number[]
     repairs?: ClanCastleRepairUncheckedCreateNestedManyWithoutCastleInput
   }
 
@@ -132623,6 +134866,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -132700,6 +134944,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -133277,6 +135522,8 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
+    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     clan?: ClanUpdateOneRequiredWithoutCastleNestedInput
     repairs?: ClanCastleRepairUpdateManyWithoutCastleNestedInput
   }
@@ -133288,6 +135535,8 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
+    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     repairs?: ClanCastleRepairUncheckedUpdateManyWithoutCastleNestedInput
   }
 
@@ -133562,6 +135811,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -133639,6 +135889,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -136259,6 +138510,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -136336,6 +138588,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -136542,6 +138795,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -136619,6 +138873,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -137129,6 +139384,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -137206,6 +139462,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -137353,6 +139610,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -137430,6 +139688,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -137953,6 +140212,39 @@ export namespace Prisma {
   export type ClanMemberCreateOrConnectWithoutPlayerInput = {
     where: ClanMemberWhereUniqueInput
     create: XOR<ClanMemberCreateWithoutPlayerInput, ClanMemberUncheckedCreateWithoutPlayerInput>
+  }
+
+  export type ClanWarAssaultCreateWithoutPlayerInput = {
+    playerName: string
+    victory: boolean
+    damage: number
+    castleLifeAfter: number
+    archiveId?: string | null
+    defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
+    createdAt?: Date | string
+    war: ClanWarCreateNestedOneWithoutAssaultsInput
+  }
+
+  export type ClanWarAssaultUncheckedCreateWithoutPlayerInput = {
+    id?: number
+    warId: string
+    playerName: string
+    victory: boolean
+    damage: number
+    castleLifeAfter: number
+    archiveId?: string | null
+    defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
+    createdAt?: Date | string
+  }
+
+  export type ClanWarAssaultCreateOrConnectWithoutPlayerInput = {
+    where: ClanWarAssaultWhereUniqueInput
+    create: XOR<ClanWarAssaultCreateWithoutPlayerInput, ClanWarAssaultUncheckedCreateWithoutPlayerInput>
+  }
+
+  export type ClanWarAssaultCreateManyPlayerInputEnvelope = {
+    data: ClanWarAssaultCreateManyPlayerInput | ClanWarAssaultCreateManyPlayerInput[]
+    skipDuplicates?: boolean
   }
 
   export type ConversationCreateWithoutCreatedByInput = {
@@ -139379,6 +141671,38 @@ export namespace Prisma {
     donation?: IntFieldUpdateOperationsInput | number
   }
 
+  export type ClanWarAssaultUpsertWithWhereUniqueWithoutPlayerInput = {
+    where: ClanWarAssaultWhereUniqueInput
+    update: XOR<ClanWarAssaultUpdateWithoutPlayerInput, ClanWarAssaultUncheckedUpdateWithoutPlayerInput>
+    create: XOR<ClanWarAssaultCreateWithoutPlayerInput, ClanWarAssaultUncheckedCreateWithoutPlayerInput>
+  }
+
+  export type ClanWarAssaultUpdateWithWhereUniqueWithoutPlayerInput = {
+    where: ClanWarAssaultWhereUniqueInput
+    data: XOR<ClanWarAssaultUpdateWithoutPlayerInput, ClanWarAssaultUncheckedUpdateWithoutPlayerInput>
+  }
+
+  export type ClanWarAssaultUpdateManyWithWhereWithoutPlayerInput = {
+    where: ClanWarAssaultScalarWhereInput
+    data: XOR<ClanWarAssaultUpdateManyMutationInput, ClanWarAssaultUncheckedUpdateManyWithoutPlayerInput>
+  }
+
+  export type ClanWarAssaultScalarWhereInput = {
+    AND?: ClanWarAssaultScalarWhereInput | ClanWarAssaultScalarWhereInput[]
+    OR?: ClanWarAssaultScalarWhereInput[]
+    NOT?: ClanWarAssaultScalarWhereInput | ClanWarAssaultScalarWhereInput[]
+    id?: IntFilter<"ClanWarAssault"> | number
+    warId?: UuidFilter<"ClanWarAssault"> | string
+    playerId?: UuidNullableFilter<"ClanWarAssault"> | string | null
+    playerName?: StringFilter<"ClanWarAssault"> | string
+    victory?: BoolFilter<"ClanWarAssault"> | boolean
+    damage?: IntFilter<"ClanWarAssault"> | number
+    castleLifeAfter?: IntFilter<"ClanWarAssault"> | number
+    archiveId?: StringNullableFilter<"ClanWarAssault"> | string | null
+    defenderIds?: StringNullableListFilter<"ClanWarAssault">
+    createdAt?: DateTimeFilter<"ClanWarAssault"> | Date | string
+  }
+
   export type ConversationUpsertWithWhereUniqueWithoutCreatedByInput = {
     where: ConversationWhereUniqueInput
     update: XOR<ConversationUpdateWithoutCreatedByInput, ConversationUncheckedUpdateWithoutCreatedByInput>
@@ -140396,6 +142720,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -140473,6 +142798,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -140564,6 +142890,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -140641,6 +142968,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -140716,6 +143044,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -140793,6 +143122,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -140884,6 +143214,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -140961,6 +143292,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -141036,6 +143368,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -141113,6 +143446,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -141204,6 +143538,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -141281,6 +143616,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -141356,6 +143692,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -141433,6 +143770,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -141625,6 +143963,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -141702,6 +144041,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -142514,6 +144854,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -142591,6 +144932,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -142682,6 +145024,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -142759,6 +145102,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -142834,6 +145178,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -142911,6 +145256,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -143002,6 +145348,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -143079,6 +145426,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -143192,6 +145540,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -143269,6 +145618,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -143410,6 +145760,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -143487,6 +145838,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -143718,6 +146070,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -143795,6 +146148,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -143886,6 +146240,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -143963,6 +146318,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -144038,6 +146394,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -144115,6 +146472,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -144206,6 +146564,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -144283,6 +146642,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -144358,6 +146718,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -144435,6 +146796,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -144526,6 +146888,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -144603,6 +146966,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -144678,6 +147042,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -144755,6 +147120,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -144846,6 +147212,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -144923,6 +147290,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -144998,6 +147366,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -145075,6 +147444,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -145166,6 +147536,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -145243,6 +147614,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -145318,6 +147690,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -145395,6 +147768,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -145486,6 +147860,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -145563,6 +147938,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -145734,6 +148110,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -145811,6 +148188,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -145938,6 +148316,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -146015,6 +148394,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -146200,6 +148580,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -146277,6 +148658,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -146530,6 +148912,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -146607,6 +148990,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -146835,6 +149219,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     messages?: MessageCreateNestedManyWithoutSenderInput
@@ -146912,6 +149297,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     messages?: MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -147119,6 +149505,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     messages?: MessageUpdateManyWithoutSenderNestedInput
@@ -147196,6 +149583,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     messages?: MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -147497,6 +149885,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -147574,6 +149963,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -147665,6 +150055,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -147742,6 +150133,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -147927,6 +150319,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -148004,6 +150397,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -148211,6 +150605,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -148288,6 +150683,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -148331,6 +150727,8 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
+    protectedUntil?: Date | string | null
+    alertsSent?: ClanCastleCreatealertsSentInput | number[]
     defender?: DinozCreateNestedManyWithoutCastleInput
     repairs?: ClanCastleRepairCreateNestedManyWithoutCastleInput
   }
@@ -148341,6 +150739,8 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
+    protectedUntil?: Date | string | null
+    alertsSent?: ClanCastleCreatealertsSentInput | number[]
     defender?: DinozUncheckedCreateNestedManyWithoutCastleInput
     repairs?: ClanCastleRepairUncheckedCreateNestedManyWithoutCastleInput
   }
@@ -148386,6 +150786,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -148463,6 +150864,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -148654,10 +151056,18 @@ export namespace Prisma {
   export type ClanWarCreateWithoutAttackerInput = {
     id?: string
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     event: ClanEventCreateNestedOneWithoutClanWarsInput
     defender: ClanCreateNestedOneWithoutDefendingWarsInput
+    assaults?: ClanWarAssaultCreateNestedManyWithoutWarInput
     winner?: ClanCreateNestedOneWithoutWarWonInput
   }
 
@@ -148666,9 +151076,17 @@ export namespace Prisma {
     eventId: string
     defenderClanId: number
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: number | null
+    assaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutWarInput
   }
 
   export type ClanWarCreateOrConnectWithoutAttackerInput = {
@@ -148684,10 +151102,18 @@ export namespace Prisma {
   export type ClanWarCreateWithoutDefenderInput = {
     id?: string
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     event: ClanEventCreateNestedOneWithoutClanWarsInput
     attacker: ClanCreateNestedOneWithoutAttackingWarsInput
+    assaults?: ClanWarAssaultCreateNestedManyWithoutWarInput
     winner?: ClanCreateNestedOneWithoutWarWonInput
   }
 
@@ -148696,9 +151122,17 @@ export namespace Prisma {
     eventId: string
     attackerClanId: number
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: number | null
+    assaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutWarInput
   }
 
   export type ClanWarCreateOrConnectWithoutDefenderInput = {
@@ -148718,6 +151152,7 @@ export namespace Prisma {
     castleDownStreak?: number
     totalPWin?: number
     totalPLost?: number
+    repelledAssaults?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     event: ClanEventCreateNestedOneWithoutClanWarRankingsInput
@@ -148732,6 +151167,7 @@ export namespace Prisma {
     castleDownStreak?: number
     totalPWin?: number
     totalPLost?: number
+    repelledAssaults?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -148782,6 +151218,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -148859,6 +151296,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -148948,11 +151386,19 @@ export namespace Prisma {
   export type ClanWarCreateWithoutWinnerInput = {
     id?: string
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     event: ClanEventCreateNestedOneWithoutClanWarsInput
     attacker: ClanCreateNestedOneWithoutAttackingWarsInput
     defender: ClanCreateNestedOneWithoutDefendingWarsInput
+    assaults?: ClanWarAssaultCreateNestedManyWithoutWarInput
   }
 
   export type ClanWarUncheckedCreateWithoutWinnerInput = {
@@ -148961,8 +151407,16 @@ export namespace Prisma {
     attackerClanId: number
     defenderClanId: number
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
+    assaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutWarInput
   }
 
   export type ClanWarCreateOrConnectWithoutWinnerInput = {
@@ -149154,6 +151608,8 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
+    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     defender?: DinozUpdateManyWithoutCastleNestedInput
     repairs?: ClanCastleRepairUpdateManyWithoutCastleNestedInput
   }
@@ -149164,6 +151620,8 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
+    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     defender?: DinozUncheckedUpdateManyWithoutCastleNestedInput
     repairs?: ClanCastleRepairUncheckedUpdateManyWithoutCastleNestedInput
   }
@@ -149215,6 +151673,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -149292,6 +151751,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -149497,7 +151957,14 @@ export namespace Prisma {
     attackerClanId?: IntFilter<"ClanWar"> | number
     defenderClanId?: IntFilter<"ClanWar"> | number
     startedAt?: DateTimeFilter<"ClanWar"> | Date | string
+    assaultsStartAt?: DateTimeFilter<"ClanWar"> | Date | string
     endsAt?: DateTimeFilter<"ClanWar"> | Date | string
+    endReason?: StringNullableFilter<"ClanWar"> | string | null
+    scoutedPlaces?: IntNullableListFilter<"ClanWar">
+    cost?: IntFilter<"ClanWar"> | number
+    attackerPoints?: IntFilter<"ClanWar"> | number
+    defenderPoints?: IntFilter<"ClanWar"> | number
+    endingAlertSent?: BoolFilter<"ClanWar"> | boolean
     isCastleDestroyed?: BoolFilter<"ClanWar"> | boolean
     winnerClanId?: IntNullableFilter<"ClanWar"> | number | null
   }
@@ -149547,6 +152014,7 @@ export namespace Prisma {
     castleDownStreak?: IntFilter<"ClanWarRanking"> | number
     totalPWin?: IntFilter<"ClanWarRanking"> | number
     totalPLost?: IntFilter<"ClanWarRanking"> | number
+    repelledAssaults?: IntFilter<"ClanWarRanking"> | number
     createdAt?: DateTimeFilter<"ClanWarRanking"> | Date | string
     updatedAt?: DateTimeFilter<"ClanWarRanking"> | Date | string
   }
@@ -149917,6 +152385,7 @@ export namespace Prisma {
     frequency: number
     totalTicks: number
     appliedTicks?: number
+    finishedAt?: Date | string | null
   }
 
   export type ClanCastleRepairUncheckedCreateWithoutCastleInput = {
@@ -149927,6 +152396,7 @@ export namespace Prisma {
     frequency: number
     totalTicks: number
     appliedTicks?: number
+    finishedAt?: Date | string | null
   }
 
   export type ClanCastleRepairCreateOrConnectWithoutCastleInput = {
@@ -150045,6 +152515,7 @@ export namespace Prisma {
     frequency?: IntFilter<"ClanCastleRepair"> | number
     totalTicks?: IntFilter<"ClanCastleRepair"> | number
     appliedTicks?: IntFilter<"ClanCastleRepair"> | number
+    finishedAt?: DateTimeNullableFilter<"ClanCastleRepair"> | Date | string | null
   }
 
   export type ClanCastleCreateWithoutRepairsInput = {
@@ -150052,6 +152523,8 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
+    protectedUntil?: Date | string | null
+    alertsSent?: ClanCastleCreatealertsSentInput | number[]
     clan: ClanCreateNestedOneWithoutCastleInput
     defender?: DinozCreateNestedManyWithoutCastleInput
   }
@@ -150063,6 +152536,8 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
+    protectedUntil?: Date | string | null
+    alertsSent?: ClanCastleCreatealertsSentInput | number[]
     defender?: DinozUncheckedCreateNestedManyWithoutCastleInput
   }
 
@@ -150087,6 +152562,8 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
+    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     clan?: ClanUpdateOneRequiredWithoutCastleNestedInput
     defender?: DinozUpdateManyWithoutCastleNestedInput
   }
@@ -150098,6 +152575,8 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
+    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     defender?: DinozUncheckedUpdateManyWithoutCastleNestedInput
   }
 
@@ -150193,6 +152672,7 @@ export namespace Prisma {
     leaderOf?: ClanCreateNestedOneWithoutLeaderInput
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -150270,6 +152750,7 @@ export namespace Prisma {
     leaderOf?: ClanUncheckedCreateNestedOneWithoutLeaderInput
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -150423,6 +152904,7 @@ export namespace Prisma {
     leaderOf?: ClanUpdateOneWithoutLeaderNestedInput
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -150500,6 +152982,7 @@ export namespace Prisma {
     leaderOf?: ClanUncheckedUpdateOneWithoutLeaderNestedInput
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -150545,6 +153028,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
     clanWarRankings?: ClanWarRankingCreateNestedManyWithoutEventInput
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutEventInput
     championshipMatches?: ClanChampionshipMatchCreateNestedManyWithoutEventInput
@@ -150556,6 +153041,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
     clanWarRankings?: ClanWarRankingUncheckedCreateNestedManyWithoutEventInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutEventInput
     championshipMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutEventInput
@@ -150678,6 +153165,39 @@ export namespace Prisma {
     create: XOR<ClanCreateWithoutDefendingWarsInput, ClanUncheckedCreateWithoutDefendingWarsInput>
   }
 
+  export type ClanWarAssaultCreateWithoutWarInput = {
+    playerName: string
+    victory: boolean
+    damage: number
+    castleLifeAfter: number
+    archiveId?: string | null
+    defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
+    createdAt?: Date | string
+    player?: PlayerCreateNestedOneWithoutClanWarAssaultsInput
+  }
+
+  export type ClanWarAssaultUncheckedCreateWithoutWarInput = {
+    id?: number
+    playerId?: string | null
+    playerName: string
+    victory: boolean
+    damage: number
+    castleLifeAfter: number
+    archiveId?: string | null
+    defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
+    createdAt?: Date | string
+  }
+
+  export type ClanWarAssaultCreateOrConnectWithoutWarInput = {
+    where: ClanWarAssaultWhereUniqueInput
+    create: XOR<ClanWarAssaultCreateWithoutWarInput, ClanWarAssaultUncheckedCreateWithoutWarInput>
+  }
+
+  export type ClanWarAssaultCreateManyWarInputEnvelope = {
+    data: ClanWarAssaultCreateManyWarInput | ClanWarAssaultCreateManyWarInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ClanCreateWithoutWarWonInput = {
     name: string
     treasureValue?: number
@@ -150751,6 +153271,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
     clanWarRankings?: ClanWarRankingUpdateManyWithoutEventNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutEventNestedInput
     championshipMatches?: ClanChampionshipMatchUpdateManyWithoutEventNestedInput
@@ -150762,6 +153284,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
     clanWarRankings?: ClanWarRankingUncheckedUpdateManyWithoutEventNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutEventNestedInput
     championshipMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutEventNestedInput
@@ -150891,6 +153415,22 @@ export namespace Prisma {
     eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
   }
 
+  export type ClanWarAssaultUpsertWithWhereUniqueWithoutWarInput = {
+    where: ClanWarAssaultWhereUniqueInput
+    update: XOR<ClanWarAssaultUpdateWithoutWarInput, ClanWarAssaultUncheckedUpdateWithoutWarInput>
+    create: XOR<ClanWarAssaultCreateWithoutWarInput, ClanWarAssaultUncheckedCreateWithoutWarInput>
+  }
+
+  export type ClanWarAssaultUpdateWithWhereUniqueWithoutWarInput = {
+    where: ClanWarAssaultWhereUniqueInput
+    data: XOR<ClanWarAssaultUpdateWithoutWarInput, ClanWarAssaultUncheckedUpdateWithoutWarInput>
+  }
+
+  export type ClanWarAssaultUpdateManyWithWhereWithoutWarInput = {
+    where: ClanWarAssaultScalarWhereInput
+    data: XOR<ClanWarAssaultUpdateManyMutationInput, ClanWarAssaultUncheckedUpdateManyWithoutWarInput>
+  }
+
   export type ClanUpsertWithoutWarWonInput = {
     update: XOR<ClanUpdateWithoutWarWonInput, ClanUncheckedUpdateWithoutWarWonInput>
     create: XOR<ClanCreateWithoutWarWonInput, ClanUncheckedCreateWithoutWarWonInput>
@@ -150951,6 +153491,418 @@ export namespace Prisma {
     championshipHomeMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutHomeClanNestedInput
     championshipAwayMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutAwayClanNestedInput
     eventContributions?: EventClanContributionUncheckedUpdateManyWithoutClanNestedInput
+  }
+
+  export type ClanWarCreateWithoutAssaultsInput = {
+    id?: string
+    startedAt?: Date | string
+    assaultsStartAt?: Date | string
+    endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
+    isCastleDestroyed?: boolean
+    event: ClanEventCreateNestedOneWithoutClanWarsInput
+    attacker: ClanCreateNestedOneWithoutAttackingWarsInput
+    defender: ClanCreateNestedOneWithoutDefendingWarsInput
+    winner?: ClanCreateNestedOneWithoutWarWonInput
+  }
+
+  export type ClanWarUncheckedCreateWithoutAssaultsInput = {
+    id?: string
+    eventId: string
+    attackerClanId: number
+    defenderClanId: number
+    startedAt?: Date | string
+    assaultsStartAt?: Date | string
+    endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
+    isCastleDestroyed?: boolean
+    winnerClanId?: number | null
+  }
+
+  export type ClanWarCreateOrConnectWithoutAssaultsInput = {
+    where: ClanWarWhereUniqueInput
+    create: XOR<ClanWarCreateWithoutAssaultsInput, ClanWarUncheckedCreateWithoutAssaultsInput>
+  }
+
+  export type PlayerCreateWithoutClanWarAssaultsInput = {
+    customText?: string | null
+    name: string
+    money: number
+    quetzuBought: number
+    leader?: boolean
+    engineer?: boolean
+    cooker?: boolean
+    shopKeeper?: boolean
+    merchant?: boolean
+    priest?: boolean
+    teacher?: boolean
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    lastLogin?: Date | string
+    matelasseur?: boolean
+    messie?: boolean
+    labruteDone?: boolean
+    role?: $Enums.AdminRole
+    lang?: $Enums.Lang
+    dailyGridRewards?: number
+    skipFight?: boolean
+    skipLevel?: boolean
+    autoReequipItems?: boolean
+    bypassGatheringGrid?: boolean
+    shareArchivedData?: boolean
+    archivedSiteId?: number | null
+    displayedNotifications?: number
+    discoveredSkills?: PlayerCreatediscoveredSkillsInput | number[]
+    lastVersionSeen?: string
+    tosAccepted?: boolean
+    id: string
+    clan?: ClanCreateNestedOneWithoutPlayersInput
+    leaderOf?: ClanCreateNestedOneWithoutLeaderInput
+    ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
+    ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
+    ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
+    Conversation?: ConversationCreateNestedManyWithoutPlayerInput
+    logs?: LogCreateNestedManyWithoutPlayerInput
+    messages?: MessageCreateNestedManyWithoutSenderInput
+    reportedCases?: ModerationCreateNestedManyWithoutReporterInput
+    targetedCases?: ModerationCreateNestedManyWithoutTargetInput
+    notifications?: NotificationCreateNestedManyWithoutPlayerInput
+    offers?: OfferCreateNestedManyWithoutSellerInput
+    bids?: OfferBidCreateNestedManyWithoutUserInput
+    Pantheon?: PantheonCreateNestedManyWithoutPlayerInput
+    conversations?: ParticipantsCreateNestedManyWithoutPlayerInput
+    usernameHistory?: UsernameHistoryCreateNestedManyWithoutPlayerInput
+    ClanMessage?: ClanMessageCreateNestedManyWithoutAuthorInput
+    dinoz?: DinozCreateNestedManyWithoutPlayerInput
+    banCase?: ModerationCreateNestedOneWithoutBannedUserInput
+    playerTracking?: PlayerTrackingCreateNestedManyWithoutPlayerInput
+    dinozShop?: PlayerDinozShopCreateNestedManyWithoutPlayerInput
+    demonShop?: PlayerDemonShopCreateNestedManyWithoutPlayerInput
+    gathers?: PlayerGatherCreateNestedManyWithoutPlayerInput
+    ingredients?: PlayerIngredientCreateNestedManyWithoutPlayerInput
+    items?: PlayerItemCreateNestedManyWithoutPlayerInput
+    quests?: PlayerQuestCreateNestedManyWithoutPlayerInput
+    rewards?: PlayerRewardCreateNestedManyWithoutPlayerInput
+    ranking?: RankingCreateNestedOneWithoutPlayerInput
+    Dojo?: DojoCreateNestedOneWithoutPlayerInput
+    FightArchive?: FightArchiveCreateNestedManyWithoutPlayerInput
+    LeftFightArchives?: FightArchiveCreateNestedManyWithoutLeftPlayerInput
+    RightFightArchives?: FightArchiveCreateNestedManyWithoutRightPlayerInput
+    FightWatched?: FightWatchedCreateNestedManyWithoutPlayerInput
+    GameDinoz?: GameDinozCreateNestedManyWithoutPlayerInput
+    ips?: PlayerIpCreateNestedManyWithoutPlayerInput
+    pollVotes?: PollVoteCreateNestedManyWithoutPlayerInput
+    Events?: EventsCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionCreateNestedManyWithoutPlayerInput
+    dinozBuilds?: DinozBuildCreateNestedManyWithoutPlayerInput
+    dungeonRuns?: DungeonRunCreateNestedManyWithoutPlayerInput
+    eternaltwinToken?: PlayerEternaltwinTokenCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionCreateNestedManyWithoutPlayerInput
+  }
+
+  export type PlayerUncheckedCreateWithoutClanWarAssaultsInput = {
+    customText?: string | null
+    name: string
+    money: number
+    quetzuBought: number
+    leader?: boolean
+    engineer?: boolean
+    cooker?: boolean
+    shopKeeper?: boolean
+    merchant?: boolean
+    priest?: boolean
+    teacher?: boolean
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    lastLogin?: Date | string
+    clanId?: number | null
+    matelasseur?: boolean
+    messie?: boolean
+    labruteDone?: boolean
+    role?: $Enums.AdminRole
+    lang?: $Enums.Lang
+    dailyGridRewards?: number
+    skipFight?: boolean
+    skipLevel?: boolean
+    autoReequipItems?: boolean
+    bypassGatheringGrid?: boolean
+    shareArchivedData?: boolean
+    archivedSiteId?: number | null
+    displayedNotifications?: number
+    banCaseId?: number | null
+    discoveredSkills?: PlayerCreatediscoveredSkillsInput | number[]
+    lastVersionSeen?: string
+    tosAccepted?: boolean
+    id: string
+    leaderOf?: ClanUncheckedCreateNestedOneWithoutLeaderInput
+    ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
+    ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
+    ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
+    Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
+    logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
+    messages?: MessageUncheckedCreateNestedManyWithoutSenderInput
+    reportedCases?: ModerationUncheckedCreateNestedManyWithoutReporterInput
+    targetedCases?: ModerationUncheckedCreateNestedManyWithoutTargetInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutPlayerInput
+    offers?: OfferUncheckedCreateNestedManyWithoutSellerInput
+    bids?: OfferBidUncheckedCreateNestedManyWithoutUserInput
+    Pantheon?: PantheonUncheckedCreateNestedManyWithoutPlayerInput
+    conversations?: ParticipantsUncheckedCreateNestedManyWithoutPlayerInput
+    usernameHistory?: UsernameHistoryUncheckedCreateNestedManyWithoutPlayerInput
+    ClanMessage?: ClanMessageUncheckedCreateNestedManyWithoutAuthorInput
+    dinoz?: DinozUncheckedCreateNestedManyWithoutPlayerInput
+    playerTracking?: PlayerTrackingUncheckedCreateNestedManyWithoutPlayerInput
+    dinozShop?: PlayerDinozShopUncheckedCreateNestedManyWithoutPlayerInput
+    demonShop?: PlayerDemonShopUncheckedCreateNestedManyWithoutPlayerInput
+    gathers?: PlayerGatherUncheckedCreateNestedManyWithoutPlayerInput
+    ingredients?: PlayerIngredientUncheckedCreateNestedManyWithoutPlayerInput
+    items?: PlayerItemUncheckedCreateNestedManyWithoutPlayerInput
+    quests?: PlayerQuestUncheckedCreateNestedManyWithoutPlayerInput
+    rewards?: PlayerRewardUncheckedCreateNestedManyWithoutPlayerInput
+    ranking?: RankingUncheckedCreateNestedOneWithoutPlayerInput
+    Dojo?: DojoUncheckedCreateNestedOneWithoutPlayerInput
+    FightArchive?: FightArchiveUncheckedCreateNestedManyWithoutPlayerInput
+    LeftFightArchives?: FightArchiveUncheckedCreateNestedManyWithoutLeftPlayerInput
+    RightFightArchives?: FightArchiveUncheckedCreateNestedManyWithoutRightPlayerInput
+    FightWatched?: FightWatchedUncheckedCreateNestedManyWithoutPlayerInput
+    GameDinoz?: GameDinozUncheckedCreateNestedManyWithoutPlayerInput
+    ips?: PlayerIpUncheckedCreateNestedManyWithoutPlayerInput
+    pollVotes?: PollVoteUncheckedCreateNestedManyWithoutPlayerInput
+    Events?: EventsUncheckedCreateNestedManyWithoutPlayerInput
+    eventClanContributions?: EventClanContributionUncheckedCreateNestedManyWithoutPlayerInput
+    dinozBuilds?: DinozBuildUncheckedCreateNestedManyWithoutPlayerInput
+    dungeonRuns?: DungeonRunUncheckedCreateNestedManyWithoutPlayerInput
+    eternaltwinToken?: PlayerEternaltwinTokenUncheckedCreateNestedOneWithoutPlayerInput
+    sessions?: PlayerSessionUncheckedCreateNestedManyWithoutPlayerInput
+  }
+
+  export type PlayerCreateOrConnectWithoutClanWarAssaultsInput = {
+    where: PlayerWhereUniqueInput
+    create: XOR<PlayerCreateWithoutClanWarAssaultsInput, PlayerUncheckedCreateWithoutClanWarAssaultsInput>
+  }
+
+  export type ClanWarUpsertWithoutAssaultsInput = {
+    update: XOR<ClanWarUpdateWithoutAssaultsInput, ClanWarUncheckedUpdateWithoutAssaultsInput>
+    create: XOR<ClanWarCreateWithoutAssaultsInput, ClanWarUncheckedCreateWithoutAssaultsInput>
+    where?: ClanWarWhereInput
+  }
+
+  export type ClanWarUpdateToOneWithWhereWithoutAssaultsInput = {
+    where?: ClanWarWhereInput
+    data: XOR<ClanWarUpdateWithoutAssaultsInput, ClanWarUncheckedUpdateWithoutAssaultsInput>
+  }
+
+  export type ClanWarUpdateWithoutAssaultsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
+    isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
+    event?: ClanEventUpdateOneRequiredWithoutClanWarsNestedInput
+    attacker?: ClanUpdateOneRequiredWithoutAttackingWarsNestedInput
+    defender?: ClanUpdateOneRequiredWithoutDefendingWarsNestedInput
+    winner?: ClanUpdateOneWithoutWarWonNestedInput
+  }
+
+  export type ClanWarUncheckedUpdateWithoutAssaultsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    attackerClanId?: IntFieldUpdateOperationsInput | number
+    defenderClanId?: IntFieldUpdateOperationsInput | number
+    startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
+    isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
+    winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type PlayerUpsertWithoutClanWarAssaultsInput = {
+    update: XOR<PlayerUpdateWithoutClanWarAssaultsInput, PlayerUncheckedUpdateWithoutClanWarAssaultsInput>
+    create: XOR<PlayerCreateWithoutClanWarAssaultsInput, PlayerUncheckedCreateWithoutClanWarAssaultsInput>
+    where?: PlayerWhereInput
+  }
+
+  export type PlayerUpdateToOneWithWhereWithoutClanWarAssaultsInput = {
+    where?: PlayerWhereInput
+    data: XOR<PlayerUpdateWithoutClanWarAssaultsInput, PlayerUncheckedUpdateWithoutClanWarAssaultsInput>
+  }
+
+  export type PlayerUpdateWithoutClanWarAssaultsInput = {
+    customText?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    money?: IntFieldUpdateOperationsInput | number
+    quetzuBought?: IntFieldUpdateOperationsInput | number
+    leader?: BoolFieldUpdateOperationsInput | boolean
+    engineer?: BoolFieldUpdateOperationsInput | boolean
+    cooker?: BoolFieldUpdateOperationsInput | boolean
+    shopKeeper?: BoolFieldUpdateOperationsInput | boolean
+    merchant?: BoolFieldUpdateOperationsInput | boolean
+    priest?: BoolFieldUpdateOperationsInput | boolean
+    teacher?: BoolFieldUpdateOperationsInput | boolean
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    matelasseur?: BoolFieldUpdateOperationsInput | boolean
+    messie?: BoolFieldUpdateOperationsInput | boolean
+    labruteDone?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    dailyGridRewards?: IntFieldUpdateOperationsInput | number
+    skipFight?: BoolFieldUpdateOperationsInput | boolean
+    skipLevel?: BoolFieldUpdateOperationsInput | boolean
+    autoReequipItems?: BoolFieldUpdateOperationsInput | boolean
+    bypassGatheringGrid?: BoolFieldUpdateOperationsInput | boolean
+    shareArchivedData?: BoolFieldUpdateOperationsInput | boolean
+    archivedSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    displayedNotifications?: IntFieldUpdateOperationsInput | number
+    discoveredSkills?: PlayerUpdatediscoveredSkillsInput | number[]
+    lastVersionSeen?: StringFieldUpdateOperationsInput | string
+    tosAccepted?: BoolFieldUpdateOperationsInput | boolean
+    id?: StringFieldUpdateOperationsInput | string
+    clan?: ClanUpdateOneWithoutPlayersNestedInput
+    leaderOf?: ClanUpdateOneWithoutLeaderNestedInput
+    ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
+    ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
+    ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
+    Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
+    logs?: LogUpdateManyWithoutPlayerNestedInput
+    messages?: MessageUpdateManyWithoutSenderNestedInput
+    reportedCases?: ModerationUpdateManyWithoutReporterNestedInput
+    targetedCases?: ModerationUpdateManyWithoutTargetNestedInput
+    notifications?: NotificationUpdateManyWithoutPlayerNestedInput
+    offers?: OfferUpdateManyWithoutSellerNestedInput
+    bids?: OfferBidUpdateManyWithoutUserNestedInput
+    Pantheon?: PantheonUpdateManyWithoutPlayerNestedInput
+    conversations?: ParticipantsUpdateManyWithoutPlayerNestedInput
+    usernameHistory?: UsernameHistoryUpdateManyWithoutPlayerNestedInput
+    ClanMessage?: ClanMessageUpdateManyWithoutAuthorNestedInput
+    dinoz?: DinozUpdateManyWithoutPlayerNestedInput
+    banCase?: ModerationUpdateOneWithoutBannedUserNestedInput
+    playerTracking?: PlayerTrackingUpdateManyWithoutPlayerNestedInput
+    dinozShop?: PlayerDinozShopUpdateManyWithoutPlayerNestedInput
+    demonShop?: PlayerDemonShopUpdateManyWithoutPlayerNestedInput
+    gathers?: PlayerGatherUpdateManyWithoutPlayerNestedInput
+    ingredients?: PlayerIngredientUpdateManyWithoutPlayerNestedInput
+    items?: PlayerItemUpdateManyWithoutPlayerNestedInput
+    quests?: PlayerQuestUpdateManyWithoutPlayerNestedInput
+    rewards?: PlayerRewardUpdateManyWithoutPlayerNestedInput
+    ranking?: RankingUpdateOneWithoutPlayerNestedInput
+    Dojo?: DojoUpdateOneWithoutPlayerNestedInput
+    FightArchive?: FightArchiveUpdateManyWithoutPlayerNestedInput
+    LeftFightArchives?: FightArchiveUpdateManyWithoutLeftPlayerNestedInput
+    RightFightArchives?: FightArchiveUpdateManyWithoutRightPlayerNestedInput
+    FightWatched?: FightWatchedUpdateManyWithoutPlayerNestedInput
+    GameDinoz?: GameDinozUpdateManyWithoutPlayerNestedInput
+    ips?: PlayerIpUpdateManyWithoutPlayerNestedInput
+    pollVotes?: PollVoteUpdateManyWithoutPlayerNestedInput
+    Events?: EventsUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUpdateManyWithoutPlayerNestedInput
+    dinozBuilds?: DinozBuildUpdateManyWithoutPlayerNestedInput
+    dungeonRuns?: DungeonRunUpdateManyWithoutPlayerNestedInput
+    eternaltwinToken?: PlayerEternaltwinTokenUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUpdateManyWithoutPlayerNestedInput
+  }
+
+  export type PlayerUncheckedUpdateWithoutClanWarAssaultsInput = {
+    customText?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    money?: IntFieldUpdateOperationsInput | number
+    quetzuBought?: IntFieldUpdateOperationsInput | number
+    leader?: BoolFieldUpdateOperationsInput | boolean
+    engineer?: BoolFieldUpdateOperationsInput | boolean
+    cooker?: BoolFieldUpdateOperationsInput | boolean
+    shopKeeper?: BoolFieldUpdateOperationsInput | boolean
+    merchant?: BoolFieldUpdateOperationsInput | boolean
+    priest?: BoolFieldUpdateOperationsInput | boolean
+    teacher?: BoolFieldUpdateOperationsInput | boolean
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastLogin?: DateTimeFieldUpdateOperationsInput | Date | string
+    clanId?: NullableIntFieldUpdateOperationsInput | number | null
+    matelasseur?: BoolFieldUpdateOperationsInput | boolean
+    messie?: BoolFieldUpdateOperationsInput | boolean
+    labruteDone?: BoolFieldUpdateOperationsInput | boolean
+    role?: EnumAdminRoleFieldUpdateOperationsInput | $Enums.AdminRole
+    lang?: EnumLangFieldUpdateOperationsInput | $Enums.Lang
+    dailyGridRewards?: IntFieldUpdateOperationsInput | number
+    skipFight?: BoolFieldUpdateOperationsInput | boolean
+    skipLevel?: BoolFieldUpdateOperationsInput | boolean
+    autoReequipItems?: BoolFieldUpdateOperationsInput | boolean
+    bypassGatheringGrid?: BoolFieldUpdateOperationsInput | boolean
+    shareArchivedData?: BoolFieldUpdateOperationsInput | boolean
+    archivedSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    displayedNotifications?: IntFieldUpdateOperationsInput | number
+    banCaseId?: NullableIntFieldUpdateOperationsInput | number | null
+    discoveredSkills?: PlayerUpdatediscoveredSkillsInput | number[]
+    lastVersionSeen?: StringFieldUpdateOperationsInput | string
+    tosAccepted?: BoolFieldUpdateOperationsInput | boolean
+    id?: StringFieldUpdateOperationsInput | string
+    leaderOf?: ClanUncheckedUpdateOneWithoutLeaderNestedInput
+    ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
+    ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
+    ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
+    Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
+    logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
+    messages?: MessageUncheckedUpdateManyWithoutSenderNestedInput
+    reportedCases?: ModerationUncheckedUpdateManyWithoutReporterNestedInput
+    targetedCases?: ModerationUncheckedUpdateManyWithoutTargetNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutPlayerNestedInput
+    offers?: OfferUncheckedUpdateManyWithoutSellerNestedInput
+    bids?: OfferBidUncheckedUpdateManyWithoutUserNestedInput
+    Pantheon?: PantheonUncheckedUpdateManyWithoutPlayerNestedInput
+    conversations?: ParticipantsUncheckedUpdateManyWithoutPlayerNestedInput
+    usernameHistory?: UsernameHistoryUncheckedUpdateManyWithoutPlayerNestedInput
+    ClanMessage?: ClanMessageUncheckedUpdateManyWithoutAuthorNestedInput
+    dinoz?: DinozUncheckedUpdateManyWithoutPlayerNestedInput
+    playerTracking?: PlayerTrackingUncheckedUpdateManyWithoutPlayerNestedInput
+    dinozShop?: PlayerDinozShopUncheckedUpdateManyWithoutPlayerNestedInput
+    demonShop?: PlayerDemonShopUncheckedUpdateManyWithoutPlayerNestedInput
+    gathers?: PlayerGatherUncheckedUpdateManyWithoutPlayerNestedInput
+    ingredients?: PlayerIngredientUncheckedUpdateManyWithoutPlayerNestedInput
+    items?: PlayerItemUncheckedUpdateManyWithoutPlayerNestedInput
+    quests?: PlayerQuestUncheckedUpdateManyWithoutPlayerNestedInput
+    rewards?: PlayerRewardUncheckedUpdateManyWithoutPlayerNestedInput
+    ranking?: RankingUncheckedUpdateOneWithoutPlayerNestedInput
+    Dojo?: DojoUncheckedUpdateOneWithoutPlayerNestedInput
+    FightArchive?: FightArchiveUncheckedUpdateManyWithoutPlayerNestedInput
+    LeftFightArchives?: FightArchiveUncheckedUpdateManyWithoutLeftPlayerNestedInput
+    RightFightArchives?: FightArchiveUncheckedUpdateManyWithoutRightPlayerNestedInput
+    FightWatched?: FightWatchedUncheckedUpdateManyWithoutPlayerNestedInput
+    GameDinoz?: GameDinozUncheckedUpdateManyWithoutPlayerNestedInput
+    ips?: PlayerIpUncheckedUpdateManyWithoutPlayerNestedInput
+    pollVotes?: PollVoteUncheckedUpdateManyWithoutPlayerNestedInput
+    Events?: EventsUncheckedUpdateManyWithoutPlayerNestedInput
+    eventClanContributions?: EventClanContributionUncheckedUpdateManyWithoutPlayerNestedInput
+    dinozBuilds?: DinozBuildUncheckedUpdateManyWithoutPlayerNestedInput
+    dungeonRuns?: DungeonRunUncheckedUpdateManyWithoutPlayerNestedInput
+    eternaltwinToken?: PlayerEternaltwinTokenUncheckedUpdateOneWithoutPlayerNestedInput
+    sessions?: PlayerSessionUncheckedUpdateManyWithoutPlayerNestedInput
   }
 
   export type ClanCreateWithoutClanWarRankingInput = {
@@ -151015,6 +153967,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
     clanWars?: ClanWarCreateNestedManyWithoutEventInput
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutEventInput
     championshipMatches?: ClanChampionshipMatchCreateNestedManyWithoutEventInput
@@ -151026,6 +153980,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
     clanWars?: ClanWarUncheckedCreateNestedManyWithoutEventInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutEventInput
     championshipMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutEventInput
@@ -151115,6 +154071,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
     clanWars?: ClanWarUpdateManyWithoutEventNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutEventNestedInput
     championshipMatches?: ClanChampionshipMatchUpdateManyWithoutEventNestedInput
@@ -151126,6 +154084,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
     clanWars?: ClanWarUncheckedUpdateManyWithoutEventNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutEventNestedInput
     championshipMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutEventNestedInput
@@ -151138,6 +154098,7 @@ export namespace Prisma {
     castleDownStreak?: number
     totalPWin?: number
     totalPLost?: number
+    repelledAssaults?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     clan: ClanCreateNestedOneWithoutClanWarRankingInput
@@ -151152,6 +154113,7 @@ export namespace Prisma {
     castleDownStreak?: number
     totalPWin?: number
     totalPLost?: number
+    repelledAssaults?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -151169,10 +154131,18 @@ export namespace Prisma {
   export type ClanWarCreateWithoutEventInput = {
     id?: string
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     attacker: ClanCreateNestedOneWithoutAttackingWarsInput
     defender: ClanCreateNestedOneWithoutDefendingWarsInput
+    assaults?: ClanWarAssaultCreateNestedManyWithoutWarInput
     winner?: ClanCreateNestedOneWithoutWarWonInput
   }
 
@@ -151181,9 +154151,17 @@ export namespace Prisma {
     attackerClanId: number
     defenderClanId: number
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: number | null
+    assaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutWarInput
   }
 
   export type ClanWarCreateOrConnectWithoutEventInput = {
@@ -151349,6 +154327,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
     clanWarRankings?: ClanWarRankingCreateNestedManyWithoutEventInput
     clanWars?: ClanWarCreateNestedManyWithoutEventInput
     championshipMatches?: ClanChampionshipMatchCreateNestedManyWithoutEventInput
@@ -151360,6 +154340,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
     clanWarRankings?: ClanWarRankingUncheckedCreateNestedManyWithoutEventInput
     clanWars?: ClanWarUncheckedCreateNestedManyWithoutEventInput
     championshipMatches?: ClanChampionshipMatchUncheckedCreateNestedManyWithoutEventInput
@@ -151443,6 +154425,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
     clanWarRankings?: ClanWarRankingUpdateManyWithoutEventNestedInput
     clanWars?: ClanWarUpdateManyWithoutEventNestedInput
     championshipMatches?: ClanChampionshipMatchUpdateManyWithoutEventNestedInput
@@ -151454,6 +154438,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
     clanWarRankings?: ClanWarRankingUncheckedUpdateManyWithoutEventNestedInput
     clanWars?: ClanWarUncheckedUpdateManyWithoutEventNestedInput
     championshipMatches?: ClanChampionshipMatchUncheckedUpdateManyWithoutEventNestedInput
@@ -151527,6 +154513,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
     clanWarRankings?: ClanWarRankingCreateNestedManyWithoutEventInput
     clanWars?: ClanWarCreateNestedManyWithoutEventInput
     championshipRegistrations?: ClanChampionshipRegistrationCreateNestedManyWithoutEventInput
@@ -151538,6 +154526,8 @@ export namespace Prisma {
     startDate: Date | string
     endDate: Date | string
     config: string
+    closedAt?: Date | string | null
+    results?: string | null
     clanWarRankings?: ClanWarRankingUncheckedCreateNestedManyWithoutEventInput
     clanWars?: ClanWarUncheckedCreateNestedManyWithoutEventInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedCreateNestedManyWithoutEventInput
@@ -151770,6 +154760,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
     clanWarRankings?: ClanWarRankingUpdateManyWithoutEventNestedInput
     clanWars?: ClanWarUpdateManyWithoutEventNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUpdateManyWithoutEventNestedInput
@@ -151781,6 +154773,8 @@ export namespace Prisma {
     startDate?: DateTimeFieldUpdateOperationsInput | Date | string
     endDate?: DateTimeFieldUpdateOperationsInput | Date | string
     config?: StringFieldUpdateOperationsInput | string
+    closedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    results?: NullableStringFieldUpdateOperationsInput | string | null
     clanWarRankings?: ClanWarRankingUncheckedUpdateManyWithoutEventNestedInput
     clanWars?: ClanWarUncheckedUpdateManyWithoutEventNestedInput
     championshipRegistrations?: ClanChampionshipRegistrationUncheckedUpdateManyWithoutEventNestedInput
@@ -152693,6 +155687,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -152770,6 +155765,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -152917,6 +155913,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -152994,6 +155991,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -153130,6 +156128,7 @@ export namespace Prisma {
     leaderOf?: ClanCreateNestedOneWithoutLeaderInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -153207,6 +156206,7 @@ export namespace Prisma {
     leaderOf?: ClanUncheckedCreateNestedOneWithoutLeaderInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -153354,6 +156354,7 @@ export namespace Prisma {
     leaderOf?: ClanUpdateOneWithoutLeaderNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -153431,6 +156432,7 @@ export namespace Prisma {
     leaderOf?: ClanUncheckedUpdateOneWithoutLeaderNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -153624,6 +156626,7 @@ export namespace Prisma {
     leaderOf?: ClanCreateNestedOneWithoutLeaderInput
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -153701,6 +156704,7 @@ export namespace Prisma {
     leaderOf?: ClanUncheckedCreateNestedOneWithoutLeaderInput
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -153854,6 +156858,7 @@ export namespace Prisma {
     leaderOf?: ClanUpdateOneWithoutLeaderNestedInput
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -153931,6 +156936,7 @@ export namespace Prisma {
     leaderOf?: ClanUncheckedUpdateOneWithoutLeaderNestedInput
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -154235,6 +157241,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -154312,6 +157319,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -154392,6 +157400,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -154469,6 +157478,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -154549,6 +157559,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -154625,6 +157636,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -154889,6 +157901,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -154966,6 +157979,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -155052,6 +158066,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -155129,6 +158144,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -155215,6 +158231,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -155291,6 +158308,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -155429,6 +158447,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
     messages?: MessageCreateNestedManyWithoutSenderInput
@@ -155506,6 +158525,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
     messages?: MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -155608,6 +158628,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     logs?: LogCreateNestedManyWithoutPlayerInput
     messages?: MessageCreateNestedManyWithoutSenderInput
@@ -155685,6 +158706,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
     messages?: MessageUncheckedCreateNestedManyWithoutSenderInput
@@ -155826,6 +158848,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
     messages?: MessageUpdateManyWithoutSenderNestedInput
@@ -155903,6 +158926,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
     messages?: MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -156017,6 +159041,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
     messages?: MessageUpdateManyWithoutSenderNestedInput
@@ -156094,6 +159119,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
     messages?: MessageUncheckedUpdateManyWithoutSenderNestedInput
@@ -156230,6 +159256,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -156307,6 +159334,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -156433,6 +159461,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -156510,6 +159539,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -156643,6 +159673,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -156720,6 +159751,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -156881,6 +159913,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -156958,6 +159991,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -157033,6 +160067,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -157110,6 +160145,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -157201,6 +160237,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -157278,6 +160315,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -157353,6 +160391,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -157430,6 +160469,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -157510,6 +160550,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -157587,6 +160628,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -157667,6 +160709,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -157744,6 +160787,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -158111,6 +161155,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -158188,6 +161233,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -158274,6 +161320,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -158351,6 +161398,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -158437,6 +161485,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -158514,6 +161563,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -158940,6 +161990,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -159017,6 +162068,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -159161,6 +162213,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -159238,6 +162291,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -160364,6 +163418,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -160441,6 +163496,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -160773,6 +163829,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -160850,6 +163907,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -161072,6 +164130,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -161149,6 +164208,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -161240,6 +164300,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -161317,6 +164378,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -161448,6 +164510,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -161525,6 +164588,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -161678,6 +164742,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -161755,6 +164820,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -161922,6 +164988,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationCreateNestedManyWithoutPlayerInput
     logs?: LogCreateNestedManyWithoutPlayerInput
@@ -161999,6 +165066,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedCreateNestedManyWithoutAuthorInput
     ClanJoinRequest?: ClanJoinRequestUncheckedCreateNestedOneWithoutPlayerInput
     ClanMember?: ClanMemberUncheckedCreateNestedOneWithoutPlayerInput
+    clanWarAssaults?: ClanWarAssaultUncheckedCreateNestedManyWithoutPlayerInput
     createdConversations?: ConversationUncheckedCreateNestedManyWithoutCreatedByInput
     Conversation?: ConversationUncheckedCreateNestedManyWithoutPlayerInput
     logs?: LogUncheckedCreateNestedManyWithoutPlayerInput
@@ -162241,6 +165309,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -162318,6 +165387,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -163754,6 +166824,18 @@ export namespace Prisma {
     authorMessage: string
   }
 
+  export type ClanWarAssaultCreateManyPlayerInput = {
+    id?: number
+    warId: string
+    playerName: string
+    victory: boolean
+    damage: number
+    castleLifeAfter: number
+    archiveId?: string | null
+    defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
+    createdAt?: Date | string
+  }
+
   export type ConversationCreateManyCreatedByInput = {
     id?: string
     createdAt?: Date | string
@@ -164134,6 +167216,41 @@ export namespace Prisma {
     date?: DateTimeFieldUpdateOperationsInput | Date | string
     type?: StringFieldUpdateOperationsInput | string
     authorMessage?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ClanWarAssaultUpdateWithoutPlayerInput = {
+    playerName?: StringFieldUpdateOperationsInput | string
+    victory?: BoolFieldUpdateOperationsInput | boolean
+    damage?: IntFieldUpdateOperationsInput | number
+    castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    archiveId?: NullableStringFieldUpdateOperationsInput | string | null
+    defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    war?: ClanWarUpdateOneRequiredWithoutAssaultsNestedInput
+  }
+
+  export type ClanWarAssaultUncheckedUpdateWithoutPlayerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    warId?: StringFieldUpdateOperationsInput | string
+    playerName?: StringFieldUpdateOperationsInput | string
+    victory?: BoolFieldUpdateOperationsInput | boolean
+    damage?: IntFieldUpdateOperationsInput | number
+    castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    archiveId?: NullableStringFieldUpdateOperationsInput | string | null
+    defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClanWarAssaultUncheckedUpdateManyWithoutPlayerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    warId?: StringFieldUpdateOperationsInput | string
+    playerName?: StringFieldUpdateOperationsInput | string
+    victory?: BoolFieldUpdateOperationsInput | boolean
+    damage?: IntFieldUpdateOperationsInput | number
+    castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    archiveId?: NullableStringFieldUpdateOperationsInput | string | null
+    defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ConversationUpdateWithoutCreatedByInput = {
@@ -165507,7 +168624,14 @@ export namespace Prisma {
     eventId: string
     defenderClanId: number
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: number | null
   }
@@ -165517,7 +168641,14 @@ export namespace Prisma {
     eventId: string
     attackerClanId: number
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: number | null
   }
@@ -165531,6 +168662,7 @@ export namespace Prisma {
     castleDownStreak?: number
     totalPWin?: number
     totalPLost?: number
+    repelledAssaults?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -165589,7 +168721,14 @@ export namespace Prisma {
     attackerClanId: number
     defenderClanId: number
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
   }
 
@@ -165781,10 +168920,18 @@ export namespace Prisma {
   export type ClanWarUpdateWithoutAttackerInput = {
     id?: StringFieldUpdateOperationsInput | string
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     event?: ClanEventUpdateOneRequiredWithoutClanWarsNestedInput
     defender?: ClanUpdateOneRequiredWithoutDefendingWarsNestedInput
+    assaults?: ClanWarAssaultUpdateManyWithoutWarNestedInput
     winner?: ClanUpdateOneWithoutWarWonNestedInput
   }
 
@@ -165793,9 +168940,17 @@ export namespace Prisma {
     eventId?: StringFieldUpdateOperationsInput | string
     defenderClanId?: IntFieldUpdateOperationsInput | number
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
+    assaults?: ClanWarAssaultUncheckedUpdateManyWithoutWarNestedInput
   }
 
   export type ClanWarUncheckedUpdateManyWithoutAttackerInput = {
@@ -165803,7 +168958,14 @@ export namespace Prisma {
     eventId?: StringFieldUpdateOperationsInput | string
     defenderClanId?: IntFieldUpdateOperationsInput | number
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -165811,10 +168973,18 @@ export namespace Prisma {
   export type ClanWarUpdateWithoutDefenderInput = {
     id?: StringFieldUpdateOperationsInput | string
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     event?: ClanEventUpdateOneRequiredWithoutClanWarsNestedInput
     attacker?: ClanUpdateOneRequiredWithoutAttackingWarsNestedInput
+    assaults?: ClanWarAssaultUpdateManyWithoutWarNestedInput
     winner?: ClanUpdateOneWithoutWarWonNestedInput
   }
 
@@ -165823,9 +168993,17 @@ export namespace Prisma {
     eventId?: StringFieldUpdateOperationsInput | string
     attackerClanId?: IntFieldUpdateOperationsInput | number
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
+    assaults?: ClanWarAssaultUncheckedUpdateManyWithoutWarNestedInput
   }
 
   export type ClanWarUncheckedUpdateManyWithoutDefenderInput = {
@@ -165833,7 +169011,14 @@ export namespace Prisma {
     eventId?: StringFieldUpdateOperationsInput | string
     attackerClanId?: IntFieldUpdateOperationsInput | number
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
   }
@@ -165845,6 +169030,7 @@ export namespace Prisma {
     castleDownStreak?: IntFieldUpdateOperationsInput | number
     totalPWin?: IntFieldUpdateOperationsInput | number
     totalPLost?: IntFieldUpdateOperationsInput | number
+    repelledAssaults?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     event?: ClanEventUpdateOneRequiredWithoutClanWarRankingsNestedInput
@@ -165859,6 +169045,7 @@ export namespace Prisma {
     castleDownStreak?: IntFieldUpdateOperationsInput | number
     totalPWin?: IntFieldUpdateOperationsInput | number
     totalPLost?: IntFieldUpdateOperationsInput | number
+    repelledAssaults?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -165872,6 +169059,7 @@ export namespace Prisma {
     castleDownStreak?: IntFieldUpdateOperationsInput | number
     totalPWin?: IntFieldUpdateOperationsInput | number
     totalPLost?: IntFieldUpdateOperationsInput | number
+    repelledAssaults?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -165912,6 +169100,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUpdateManyWithoutPlayerNestedInput
     logs?: LogUpdateManyWithoutPlayerNestedInput
@@ -165989,6 +169178,7 @@ export namespace Prisma {
     ClanHistory?: ClanHistoryUncheckedUpdateManyWithoutAuthorNestedInput
     ClanJoinRequest?: ClanJoinRequestUncheckedUpdateOneWithoutPlayerNestedInput
     ClanMember?: ClanMemberUncheckedUpdateOneWithoutPlayerNestedInput
+    clanWarAssaults?: ClanWarAssaultUncheckedUpdateManyWithoutPlayerNestedInput
     createdConversations?: ConversationUncheckedUpdateManyWithoutCreatedByNestedInput
     Conversation?: ConversationUncheckedUpdateManyWithoutPlayerNestedInput
     logs?: LogUncheckedUpdateManyWithoutPlayerNestedInput
@@ -166106,11 +169296,19 @@ export namespace Prisma {
   export type ClanWarUpdateWithoutWinnerInput = {
     id?: StringFieldUpdateOperationsInput | string
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     event?: ClanEventUpdateOneRequiredWithoutClanWarsNestedInput
     attacker?: ClanUpdateOneRequiredWithoutAttackingWarsNestedInput
     defender?: ClanUpdateOneRequiredWithoutDefendingWarsNestedInput
+    assaults?: ClanWarAssaultUpdateManyWithoutWarNestedInput
   }
 
   export type ClanWarUncheckedUpdateWithoutWinnerInput = {
@@ -166119,8 +169317,16 @@ export namespace Prisma {
     attackerClanId?: IntFieldUpdateOperationsInput | number
     defenderClanId?: IntFieldUpdateOperationsInput | number
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
+    assaults?: ClanWarAssaultUncheckedUpdateManyWithoutWarNestedInput
   }
 
   export type ClanWarUncheckedUpdateManyWithoutWinnerInput = {
@@ -166129,7 +169335,14 @@ export namespace Prisma {
     attackerClanId?: IntFieldUpdateOperationsInput | number
     defenderClanId?: IntFieldUpdateOperationsInput | number
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
   }
 
@@ -166354,6 +169567,7 @@ export namespace Prisma {
     frequency: number
     totalTicks: number
     appliedTicks?: number
+    finishedAt?: Date | string | null
   }
 
   export type DinozUpdateWithoutCastleInput = {
@@ -166502,6 +169716,7 @@ export namespace Prisma {
     frequency?: IntFieldUpdateOperationsInput | number
     totalTicks?: IntFieldUpdateOperationsInput | number
     appliedTicks?: IntFieldUpdateOperationsInput | number
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ClanCastleRepairUncheckedUpdateWithoutCastleInput = {
@@ -166512,6 +169727,7 @@ export namespace Prisma {
     frequency?: IntFieldUpdateOperationsInput | number
     totalTicks?: IntFieldUpdateOperationsInput | number
     appliedTicks?: IntFieldUpdateOperationsInput | number
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ClanCastleRepairUncheckedUpdateManyWithoutCastleInput = {
@@ -166522,6 +169738,54 @@ export namespace Prisma {
     frequency?: IntFieldUpdateOperationsInput | number
     totalTicks?: IntFieldUpdateOperationsInput | number
     appliedTicks?: IntFieldUpdateOperationsInput | number
+    finishedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ClanWarAssaultCreateManyWarInput = {
+    id?: number
+    playerId?: string | null
+    playerName: string
+    victory: boolean
+    damage: number
+    castleLifeAfter: number
+    archiveId?: string | null
+    defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
+    createdAt?: Date | string
+  }
+
+  export type ClanWarAssaultUpdateWithoutWarInput = {
+    playerName?: StringFieldUpdateOperationsInput | string
+    victory?: BoolFieldUpdateOperationsInput | boolean
+    damage?: IntFieldUpdateOperationsInput | number
+    castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    archiveId?: NullableStringFieldUpdateOperationsInput | string | null
+    defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    player?: PlayerUpdateOneWithoutClanWarAssaultsNestedInput
+  }
+
+  export type ClanWarAssaultUncheckedUpdateWithoutWarInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    playerId?: NullableStringFieldUpdateOperationsInput | string | null
+    playerName?: StringFieldUpdateOperationsInput | string
+    victory?: BoolFieldUpdateOperationsInput | boolean
+    damage?: IntFieldUpdateOperationsInput | number
+    castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    archiveId?: NullableStringFieldUpdateOperationsInput | string | null
+    defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClanWarAssaultUncheckedUpdateManyWithoutWarInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    playerId?: NullableStringFieldUpdateOperationsInput | string | null
+    playerName?: StringFieldUpdateOperationsInput | string
+    victory?: BoolFieldUpdateOperationsInput | boolean
+    damage?: IntFieldUpdateOperationsInput | number
+    castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    archiveId?: NullableStringFieldUpdateOperationsInput | string | null
+    defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ClanWarRankingCreateManyEventInput = {
@@ -166533,6 +169797,7 @@ export namespace Prisma {
     castleDownStreak?: number
     totalPWin?: number
     totalPLost?: number
+    repelledAssaults?: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -166542,7 +169807,14 @@ export namespace Prisma {
     attackerClanId: number
     defenderClanId: number
     startedAt?: Date | string
+    assaultsStartAt?: Date | string
     endsAt: Date | string
+    endReason?: string | null
+    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
+    cost?: number
+    attackerPoints?: number
+    defenderPoints?: number
+    endingAlertSent?: boolean
     isCastleDestroyed?: boolean
     winnerClanId?: number | null
   }
@@ -166583,6 +169855,7 @@ export namespace Prisma {
     castleDownStreak?: IntFieldUpdateOperationsInput | number
     totalPWin?: IntFieldUpdateOperationsInput | number
     totalPLost?: IntFieldUpdateOperationsInput | number
+    repelledAssaults?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     clan?: ClanUpdateOneRequiredWithoutClanWarRankingNestedInput
@@ -166597,6 +169870,7 @@ export namespace Prisma {
     castleDownStreak?: IntFieldUpdateOperationsInput | number
     totalPWin?: IntFieldUpdateOperationsInput | number
     totalPLost?: IntFieldUpdateOperationsInput | number
+    repelledAssaults?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -166610,6 +169884,7 @@ export namespace Prisma {
     castleDownStreak?: IntFieldUpdateOperationsInput | number
     totalPWin?: IntFieldUpdateOperationsInput | number
     totalPLost?: IntFieldUpdateOperationsInput | number
+    repelledAssaults?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -166617,10 +169892,18 @@ export namespace Prisma {
   export type ClanWarUpdateWithoutEventInput = {
     id?: StringFieldUpdateOperationsInput | string
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     attacker?: ClanUpdateOneRequiredWithoutAttackingWarsNestedInput
     defender?: ClanUpdateOneRequiredWithoutDefendingWarsNestedInput
+    assaults?: ClanWarAssaultUpdateManyWithoutWarNestedInput
     winner?: ClanUpdateOneWithoutWarWonNestedInput
   }
 
@@ -166629,9 +169912,17 @@ export namespace Prisma {
     attackerClanId?: IntFieldUpdateOperationsInput | number
     defenderClanId?: IntFieldUpdateOperationsInput | number
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
+    assaults?: ClanWarAssaultUncheckedUpdateManyWithoutWarNestedInput
   }
 
   export type ClanWarUncheckedUpdateManyWithoutEventInput = {
@@ -166639,7 +169930,14 @@ export namespace Prisma {
     attackerClanId?: IntFieldUpdateOperationsInput | number
     defenderClanId?: IntFieldUpdateOperationsInput | number
     startedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    endReason?: NullableStringFieldUpdateOperationsInput | string | null
+    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
+    cost?: IntFieldUpdateOperationsInput | number
+    attackerPoints?: IntFieldUpdateOperationsInput | number
+    defenderPoints?: IntFieldUpdateOperationsInput | number
+    endingAlertSent?: BoolFieldUpdateOperationsInput | boolean
     isCastleDestroyed?: BoolFieldUpdateOperationsInput | boolean
     winnerClanId?: NullableIntFieldUpdateOperationsInput | number | null
   }

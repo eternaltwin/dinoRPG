@@ -53,7 +53,7 @@ import {
 	updateClanPageRequest
 } from '../dao/clansDao.js';
 import { createNotification } from '../dao/notificationDao.js';
-import { addMoney, auth, getPlayerId, isPlayerLeaderOfClanRequest, removeMoney } from '../dao/playerDao.js';
+import { addMoney, Auth, auth, getPlayerId, isPlayerLeaderOfClanRequest, removeMoney } from '../dao/playerDao.js';
 import { parseQuantityLines } from '../utils/quantityLines.js';
 import translate from '../utils/server/translate.js';
 import { canCreateClan, canJoinClan, isPlayerLeaderOfClan } from './playerService.js';
@@ -63,7 +63,7 @@ import { ClanRankingType } from '@drpg/core/models/rankings/clanRanking';
 import { ClanMember } from '@drpg/core/models/clan/clanMember';
 import { UpdateClanMemberRequestBody, UpdateClanMemberRequestParams } from '@drpg/core/returnTypes/Clan';
 import { prisma } from '../prisma.js';
-import { updateDinoz } from '../dao/dinozDao.js';
+import { findActiveWarEvent, isClanRosterLockedByWar } from './clanEventService.js';
 import {
 	hasPlayerPlayedRunningChampionship,
 	isClanInActiveChampionship,
@@ -73,6 +73,13 @@ import { removePlayerFromBoards } from './clanChampionshipMatchService.js';
 import { kickPlayerFromWsChannels } from './serverEventService.js';
 import { WsChannel } from '@drpg/core/models/serverEvents/WsChannel';
 import { ClanHistoryType } from '@drpg/core/models/enums/ClanHistoryType';
+
+/** Nobody joins or leaves a clan of the war event during its last days: its members get the rewards. */
+async function assertRosterNotLocked(clanId: number, authed: Auth): Promise<void> {
+	if (await isClanRosterLockedByWar(clanId)) {
+		throw new ExpectedError(translate('clanWarEvent.rosterLocked', authed));
+	}
+}
 
 /**
  * Get all the clans
@@ -217,6 +224,8 @@ export async function joinClan(req: Request): Promise<JoinClanResponse> {
 		throw new ExpectedError(translate('clanChampionship.alreadyPlayedNoJoin', authed));
 	}
 
+	await assertRosterNotLocked(Number(req.params.id), authed);
+
 	await removeMoney(authed.id, CLAN_JOIN_MONEY);
 
 	const clan = await joinClanRequest(Number(req.params.id), authed.id);
@@ -268,6 +277,8 @@ export async function acceptJoinRequest(req: Request): Promise<ClanMember> {
 	) {
 		throw new ExpectedError(translate('clanChampionship.joinerAlreadyPlayed', authed));
 	}
+
+	await assertRosterNotLocked(fullClanRequest.clanId, authed);
 
 	const join = await acceptPlayerJoinRequest(+req.params.id, authed.id);
 	return {
@@ -353,16 +364,7 @@ export async function deleteClan(req: Request) {
 	if (await isClanInActiveChampionship(Number(req.params.id))) {
 		throw new ExpectedError(translate('clanChampionship.registeredNoDelete', authed));
 	}
-	const defendingDinoz = await prisma.clanCastle.findUnique({
-		where: {
-			clanId: +req.params.id
-		}
-	});
-	if (defendingDinoz && defendingDinoz.defenseOrder.length > 0) {
-		for (const dinoz of defendingDinoz.defenseOrder) {
-			await updateDinoz(dinoz, { unavailableReason: null });
-		}
-	}
+	await assertRosterNotLocked(Number(req.params.id), authed);
 	await deleteClanRequest(Number(req.params.id));
 	return +req.params.id;
 }
@@ -517,6 +519,8 @@ export async function excludeClanMember(req: Request) {
 		throw new ExpectedError(translate('clanChampionship.rosterLocked', authed));
 	}
 
+	await assertRosterNotLocked(Number(req.params.clanId), authed);
+
 	const member = await excludeClanMemberRequest(+req.params.id, Number(req.params.clanId), authed.id);
 	await removeFromBoardsIfLeft(member);
 
@@ -530,6 +534,8 @@ export async function excludeClanMember(req: Request) {
  */
 export async function leaveClanSelf(req: Request) {
 	const authed = await auth(req);
+
+	if (authed.clanId) await assertRosterNotLocked(authed.clanId, authed);
 
 	const member = await leaveClanSelfRequest(authed.id);
 	await removeFromBoardsIfLeft(member);
@@ -793,6 +799,11 @@ export async function giveClanIngredients(req: Request) {
 		totalGold += given.quantity * ingredientReference.price;
 		return { ingredientId: given.itemId, quantity: given.quantity };
 	});
+
+	// The treasure only serves the war: nothing to give outside an event
+	if (!(await findActiveWarEvent())) {
+		throw new ExpectedError(translate('clanWarEvent.donationsClosed', authed));
+	}
 
 	// One transaction: the ingredients leave the player before the treasure and the contribution are credited
 	if (!(await donateIngredientsToClan(authed.id, clanId, lines, totalGold))) {

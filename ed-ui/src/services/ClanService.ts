@@ -18,6 +18,9 @@ import { FightResult } from '@drpg/core/models/fight/FightResult';
 import { ClanHistory } from '@drpg/core/models/clan/clanHistory';
 import { CreateClanMessage } from '@drpg/core/models/clan/CreateClanMessage';
 import { WarHistoryResponse } from '@drpg/core/returnTypes/WarHistory';
+import { ClanWarTitle, DeclareWarPreview, WarDetails, WarHallEvent, WarScouting } from '@drpg/core/returnTypes/ClanWar';
+import { RepairFrequency } from '@drpg/core/models/clan/clanWar';
+import { RawWarEvent } from '../utils/clanWar';
 
 export const ClanService = {
 	async getClansRanking(page: number, type: ClanRankingType): Promise<Array<ClanLite>> {
@@ -152,6 +155,31 @@ export const ClanService = {
 		const res = await http().get(`/clan/${clanId}/treasure`);
 		return res.data;
 	},
+	/** War event in progress, else the last one while its results are shown. Empty when there is none. */
+	async getWarEvent(): Promise<RawWarEvent | ''> {
+		const res = await http().get(`/clan/war`, { silent: true });
+		return res.data;
+	},
+	async getWarDetails(warId: string, silent = false): Promise<WarDetails> {
+		const res = await http().get(`/clan/war/details/${warId}`, { silent });
+		return res.data;
+	},
+	async getWarPreview(clanId: number): Promise<DeclareWarPreview> {
+		const res = await http().get(`/clan/war/preview/${clanId}`);
+		return res.data;
+	},
+	async scoutWar(warId: string): Promise<WarScouting> {
+		const res = await http().post(`/clan/war/scout/${warId}`);
+		return res.data;
+	},
+	async getWarHall(): Promise<WarHallEvent[]> {
+		const res = await http().get(`/clan/war/hall`);
+		return res.data;
+	},
+	async getWarTitles(clanId: number): Promise<ClanWarTitle[]> {
+		const res = await http().get(`/clan/war/titles/${clanId}`, { silent: true });
+		return res.data;
+	},
 	async buildCastle(): Promise<void> {
 		const res = await http().put(`/clan/war/castle`);
 		return res.data;
@@ -164,7 +192,7 @@ export const ClanService = {
 		const res = await http().post(`/clan/war/${clanId}`);
 		return res.data;
 	},
-	async forfeitWar(warId: number): Promise<void> {
+	async forfeitWar(warId: string): Promise<void> {
 		const res = await http().delete(`/clan/war/${warId}`);
 		return res.data;
 	},
@@ -188,7 +216,7 @@ export const ClanService = {
 		const res = await http().put(`/clan/war/attack/${dinozId}`);
 		return res.data;
 	},
-	async startRepair(hpPerTick: number, frequency: number, tick: number): Promise<void> {
+	async startRepair(hpPerTick: number, frequency: RepairFrequency, tick: number): Promise<void> {
 		const res = await http().put(`/clan/war/repair`, { hpPerTick: hpPerTick, frequency: frequency, tick: tick });
 		return res.data;
 	},

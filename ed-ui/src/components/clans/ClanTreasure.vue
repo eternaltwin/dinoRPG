@@ -1,6 +1,11 @@
 <template>
 	<div class="wrapper">
 		<DZDisclaimer round help :content="$t('clan.ingredients.help', { value: treasureValue })" />
+		<DZDisclaimer
+			round
+			:content="donationsEnd ? 'clan.ingredients.donationsOpen' : 'clan.ingredients.donationsClosed'"
+			:params="{ date: donationsEnd }"
+		/>
 		<Tippy theme="normal" tag="div" v-for="ingredient in treasure" :key="ingredient.name" class="container">
 			<img :src="getImgURL('ingredients', ingredient.name)" :alt="ingredient.name" />
 			<p>x {{ ingredient.quantity }}</p>
@@ -17,6 +22,8 @@
 import { defineComponent } from 'vue';
 import { ClanService } from '../../services/ClanService.js';
 import { playerStore } from '../../store/index.js';
+import { clanStore } from '../../store/clanStore';
+import { formatWarDate, isWarActive } from '../../utils/clanWar';
 import { errorHandler } from '../../utils/index.js';
 import DZDisclaimer from '../common/DZDisclaimer.vue';
 import { IngredientFiche } from '@drpg/core/models/ingredient/IngredientFiche';
@@ -33,6 +40,11 @@ export default defineComponent({
 		};
 	},
 	computed: {
+		/** Donations are only accepted during a war event */
+		donationsEnd(): string | null {
+			const event = clanStore().getWarEvent;
+			return isWarActive(event) ? formatWarDate(event.endDate, this.$i18n.locale) : null;
+		},
 		treasureValue(): string {
 			return formatNumber(this.treasure.reduce((acc, cur) => acc + cur.price * (cur.quantity ?? 0), 0));
 		}

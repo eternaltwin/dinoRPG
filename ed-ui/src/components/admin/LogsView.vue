@@ -341,6 +341,18 @@ const getLogPropsForTranslation = (
 		case 'ClanWarResolved':
 			values = { warId: log.values[0], winnerClanId: log.values[1], reason: log.values[2] };
 			break;
+		case 'ClanWarScouted':
+			values = { warId: log.values[0], clanId: log.values[1], places: log.values[2] };
+			break;
+		case 'ClanWarEventClosed':
+			values = {
+				eventId: log.values[0],
+				clans: log.values[1],
+				wars: log.values[2],
+				rewarded: log.values[3],
+				winner: log.values[4]
+			};
+			break;
 		case 'BypassGatheringGridUpdated':
 			values = { value: log.values[0] };
 			break;

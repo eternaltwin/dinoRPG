@@ -13,8 +13,12 @@ import {
 	updateDefenseOrder,
 	warStatus,
 	declareWar,
-	repairCastle
+	repairCastle,
+	getWarDetails,
+	previewWar,
+	scoutWar
 } from '../business/clanWar.js';
+import { getClanWarTitles, getWarHall } from '../business/clanWarHallService.js';
 import { OutdatedError } from '@drpg/core/utils/ExpectedError';
 
 const routes: Router = Router();
@@ -24,11 +28,21 @@ const commonPath = apiRoutes.clanWarRoutes;
 /*
 List of endpoints
 GET 				/
-	Check if an event is ongoing
+	War event in progress, or the last one while its results are shown
 PUT 				/castle
 	Create or repair castle
 GET 				/castle
 	Status of the castle for clan member
+GET 				/hall
+	Results of the past war events
+GET 				/titles/:clanId
+	Podiums of a clan in the past war events
+GET 				/details/:warId
+	Page of a war
+GET 				/preview/:clanId
+	Cost and stakes of a war against an opponent
+POST 				/scout/:warId
+	Send scouts to rule out places of the enemy castle
 GET 				/:clanId
 	Get war status of a clan
 POST 				/:clanId
@@ -80,6 +94,79 @@ routes.get(`${commonPath}/castle`, async (req: Request, res: Response) => {
 
 	try {
 		const response = await castleStatus(req);
+		return res.status(200).send(response);
+	} catch (err) {
+		sendError(res, err);
+	}
+});
+
+routes.get(`${commonPath}/hall`, async (req: Request, res: Response) => {
+	if (!validationResult(req).isEmpty()) {
+		return res.status(400).json({ errors: validationResult(req) });
+	}
+
+	try {
+		const response = await getWarHall(req);
+		return res.status(200).send(response);
+	} catch (err) {
+		sendError(res, err);
+	}
+});
+
+routes.get(
+	`${commonPath}/titles/:clanId`,
+	[param('clanId').exists().toInt().isNumeric()],
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
+
+		try {
+			const response = await getClanWarTitles(req);
+			return res.status(200).send(response);
+		} catch (err) {
+			sendError(res, err);
+		}
+	}
+);
+
+routes.get(`${commonPath}/details/:warId`, [param('warId').exists().isUUID()], async (req: Request, res: Response) => {
+	if (!validationResult(req).isEmpty()) {
+		return res.status(400).json({ errors: validationResult(req) });
+	}
+
+	try {
+		const response = await getWarDetails(req);
+		return res.status(200).send(response);
+	} catch (err) {
+		sendError(res, err);
+	}
+});
+
+routes.get(
+	`${commonPath}/preview/:clanId`,
+	[param('clanId').exists().toInt().isNumeric()],
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
+
+		try {
+			const response = await previewWar(req);
+			return res.status(200).send(response);
+		} catch (err) {
+			sendError(res, err);
+		}
+	}
+);
+
+routes.post(`${commonPath}/scout/:warId`, [param('warId').exists().isUUID()], async (req: Request, res: Response) => {
+	if (!validationResult(req).isEmpty()) {
+		return res.status(400).json({ errors: validationResult(req) });
+	}
+
+	try {
+		const response = await scoutWar(req);
 		return res.status(200).send(response);
 	} catch (err) {
 		sendError(res, err);

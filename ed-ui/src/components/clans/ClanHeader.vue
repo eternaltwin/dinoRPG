@@ -31,14 +31,14 @@
 			</div>
 			<div
 				class="top-info-element"
-				v-if="clanStore.getClan?.clanWarRanking && clanStore.getClan?.clanWarRanking.length > 0"
+				v-if="reputation !== undefined"
 				v-tippy="{
 					content: formatContent($t('clan.icons.reputation')),
 					theme: 'small'
 				}"
 			>
 				<img :src="getImgURL('icons', 'small_reput')" alt="reputation" />
-				{{ Math.round(clanStore.getClan?.clanWarRanking[0].reputation) }}
+				{{ Math.round(reputation) }}
 			</div>
 			<div
 				class="top-info-element"
@@ -61,6 +61,19 @@
 			>
 				<img :src="getImgURL('icons', 'small_home')" alt="castle" />
 				{{ $t(`place.name.${castle}`) }}
+			</div>
+			<div v-if="badges.length > 0" class="top-info-element" data-testid="war-titles">
+				<span
+					v-for="badge in badges"
+					:key="badge.eventId"
+					class="badge"
+					role="img"
+					tabindex="0"
+					:aria-label="badge.label"
+					v-tippy="{ content: badge.label, theme: 'small' }"
+				>
+					<img :src="getImgURL('icons', 'small_rank')" alt="" />{{ badge.rank }}
+				</span>
 			</div>
 			<div class="top-info-element">
 				<Flags :langs="clanStore.getClan?.langs" />
@@ -88,6 +101,9 @@ import DZUser from '../common/DZUser.vue';
 import { clanStore } from '../../store/clanStore';
 import Flags from '../common/Flags.vue';
 import { formatNumber } from '@drpg/core/utils/string';
+import { ClanWarTitle } from '@drpg/core/returnTypes/ClanWar';
+import { ClanService } from '../../services';
+import { formatWarDay } from '../../utils/clanWar';
 import { placeList } from '@drpg/core/models/place/PlaceList';
 
 export default defineComponent({
@@ -98,16 +114,43 @@ export default defineComponent({
 			maxMembers: CLAN_MAX_MEMBERS_AMOUNT,
 			clanStore: clanStore(),
 			bannerDataUrl: null as string | null,
-			castle: undefined as string | undefined
+			titles: [] as ClanWarTitle[]
 		};
 	},
 	components: { Flags, DZUser },
+	computed: {
+		castle(): string | undefined {
+			return Object.values(placeList).find(place => place.placeId === this.clanStore.getClan?.castle?.placeId)?.name;
+		},
+		/** Undefined when the clan took no part in the war shown */
+		reputation(): number | undefined {
+			return this.clanStore.getClan?.clanWarRanking?.[0]?.reputation;
+		},
+		/** Podiums of the clan in the past wars */
+		badges(): { eventId: string; rank: number; label: string }[] {
+			return this.titles.map(({ eventId, rank, endDate }) => ({
+				eventId,
+				rank,
+				label: this.$t(rank === 1 ? 'ranking.hall.badgeWinner' : 'ranking.hall.badge', {
+					rank,
+					date: formatWarDay(endDate, this.$i18n.locale)
+				})
+			}));
+		}
+	},
 	methods: {
 		moneyLint(quantity: number): string {
 			return formatNumber(quantity);
 		},
 		DateToString(date: Date): string {
 			return new Date(date).toLocaleString('fr-FR', { timeZone: 'GMT' });
+		},
+		/** Only a decoration: the page does without it when it cannot be read. */
+		async loadTitles(): Promise<void> {
+			const clanId = this.clanStore.getClanId;
+			this.titles = [];
+			const titles = await ClanService.getWarTitles(clanId).catch(() => []);
+			if (clanId === this.clanStore.getClanId) this.titles = titles;
 		},
 		loadBanner(): void {
 			const bannerImg = new Image();
@@ -131,14 +174,13 @@ export default defineComponent({
 	},
 	mounted() {
 		this.loadBanner();
-		this.castle = Object.values(placeList).find(
-			place => place.placeId === this.clanStore.getClan?.castle?.placeId
-		)?.name;
+		void this.loadTitles();
 	},
 	watch: {
 		'clanStore.getClanId'(newVal: number | null) {
 			if (newVal) {
 				this.loadBanner();
+				void this.loadTitles();
 			}
 		}
 	}
@@ -194,6 +236,12 @@ export default defineComponent({
 		img {
 			max-width: 12px;
 			max-height: 12px;
+		}
+
+		.badge {
+			display: flex;
+			align-items: center;
+			gap: 2px;
 		}
 	}
 }

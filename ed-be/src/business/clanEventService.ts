@@ -1,5 +1,10 @@
 import { ClanEventType } from '@drpg/prisma';
-import { ClanEventConfig, ClanChampionshipEventConfig } from '@drpg/core/models/clan/clanEventConfig';
+import {
+	ClanEventConfig,
+	ClanChampionshipEventConfig,
+	ClanWarEventConfig
+} from '@drpg/core/models/clan/clanEventConfig';
+import { getClanWarSettings, rosterLockStart } from '@drpg/core/models/clan/clanWarSettings';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
 import { prisma, PismaClientLocal } from '../prisma.js';
 import translate from '../utils/server/translate.js';
@@ -14,13 +19,14 @@ export function parseEventConfig(event: { config: string }): ClanEventConfig {
 	return JSON.parse(event.config) as ClanEventConfig;
 }
 
-/** War event in progress: startDate < now < endDate. */
+/** War event in progress: startDate <= now < endDate, and not closed. */
 export async function findActiveWarEvent(tx: Tx = prisma) {
 	const now = new Date();
 	return tx.clanEvent.findFirst({
 		where: {
-			AND: [{ endDate: { gt: now } }, { startDate: { lt: now } }],
-			eventType: { in: WAR_EVENT_TYPES }
+			AND: [{ endDate: { gt: now } }, { startDate: { lte: now } }],
+			eventType: { in: WAR_EVENT_TYPES },
+			closedAt: null
 		}
 	});
 }
@@ -50,6 +56,40 @@ export async function findVisibleChampionshipEvent(tx: Tx = prisma) {
 	});
 	if (latest && latest.endDate && latest.endDate.getTime() > Date.now() - RESULT_VISIBLE_DAYS * DAY_MS) return latest;
 	return null;
+}
+
+/** The war event in progress, else the last closed one while its results are still visible. */
+export async function findVisibleWarEvent(tx: Tx = prisma) {
+	const active = await findActiveWarEvent(tx);
+	if (active) return active;
+	return tx.clanEvent.findFirst({
+		where: {
+			eventType: { in: WAR_EVENT_TYPES },
+			closedAt: { not: null },
+			endDate: { gt: new Date(Date.now() - RESULT_VISIBLE_DAYS * DAY_MS) }
+		},
+		orderBy: { endDate: 'desc' }
+	});
+}
+
+/**
+ * True when the members of the clan cannot change any more: it takes part in a war event whose last days
+ * (rosterLockDays) have begun. The lock holds until the closure, which pays the members of that moment.
+ */
+export async function isClanRosterLockedByWar(clanId: number, tx: Tx = prisma): Promise<boolean> {
+	const now = new Date();
+	const event = await tx.clanEvent.findFirst({
+		where: { eventType: { in: WAR_EVENT_TYPES }, startDate: { lte: now }, closedAt: null },
+		orderBy: { endDate: 'desc' }
+	});
+	if (!event) return false;
+	const settings = getClanWarSettings(parseEventConfig(event) as ClanWarEventConfig);
+	if (settings.rosterLockDays === 0 || now < rosterLockStart(event.endDate, settings)) return false;
+	const ranking = await tx.clanWarRanking.findUnique({
+		where: { clanId_eventId: { clanId, eventId: event.id } },
+		select: { id: true }
+	});
+	return ranking !== null;
 }
 
 /** Shared advisory-lock key serialising every clan event creation (check + create must be atomic). */

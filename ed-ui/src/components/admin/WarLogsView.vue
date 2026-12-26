@@ -58,7 +58,9 @@ const warLogTypes = [
 	LogType.ClanWarDefenseOrderUpdated,
 	LogType.ClanWarCastleAttacked,
 	LogType.ClanWarCastleRepaired,
-	LogType.ClanWarResolved
+	LogType.ClanWarResolved,
+	LogType.ClanWarScouted,
+	LogType.ClanWarEventClosed
 ] as const;
 
 type WarLogType = (typeof warLogTypes)[number];
@@ -72,7 +74,9 @@ const TYPE_LABELS: Record<WarLogType, string> = {
 	[LogType.ClanWarDefenseOrderUpdated]: 'Defense Order',
 	[LogType.ClanWarCastleAttacked]: 'Castle Attacked',
 	[LogType.ClanWarCastleRepaired]: 'Castle Repaired',
-	[LogType.ClanWarResolved]: 'War Resolved'
+	[LogType.ClanWarResolved]: 'War Resolved',
+	[LogType.ClanWarScouted]: 'Scouts Sent',
+	[LogType.ClanWarEventClosed]: 'Event Closed'
 };
 
 const BADGE_CLASSES: Record<WarLogType, string> = {
@@ -84,7 +88,9 @@ const BADGE_CLASSES: Record<WarLogType, string> = {
 	[LogType.ClanWarDefenseOrderUpdated]: 'badge-green',
 	[LogType.ClanWarCastleAttacked]: 'badge-red',
 	[LogType.ClanWarCastleRepaired]: 'badge-yellow',
-	[LogType.ClanWarResolved]: 'badge-blue'
+	[LogType.ClanWarResolved]: 'badge-blue',
+	[LogType.ClanWarScouted]: 'badge-yellow',
+	[LogType.ClanWarEventClosed]: 'badge-gray'
 };
 
 function describe(log: LogListResponse[number]): string {
@@ -108,6 +114,10 @@ function describe(log: LogListResponse[number]): string {
 			return `Clan #${v[0]} repair #${v[1]}: +${v[2]} HP/tick, freq ${v[3]}s (tick ${v[4]})`;
 		case LogType.ClanWarResolved:
 			return `War #${v[0]} resolved — Winner: Clan #${v[1]}, reason: ${v[2]}`;
+		case LogType.ClanWarScouted:
+			return `Clan #${v[1]} sent scouts for War #${v[0]} — places ruled out: ${v[2]}`;
+		case LogType.ClanWarEventClosed:
+			return `Event ${v[0]} closed — ${v[1]} ranked clans, ${v[2]} wars, ${v[3]} epic rewards paid, winner: ${v[4] || 'none'}`;
 		default:
 			return v.join(', ');
 	}

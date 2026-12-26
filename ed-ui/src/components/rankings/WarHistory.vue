@@ -15,16 +15,14 @@
 				:key="war.id"
 				class="select"
 				:class="{ even: (index + 1) % 2 === 0 }"
-				@click="$router.push({ name: 'Clan', params: { id: war.attacker.id } })"
+				@click="$router.push({ name: 'ClanWarDetails', params: { id: war.attacker.id, warId: war.id } })"
 				v-press.plain
 			>
 				<td>{{ war.attacker.name }}</td>
 				<td>{{ war.defender.name }}</td>
 				<td>{{ formatDate(war.startedAt as unknown as string) }}</td>
 				<td>
-					<span :class="['result', resultClass(war.endReason)]">{{
-						$t(`ranking.war.${resultLabel(war.endReason)}`)
-					}}</span>
+					<span :class="['result', resultClass(war.endReason)]">{{ $t(warResultKey(war.endReason)) }}</span>
 				</td>
 			</tr>
 			<tr class="select" @click="changePage(1)" v-press.plain :class="{ hidden: wars.length < 20 }">
@@ -39,21 +37,16 @@ import { defineComponent } from 'vue';
 import { WarHistoryResponse } from '@drpg/core/returnTypes/WarHistory';
 import { ClanService } from '../../services/index.js';
 import { errorHandler } from '../../utils/index.js';
+import { warResultKey } from '../../utils/clanWar';
 import { mixin } from '../../mixin/mixin.js';
 import DZTable from '../common/DZTable.vue';
-
-const END_REASON_LABELS: Record<string, string> = {
-	castleDestroyed: 'castleDestroyed',
-	forfeit: 'forfeit',
-	expiration: 'timeout',
-	stolen: 'stolen'
-};
 
 const END_REASON_CLASSES: Record<string, string> = {
 	castleDestroyed: 'result-castle',
 	forfeit: 'result-forfeit',
 	expiration: 'result-timeout',
-	stolen: 'result-stolen'
+	stolen: 'result-stolen',
+	eventClosed: 'result-timeout'
 };
 
 export default defineComponent({
@@ -88,10 +81,7 @@ export default defineComponent({
 		changePage(i: number): void {
 			this.$router.push({ query: { ...this.$route.query, page: this.page + i } });
 		},
-		resultLabel(endReason: string | null): string {
-			if (endReason === null) return 'ongoing';
-			return END_REASON_LABELS[endReason] ?? endReason;
-		},
+		warResultKey,
 		resultClass(endReason: string | null): string {
 			if (endReason === null) return 'result-ongoing';
 			return END_REASON_CLASSES[endReason] ?? '';

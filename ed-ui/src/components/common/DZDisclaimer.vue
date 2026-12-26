@@ -41,6 +41,7 @@ withDefaults(defineProps<Props>(), {
 	}
 
 	.icon {
+		flex-shrink: 0;
 		margin-right: 5px;
 	}
 }

@@ -37,6 +37,7 @@ import { resumeTournaments } from './business/forceBruteService.js';
 import { scheduleAtStart } from './business/scheduleService.js';
 import { schedulePollExpiration } from './business/newsService.js';
 import { scheduleWarExpiration } from './business/clanWar.js';
+import { scheduleWarEventClosure } from './business/clanWarClosureService.js';
 import { runChampionshipJob, scheduleClanChampionship } from './business/clanChampionshipService.js';
 import { championshipTick, startChampionshipTicker } from './business/clanChampionshipMatchService.js';
 import { scheduleDinozEndOfUnavailability } from './business/dinozService.js';
@@ -126,6 +127,7 @@ export function main(cx: ServerContext) {
 	startupTask('scheduleEndedOffersExpiration', () => scheduleEndedOffersExpiration());
 	startupTask('schedulePollExpiration', () => schedulePollExpiration());
 	startupTask('scheduleWarExpiration', () => scheduleWarExpiration());
+	startupTask('scheduleWarEventClosure', () => scheduleWarEventClosure());
 	scheduleClanChampionship().catch((error: Error) => {
 		cx.discord.sendError(error);
 	});

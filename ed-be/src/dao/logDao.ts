@@ -78,7 +78,9 @@ const warLogTypes: LogType[] = [
 	LogType.ClanWarDefenseOrderUpdated,
 	LogType.ClanWarCastleAttacked,
 	LogType.ClanWarCastleRepaired,
-	LogType.ClanWarResolved
+	LogType.ClanWarResolved,
+	LogType.ClanWarScouted,
+	LogType.ClanWarEventClosed
 ];
 
 const getWarLogList = async (page: number, clanId?: string) => {

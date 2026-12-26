@@ -20,7 +20,7 @@
 				>{{ $t(`ranking.button.clanEvent`) }}</RouterLink
 			>
 		</li>
-		<li v-if="warInProgress">
+		<li v-if="warEvent">
 			<RouterLink
 				:to="{
 					name: 'RankingClans',
@@ -30,7 +30,7 @@
 				>{{ $t(`ranking.button.clanWar`) }}</RouterLink
 			>
 		</li>
-		<li v-if="warInProgress">
+		<li v-if="warEvent">
 			<RouterLink
 				:to="{
 					name: 'RankingClans',
@@ -38,6 +38,16 @@
 				}"
 				:class="{ active: rankingType === ClanRankingType.WAR_HISTORY }"
 				>{{ $t('tabs.wars') }}</RouterLink
+			>
+		</li>
+		<li>
+			<RouterLink
+				:to="{
+					name: 'RankingClans',
+					query: { ...$route.query, type: WAR_HALL, page: 1 }
+				}"
+				:class="{ active: rankingType === WAR_HALL }"
+				>{{ $t('ranking.button.clanWarHall') }}</RouterLink
 			>
 		</li>
 		<li>
@@ -54,6 +64,11 @@
 
 	<DZDisclaimer v-if="rankingType === ClanRankingType.TREASURE" content="ranking.disclaimer.clans" />
 	<DZDisclaimer v-if="rankingType === ClanRankingType.EVENT" content="ranking.disclaimer.clansEvent" />
+	<DZDisclaimer
+		v-if="rankingType === ClanRankingType.WAR && warEvent && !isWarActive(warEvent)"
+		content="ranking.disclaimer.clansWarFinal"
+		:params="{ date: formatWarDate(warEvent.endDate, $i18n.locale) }"
+	/>
 	<div
 		v-if="
 			rankingType === ClanRankingType.WAR ||
@@ -132,8 +147,9 @@
 		</table>
 	</div>
 	<div v-else-if="rankingType === ClanRankingType.WAR_HISTORY">
-		<WarHistory />
+		<WarHistory :page="page" />
 	</div>
+	<WarHall v-else-if="rankingType === WAR_HALL" />
 	<div v-else-if="rankingType === ClanRankingType.CHAMPIONSHIP && championship">
 		<div v-if="championship.phase === 'registration'">
 			<h3>{{ $t('clanChampionship.registeredClans', { count: championship.registrations.length }) }}</h3>
@@ -175,7 +191,10 @@ import { useSeasonalEventStore } from '../../store/seasonalEventStore.js';
 import { SelectOption } from '../common/DZSelect.vue';
 import { clanStore } from '../../store/clanStore';
 import { formatNumber } from '@drpg/core/utils/string';
+import WarHall from './WarHall.vue';
 import WarHistory from './WarHistory.vue';
+import { WAR_HALL } from '../../constants/rankings';
+import { formatWarDate, isWarActive } from '../../utils/clanWar';
 import ChampionshipStandings from '../clans/championship/ChampionshipStandings.vue';
 import { ClanChampionshipDTO, ClanChampionshipStandingDTO } from '@drpg/core/models/clan/clanChampionship';
 import { computeStandings } from '@drpg/core/utils/clanChampionshipStandings';
@@ -184,21 +203,24 @@ import DZCheckbox from '../common/DZCheckbox.vue';
 /** Refresh of the championship while the live view shows matches in progress (their scores move with the ticks and fights). */
 const LIVE_REFRESH_MS = 60_000;
 
+type RankingTab = ClanRankingType | typeof WAR_HALL;
+
 export default defineComponent({
 	name: 'ClansRanking',
-	components: { ChampionshipStandings, DZCheckbox, WarHistory, Flags, SearchEntity, DZDisclaimer },
+	components: { ChampionshipStandings, DZCheckbox, WarHall, WarHistory, Flags, SearchEntity, DZDisclaimer },
 	props: {
 		page: {
 			type: Number,
 			default: 1
 		},
 		type: {
-			type: String as PropType<ClanRankingType>,
+			type: String as PropType<RankingTab>,
 			default: ClanRankingType.TREASURE
 		}
 	},
 	data() {
 		return {
+			WAR_HALL,
 			seasonalEventStore: useSeasonalEventStore(),
 			clansList: [] as Array<ClanLite>,
 			witness: false as boolean,
@@ -235,6 +257,8 @@ export default defineComponent({
 		this.stopLiveRefresh();
 	},
 	methods: {
+		formatWarDate,
+		isWarActive,
 		async getClansRanking(): Promise<void> {
 			if (this.witness) return;
 			this.witness = true;
@@ -285,7 +309,7 @@ export default defineComponent({
 		}
 	},
 	computed: {
-		rankingType(): ClanRankingType {
+		rankingType(): RankingTab {
 			return this.type || ClanRankingType.TREASURE;
 		},
 		ClanRankingType() {
@@ -294,8 +318,9 @@ export default defineComponent({
 		eventInProgress(): boolean {
 			return this.seasonalEventStore.eventInProgress;
 		},
-		warInProgress() {
-			return !!clanStore().clanEvent;
+		/** War in progress, or over for a few days: its ranking and history can still be read. */
+		warEvent() {
+			return clanStore().getWarEvent;
 		},
 		myClanId(): number {
 			return clanStore().getClanId;
@@ -338,8 +363,16 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
+// The tabs take several rows on a phone
+.onglets {
+	display: flow-root;
+	height: auto;
+	min-height: 18px;
+}
 .wrapper {
 	margin: 5px;
+	// The four columns of the war ranking do not fit on a phone
+	overflow-x: auto;
 
 	table {
 		width: 100%;

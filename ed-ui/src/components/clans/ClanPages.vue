@@ -31,6 +31,13 @@
 				>{{ $t('clanPages.button.delete') }}</a
 			>
 		</div>
+		<DZDisclaimer
+			v-if="rosterLockEnd && !alreadyHasClan && !joinRequest"
+			id="roster-locked"
+			round
+			content="clan.war.rosterLocked"
+			:params="{ date: rosterLockEnd }"
+		/>
 		<div
 			v-if="!alreadyHasClan && !joinRequest"
 			v-tippy="{
@@ -38,7 +45,13 @@
 				theme: 'small'
 			}"
 		>
-			<a class="button" @click="joinClan()" v-press>
+			<a
+				class="button"
+				:class="{ locked: rosterLockEnd }"
+				:aria-disabled="rosterLockEnd ? true : undefined"
+				@click="joinClan()"
+				v-press="!rosterLockEnd"
+			>
 				{{ $t('clanPages.button.join_clan') }}
 			</a>
 		</div>
@@ -68,12 +81,22 @@ import { JoinClanResponse } from '@drpg/core/models/clan/clanJoinRequest';
 import axios from 'axios';
 import ClanJoinRequest from '../../pages/Clan/ClanJoinRequest.vue';
 import { clanStore } from '../../store/clanStore';
+import { formatWarDate, isRosterLocked } from '../../utils/clanWar';
+import DZDisclaimer from '../common/DZDisclaimer.vue';
 import EventBus from '../../events/index.js';
 
 export default defineComponent({
 	name: 'ClanPages',
 	components: {
-		ClanJoinRequest
+		ClanJoinRequest,
+		DZDisclaimer
+	},
+	computed: {
+		/** End of the war event when it freezes the members of this clan */
+		rosterLockEnd(): string | null {
+			const event = this.clanStore.getWarEvent;
+			return isRosterLocked(event, this.clanStore.getClan) ? formatWarDate(event.endDate, this.$i18n.locale) : null;
+		}
 	},
 	data() {
 		return {
@@ -89,6 +112,7 @@ export default defineComponent({
 	},
 	methods: {
 		async joinClan() {
+			if (this.rosterLockEnd) return;
 			try {
 				this.joinRequest = await ClanService.joinClan(Number(this.$route.params.id));
 			} catch (err) {
@@ -245,6 +269,11 @@ export default defineComponent({
 }
 .bottom-buttons {
 	padding: 8px;
+}
+
+.locked {
+	filter: grayscale(100%);
+	cursor: not-allowed;
 }
 
 .report-container {

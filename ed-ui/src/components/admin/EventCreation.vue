@@ -22,7 +22,7 @@
 			</div>
 			<div>
 				<label>Durée (semaines)</label>
-				<input type="number" v-model.number="form.duration" min="1" required />
+				<input type="number" v-model.number="form.duration" min="1" max="52" required />
 			</div>
 		</fieldset>
 
@@ -38,36 +38,41 @@
 
 		<fieldset>
 			<legend>Récompenses</legend>
-
-			<div>
-				<span class="title">Vainqueur</span>
-				<select v-model="form.winner" multiple size="5">
-					<option v-for="(value, key) in rewardsList" :key="key" :value="value.id">
-						{{ $t(`rewards.name.${value.name}`) }}
-					</option>
-				</select>
-			</div>
-
-			<div>
-				<span class="title">Podium</span>
-				<select v-model.number="form.podium" multiple size="5">
-					<option v-for="(value, key) in rewardsList" :key="key" :value="value.id">
-						{{ $t(`rewards.name.${value.name}`) }}
-					</option>
-				</select>
-			</div>
-
-			<div>
-				<span class="title">Participant</span>
-				<select v-model.number="form.participant" size="5">
-					<option v-for="(value, key) in rewardsList" :key="key" :value="value.id">
-						{{ $t(`rewards.name.${value.name}`) }}
+			<p class="hint">
+				Non cumulables : chaque clan classé reçoit la récompense de son rang, versée à ses membres à la clôture de la
+				guerre.
+			</p>
+			<div v-for="tier in rewardTiers" :key="tier.key">
+				<span class="title">{{ tier.label }}</span>
+				<select v-model="form[tier.key]">
+					<option :value="null">Aucune</option>
+					<option v-for="reward in rewardsList" :key="reward.id" :value="reward.id">
+						{{ $t(`rewards.name.${reward.name}`) }}
 					</option>
 				</select>
 			</div>
 		</fieldset>
 
-		<input type="submit" value="Créer l'événement" />
+		<details>
+			<summary>Règles de la guerre{{ changedCount > 0 ? ` (${changedCount} modifiée(s))` : '' }}</summary>
+			<p class="hint">Seules les valeurs différentes du défaut sont enregistrées avec l'événement.</p>
+			<div v-for="field in settingFields" :key="field.key">
+				<label :for="`setting-${field.key}`">{{ field.label }}</label>
+				<input
+					:id="`setting-${field.key}`"
+					type="number"
+					step="1"
+					v-model.number="settings[field.key]"
+					:min="bounds[field.key].min"
+					:max="bounds[field.key].max"
+				/>
+				<span class="hint">
+					Défaut : {{ defaults[field.key] }} (de {{ bounds[field.key].min }} à {{ bounds[field.key].max }})
+				</span>
+			</div>
+		</details>
+
+		<input type="submit" value="Créer l'événement" :disabled="submitting" />
 	</form>
 </template>
 
@@ -79,6 +84,11 @@ import { rewardList } from '@drpg/core/models/reward/RewardList';
 import { RewardType } from '@drpg/core/models/reward/EpicReward';
 import { placeList } from '@drpg/core/models/place/PlaceList';
 import { ClanEventConfig, EventForm, OngoingEvent } from '@drpg/core/models/clan/clanEventConfig';
+import {
+	CLAN_WAR_SETTINGS_BOUNDS,
+	ClanWarSettings,
+	DEFAULT_CLAN_WAR_SETTINGS
+} from '@drpg/core/models/clan/clanWarSettings';
 import { ClanEventType } from '@drpg/prisma/enums';
 import DZTable from '../common/DZTable.vue';
 
@@ -97,8 +107,45 @@ export default defineComponent({
 				podium: null,
 				participant: null
 			} as EventForm,
+			rewardTiers: [
+				{ key: 'winner', label: 'Vainqueur (rang 1)' },
+				{ key: 'podium', label: 'Podium (rangs 2 et 3)' },
+				{ key: 'participant', label: 'Participants (autres clans classés)' }
+			] as { key: 'winner' | 'podium' | 'participant'; label: string }[],
+			settingFields: [
+				{ key: 'preparationHours', label: 'Préparation avant les assauts (heures)' },
+				{ key: 'warHours', label: "Durée des assauts d'une guerre (heures)" },
+				{ key: 'castleLife', label: "Vie d'un château neuf" },
+				{ key: 'castleBuildCost', label: 'Prix du premier château (or)' },
+				{ key: 'castleRebuildLife', label: "Vie d'un château reconstruit (au plus celle d'un château neuf)" },
+				{ key: 'castleRebuildCost', label: "Prix d'une reconstruction (or)" },
+				{ key: 'truceHours', label: 'Trêve après une reconstruction (heures)' },
+				{ key: 'maxAssaultDamage', label: "Dégâts maximum d'un assaut" },
+				{ key: 'prospectorReward', label: "Points d'une visite du Prospecteur" },
+				{ key: 'prospectorActivityHours', label: 'Dernière guerre exigée par le Prospecteur (heures)' },
+				{ key: 'scoutCost', label: "Prix d'un envoi d'éclaireurs (or)" },
+				{ key: 'newMemberHours', label: 'Attente des nouveaux membres avant un assaut (heures)' },
+				{ key: 'rosterLockDays', label: "Gel des membres avant la fin de l'événement (jours, 0 : aucun)" }
+			] as { key: keyof ClanWarSettings; label: string }[],
+			settings: { ...DEFAULT_CLAN_WAR_SETTINGS } as ClanWarSettings,
+			defaults: DEFAULT_CLAN_WAR_SETTINGS,
+			bounds: CLAN_WAR_SETTINGS_BOUNDS,
+			submitting: false as boolean,
 			ongoing: [] as OngoingEvent[]
 		};
+	},
+	computed: {
+		/** Only the settings changed from the default. An emptied field keeps the default. */
+		changedSettings(): Partial<ClanWarSettings> {
+			return Object.fromEntries(
+				Object.entries(this.settings).filter(
+					([key, value]) => typeof value === 'number' && value !== this.defaults[key as keyof ClanWarSettings]
+				)
+			);
+		},
+		changedCount(): number {
+			return Object.keys(this.changedSettings).length;
+		}
 	},
 	methods: {
 		describeConfig(config: ClanEventConfig): string {
@@ -108,22 +155,23 @@ export default defineComponent({
 			return JSON.stringify(config);
 		},
 		async handleSubmit() {
+			if (this.submitting) return;
+			this.submitting = true;
 			try {
-				if (!this.form.winner || !this.form.podium || !this.form.participant) {
-					alert('Veuillez sélectionner toutes les récompenses.');
-					return;
-				}
 				await AdminService.startClanWarEvent({
 					start: this.form.start,
 					duration: this.form.duration,
 					places: this.form.places,
 					winner: this.form.winner,
 					podium: this.form.podium,
-					participant: this.form.participant
+					participant: this.form.participant,
+					settings: this.changedSettings
 				});
 				this.ongoing = await AdminService.getOngoingEvent();
 			} catch (e) {
 				errorHandler.handle(e, this.$toast);
+			} finally {
+				this.submitting = false;
 			}
 		}
 	},
@@ -200,6 +248,20 @@ form {
 		padding: 10px 20px;
 		cursor: pointer;
 		border-radius: 5px;
+	}
+}
+.hint {
+	font-size: 9pt;
+	color: #710;
+}
+details {
+	width: 90%;
+	margin: 15px 0;
+
+	summary {
+		cursor: pointer;
+		color: #710;
+		font-weight: bold;
 	}
 }
 .radio {

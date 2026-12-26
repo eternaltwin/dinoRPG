@@ -4,67 +4,140 @@ icon:
   name: small_attack
 ---
 
-![point d'interrogation](@icons/small_question) Cette page n'est pas à jour avec le nouveau fonctionnement de la guerre des clans.
+**Clans** can fight each other during the **Clan War**! Here are its principles and rules.
 
-Les Clans peuvent aussi s'affronter les uns aux autres lors de la Guerre des Clans ! En voici les principes et les règles :
+# The Clan War
 
-# Le Trésor du Clan
+The Clan War is an event that lasts one or several weeks. During this time, each Clan builds a castle, defends it and sets out to destroy those of the others. Victories raise the **reputation** of the Clan, which starts at 100 and decides the final ranking.
 
-Chaque Clan possède un Trésor qui correspond à la valeur des ingrédients à disposition dans le Clan.
+Each event starts again from zero: castles, their locations, their defenders and the reputation are not kept from one war to the next. Only the **treasure** of the Clan is kept.
 
-Pour remplir le Trésor du Clan, chaque membre peut donner tout ou partie de ses ingrédients recueillis lors de ses actions de collecte. À partir de la page Ingrédients dans le menu de droite, vous aurez accès à un bouton permettant de 'Donner au Clan'.
+The numbers on this page are the usual values. **An event can change some of them**, such as the durations, the costs or the strength of the castles.
 
-Le trésor a différentes utilités, les voici :
+# The Clan Treasure
 
-- _La construction/reconstruction du Château_
-- _La déclaration de guerre contre un autre Clan_
-- _Le paiement du percepteur_
+The treasure is the value of the ingredients owned by the Clan. Each member can fill it with the ingredients they gathered, using the **Donate to the clan** button of the Ingredients page. **Donations are only possible during a Clan War.**
 
-# Le Château du Clan
+The treasure is used to:
 
-Chaque Clan peut construire son propre Château à partir de l'onglet **'Château'**. Pour le construire, vous avez besoin d'**ingrédients** qui seront retirés de votre Trésor. Seul le leader du Clan peut lancer la première construction du Château.
+- _Build and rebuild the castle_
+- _Declare a war_
+- _Send scouts_
+- _Repair the castle_
 
-Une fois le château construit, il est possible de lui assigner des défenseurs qui assureront la protection du château lors des attaques ennemies. Pour assigner un de vos Dinoz à la défense du château, il vous faut vous rendre à l'emplacement de votre château et faire l'action **'Défendre le château'**.
+For each expense, the cheapest ingredients are used first.
 
-Si tous les défenseurs se font tuer lors d'un combat ou qu'il n'y a plus de défenseurs, le château subira des dégâts et sera donc endommagé.
+# The Castle
 
-Voici un exemple de l'onglet Château :
+You need a standing castle to declare a war and to launch assaults. The leader of the Clan, or a member with the right to do so, builds it from the **War information** tab. Building it costs **8,000** ![](@icons/small_gold) worth of ingredients, the rest of the treasure is left untouched.
 
-![Exemple de page de château](@guide/castle)
+The castle has **300** hit points and appears in a random location. Only the members of the Clan know this location: do not reveal it!
 
-La page du Château résume ce qui suit :
+If your castle is destroyed, you can rebuild it for **8,000** ![](@icons/small_gold) worth of ingredients:
 
-- _L'emplacement du Château_
-- _Son état : les points de vie, comme indiqué sur l'image ci-dessus. De base, le Château possède 300 :pv: points de vie._
+- _It comes back with 150 hit points out of 300, the rest is up to your repairs._
+- _It moves to another location, and its former defenders are released: you need to bring new ones._
+- _A 12-hour **truce** protects it: nobody can declare war on you. If you declare a war yourself, your truce ends._
 
-# Déclarer une guerre
+# Declaring a war
 
-Cet onglet vous permet de consulter toutes les informations à propos des guerres comme les clans que vous attaquez, les clans qui vous attaquent et les batailles que vous avez déjà remportées contre des clans adverses.
+Only the leader of the Clan and its **war officers**, meaning the members with the right to declare wars, can start one, from the page of the opposing Clan. The cost and the possible gains are shown before you confirm.
 
-Pour lancer une guerre, il vous est nécessaire de disposer des ingrédients suffisants dans votre trésor. Une guerre dure 100 heures au maximum et ne peut être annulée. Pour remporter la guerre, il vous faudra détruire le château ennemi.
+The cost is **11,250** ![](@icons/small_gold) worth of ingredients, plus **2,250** for each full 100 reputation points of your Clan. A Clan with a reputation of 100 therefore pays 13,500, and a Clan with 250 pays 15,750.
 
-# Les Attaques
+There are a few limits:
 
-Pour attaquer un château, vous aurez besoin de le localiser, vous devrez donc déplacer votre Dinoz jusqu'à ce que vous trouviez le château ennemi, après quoi vous appuyez simplement sur le bouton 'Attaquer' et vous verrez votre groupe de Dinoz défier les défenseurs du château, ou en l'absence de ces derniers, attaquera le château directement.
+- _A Clan can only lead **one attack** at a time._
+- _A castle can be attacked by **3 Clans** at most at the same time._
+- _Both Clans must have a standing castle, and the opponent must not be under a truce._
+- _A war must be able to finish before the end of the event: no declaration is possible during the last 54 hours._
 
-Ces assauts ont une limite de temps pour se battre, si vous vainquez les défenseurs dans ce délai, tous vos Dinoz attaqueront le château adversaire.
+A war starts with **6 hours of preparation**, during which no assault is possible. Use them to place your defenders, send scouts and bring your Dinoz closer to the possible locations. Then come **48 hours of assaults**.
 
-En détruisant le château ennemi, vous gagnerez la guerre, tandis que si votre château est détruit, vous perdrez.
+# Finding the enemy castle
 
-Voici un exemple d'une attaque de Château :
+The location of the enemy castle is secret. Once the preparation is over, move your Dinoz around Dinoland: the **Attack the castle** action appears when a Dinoz ready to fight is in the right place.
 
-![Exemple d'attaque de château](@guide/attack_castle)
+To save time, a war officer can send **scouts** from the page of the war, even during the preparation. For **2,000** ![](@icons/small_gold) worth of ingredients, they rule out up to 4 locations where the castle is not. You can send them again, but at least 2 possible locations will always remain: the last steps are yours to take!
 
-# La Défense
+# Launching an assault
 
-Lorsque votre Clan est attaqué, il est important de préparer une bonne défense afin de ne pas perdre la Guerre lancée par un clan adverse ou lorsque vous déclarez la guerre.
+Once there, your Dinoz and its group face the defenders of the castle.
 
-Le leader du Clan, ainsi que les membres ayant les droits nécessaires pourront ajuster la défense en déplaçant les Dinoz afin d'adapter la meilleure stratégie pour que votre Château ne soit pas touché.
+![Example of a castle attack](@guide/attack_castle)
 
-Voici un exemple d'une défense de Château :
+The defenders step forward **in the order of their defense line**, until their total level matches the one of your team, with a maximum of **6 Dinoz**. For example, against a team with a total level of 90, a line starting with Dinoz of levels 50, 30 and 25 sends these three.
 
-![Exemple de défense de château](@guide/def_castle)
+If you win, each of your survivors strikes the castle and takes away a sixth of its own level, rounded up. With three survivors of levels 45, 38 and 21, the castle loses 8 + 7 + 4 = **19** hit points. A single assault cannot take away more than **50**. If there are no defenders, the castle is struck directly.
 
-# Le Percepteur
+If you lose, the castle takes no damage.
 
-Le percepteur doit être payé avant de déclarer une attaque. Il passe toujours dans la demi-heure qui suis l'heure qu'il propose ! Par exemple, s'il dit qu'il passera de 16h24 à 17h50, vous pourrez payer de 16h à 16h30.
+After an assault, your Dinoz rest for **10 minutes**.
+
+The **See the war** button of the **War information** tab shows the life of the attacked castle and every assault, the latest of which you can watch again.
+
+# Defending your castle
+
+To add a defender, bring one of your Dinoz to the castle and use the **Defend your castle** action. It then stays there until you remove it. A castle can hold up to **50** defenders.
+
+![Example of a castle defense](@guide/def_castle)
+
+The order of the line matters, since the first ones are the first to fight. War officers can change it in the **War information** tab. A defender that dies in a fight leaves the line: remember to replace it.
+
+Defending is rewarded:
+
+- _Each repelled assault earns the Clan 1 reputation point, up to 10 per war._
+- _Defenders that repel an assault earn all their experience, and half of it if they are beaten._
+
+You are notified of the first assault of a war, when your castle drops below 50% then below 25% of its hit points, and 2 hours before the end of a war.
+
+# Repairing your castle
+
+A war officer can start a repair as long as the castle is standing. The faster it is, the more it costs. Here are the ready-made repairs:
+
+| Repair | Hit points restored | Duration | Cost in ingredients |
+| ------ | ------------------- | -------- | ------------------- |
+| Slow   | 5 every 30 minutes  | 7 h 30   | 7,924               |
+| Normal | 5 every 15 minutes  | 3 h 45   | 18,206              |
+| Urgent | 5 every 5 minutes   | 1 h 15   | 68,038              |
+
+A repair restores **75** hit points at most, and **2** repairs can run at the same time. They stop if the castle is fully repaired or destroyed. The advanced settings also let you set up your own repair.
+
+# The end of a war
+
+- **The castle is destroyed**: the attackers win and every ongoing war against this castle ends at once. The defender loses reputation, and more and more of it if its castle falls several times in a row.
+- **The time is up**: the defender wins and the attacker loses reputation.
+- **The attacker forfeits**: the result is the same as when the time is up.
+
+Beating a Clan with a higher reputation than yours is worth more points. If no assault was launched during the war, the defender earns nothing, but the attacker still loses its points.
+
+**Sharing the points.** When several Clans attack the same castle, each of them receives a share of the points equal to its share of the damage. The Clan that deals the final blow also receives a 20% bonus. For example, for a victory worth 100 points:
+
+| Clan                         | Damage dealt | Points       |
+| ---------------------------- | ------------ | ------------ |
+| A, which destroys the castle | 180 (60%)    | 60 + 20 = 80 |
+| B                            | 105 (35%)    | 35           |
+| C                            | 15 (5%)      | 5            |
+
+A Clan that dealt less than 10% of the damage without destroying the castle, like Clan C, gets back about half the cost of its declaration, in ingredients.
+
+**Repeated wars.** Winning points several times against the same Clan within 7 days is worth less and less: all the points the first time, half of them the second time, then a quarter.
+
+# The Prospector
+
+During the event, the Prospector inspects the castles twice a day, once between 6:00 and 11:00 and once between 18:00 and 23:00.
+
+- _Your castle is standing: you earn 20 points, provided that your Clan has a war in progress or one that ended less than 72 hours ago. A war that ended without any assault does not count._
+- _Your castle is in ruins: the first visit has no consequence, but the next ones cost you more and more points. Rebuild quickly!_
+
+# The members of the Clan
+
+A player who has just joined a Clan must wait **48 hours** before launching assaults for it.
+
+During the **last 7 days** of the event, the members of the participating Clans are locked: nobody can join them, leave them or be excluded from them, and these Clans cannot be deleted. Remember to recruit before that!
+
+# The end of the event
+
+At the end of the event, the wars still in progress stop in favour of the defender, the ranking is frozen and the planned rewards are handed out: one for the first Clan, one for the second and third, and one for the other ranked Clans. The castles disappear and the Dinoz that defended them are released.
+
+The results then join the **hall of fame**: the ranking, but also the longest siege, the biggest assault, the best attacker and the best defender. The Clans that reached the podium keep a trace of it on their page.

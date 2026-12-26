@@ -30,6 +30,7 @@
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { BoardSideDTO, ClanChampionshipMatchStatus } from '@drpg/core/models/clan/clanChampionship';
+import { formatCountdown } from '../../../utils/countdown';
 
 const QUOTA = 100;
 
@@ -46,15 +47,9 @@ const now = ref(Date.now());
 const timer = setInterval(() => (now.value = Date.now()), 1000);
 onBeforeUnmount(() => clearInterval(timer));
 
-const countdown = computed(() => {
-	const total = Math.max(0, Math.floor((new Date(props.endsAt ?? 0).getTime() - now.value) / 1000));
-	const d = Math.floor(total / 86400);
-	const h = Math.floor((total % 86400) / 3600);
-	const m = Math.floor((total % 3600) / 60);
-	const s = total % 60;
-	const pad = (n: number) => String(n).padStart(2, '0');
-	return `${d > 0 ? `${t('clanChampionship.daysShort', { days: d })} ` : ''}${pad(h)}:${pad(m)}:${pad(s)}`;
-});
+const countdown = computed(() =>
+	formatCountdown(new Date(props.endsAt ?? 0).getTime() - now.value, days => t('clanChampionship.daysShort', { days }))
+);
 
 function formatDate(d?: Date | string): string {
 	return d ? new Date(d).toLocaleString(locale.value, { dateStyle: 'short', timeStyle: 'short' }) : '';

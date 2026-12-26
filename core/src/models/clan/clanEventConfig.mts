@@ -1,6 +1,7 @@
 import { Reward } from '../reward/RewardList.mjs';
 import { PlaceEnum } from '../enums/PlaceEnum.mjs';
 import { ClanEventType } from '@drpg/prisma/enums';
+import type { ClanWarSettings } from './clanWarSettings.mjs';
 import type { ChampionshipEpicRewards } from './clanChampionshipRewards.mjs';
 
 export type ClanWarEventConfig = {
@@ -8,7 +9,8 @@ export type ClanWarEventConfig = {
 	rewards: ClanEventReward;
 	fight: ClanEventFight;
 	warPlaces: PlaceEnum[];
-	swampEnable: boolean;
+	/** Rules tuned for this event. Read them with getClanWarSettings, which adds the defaults. */
+	settings?: Partial<ClanWarSettings>;
 };
 
 export type ChampionshipPhase = 'registration' | 'running' | 'cancelled' | 'finished';
@@ -29,14 +31,15 @@ export type ClanChampionshipEventConfig = {
 export type ClanEventConfig = ClanWarEventConfig | ClanChampionshipEventConfig;
 
 export interface ClanEventReward {
-	winner: Reward;
-	podium: Reward;
-	participant: Reward;
+	/** Rank 1 */
+	winner: Reward | null;
+	/** Ranks 2 and 3 */
+	podium: Reward | null;
+	/** Every other ranked clan */
+	participant: Reward | null;
 }
 
 export interface ClanEventFight {
-	attackTime: number;
-	defenderTotal: number;
 	defenderActiveMax: number;
 }
 
@@ -47,6 +50,7 @@ export interface EventForm {
 	winner: Reward | null;
 	podium: Reward | null;
 	participant: Reward | null;
+	settings?: Partial<ClanWarSettings>;
 }
 
 export interface OngoingEvent {

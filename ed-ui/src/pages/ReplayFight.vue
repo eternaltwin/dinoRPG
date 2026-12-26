@@ -9,9 +9,7 @@
 		/>
 		<FightFavoriteButton v-if="fighters.length > 0" :archiveId="archiveId" :fighters="fighters" showReplaysLink />
 		<div v-if="backTo" class="back">
-			<DZButton :to="backTo" back>{{
-				$t(backTo.includes('/championship/replay/') ? 'clanChampionship.backToReplay' : 'clanChampionship.backToBoard')
-			}}</DZButton>
+			<DZButton :to="backTo" back>{{ $t(backLabel) }}</DZButton>
 		</div>
 		<template v-if="fightTransformed">
 			<div v-show="loaded" class="content">
@@ -67,6 +65,12 @@ export default defineComponent({
 			if (typeof back !== 'string' || !back.startsWith('/clan/')) return null;
 			if (back.includes('\\') || back.includes('//') || back.split(/[/?#]/).includes('..')) return null;
 			return back;
+		},
+		backLabel(): string {
+			if (this.backTo?.includes('/war/')) return 'clan.war.page.backToWar';
+			return this.backTo?.includes('/championship/replay/')
+				? 'clanChampionship.backToReplay'
+				: 'clanChampionship.backToBoard';
 		}
 	},
 	async mounted() {

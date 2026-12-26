@@ -4,12 +4,41 @@ import {
 	REPAIR_MAX_HP,
 	REPAIR_MAX_TICKS,
 	REPAIR_SCALE_FACTOR,
+	usefulRepairTicks,
 	RepairFrequency,
 	WAR_BASE_VALUE,
 	WAR_SCALE_PER_100_POINTS,
 	WarCost
 } from './clanWar.mjs';
 import { treasureIngredient } from './clan.mjs';
+
+/** Ingredients to take from the treasure to pay `value`, the cheapest first. */
+export function computeTreasureCost(value: number, clanIngredients: treasureIngredient[]): WarCost {
+	const sortedIngredients = clanIngredients
+		.map(ci => ({
+			...ci,
+			fiche: ingredientList[ci.ingredientId as Ingredient]
+		}))
+		.filter(ci => ci.fiche)
+		.sort((a, b) => a.fiche.price - b.fiche.price);
+
+	let remainingValue = value;
+	let totalValue = 0;
+	const ingredients: treasureIngredient[] = [];
+
+	for (const ci of sortedIngredients) {
+		if (remainingValue <= 0) break;
+
+		const quantity = Math.min(Math.ceil(remainingValue / ci.fiche.price), ci.quantity);
+		if (quantity > 0) {
+			ingredients.push({ ingredientId: ci.ingredientId, quantity });
+			remainingValue -= quantity * ci.fiche.price;
+			totalValue += quantity * ci.fiche.price;
+		}
+	}
+
+	return { ingredients, trueValue: value, totalValue, canAfford: remainingValue <= 0 };
+}
 
 export function computeRepairCost(
 	hpPerTick: number,
@@ -18,80 +47,17 @@ export function computeRepairCost(
 	clanIngredients: treasureIngredient[]
 ): WarCost {
 	const hpPerHour = (hpPerTick * 60) / frequency;
-	const totalValue = Math.round(REPAIR_BASE_VALUE * Math.pow(hpPerHour, REPAIR_SCALE_FACTOR));
-
-	const tickRatio = ticks / REPAIR_MAX_TICKS;
-	const adjustedValue = Math.round(totalValue * tickRatio);
-
-	const sortedIngredients = clanIngredients
-		.map(ci => ({
-			...ci,
-			fiche: ingredientList[ci.ingredientId as Ingredient]
-		}))
-		.filter(ci => ci.fiche)
-		.sort((a, b) => a.fiche.price - b.fiche.price);
-
-	let remainingValue = adjustedValue;
-	const result: treasureIngredient[] = [];
-
-	for (const ci of sortedIngredients) {
-		if (remainingValue <= 0) break;
-
-		const qtyNeeded = Math.ceil(remainingValue / ci.fiche.price);
-		const qtyUsed = Math.min(qtyNeeded, ci.quantity);
-		const valueConsumed = qtyUsed * ci.fiche.price;
-
-		if (qtyUsed > 0) {
-			result.push({ ingredientId: ci.ingredientId, quantity: qtyUsed });
-			remainingValue -= valueConsumed;
-		}
-	}
+	const fullValue = Math.round(REPAIR_BASE_VALUE * Math.pow(hpPerHour, REPAIR_SCALE_FACTOR));
+	const billedTicks = usefulRepairTicks(hpPerTick, ticks);
+	const value = Math.round((fullValue * billedTicks) / REPAIR_MAX_TICKS);
 
 	return {
-		ingredients: result,
-		totalValue: adjustedValue,
-		totalHp: Math.min(hpPerTick * ticks, REPAIR_MAX_HP),
-		canAfford: remainingValue <= 0,
-		trueValue: 0
+		...computeTreasureCost(value, clanIngredients),
+		totalHp: Math.min(hpPerTick * ticks, REPAIR_MAX_HP)
 	};
 }
 
 export function computeWarCost(attackingClanReputation: number, clanIngredients: treasureIngredient[]): WarCost {
-	const trueValue = WAR_BASE_VALUE + Math.floor(attackingClanReputation / 100) * WAR_SCALE_PER_100_POINTS;
-
-	const sortedIngredients = clanIngredients
-		.map(ci => ({
-			...ci,
-			fiche: ingredientList[ci.ingredientId as Ingredient]
-		}))
-		.filter(ci => ci.fiche)
-		.sort((a, b) => a.fiche.price - b.fiche.price);
-
-	let remainingValue = trueValue;
-	let realValue = 0;
-	const result: treasureIngredient[] = [];
-
-	for (const ci of sortedIngredients) {
-		if (remainingValue <= 0) break;
-
-		const qtyNeeded = Math.ceil(remainingValue / ci.fiche.price);
-		const qtyUsed = Math.min(qtyNeeded, ci.quantity);
-		const valueConsumed = qtyUsed * ci.fiche.price;
-
-		if (qtyUsed > 0) {
-			result.push({
-				ingredientId: ci.ingredientId,
-				quantity: qtyUsed
-			});
-			remainingValue -= valueConsumed;
-			realValue += valueConsumed;
-		}
-	}
-
-	return {
-		ingredients: result,
-		trueValue,
-		totalValue: realValue,
-		canAfford: remainingValue <= 0
-	};
+	const value = WAR_BASE_VALUE + Math.floor(attackingClanReputation / 100) * WAR_SCALE_PER_100_POINTS;
+	return computeTreasureCost(value, clanIngredients);
 }

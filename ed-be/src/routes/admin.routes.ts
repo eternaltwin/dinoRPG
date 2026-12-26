@@ -868,18 +868,30 @@ routes.patch(
 	}
 );
 
-routes.put(`${commonPath}/event/start`, checkRole([AdminRole.ADMIN]), async (req: Request, res: Response) => {
-	if (!validationResult(req).isEmpty()) {
-		return res.status(400).json({ errors: validationResult(req) });
-	}
+routes.put(
+	`${commonPath}/event/start`,
+	checkRole([AdminRole.ADMIN]),
+	[
+		body('start').isISO8601(),
+		body('duration').isInt({ min: 1, max: 52 }).toInt(),
+		body('places').isArray(),
+		body('places.*').isInt().toInt(),
+		body(['winner', 'podium', 'participant']).optional({ values: 'null' }).isInt().toInt(),
+		body('settings').optional({ values: 'null' }).isObject()
+	],
+	async (req: Request, res: Response) => {
+		if (!validationResult(req).isEmpty()) {
+			return res.status(400).json({ errors: validationResult(req) });
+		}
 
-	try {
-		const response = await startClanWarEvent(req);
-		return res.status(200).send(response);
-	} catch (err) {
-		sendError(res, err);
+		try {
+			const response = await startClanWarEvent(req);
+			return res.status(200).send(response);
+		} catch (err) {
+			sendError(res, err);
+		}
 	}
-});
+);
 
 routes.put(
 	`${commonPath}/championship/start`,
