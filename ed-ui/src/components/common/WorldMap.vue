@@ -2,39 +2,46 @@
 	<div
 		class="map_container"
 		ref="container"
+		@pointermove="followMouse($event)"
 		@touchstart="touchStart($event)"
 		@touchmove="drag($event)"
-		@mousemove="isMouseDevice ? parallax($event) : null"
 	>
-		<div
-			v-if="mapReady"
-			class="full_map"
-			:style="{
-				left: `${-(left ?? 0)}px`,
-				top: `${-(top ?? 0)}px`,
-				position: 'relative',
-				float: 'left',
-				transform: `translateX(${-translation.x}px)translateY(${-translation.y}px)`
-			}"
-		>
-			<template v-for="(place, index) in placeMap" :key="index">
+		<div v-if="mapReady" class="full_map" ref="world">
+			<img class="map-img" :src="getImgURL('map/map', getPlaceMap() ?? '')" :alt="getPlaceMap()" />
+			<svg class="paths" :width="mapSize.width" :height="mapSize.height" aria-hidden="true">
+				<line
+					v-for="place in targets"
+					:key="place.placeId"
+					:x1="center(currentPlace).x"
+					:y1="center(currentPlace).y"
+					:x2="center(place).x"
+					:y2="center(place).y"
+				/>
+				<image
+					v-for="(dot, index) in dots"
+					:key="index"
+					:href="getImgURL('map/icon', 'dot', true)"
+					:x="Math.round(dot.x) - 8"
+					:y="Math.round(dot.y) - 8"
+				/>
+			</svg>
+			<template v-for="place in placeMap" :key="place.placeId">
 				<img
 					class="icon"
 					:class="{
 						myPos: myPos(place.placeId),
-						canGo: canGo(place.placeId)
+						canGo: canGo(place.placeId),
+						stuck: !targets.length
 					}"
 					:src="getImgURL('map/icon', place.icon)"
 					:alt="$t(`place.name.${place.name}`)"
 					:style="{ left: place.posLeft + 'px', top: place.posTop + 'px' }"
 					@click="moveTo(place.placeId)"
 					v-press="canGo(place.placeId)"
-					@mouseenter="isHover(place.name, place.placeId, true)"
-					@mouseleave="isHover(place.name, place.placeId, false)"
-					v-tippy="{
-						content: formatContent($t(`place.name.${place.name}`)),
-						theme: 'small'
-					}"
+					@mouseenter="show(place)"
+					@mouseleave="hide()"
+					@focus="focusPlace(place, $event)"
+					@blur="hide()"
 				/>
 				<template v-if="place.placeId === PlaceEnum.MARAIS_COLLANT && showFloodedSwamp">
 					<div class="flooded-swamp" :style="{ left: place.posLeft - 4 + 'px', top: place.posTop - 30 + 'px' }">
@@ -61,21 +68,11 @@
 					</div>
 				</template>
 			</template>
-			<svg
-				version="1.1"
-				width="100%"
-				height="100%"
-				:viewBox="svgSize"
-				xmlns="http://www.w3.org/2000/svg"
-				style="z-index: 100; position: absolute"
-				id="svgDraw"
-			>
-				<template v-for="(line, index) in svgLines" :key="index">
-					<line :x1="line.x1" :y1="line.y1" :x2="line.x2" :y2="line.y2" :id="line.name" class="svgLine" />
-				</template>
-			</svg>
-			<img class="map-img" ref="carte" :src="getImgURL('map/map', getPlaceMap() ?? '')" :alt="getPlaceMap()" />
 		</div>
+		<div v-if="shownPlace" class="infos" ref="infos" aria-hidden="true">
+			<span>{{ $t(`place.name.${shownPlace.name}`) }}</span>
+		</div>
+		<div v-if="moving" class="cache"></div>
 	</div>
 </template>
 
@@ -83,7 +80,6 @@
 import { defineComponent, PropType } from 'vue';
 import { placeList } from '../../constants/index.js';
 import { PlaceDisplayed } from '@drpg/core/models/place/PlaceDisplayed';
-import { svgLines } from '@drpg/core/models/place/svgLines';
 import { sessionStore, useDinozStore } from '../../store/index.js';
 import { DinozService } from '../../services/index.js';
 import { itemList } from '@drpg/core/models/item/ItemList';
@@ -93,7 +89,11 @@ import { UnavailableReason } from '@drpg/prisma/enums';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
 import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { SWAMP_FLOODED_DAYS, SWAMP_FOG_DAYS } from '@drpg/core/models/place/PlaceList';
+import { clamp, dottedPath, easeScroll, scrollRange, type Point } from '../../utils/worldMap.js';
 import dayjs from 'dayjs';
+
+/** From the corner of the 17px icons to their center. */
+const ICON_CENTER = 8;
 
 export default defineComponent({
 	name: 'WorldMap',
@@ -105,124 +105,137 @@ export default defineComponent({
 			sessionStore: sessionStore(),
 
 			placeMap: [] as Array<PlaceDisplayed>,
-			translation: {
-				x: 0,
-				y: 0
-			},
-			left: 0,
-			top: 0,
-			svgLines: [] as Array<svgLines>,
-			svgSize: undefined as string | undefined,
+			mapSize: { width: 0, height: 0 },
 			mapReady: false as boolean,
-			lastTouch: { x: 0, y: 0 },
-			containerRect: undefined as DOMRect | undefined,
-			mapImageRect: undefined as DOMRect | undefined,
+			shownPlace: undefined as PlaceDisplayed | undefined,
+			moving: false as boolean,
+
+			// Not used by the template: they change on every frame, which must not render the component again
+			scroll: { x: 0, y: 0 } as Point,
+			scrollTarget: { x: 0, y: 0 } as Point,
+			mouse: undefined as Point | undefined,
+			lastTouch: { x: 0, y: 0 } as Point,
+			lastFrame: 0,
+			animation: 0,
+			resizeObserver: undefined as ResizeObserver | undefined,
 			PlaceEnum,
 			DinozStatusId
 		};
 	},
 	methods: {
-		parallax(e: MouseEvent) {
-			const rect = document.querySelector('.map_container')?.getBoundingClientRect(); //taille du wrapper (250*300)
-			const mapImage = document.querySelector('.full_map')?.getBoundingClientRect(); //taille de l'image de la map
-
-			if (!rect || !mapImage) {
-				return;
-			}
-
-			const xFactor = placeList.find(place => place.placeId === this.dinozData.placeId)?.xFactor ?? 1;
-			const yFactor = placeList.find(place => place.placeId === this.dinozData.placeId)?.yFactor ?? 1;
-			const centerMapY = mapImage.height - rect.height;
-			const centerMapX = mapImage.width - rect.width;
-			const centerX = rect.width / 2;
-			const centerY = rect.height / 2;
-			const mouseX = e.clientX - rect.left;
-			const mouseY = e.clientY - rect.top;
-			this.translation.x = Math.floor((-1 * (centerX - mouseX)) / xFactor);
-			this.translation.y = Math.floor((-1 * (centerY - mouseY)) / yFactor);
-
-			// Protect the translation top overflow
-			if (this.top + this.translation.y < 0) {
-				this.translation.y = -this.top;
-			} else if (this.top + this.translation.y > centerMapY) {
-				this.translation.y = 0;
-			}
-			// Protect the translation left overflow
-			if (this.left + this.translation.x < 0) {
-				this.translation.x = -this.left;
-			} else if (this.left + this.translation.x > centerMapX) {
-				this.translation.x = 0;
-			}
+		center(place?: PlaceDisplayed): Point {
+			return { x: (place?.posLeft ?? 0) + ICON_CENTER, y: (place?.posTop ?? 0) + ICON_CENTER };
 		},
-		touchStart(e: TouchEvent) {
-			if (!this.mapImageRect) this.mapImageRect = document.querySelector('.full_map')?.getBoundingClientRect(); //taille de l'image de la map
+		viewSize() {
+			const container = this.$refs.container as HTMLElement;
+			return { width: container.clientWidth, height: container.clientHeight };
+		},
+		scrollRange() {
+			const places = [this.currentPlace, ...this.targets].map(place => this.center(place));
+			return scrollRange(places, this.viewSize(), this.mapSize);
+		},
+		/** Moves the view inside the map, smoothly unless `immediate`. */
+		scrollTo({ x, y }: Point, immediate = false): void {
+			const view = this.viewSize();
+			this.scrollTarget = {
+				x: clamp(x, 0, Math.max(0, this.mapSize.width - view.width)),
+				y: clamp(y, 0, Math.max(0, this.mapSize.height - view.height))
+			};
+			if (immediate) this.scroll = { ...this.scrollTarget };
+			this.requestDraw();
+		},
+		/** The view follows the mouse, between the places within reach. */
+		followMouse(e: PointerEvent): void {
+			if (e.pointerType !== 'mouse' || !this.mapReady) return;
+			const rect = (this.$refs.container as HTMLElement).getBoundingClientRect();
+			const { x, y } = this.scrollRange();
+			this.mouse = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+			this.scrollTo({
+				x: x.min + ((x.max - x.min) * this.mouse.x) / rect.width,
+				y: y.min + ((y.max - y.min) * this.mouse.y) / rect.height
+			});
+		},
+		touchStart(e: TouchEvent): void {
+			this.mouse = undefined;
 			this.lastTouch = { x: e.targetTouches[0].pageX, y: e.targetTouches[0].pageY };
 		},
-		drag(e: TouchEvent) {
-			if (this.mapImageRect && this.containerRect) {
-				e.preventDefault();
-				const newTouch = { x: e.targetTouches[0].pageX, y: e.targetTouches[0].pageY };
-				this.translation.x -= newTouch.x - this.lastTouch.x;
-				this.translation.y -= newTouch.y - this.lastTouch.y;
-				this.lastTouch = newTouch;
-
-				// Protect the translation top overflow
-				if (this.top + this.translation.y < 0) {
-					this.translation.y = -this.top;
-				} else if (this.mapImageRect.height - this.containerRect.height - this.top < this.translation.y) {
-					this.translation.y = this.mapImageRect.height - this.containerRect.height - this.top;
-				}
-				// Protect the translation left overflow
-				if (this.left + this.translation.x < 0) {
-					this.translation.x = -this.left;
-				} else if (this.mapImageRect.width - this.containerRect.width - this.left < this.translation.x) {
-					this.translation.x = this.mapImageRect.width - this.containerRect.width - this.left;
-				}
+		drag(e: TouchEvent): void {
+			if (!this.mapReady) return;
+			e.preventDefault();
+			const touch = { x: e.targetTouches[0].pageX, y: e.targetTouches[0].pageY };
+			this.scrollTo(
+				{ x: this.scroll.x - touch.x + this.lastTouch.x, y: this.scroll.y - touch.y + this.lastTouch.y },
+				true
+			);
+			this.lastTouch = touch;
+		},
+		/** Shows the current place, as near as possible to the middle of the places within reach. */
+		centerPos(): void {
+			const view = this.viewSize();
+			const range = this.scrollRange();
+			const { x, y } = this.center(this.currentPlace);
+			this.scrollTo(
+				{
+					x: clamp(x - view.width / 2, range.x.min, range.x.max),
+					y: clamp(y - view.height / 2, range.y.min, range.y.max)
+				},
+				true
+			);
+		},
+		show(place: PlaceDisplayed): void {
+			this.shownPlace = place;
+		},
+		hide(): void {
+			this.shownPlace = undefined;
+		},
+		/** With the keyboard, the view goes to the place. */
+		focusPlace(place: PlaceDisplayed, e: FocusEvent): void {
+			if (!(e.target as HTMLElement).matches(':focus-visible')) return;
+			const view = this.viewSize();
+			const { x, y } = this.center(place);
+			this.mouse = undefined;
+			this.show(place);
+			this.scrollTo({ x: x - view.width / 2, y: y - view.height / 2 });
+		},
+		requestDraw(): void {
+			if (this.animation) return;
+			this.lastFrame = performance.now();
+			this.animation = requestAnimationFrame(this.draw);
+		},
+		draw(now: number): void {
+			this.animation = 0;
+			const elapsed = Math.max(0, now - this.lastFrame);
+			this.scroll = {
+				x: easeScroll(this.scroll.x, this.scrollTarget.x, elapsed),
+				y: easeScroll(this.scroll.y, this.scrollTarget.y, elapsed)
+			};
+			const world = this.$refs.world as HTMLElement | undefined;
+			if (world) {
+				world.style.transform = `translate(${-Math.round(this.scroll.x)}px, ${-Math.round(this.scroll.y)}px)`;
 			}
+			this.placeInfos();
+			if (this.scroll.x !== this.scrollTarget.x || this.scroll.y !== this.scrollTarget.y) {
+				this.lastFrame = now;
+				this.animation = requestAnimationFrame(this.draw);
+			}
+		},
+		/** The name of the place stands beside the mouse, or beside the place without a mouse. */
+		placeInfos(): void {
+			const infos = this.$refs.infos as HTMLElement | undefined;
+			if (!infos || !this.shownPlace) return;
+			const view = this.viewSize();
+			const place = this.center(this.shownPlace);
+			const { x, y } = this.mouse ?? { x: place.x - this.scroll.x, y: place.y - this.scroll.y };
+			let left = x + 17;
+			if (left + infos.offsetWidth > view.width) left = x - 12 - infos.offsetWidth;
+			infos.style.left = `${Math.round(clamp(left, 0, view.width - infos.offsetWidth))}px`;
+			infos.style.top = `${Math.round(clamp(y - 10, 0, view.height - infos.offsetHeight))}px`;
 		},
 		getPlaceMap() {
-			return placeList.find(place => place.placeId === this.dinozData.placeId)?.map;
-		},
-		centerPos(mapImage: DOMRect) {
-			const rect = document.querySelector('.map_container')?.getBoundingClientRect(); // taille du wrapper (250*300)
-
-			if (!rect) {
-				return;
-			}
-
-			let centerMapY: number = mapImage.height - rect.height;
-			let centerMapX: number = mapImage.width - rect.width;
-			const boxMap = document.getElementById('boxMap') as HTMLDivElement;
-			if (boxMap && centerMapX < 0) {
-				boxMap.style.width = mapImage.width + 'px';
-				centerMapX = 0;
-			}
-			if (boxMap && centerMapY < 0) {
-				boxMap.style.height = mapImage.height + 'px';
-				centerMapY = 0;
-			}
-
-			const centerX: number = rect.width / 2;
-			const centerY: number = rect.height / 2;
-			const actualPlace = placeList.find(place => place.placeId === this.dinozData.placeId);
-
-			this.left = (actualPlace?.posLeft ?? 0) - centerX;
-			this.top = (actualPlace?.posTop ?? 0) - centerY;
-			// Protect the initial top overflow
-			if (this.top + this.translation.y < 0) {
-				this.top = 0;
-			} else if (this.top + this.translation.y > centerMapY) {
-				this.top = centerMapY;
-			}
-			// Protect the initial left overflow
-			if (this.left + this.translation.x < 0) {
-				this.left = 0;
-			} else if (this.left + this.translation.x > centerMapX) {
-				this.left = centerMapX;
-			}
+			return this.currentPlace?.map;
 		},
 		async moveTo(placeId: number): Promise<void> {
-			if (!this.dinozData.borderPlace?.includes(placeId)) {
+			if (this.moving || !this.dinozData.borderPlace?.includes(placeId)) {
 				return;
 			}
 
@@ -232,6 +245,7 @@ export default defineComponent({
 				return;
 			}
 
+			this.moving = true;
 			try {
 				const moveTry = await DinozService.betaMove(this.dinozData.id, placeId);
 				this.sessionStore.setFightResult(moveTry);
@@ -295,7 +309,8 @@ export default defineComponent({
 				});
 			} catch (err) {
 				errorHandler.handle(err, this.$toast);
-				return;
+			} finally {
+				this.moving = false;
 			}
 		},
 		myPos(placeId: number): boolean {
@@ -304,62 +319,43 @@ export default defineComponent({
 		canGo(placeId: number): boolean {
 			return this.dinozData.borderPlace?.includes(placeId) ?? false;
 		},
-		svgMagic(mapImage: DOMRect): void {
-			let mapX = 0;
-			let mapY = 0;
-			if (mapImage.height > mapImage.width) {
-				this.svgSize = `0 0 ${(mapImage.width / mapImage.height) * 100} 100`;
-				mapY = 100;
-				mapX = (mapImage.width / mapImage.height) * 100;
-			} else {
-				this.svgSize = `0 0 100 ${(mapImage.height / mapImage.width) * 100}`;
-				mapY = (mapImage.height / mapImage.width) * 100;
-				mapX = 100;
-			}
-			const actualPlace: PlaceDisplayed | undefined = placeList.find(place => place.placeId === this.dinozData.placeId);
-			const x1 = (((actualPlace?.posLeft ?? 0) + 8.5) / mapImage.width) * mapX;
-			const y1 = (((actualPlace?.posTop ?? 0) + 8.5) / mapImage.height) * mapY;
-			this.svgLines = new Array<svgLines>();
-
-			this.dinozData.borderPlace?.forEach(closePlace => {
-				const place = placeList.find(place => place.placeId === closePlace);
-				const x2: number = (((place?.posLeft ?? 0) + 8.5) / mapImage.width) * mapX;
-				const y2: number = (((place?.posTop ?? 0) + 8.5) / mapImage.height) * mapY;
-				this.svgLines.push({ x1, y1, x2, y2, name: place?.name ?? '' });
-			});
-		},
-		isHover(placeName: string, placeId: number, state: boolean): void {
-			const line: Element | null = document.querySelector(`#${placeName}`);
-			if (this.canGo(placeId)) {
-				state ? line?.classList.add('isHover') : line?.classList.remove('isHover');
-			}
-		},
 		waitForImageToLoad(): void {
 			const img = new Image();
-			const map = placeList.find(p => p.placeId === this.dinozData.placeId)?.map;
+			const map = this.getPlaceMap();
 			img.src = this.getImgURL('map/map', map ?? '');
 
-			img.onload = () => {
+			img.onload = async () => {
+				// The dinoz moved to another map in the meantime
+				if (map !== this.getPlaceMap()) return;
+
 				// We only keep places that belong to the current map and places that dinoz can reach (useful for hidden ones)
 				this.placeMap = placeList.filter(
-					place =>
-						place.map === map &&
-						(!place.hidden ||
-							this.dinozData.borderPlace?.includes(place.placeId) ||
-							place.placeId === this.dinozData.placeId)
+					place => place.map === map && (!place.hidden || this.canGo(place.placeId) || this.myPos(place.placeId))
 				);
+				this.mapSize = { width: img.naturalWidth, height: img.naturalHeight };
+				this.shownPlace = undefined;
 
-				const mapImage = { width: img.naturalWidth, height: img.naturalHeight } as DOMRect;
+				// The frame is not wider than the map
+				const boxMap = document.getElementById('boxMap');
+				if (boxMap) boxMap.style.maxWidth = `${img.naturalWidth}px`;
 
-				this.centerPos(mapImage);
-				this.svgMagic(mapImage);
 				this.mapReady = true;
+				await this.$nextTick();
+				if (this.$refs.container) this.centerPos();
 			};
 		}
 	},
 	computed: {
-		isMouseDevice() {
-			return window.matchMedia('(pointer:fine)').matches;
+		currentPlace(): PlaceDisplayed | undefined {
+			return placeList.find(place => place.placeId === this.dinozData.placeId);
+		},
+		/** The places within reach, on this map. */
+		targets(): PlaceDisplayed[] {
+			return this.placeMap.filter(place => this.canGo(place.placeId) && !this.myPos(place.placeId));
+		},
+		dots(): Point[] {
+			if (!this.shownPlace || !this.targets.includes(this.shownPlace)) return [];
+			return dottedPath(this.center(this.currentPlace), this.center(this.shownPlace));
 		},
 		showFloodedSwamp() {
 			if (!this.dinozData.status.some(status => status.statusId === DinozStatusId.SWAMP_BUOY)) {
@@ -389,9 +385,18 @@ export default defineComponent({
 		}
 	},
 	mounted(): void {
-		this.containerRect = document.querySelector('.map_container')?.getBoundingClientRect(); //taille du wrapper (250*300)
-
+		this.resizeObserver = new ResizeObserver(() => {
+			if (this.mapReady) this.centerPos();
+		});
+		this.resizeObserver.observe(this.$refs.container as HTMLElement);
 		this.waitForImageToLoad();
+	},
+	updated(): void {
+		this.placeInfos();
+	},
+	beforeUnmount(): void {
+		this.resizeObserver?.disconnect();
+		cancelAnimationFrame(this.animation);
 	},
 	watch: {
 		'dinozData.borderPlace'() {
@@ -404,44 +409,79 @@ export default defineComponent({
 <style lang="scss" scoped>
 .map_container {
 	height: 250px;
-	overflow: hidden;
+	// Not `hidden`: the browser would scroll the container to the focused place, on top of our own scroll
+	overflow: clip;
 	position: relative;
+	cursor: default;
 }
 .full_map {
 	position: relative;
 	width: fit-content;
-	height: auto;
-	transition:
-		top 1s,
-		left 1s;
+}
+.map-img {
+	display: block;
+	max-width: none;
+}
+.paths {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
 	pointer-events: none;
-}
-.myPos {
-	filter: drop-shadow(1px 1px 2px white) drop-shadow(-1px -1px 2px white);
-}
-.canGo {
-	cursor: pointer;
-	z-index: 500 !important;
-}
-.imgHidden {
-	display: none;
+
+	line {
+		stroke: rgb(255 255 255 / 40%);
+		stroke-width: 5px;
+		stroke-linecap: round;
+	}
 }
 .icon {
 	position: absolute;
-	pointer-events: auto;
-	z-index: 200;
-	&:hover {
-		animation: blinker 1s linear infinite;
-		filter: drop-shadow(0 0 2px white);
+	z-index: 2;
+
+	&.canGo {
+		cursor: pointer;
+		z-index: 3;
+		animation: glow 0.52s infinite;
+	}
+	&.myPos {
+		filter: drop-shadow(1px 0 0 white) drop-shadow(-1px 0 0 white) drop-shadow(0 1px 0 white)
+			drop-shadow(0 -1px 0 white);
+
+		// Nowhere to go: the dinoz itself blinks, more slowly
+		&.stuck {
+			filter: none;
+			animation: glow-pause 1.05s infinite;
+		}
 	}
 }
-.isHover {
-	stroke-dasharray: 1;
-	animation: svgAnime 20s linear infinite;
+.infos {
+	position: absolute;
+	z-index: 5;
+	box-sizing: border-box;
+	width: 140px;
+	min-height: 19px;
+	padding: 2px 5px;
+	border: 1px solid #6d3e23;
+	border-radius: 7px;
+	background-color: #bc683c;
+	pointer-events: none;
+
+	span {
+		display: block;
+		font:
+			bold 13px/13px Arial,
+			sans-serif;
+		color: transparent;
+		background: linear-gradient(#ffffbb 30%, #ffcc00 45%) 0 0 / 100% 13px;
+		background-clip: text;
+		filter: drop-shadow(0 0 1px #6f0000) drop-shadow(0 0 1px #6f0000);
+	}
 }
-.svgLine {
-	stroke: gray;
-	stroke-width: 1px;
+.cache {
+	position: absolute;
+	inset: 0;
+	z-index: 6;
+	background-color: rgb(188 104 60 / 50%);
 }
 
 .flooded-swamp,
@@ -449,7 +489,7 @@ export default defineComponent({
 	position: absolute;
 	width: 24px;
 	font-size: 0;
-	z-index: 200;
+	z-index: 4;
 	pointer-events: auto;
 
 	img {
@@ -477,18 +517,38 @@ export default defineComponent({
 	}
 }
 
-@keyframes blinker {
+// The glow of the Flash map follows the sine of the time
+@keyframes glow {
+	0%,
+	100% {
+		filter: drop-shadow(0 0 1px rgb(255 255 255 / 0%)) drop-shadow(0 0 1px rgb(255 255 255 / 0%))
+			drop-shadow(0 0 1px rgb(255 255 255 / 0%));
+		animation-timing-function: ease-out;
+	}
 	50% {
-		filter: brightness(150%) drop-shadow(0 0 2px white);
+		filter: drop-shadow(0 0 1px white) drop-shadow(0 0 1px white) drop-shadow(0 0 1px white);
+		animation-timing-function: ease-in;
+	}
+}
+@keyframes glow-pause {
+	0%,
+	50%,
+	100% {
+		filter: drop-shadow(0 0 1px rgb(255 255 255 / 0%)) drop-shadow(0 0 1px rgb(255 255 255 / 0%))
+			drop-shadow(0 0 1px rgb(255 255 255 / 0%));
+		animation-timing-function: ease-out;
+	}
+	25% {
+		filter: drop-shadow(0 0 1px white) drop-shadow(0 0 1px white) drop-shadow(0 0 1px white);
+		animation-timing-function: ease-in;
 	}
 }
 
-@keyframes svgAnime {
-	0% {
-		stroke-dashoffset: 100;
-	}
-	100% {
-		stroke-dashoffset: 0;
+@media (prefers-reduced-motion: reduce) {
+	.icon.canGo,
+	.icon.myPos.stuck {
+		animation: none;
+		filter: drop-shadow(0 0 1px white) drop-shadow(0 0 1px white) drop-shadow(0 0 1px white);
 	}
 }
 </style>
