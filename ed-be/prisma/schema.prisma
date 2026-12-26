@@ -314,6 +314,7 @@ model Player {
   ClanHistory            ClanHistory[]
   ClanJoinRequest        ClanJoinRequest?        @relation("clanRequest")
   ClanMember             ClanMember?
+  clanWarAssaults        ClanWarAssault[]
   createdConversations   Conversation[]          @relation("CreatedConversations")
   Conversation           Conversation[]
   logs                   Log[]
@@ -735,6 +736,11 @@ model ClanCastle {
   defender     Dinoz[]
   defenseOrder Int[]              @default([])
   repairs      ClanCastleRepair[]
+
+  /// Truce after a rebuild: nobody can declare war on the clan before this date
+  protectedUntil DateTime? @db.Timestamp(6)
+  /// Life thresholds (percent) already notified to the clan, reset when the castle is rebuilt
+  alertsSent     Int[]     @default([])
 }
 
 model ClanCastleRepair {
@@ -747,6 +753,8 @@ model ClanCastleRepair {
   frequency    Int // en minutes
   totalTicks   Int // = REPAIR_MAX_TICKS
   appliedTicks Int        @default(0)
+  /// Set when the repair stops, whatever the reason. Null = in progress
+  finishedAt   DateTime?  @db.Timestamp(6)
 
   @@index([castleId])
   @@map("clan_castle_repair")
@@ -771,8 +779,21 @@ model ClanWar {
   attacker       Clan      @relation("attacker", fields: [attackerClanId], references: [id])
   defender       Clan      @relation("defender", fields: [defenderClanId], references: [id])
 
-  startedAt DateTime @default(now())
-  endsAt    DateTime
+  startedAt        DateTime @default(now())
+  /// End of the preparation: no assault before this date
+  assaultsStartAt  DateTime @default(now())
+  endsAt           DateTime
+  /// castleDestroyed | expiration | forfeit | stolen | eventClosed. Null on the wars resolved before this column
+  endReason        String?
+  /// Places the attacker knows not to hold the castle (scouts)
+  scoutedPlaces    Int[]    @default([])
+  /// Treasure value paid to declare the war, for the partial refund
+  cost             Int      @default(0)
+  /// Reputation points won by each side at the resolution
+  attackerPoints   Int      @default(0)
+  defenderPoints   Int      @default(0)
+  endingAlertSent  Boolean  @default(false)
+  assaults         ClanWarAssault[]
 
   isCastleDestroyed Boolean @default(false)
   winnerClanId      Int?
@@ -781,6 +802,26 @@ model ClanWar {
   @@index([startedAt(sort: Desc)])
   @@index([attackerClanId])
   @@index([defenderClanId])
+}
+
+model ClanWarAssault {
+  id              Int      @id @default(autoincrement())
+  warId           String   @db.Uuid
+  war             ClanWar  @relation(fields: [warId], references: [id], onDelete: Cascade)
+  playerId        String?  @db.Uuid
+  player          Player?  @relation(fields: [playerId], references: [id], onDelete: SetNull)
+  /// Snapshot, kept when the player is deleted
+  playerName      String
+  victory         Boolean
+  damage          Int
+  castleLifeAfter Int
+  archiveId       String?
+  /// Owners of the dinoz that defended
+  defenderIds     String[] @default([]) @db.Uuid
+  createdAt       DateTime @default(now())
+
+  @@index([warId, createdAt])
+  @@map("clan_war_assault")
 }
 
 model ClanWarRanking {
@@ -801,6 +842,8 @@ model ClanWarRanking {
 
   totalPWin  Int @default(0)
   totalPLost Int @default(0)
+  /// Assaults repelled by the clan, one reputation point each (capped per war)
+  repelledAssaults Int @default(0)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -816,6 +859,10 @@ model ClanEvent {
   startDate                 DateTime                       @db.Timestamp(6)
   endDate                   DateTime                       @db.Timestamp(6)
   config                    String                         @db.Text
+  /// Set once by the closure of a war event (final ranking frozen, rewards paid, castles reset)
+  closedAt                  DateTime?                      @db.Timestamp(6)
+  /// Hall of fame of a closed war event: JSON text of WarHallOfFame
+  results                   String?                        @db.Text
   clanWarRankings           ClanWarRanking[]
   clanWars                  ClanWar[]
   championshipRegistrations ClanChampionshipRegistration[]
@@ -1432,6 +1479,8 @@ enum LogType {
   ClanWarCastleAttacked
   ClanWarCastleRepaired
   ClanWarResolved
+  ClanWarScouted
+  ClanWarEventClosed
   BypassGatheringGridUpdated
 }
 

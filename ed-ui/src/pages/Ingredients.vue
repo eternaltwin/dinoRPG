@@ -37,7 +37,19 @@
 			</Tippy>
 		</tbody>
 	</table>
-	<DZButton v-if="isClan" @click="giveToClan()">{{ $t(`clan.ingredients.giveAway`) }}</DZButton>
+	<DZDisclaimer
+		v-if="isClan && !donationsOpen"
+		id="donations-closed"
+		round
+		content="clan.ingredients.donationsClosed"
+	/>
+	<DZButton
+		v-if="isClan"
+		:off="!donationsOpen"
+		:aria-describedby="donationsOpen ? undefined : 'donations-closed'"
+		@click="giveToClan()"
+		>{{ $t(`clan.ingredients.giveAway`) }}</DZButton
+	>
 </template>
 
 <script lang="ts">
@@ -45,6 +57,8 @@ import { defineComponent } from 'vue';
 import { IngredientFiche } from '@drpg/core/models/ingredient/IngredientFiche';
 import { ClanService, IngredientsService } from '../services/index.js';
 import TitleHeader from '../components/utils/TitleHeader.vue';
+import { clanStore } from '../store/clanStore';
+import { isWarActive } from '../utils/clanWar';
 import { errorHandler } from '../utils/index.js';
 import { playerStore } from '../store/index.js';
 import DZInput from '../components/common/DZInput.vue';
@@ -88,6 +102,7 @@ export default defineComponent({
 			return ingredients.sort((a, b) => a.ingredientId - b.ingredientId);
 		},
 		async giveToClan() {
+			if (!this.donationsOpen) return;
 			const gold = this.giveAway
 				.filter(a => (a.quantity ?? 0) > 0)
 				.reduce(
@@ -127,6 +142,10 @@ export default defineComponent({
 		}
 	},
 	computed: {
+		/** The treasure of the clans only receives ingredients during a war event */
+		donationsOpen(): boolean {
+			return isWarActive(clanStore().getWarEvent);
+		},
 		isClan(): boolean {
 			if (this.playerStore.getClanId) {
 				return true;

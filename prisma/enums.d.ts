@@ -171,6 +171,8 @@ export const LogType: {
   readonly ClanWarCastleAttacked: 'ClanWarCastleAttacked';
   readonly ClanWarCastleRepaired: 'ClanWarCastleRepaired';
   readonly ClanWarResolved: 'ClanWarResolved';
+  readonly ClanWarScouted: 'ClanWarScouted';
+  readonly ClanWarEventClosed: 'ClanWarEventClosed';
   readonly BypassGatheringGridUpdated: 'BypassGatheringGridUpdated'
 };
 
@@ -233,6 +235,8 @@ export namespace LogType {
   export type ClanWarCastleAttacked = 'ClanWarCastleAttacked';
   export type ClanWarCastleRepaired = 'ClanWarCastleRepaired';
   export type ClanWarResolved = 'ClanWarResolved';
+  export type ClanWarScouted = 'ClanWarScouted';
+  export type ClanWarEventClosed = 'ClanWarEventClosed';
   export type BypassGatheringGridUpdated = 'BypassGatheringGridUpdated'
 }
 

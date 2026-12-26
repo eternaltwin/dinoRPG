@@ -4,6 +4,16 @@
 	"clanEvent": {
 		"overlap": "Ein anderes Klanereignis im Gange oder geplant."
 	},
+	"clanWarEvent": {
+		"rosterLocked": "Der Klankrieg neigt sich dem Ende zu: Die Mitglieder dieses Klans können bis zum Ende des Ereignisses nicht mehr wechseln.",
+		"donationsClosed": "Du kannst deinem Klan nur während eines Klankriegs Zutaten geben.",
+		"noPlaces": "Wähle mindestens einen gültigen Kriegsort aus.",
+		"invalidDates": "Das Startdatum oder die Dauer ist ungültig, oder das Ereignis wäre bereits vorbei.",
+		"invalidReward": "Diese Belohnung ist keine Klankrieg-Belohnung.",
+		"invalidSetting": "Ungültige Einstellung {{setting}}: Es muss eine ganze Zahl zwischen {{min}} und {{max}} sein.",
+		"rebuildLifeTooHigh": "Das Leben einer wiederaufgebauten Burg darf das einer neuen Burg ({{max}}) nicht überschreiten.",
+		"tooShort": "Das Ereignis ist zu kurz: Ein Krieg dauert {{hours}} Stunden, einschließlich der Vorbereitung."
+	},
 	"clanChampionship": {
 		"notMonday": "Die Meisterschaft muss an einem Montag beginnen.",
 		"noActive": "Es gibt keine aktive Meisterschaft der Klane.",
@@ -107,7 +117,17 @@
 		"sameClan": "Du kannst dem eigenen Klan keinen Krieg erklären.",
 		"castleAlreadyBuilt": "Die Burg deines Klans ist bereits errichtet.",
 		"notInDefense": "Dieser Dinoz ist nicht Teil der Burgverteidigung.",
-		"outdatedDefense": "Verteidigung veraltet"
+		"outdatedDefense": "Verteidigung veraltet",
+		"noEvent": "Derzeit findet kein Klankrieg statt.",
+		"tooLate": "Es ist zu spät für eine Kriegserklärung: Der Krieg würde nicht vor dem Ende des Ereignisses enden.",
+		"alreadyAtWar": "Dein Klan führt bereits einen Angriff.",
+		"truce": "Dieser Klan hat seine Burg gerade wieder aufgebaut: Ein Waffenstillstand schützt ihn noch {{hours}} Std.",
+		"assaultsNotStarted": "Dein Klan bereitet sich noch vor: Die Angriffe beginnen in weniger als {{hours}} Std.",
+		"newMember": "Du bist diesem Klan gerade erst beigetreten: In weniger als {{hours}} Std. kannst du für ihn angreifen.",
+		"warNotFound": "Dieser Krieg existiert nicht.",
+		"notEnoughIngredientsForCastle": "Diese Burg kostet {{cost}} :gold:, was von der Schatzkammer deines Klans nicht gedeckt ist.",
+		"notEnoughIngredientsForScout": "Späher auszusenden kostet {{cost}} :gold:, was von der Schatzkammer deines Klans nicht gedeckt ist.",
+		"nothingToScout": "Deine Späher können die Suche nicht weiter eingrenzen."
 	},
 	"error": {
 		"notYourDinoz": "Dieser Dinoz gehört dir nicht.",

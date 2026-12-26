@@ -190,7 +190,7 @@ export default defineComponent({
 	mounted(): void {
 		this.money = this.playerStore.getMoney;
 		this.clanId = this.playerStore.getClanId;
-		this.war = !!this.clanStore.clanEvent;
+		this.war = this.clanStore.isWarActive();
 	}
 });
 </script>

@@ -4,6 +4,7 @@ import { ClanService } from '../services';
 import { LocalesEnum } from '../i18n';
 import { playerStore } from './playerStore';
 import { Player } from '@drpg/prisma';
+import { isRosterLocked, isWarActive, normalizeWarEvent, type RawWarEvent } from '../utils/clanWar';
 
 export const clanStore = defineStore('clanStore', {
 	state: (): StoreClan => ({
@@ -15,11 +16,8 @@ export const clanStore = defineStore('clanStore', {
 		getClan: (state: StoreClan) => state.clan,
 		getMyclan: (state: StoreClan) => state.myClan,
 		getClanId: (state: StoreClan) => state.clan?.id ?? 0,
-		getOngoingEvent: (state: StoreClan) => {
-			if (state.clanEvent && state.clanEvent.endDate > new Date()) {
-				return state.clanEvent.id;
-			}
-		}
+		/** War event in progress or whose results are still shown. The persisted state may lack the latest fields. */
+		getWarEvent: (state: StoreClan) => normalizeWarEvent(state.clanEvent)
 	},
 	actions: {
 		async loadClan(clanId: number) {
@@ -45,8 +43,20 @@ export const clanStore = defineStore('clanStore', {
 			if (!this.clan) return;
 			this.clan.bannerUrl = bannerUrl;
 		},
-		setClanEvent(clanEvent: { id: string; endDate: Date } | undefined): void {
-			this.clanEvent = clanEvent;
+		setClanEvent(clanEvent: RawWarEvent | null | undefined | ''): void {
+			this.clanEvent = normalizeWarEvent(clanEvent);
+		},
+		/** The event may have started or ended since the session was opened. */
+		async loadClanEvent(): Promise<void> {
+			this.setClanEvent(await ClanService.getWarEvent());
+		},
+		// Both depend on the clock: a getter would keep its first answer
+		isWarActive(): boolean {
+			return isWarActive(this.getWarEvent);
+		},
+		/** Whether the members of the clan shown can no longer change until the end of the war event. */
+		isRosterLocked(): boolean {
+			return isRosterLocked(this.getWarEvent, this.clan);
 		}
 	},
 	persist: {

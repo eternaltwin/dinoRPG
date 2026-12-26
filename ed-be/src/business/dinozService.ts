@@ -1,5 +1,5 @@
 import { PlayerForConditionCheck, UNFREEZE_DURATION } from '@drpg/core/constants';
-import { WAR_EVENT_TYPES } from './clanEventService.js';
+import { findActiveWarEvent } from './clanEventService.js';
 import { Action, ActionFiche, actionList } from '@drpg/core/models/dinoz/ActionList';
 import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
 import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
@@ -131,6 +131,14 @@ async function canLevelUpNow(
 	return !levelUpForbidden;
 }
 
+async function isWarOpenToAssaults(warId: string): Promise<boolean> {
+	const now = new Date();
+	const wars = await prisma.clanWar.count({
+		where: { id: warId, winnerClanId: null, assaultsStartAt: { lte: now }, endsAt: { gt: now } }
+	});
+	return wars > 0;
+}
+
 /**
  * @summary Get available action from dinoz
  */
@@ -202,22 +210,20 @@ export async function getAvailableActions(
 		return [actionList[Action.STOP_REST]];
 	}
 
+	// A defender can always leave the castle, even once the war event is over
+	if (dinoz.unavailableReason === UnavailableReason.defending) {
+		return [actionList[Action.WAR_REMOVE]];
+	}
+
 	// Clan championship: enter the board of the clan's live match
 	if (player.clan && (await getBoardActionOfDinoz(dinoz, player.clan.id)) === 'enter') {
 		availableActions.push(actionList[Action.CDC_ENTER]);
 	}
 
 	// War actions
-	const currentWar = await prisma.clanEvent.findFirst({
-		where: {
-			endDate: {
-				gt: new Date()
-			},
-			eventType: { in: WAR_EVENT_TYPES }
-		}
-	});
+	const warEvent = await findActiveWarEvent();
 	if (
-		currentWar !== null &&
+		warEvent !== null &&
 		player.clan &&
 		player.clan.castle &&
 		isAlive(dinoz) &&
@@ -226,18 +232,17 @@ export async function getAvailableActions(
 		!dinoz.leaderId
 	) {
 		// Defend
-		if (dinoz.placeId === player.clan.castle.placeId && !dinoz.leaderId && dinoz.followers.length === 0) {
-			if (!player.clan.castle.defender.some(d => d.id === dinoz.id)) {
-				availableActions.push(actionList[Action.WAR_DEFEND]);
-			} else if (dinoz.unavailableReason === UnavailableReason.defending) {
-				return [actionList[Action.WAR_REMOVE]];
-			}
+		if (
+			dinoz.placeId === player.clan.castle.placeId &&
+			dinoz.followers.length === 0 &&
+			!player.clan.castle.defender.some(d => d.id === dinoz.id)
+		) {
+			availableActions.push(actionList[Action.WAR_DEFEND]);
 		}
 
-		if (
-			player.clan.attackingWars.length > 0 &&
-			player.clan.attackingWars[0].defender.castle.placeId === dinoz.placeId
-		) {
+		// Attack, not before the end of the preparation
+		const war = player.clan.attackingWars[0];
+		if (war?.defender.castle?.placeId === dinoz.placeId && (await isWarOpenToAssaults(war.id))) {
 			availableActions.push(actionList[Action.WAR_ATTACK]);
 		}
 	}

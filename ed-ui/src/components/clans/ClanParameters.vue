@@ -20,7 +20,21 @@
 			<h3>{{ $t('clanSettings.langs.title') }}</h3>
 			<LangSelector v-model="langs" @change="saveLangs" class="df" />
 		</div>
-		<a class="button" @click="deleteClan()" v-press>{{ $t('clanSettings.action.delete') }}</a>
+		<DZDisclaimer
+			v-if="rosterLockEnd"
+			id="roster-locked"
+			round
+			content="clan.war.rosterLocked"
+			:params="{ date: rosterLockEnd }"
+		/>
+		<a
+			class="button"
+			:class="{ locked: rosterLockEnd }"
+			:aria-disabled="rosterLockEnd ? true : undefined"
+			@click="deleteClan()"
+			v-press="!rosterLockEnd"
+			>{{ $t('clanSettings.action.delete') }}</a
+		>
 		<!-- <input type="file" @change="onFileChanged($event)" accept="image/*" capture /> -->
 	</div>
 </template>
@@ -31,13 +45,22 @@ import { ClanService } from '../../services';
 import { errorHandler } from '../../utils';
 import { playerStore } from '../../store';
 import { ClanMemberRight } from '@drpg/core/models/enums/ClanMemberRight';
+import { formatWarDate, isRosterLocked } from '../../utils/clanWar';
+import DZDisclaimer from '../common/DZDisclaimer.vue';
 import LangSelector from './LangSelector.vue';
 import { LocalesEnum } from '../../i18n';
 import { clanStore } from '../../store/clanStore';
 
 export default defineComponent({
 	name: 'ClanParameters',
-	components: { LangSelector },
+	components: { DZDisclaimer, LangSelector },
+	computed: {
+		/** End of the war event when it freezes the members of this clan */
+		rosterLockEnd(): string | null {
+			const event = this.clanStore.getWarEvent;
+			return isRosterLocked(event, this.clanStore.getClan) ? formatWarDate(event.endDate, this.$i18n.locale) : null;
+		}
+	},
 	data() {
 		return {
 			playerStore: playerStore(),
@@ -60,6 +83,7 @@ export default defineComponent({
 			}
 		},
 		async deleteClan(): Promise<void> {
+			if (this.rosterLockEnd) return;
 			const res: boolean = await this.$confirm({
 				message: this.$t('popup.deleteClan', { name: this.clanStore.getClan?.name }),
 				header: this.$t('popup.attention'),
@@ -133,6 +157,11 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
+.locked {
+	filter: grayscale(100%);
+	cursor: not-allowed;
+}
+
 .wrapper {
 	margin: 5px;
 	margin-right: 10px;

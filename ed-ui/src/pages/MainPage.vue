@@ -55,7 +55,7 @@ export default defineComponent({
 					await this.$router.replace({ name: 'Terms' });
 				}
 				this.loaded = true;
-				this.war = !!this.clanStore.clanEvent;
+				this.war = this.clanStore.isWarActive();
 				// The server refuses everything until the terms are accepted: wait for it (see the watcher)
 				if (this.playerStore.getTosAccepted) {
 					await this.loadChampionship();

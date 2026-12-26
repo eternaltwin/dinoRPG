@@ -2671,8 +2671,8 @@
 		"attention": "Attention",
 		"accept": "Yes",
 		"reject": "No",
-		"buildCastle": "Warning, building your castle for the first time will cost your clan its entire treasury. Do you confirm this action?",
-		"repairCastle": "Once repaired, your castle can be attacked again. Do you wish to continue with the repair?",
+		"buildCastle": "Building your castle will cost {cost} gold worth of ingredients, taken from the clan treasure. It will have {life} hit points. Continue?",
+		"repairCastle": "Rebuilding your castle will cost {cost} gold worth of ingredients. It will rise somewhere else with {life} hit points, its defenders will be released and nobody will be able to declare war on you for {truce} h. Continue?",
 		"buyDinoz": "Buy this {race} for {gold} gold?",
 		"sacrificeDinoz": "Sacrifice {name} for {tickets} Demon Tickets? You will no longer be able to play this Dinoz.",
 		"summonDinoz": "Summon this {race} for {tickets} Demon Tickets?",
@@ -2686,9 +2686,10 @@
 		"deleteClanPage": "Delete the page \"{name}\"?",
 		"resetAccount": "Reset your account? Your Dinoz and all your progress will be permanently lost.",
 		"bid": "Bid {bid} Treasure Coupons on this offer?",
-		"declareWar": "Declare war on the clan {name}?",
+		"declareWar": "Declare war on the clan {name} for {cost} gold worth of ingredients? If your castle is under a truce, it will end.",
 		"forfeitWar": "Forfeit the war against the clan {name}?",
-		"startRepair": "Start this repair of the castle? The displayed ingredients will be taken from the clan treasure."
+		"startRepair": "Start this repair of the castle for {cost} gold? The ingredients will be taken from the clan treasure.",
+		"scoutWar": "Send scouts for {cost} gold worth of ingredients? They will rule out places where the enemy castle is not."
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",
@@ -4161,7 +4162,8 @@
 			"clans": "The clan ranking is updated in real time and based on the treasure value of the clan.",
 			"clansCreation": "You can consult the {0} in order to see newly created clans.",
 			"clansCreationLink": "clan research page",
-			"clansEvent": "The clan ranking is updated in real time and based on the score of the score for the current event."
+			"clansEvent": "The clan ranking is updated in real time and based on the score of the score for the current event.",
+			"clansWarFinal": "Final ranking of the Clan War ended on {date}."
 		},
 		"page": {
 			"previous": "Previous page",
@@ -4187,21 +4189,45 @@
 		"button": {
 			"clanEvent": "Event Ranking",
 			"clanTreasure": "Treasury Ranking",
-			"clanWar": "War Ranking"
+			"clanWar": "War Ranking",
+			"clanWarHall": "War hall of fame"
 		},
 		"war": {
 			"forfeit": "Forfeit",
 			"ongoing": "Ongoing",
 			"castleDestroyed": "Destroyed Castle",
 			"timeout": "Defended",
-			"stolen": "Stolen Destruction"
+			"stolen": "Stolen Destruction",
+			"eventClosed": "End of the event"
+		},
+		"hall": {
+			"empty": "No Clan War has ended yet.",
+			"title": "Clan War from {start} to {end}",
+			"totals": "Wars: {wars} – Assaults: {assaults}",
+			"rewards": "Rewards",
+			"winner": "1st",
+			"podium": "2nd and 3rd",
+			"participant": "Other ranked clans",
+			"records": "Records",
+			"longestSiege": "Longest siege",
+			"longestSiegeValue": "{clan} held against {opponent} ({assaults} assaults)",
+			"biggestAssault": "Biggest assault",
+			"bestAttacker": "Best attacker",
+			"damageValue": "{player} ({clan}): {damage} damage",
+			"bestDefender": "Best defender",
+			"repelledValue": "{player}: {repelled} assaults repelled",
+			"fullRanking": "Full ranking ({count})",
+			"badge": "Rank {rank} in the Clan War ended on {date}",
+			"badgeWinner": "Winner of the Clan War ended on {date}"
 		}
 	},
 	"clan": {
 		"ingredients": {
 			"price": "{price} :gold:",
-			"help": "Your treasure worth **{value}** :gold: is protected by the castle. You can donate ingredients to be added to the Clan's treasure.",
-			"giveAway": "Donate to the clan."
+			"help": "The treasure of your clan is worth **{value}** :gold:. Its ingredients pay for the castle, the wars, the repairs and the scouts.",
+			"giveAway": "Donate to the clan.",
+			"donationsOpen": "Ingredient donations are open until **{date}**, the end of the Clan War.",
+			"donationsClosed": "Ingredients can only be donated to the clan during a Clan War."
 		},
 		"header": {
 			"title": "Clan: {name}",
@@ -4235,7 +4261,7 @@
 			"buildCastle": "Build your castle",
 			"castleTooltip": "Place where your castle is located",
 			"disclaimerCastle": "Your castle is located at **{place}**, bring there your Dinoz but most importantly do not share its location to your enemies!",
-			"disclaimerProspector": "The Prospector will inspect between {morning} and {evening}. Its next visit will be the {next}.",
+			"disclaimerProspector": "The Prospector will inspect between {morning} and {evening}. Its next visit will be the {next}. A standing castle brings {points} reputation points if the clan was at war during the last {hours} hours; a destroyed castle loses some.",
 			"declareWar": "Attack this clan",
 			"disclaimerAttack": "It will cost {cost} :gold: to declare war to this clan. The ingredients will be automatically taxed from the clan's treasury.",
 			"attack": "Attack",
@@ -4268,9 +4294,91 @@
 				"start": "Start repair",
 				"stackFull": "Maximum number of ongoing repairs reached ({max}/{max})",
 				"castleDestroyed": "Your castle is destroyed, build it back first.",
-				"castleFullLife": "Your castle is already fully repaired."
+				"castleFullLife": "Your castle is already fully repaired.",
+				"preset": {
+					"slow": "Slow",
+					"normal": "Normal",
+					"urgent": "Urgent"
+				},
+				"presetInfo": "+{hp} :hp_castle: in {duration}",
+				"time": "{hours} h {minutes} min",
+				"advanced": "Advanced settings"
 			},
-			"none": "There is no clan war at the moment."
+			"none": "There is no clan war at the moment.",
+			"rebuildCastle": "Rebuild your castle",
+			"buildCost": "Building your castle costs **{cost}** :gold: worth of ingredients, taken from the clan treasure.",
+			"rebuildCost": "Your castle is destroyed. Rebuilding it costs **{cost}** :gold: worth of ingredients: it will rise somewhere else with {life} :hp_castle:, under a truce of {truce} h.",
+			"treasureShort": "The clan treasure is not enough: donate ingredients to it.",
+			"buildRight": "Only members allowed to build the castle can do this.",
+			"officerRight": "Only for the war officers of the clan.",
+			"truce": "Your castle is under a truce until **{date}**: nobody can declare war on you. Declaring a war ends it.",
+			"state": "State",
+			"preparingUntil": "Preparation until {date}",
+			"endsOn": "Ends on {date}",
+			"seeWar": "See the war",
+			"noWar": "This clan has no ongoing war.",
+			"eventEnds": "The Clan War ends on **{date}**. Last declarations of war: **{last}**.",
+			"eventOver": "The Clan War ended on **{date}**. The rewards are given out and the castles have been taken down.",
+			"finalRanking": "Final ranking",
+			"hall": "Hall of fame",
+			"rosterLockAt": "From **{date}** until the end of the event, ranked clans will no longer be able to change their members: nobody can join, leave or be excluded.",
+			"rosterLocked": "The members of this clan can no longer change until the end of the Clan War, on **{date}**.",
+			"reputationWon": "Reputation if you destroy the castle alone: **{points}**",
+			"reputationLost": "Reputation if you fail: **{points}**",
+			"repeatFactor": "You already defeated this clan during the last 7 days: the victory only brings {percent}% of the points.",
+			"blocker": {
+				"noEvent": "There is no Clan War at the moment.",
+				"noClan": "You need to belong to a clan to declare a war.",
+				"sameClan": "You cannot attack your own clan.",
+				"noRight": "Only the war officers of your clan can declare a war.",
+				"tooLate": "The event ends too soon: no war can be declared any more.",
+				"noCastle": "Your clan needs a standing castle to declare a war.",
+				"alreadyAtWar": "Your clan is already attacking this clan or another one.",
+				"noCastleOpponent": "This clan has no standing castle to attack.",
+				"truce": "This clan has just rebuilt its castle: it is under a truce until {date}.",
+				"defenderAlreadyUnderAttack": "This clan is already under the maximum number of attacks.",
+				"notEnoughIngredients": "The treasure of your clan is not enough to pay for this war."
+			},
+			"page": {
+				"versus": "{attacker} attacks {defender}",
+				"life": "Castle: {life} / {max} hit points",
+				"noCastle": "No castle",
+				"preparation": "Preparation: the assaults start in {time}",
+				"timeLeft": "The war ends in {time}",
+				"resolving": "The war is over, its result is coming…",
+				"dates": "Declared on {start}, planned to end on {end}",
+				"result": "Result",
+				"winner": "Winner: {clan}",
+				"points": "{points} reputation",
+				"curve": "Life of the attacked castle",
+				"curveAlt": "Life of the attacked castle over the {count} assaults: from {from} to {to} hit points.",
+				"point": "{player}: {life} hit points (-{damage})",
+				"topAttackers": "Top attackers",
+				"assaults": "Assaults",
+				"totalDamage": "Damage dealt: {damage}",
+				"noAssault": "No assault yet.",
+				"player": "Player",
+				"damage": "Damage",
+				"lifeAfter": "Life",
+				"date": "Date",
+				"repelled": "Repelled",
+				"replay": "Fight",
+				"watch": "Watch",
+				"showAll": "Show all {count} assaults",
+				"back": "Back to the wars of the clan",
+				"backToWar": "Back to the war",
+				"notFound": "This war cannot be found."
+			},
+			"scout": {
+				"title": "Scouts",
+				"help": "Only the members of your clan can see this report.",
+				"candidates": "The enemy castle may be here ({count}):",
+				"eliminated": "Places ruled out ({count}):",
+				"send": "Send scouts",
+				"cost": "Cost: {cost} :gold:",
+				"done": "The scouts cannot rule out any more places: it is up to you to search!",
+				"unavailable": "Sending scouts takes a war officer and enough ingredients in the clan treasure."
+			}
 		},
 		"presence": {
 			"online": "Online",
@@ -4394,11 +4502,12 @@
 			"WAR_LOSED": "In the name of {name}, I destroyed your castle and won this war against your clan.",
 			"WAR_DEFENDED": "We fended off the attacks of {name} and won this defensive war.",
 			"WAR_FORFEIT": "I decided to abandon the war against {name}.",
-			"WAR_PLAYER_ATTACKED": "I attacked {name} and dealt {damage} damage to their castle.",
+			"WAR_PLAYER_ATTACKED": "I attacked {clan} and dealt {damage} damage to their castle.",
 			"WAR_PLAYER_ATTACK": "I attacked you and dealt {damage} damage to your castle.",
 			"WAR_WON": "We won the war against {name}!",
 			"WAR_STOLEN": "{destroyedBy} destroyed {defenderName}'s castle and took away the victory.",
-			"UNKNOWN": "Unknown event."
+			"UNKNOWN": "Unknown event.",
+			"WAR_SHARED": "{destroyedBy} destroyed {defenderName}'s castle: our share of the victory brings us {points} reputation points."
 		}
 	},
 	"clanSettings": {
@@ -4796,7 +4905,18 @@
 		"OfferBid": "The **offer {offer}** of **{player} ({playerId})** has received a new **bid of {amount}** vouchers.",
 		"OfferCancelled": "**{player} ({playerId})** has **cancelled** its **offer {offer}**.",
 		"OfferExpired": "The **offer {offer}** of **{player} ({playerId})** has **expired** and has not been won.",
-		"OfferWon": "The **offer {offer}** of **{player} ({playerId})** has been **won by {winner}** for the **amount of {amount}** vouchers."
+		"OfferWon": "The **offer {offer}** of **{player} ({playerId})** has been **won by {winner}** for the **amount of {amount}** vouchers.",
+		"ClanWarCastleBuilt": "**{player} ({playerId})** built the castle of clan {clanId} ({action}).",
+		"ClanWarDeclared": "War {warId}: **{player} ({playerId})** declared the war of clan {attackerClanId} on clan {defenderClanId}, ending on {endWar}.",
+		"ClanWarForfeited": "War {warId}: **{player} ({playerId})** forfeited for clan {clanId}.",
+		"ClanWarDefenderAdded": "**{player} ({playerId})** added the Dinoz {dinozId} to the defense of clan {clanId}.",
+		"ClanWarDefenderRemoved": "**{player} ({playerId})** removed the Dinoz {dinozId} from the defense of clan {clanId}.",
+		"ClanWarDefenseOrderUpdated": "**{player} ({playerId})** changed the defense order of clan {clanId}: {order}.",
+		"ClanWarCastleAttacked": "War {warId}: the Dinoz {dinozId} of **{player} ({playerId})** dealt {damage} damage to the castle of clan {defenderClanId} ({currentLife} left).",
+		"ClanWarCastleRepaired": "Repair {repairId} of the castle of clan {clanId}: +{hpPerTick} every {frequency} min (tick {tick}).",
+		"ClanWarResolved": "War {warId} is over: clan {winnerClanId} won ({reason}).",
+		"ClanWarScouted": "War {warId}: **{player} ({playerId})** sent scouts for clan {clanId}, places ruled out: {places}.",
+		"ClanWarEventClosed": "Clan War {eventId} closed: {clans} ranked clans, {wars} wars, {rewarded} epic rewards paid, winner: {winner}."
 	},
 	"dojo": {
 		"ui": {
@@ -5550,7 +5670,11 @@
 			"WAR_FORFEIT": "We have abandoned the attack against {targetClan}.",
 			"WAR_LOSE": "We failed to destroy {targetClan}'s castle.",
 			"WAR_DEFENDED": "We fended off the assaults of {targetClan}!",
-			"WAR_STOLEN": "{destroyedBy} destroyed {defenderName}'s castle and took the victory away from us."
+			"WAR_STOLEN": "{destroyedBy} destroyed {defenderName}'s castle and took the victory away from us.",
+			"WAR_SHARED": "{destroyedBy} destroyed {defenderName}'s castle: our share of the victory brings us {points} reputation points.",
+			"WAR_FIRST_ASSAULT": "{targetClan} found our castle and launches its first assault!",
+			"WAR_CASTLE_LIFE": "Our castle dropped below {percent}% of its life under the assaults of {targetClan}: it has {life} hit points left.",
+			"WAR_ENDING_SOON": "The war against {targetClan} ends in {hours} h."
 		}
 	},
 	"events": {

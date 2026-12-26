@@ -1,10 +1,19 @@
 import { Request } from 'express';
 import { assertNoClanEventOverlap, lockClanEventCreation } from './clanEventService.js';
+import { scheduleClosureOfWarEvent } from './clanWarClosureService.js';
 import { isClanInActiveChampionship } from './clanChampionshipService.js';
 import { getDinozForDojoFight, getDinozForSkillEffect, getDinozInfoForAdmin, updateDinoz } from '../dao/dinozDao.js';
 import { addMultipleSkillToDinoz, removeSkillFromDinoz } from '../dao/dinozSkillDao.js';
 import { addMultipleStatusToDinoz, removeStatusFromDinoz } from '../dao/dinozStatusDao.js';
-import { addMoney, auth, getPlayerInfoForAdmin, getEternalTwinId, removeMoney, setPlayer } from '../dao/playerDao.js';
+import {
+	addMoney,
+	Auth,
+	auth,
+	getPlayerInfoForAdmin,
+	getEternalTwinId,
+	removeMoney,
+	setPlayer
+} from '../dao/playerDao.js';
 import { addRewardToPlayer, removeRewardFromPlayer } from '../dao/playerRewardsDao.js';
 import { createNotification } from '../dao/notificationDao.js';
 import { addNewSecret, getAllSecretsRequest } from '../dao/secretDao.js';
@@ -24,7 +33,7 @@ import {
 	WsReadyStateName
 } from '@drpg/core/models/admin/ServerEventsMonitoring';
 import translate from '../utils/server/translate.js';
-import { Reward } from '@drpg/core/models/reward/RewardList';
+import { Reward, rewardList } from '@drpg/core/models/reward/RewardList';
 import { calculateFightBetweenPlayers } from './fightService.js';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
@@ -44,7 +53,16 @@ import {
 	updateClanLanguagesRequest
 } from '../dao/clansDao.js';
 import dayjs from 'dayjs';
-import { ClanWarEventConfig } from '@drpg/core/models/clan/clanEventConfig';
+import { ClanWarEventConfig, EventForm } from '@drpg/core/models/clan/clanEventConfig';
+import {
+	CLAN_WAR_SETTINGS_BOUNDS,
+	ClanWarSettings,
+	getClanWarSettings,
+	lastDeclarationDate,
+	sanitizeClanWarSettings
+} from '@drpg/core/models/clan/clanWarSettings';
+import { RewardType } from '@drpg/core/models/reward/EpicReward';
+import { placeList } from '@drpg/core/models/place/PlaceList';
 import TournamentManager from '../utils/tournamentManager.js';
 import { OriginalGenerator } from './dungeon/original/index.js';
 import { DungeonCodec } from './dungeon/DungeonCodec.js';
@@ -1122,49 +1140,95 @@ export async function updateClanTreasureIngredients(
 	});
 }
 
+/** Reward of a tier of a war event: a clan war reward, or null for nothing. */
+function checkWarReward(value: unknown, authed: Auth): Reward | null {
+	if (value === undefined || value === null) return null;
+	if (typeof value !== 'number' || rewardList[value as Reward]?.type !== RewardType.WAR) {
+		throw new ExpectedError(translate('clanWarEvent.invalidReward', authed));
+	}
+	return value as Reward;
+}
+
+/** Settings tuned by the admin, each checked on its own so that the error names the wrong one. */
+function checkWarSettings(input: unknown, authed: Auth): Partial<ClanWarSettings> {
+	if (typeof input !== 'object' || input === null) return {};
+	const settings: Partial<ClanWarSettings> = {};
+	for (const key of Object.keys(CLAN_WAR_SETTINGS_BOUNDS) as (keyof ClanWarSettings)[]) {
+		try {
+			Object.assign(settings, sanitizeClanWarSettings({ [key]: (input as Record<string, unknown>)[key] }));
+		} catch (error) {
+			if (!(error instanceof RangeError)) throw error;
+			throw new ExpectedError(
+				translate('clanWarEvent.invalidSetting', authed, { setting: key, ...CLAN_WAR_SETTINGS_BOUNDS[key] })
+			);
+		}
+	}
+	return settings;
+}
+
+/**
+ * @summary Create a clan war event
+ * @param req
+ * @param req.body {EventForm} the settings left out keep their default, a null reward gives nothing
+ */
 export async function startClanWarEvent(req: Request) {
-	const start = req.body.start;
-	const duration = req.body.duration;
-	const places = req.body.places as number[];
-	const winnerReward = req.body.winner;
-	const podiumReward = req.body.podium;
-	const participantReward = req.body.participant;
+	const authed = await auth(req);
+	const { start, duration, places, winner, podium, participant, settings: settingsInput } = req.body as EventForm;
 
 	const startTime = dayjs(start).startOf('day').toDate();
 	const endTime = dayjs(startTime).add(duration, 'weeks').endOf('day').toDate();
+	// Negated: an invalid date compares false
+	if (!Number.isInteger(duration) || duration < 1 || !(endTime > new Date())) {
+		throw new ExpectedError(translate('clanWarEvent.invalidDates', authed));
+	}
 
-	const warPlaces = places.filter(p => Object.values(PlaceEnum).includes(p)).map(p => p as PlaceEnum);
+	// One place is enough to play, but the castles only move with two or more
+	const warPlaces = Object.values(placeList)
+		.filter(place => place.warPlace && Array.isArray(places) && places.includes(place.placeId))
+		.map(place => place.placeId);
+	if (warPlaces.length === 0) {
+		throw new ExpectedError(translate('clanWarEvent.noPlaces', authed));
+	}
+
+	const settings = checkWarSettings(settingsInput, authed);
+	const rules = getClanWarSettings({ settings });
+	if (rules.castleRebuildLife > rules.castleLife) {
+		throw new ExpectedError(translate('clanWarEvent.rebuildLifeTooHigh', authed, { max: rules.castleLife }));
+	}
+	if (lastDeclarationDate(endTime, rules) <= startTime) {
+		throw new ExpectedError(
+			translate('clanWarEvent.tooShort', authed, { hours: rules.preparationHours + rules.warHours })
+		);
+	}
+
 	const config: ClanWarEventConfig = {
 		eventType: ClanEventType.war,
 		rewards: {
-			winner: winnerReward as Reward,
-			podium: podiumReward as Reward,
-			participant: participantReward as Reward
+			winner: checkWarReward(winner, authed),
+			podium: checkWarReward(podium, authed),
+			participant: checkWarReward(participant, authed)
 		},
-		fight: {
-			attackTime: 100,
-			defenderTotal: 100,
-			defenderActiveMax: 50
-		},
-		swampEnable: true,
-		warPlaces: warPlaces
+		fight: { defenderActiveMax: 50 },
+		warPlaces,
+		settings
 	};
 
-	await prisma.$transaction(async tx => {
+	const event = await prisma.$transaction(async tx => {
 		await lockClanEventCreation(tx);
 		await assertNoClanEventOverlap(startTime, tx);
-		await tx.clanEvent.create({
+		return tx.clanEvent.create({
 			data: {
 				eventType: ClanEventType.war,
 				startDate: startTime,
 				endDate: endTime,
 				config: JSON.stringify(config)
-			}
+			},
+			select: { id: true, endDate: true }
 		});
 	});
 
+	scheduleClosureOfWarEvent(event);
 	await TournamentManager.postponeNextTournamentCreation(prisma, endTime);
-	// scheduleJob(event.id)
 }
 
 export async function getOngoingEvent(req: Request) {

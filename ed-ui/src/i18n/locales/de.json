@@ -2671,8 +2671,8 @@
 		"attention": "Achtung",
 		"accept": "Ja",
 		"reject": "Nein",
-		"buildCastle": "Achtung: Der erste Burgbau wird die gesamte Klanschatzkammer aufbrauchen. Diesen Vorgang wirklich durchführen?",
-		"repairCastle": "Sobald sie repariert ist, kann die Burg wieder angegriffen werden. Bist du sicher, dass du fortfahren möchtest?",
+		"buildCastle": "Der Bau eurer Burg kostet Zutaten im Wert von {cost} Gold aus der Klanschatzkammer. Sie wird {life} Lebenspunkte haben. Fortfahren?",
+		"repairCastle": "Der Wiederaufbau eurer Burg kostet Zutaten im Wert von {cost} Gold. Sie entsteht an einem anderen Ort mit {life} Lebenspunkten, ihre Verteidiger werden freigestellt und {truce} Std. lang kann euch niemand den Krieg erklären. Fortfahren?",
 		"buyDinoz": "Diesen {race} für {gold} Gold kaufen?",
 		"sacrificeDinoz": "{name} für {tickets} Dämonentickets opfern? Du kannst mit diesem Dinoz nicht mehr spielen.",
 		"summonDinoz": "Diesen {race} für {tickets} Dämonentickets beschwören?",
@@ -2686,9 +2686,10 @@
 		"deleteClanPage": "Die Seite „{name}“ löschen?",
 		"resetAccount": "Dein Konto zurücksetzen? Deine Dinoz und dein gesamter Fortschritt gehen endgültig verloren.",
 		"bid": "{bid} Schatzbriefe auf dieses Angebot bieten?",
-		"declareWar": "Dem Clan {name} den Krieg erklären?",
+		"declareWar": "Dem Clan {name} für Zutaten im Wert von {cost} Gold den Krieg erklären? Steht eure Burg unter Waffenruhe, endet diese.",
 		"forfeitWar": "Den Krieg gegen den Clan {name} aufgeben?",
-		"startRepair": "Diese Reparatur der Burg starten? Die angezeigten Zutaten werden dem Clanschatz entnommen."
+		"startRepair": "Diese Reparatur der Burg für {cost} Gold starten? Die Zutaten werden dem Clanschatz entnommen.",
+		"scoutWar": "Kundschafter für Zutaten im Wert von {cost} Gold aussenden? Sie schließen Orte aus, an denen die feindliche Burg nicht steht."
 	},
 	"tooltip": {
 		"gold": "Mit Gold kann man neue **Dinoz** oder **Gegenstände** in der Boutique kaufen.",
@@ -4161,7 +4162,8 @@
 			"clans": "Die Platzierung der Klans wird jeden Tag in Echtzeit errechnet und basiert auf dem Wert der Klanschatzkammer.",
 			"clansCreation": "Auf der {0} kannst du neu gegründete Klans begutachten.",
 			"clansCreationLink": "Seite für Klansuche",
-			"clansEvent": "Die Platzierung der Klans wird jeden Tag in Echtzeit errechnet und basiert auf dem Punktestand des laufenden Ereignisses."
+			"clansEvent": "Die Platzierung der Klans wird jeden Tag in Echtzeit errechnet und basiert auf dem Punktestand des laufenden Ereignisses.",
+			"clansWarFinal": "Endgültige Rangliste des am {date} beendeten Krieges der Klane."
 		},
 		"page": {
 			"previous": "Vorherige Seite",
@@ -4187,21 +4189,45 @@
 		"button": {
 			"clanEvent": "Ereignis-Rangliste",
 			"clanTreasure": "Schatzkammer-Rangliste",
-			"clanWar": "Kriegsrangliste"
+			"clanWar": "Kriegsrangliste",
+			"clanWarHall": "Ruhmeshalle der Kriege"
 		},
 		"war": {
 			"forfeit": "Aufgegeben",
 			"ongoing": "Im Gange",
 			"castleDestroyed": "Burg zerstört",
 			"timeout": "Verteidigt",
-			"stolen": "Zerstörung geraubt"
+			"stolen": "Zerstörung geraubt",
+			"eventClosed": "Ende des Ereignisses"
+		},
+		"hall": {
+			"empty": "Bisher ist noch kein Krieg der Klane zu Ende gegangen.",
+			"title": "Krieg der Klane vom {start} bis {end}",
+			"totals": "Kriege: {wars} – Angriffe: {assaults}",
+			"rewards": "Belohnungen",
+			"winner": "1.",
+			"podium": "2. und 3.",
+			"participant": "Andere gewertete Klane",
+			"records": "Rekorde",
+			"longestSiege": "Längste Belagerung",
+			"longestSiegeValue": "{clan} hielt gegen {opponent} stand ({assaults} Angriffe)",
+			"biggestAssault": "Größter Angriff",
+			"bestAttacker": "Bester Angreifer",
+			"damageValue": "{player} ({clan}): {damage} Schaden",
+			"bestDefender": "Bester Verteidiger",
+			"repelledValue": "{player}: {repelled} Angriffe abgewehrt",
+			"fullRanking": "Vollständige Rangliste ({count})",
+			"badge": "Platz {rank} im Krieg der Klane, beendet am {date}",
+			"badgeWinner": "Sieger des Krieges der Klane, beendet am {date}"
 		}
 	},
 	"clan": {
 		"ingredients": {
 			"price": "{price} :gold:",
-			"help": "Eure Schatzkammer im Wert von **{value}** :gold: ist durch die Burg geschützt. Du kannst Zutaten spenden, um sie der Schatzkammer des Klans beizufügen.",
-			"giveAway": "Dem Klan spenden"
+			"help": "Die Schatzkammer eures Klans ist **{value}** :gold: wert. Mit ihren Zutaten werden Burg, Kriege, Reparaturen und Kundschafter bezahlt.",
+			"giveAway": "Dem Klan spenden",
+			"donationsOpen": "Zutaten können bis **{date}** gespendet werden, dem Ende des Krieges der Klane.",
+			"donationsClosed": "Zutaten können dem Klan nur während eines Krieges der Klane gespendet werden."
 		},
 		"header": {
 			"title": "Klan: {name}",
@@ -4235,7 +4261,7 @@
 			"buildCastle": "Errichtet eure Burg",
 			"castleTooltip": "An diesem Ort befindet sich eure Burg",
 			"disclaimerCastle": "Eure Burg befindet sich bei **{place}** – verlagert zur Verteidigung eure Dinoz dorthin. Und ganz wichtig: Lasst eure Gegner nicht von diesem Aufenthaltsort wissen!",
-			"disclaimerProspector": "Der Gutachter wird zwischen {morning} und {evening} erwartet. Sein Besuch wird {next} stattfinden.",
+			"disclaimerProspector": "Der Gutachter wird zwischen {morning} und {evening} erwartet. Sein nächster Besuch: {next}. Eine stehende Burg bringt {points} Ansehenspunkte, wenn der Klan in den letzten {hours} Stunden im Krieg war; eine zerstörte Burg kostet Ansehen.",
 			"declareWar": "Diesen Klan angreifen",
 			"disclaimerAttack": "Diesen Klan anzugreifen würde euch {cost} :gold: kosten. Die Zutaten aus der Klanschatzkammer werden automatisch verbraucht, um diese Gebühr zu bezahlen.",
 			"attack": "Angriff",
@@ -4268,9 +4294,91 @@
 				"start": "Reparatur starten",
 				"stackFull": "Höchstanzahl gleichzeitiger Reparaturen erreicht ({max}/{max})",
 				"castleDestroyed": "Eure Burg ist zerstört – diese muss zunächst wiederaufgebaut werden",
-				"castleFullLife": "Eure Burg hat bereits die maximalen Lebenspunkte"
+				"castleFullLife": "Eure Burg hat bereits die maximalen Lebenspunkte",
+				"preset": {
+					"slow": "Langsam",
+					"normal": "Normal",
+					"urgent": "Dringend"
+				},
+				"presetInfo": "+{hp} :hp_castle: in {duration}",
+				"time": "{hours} Std. {minutes} Min.",
+				"advanced": "Erweiterte Einstellungen"
 			},
-			"none": "Derzeit läuft kein Clankrieg."
+			"none": "Derzeit läuft kein Clankrieg.",
+			"rebuildCastle": "Eure Burg wiederaufbauen",
+			"buildCost": "Der Bau eurer Burg kostet Zutaten im Wert von **{cost}** :gold: aus der Klanschatzkammer.",
+			"rebuildCost": "Eure Burg ist zerstört. Der Wiederaufbau kostet Zutaten im Wert von **{cost}** :gold:. Sie entsteht an einem anderen Ort mit {life} :hp_castle: und einer Waffenruhe von {truce} Std.",
+			"treasureShort": "Die Klanschatzkammer reicht nicht aus: Spendet ihr Zutaten.",
+			"buildRight": "Das dürfen nur Mitglieder, die die Burg errichten dürfen.",
+			"officerRight": "Den Kriegsoffizieren des Klans vorbehalten.",
+			"truce": "Für eure Burg gilt bis **{date}** Waffenruhe: Niemand kann euch den Krieg erklären. Erklärt ihr selbst einen Krieg, endet sie.",
+			"state": "Stand",
+			"preparingUntil": "Vorbereitung bis {date}",
+			"endsOn": "Endet am {date}",
+			"seeWar": "Krieg ansehen",
+			"noWar": "Dieser Klan führt gerade keinen Krieg.",
+			"eventEnds": "Der Krieg der Klane endet am **{date}**. Letzte Kriegserklärungen: **{last}**.",
+			"eventOver": "Der Krieg der Klane endete am **{date}**. Die Belohnungen sind verteilt und die Burgen abgebaut.",
+			"finalRanking": "Endgültige Rangliste",
+			"hall": "Ruhmeshalle",
+			"rosterLockAt": "Ab **{date}** bis zum Ende des Ereignisses können gewertete Klane ihre Mitglieder nicht mehr ändern: kein Beitritt, kein Austritt, kein Ausschluss.",
+			"rosterLocked": "Die Mitglieder dieses Klans können sich bis zum Ende des Krieges der Klane am **{date}** nicht mehr ändern.",
+			"reputationWon": "Ansehen, wenn ihr die Burg allein zerstört: **{points}**",
+			"reputationLost": "Ansehen bei Misserfolg: **{points}**",
+			"repeatFactor": "Ihr habt diesen Klan in den letzten 7 Tagen bereits besiegt: Der Sieg bringt nur {percent} % der Punkte.",
+			"blocker": {
+				"noEvent": "Derzeit läuft kein Krieg der Klane.",
+				"noClan": "Um einen Krieg zu erklären, musst du einem Klan angehören.",
+				"sameClan": "Ihr könnt euren eigenen Klan nicht angreifen.",
+				"noRight": "Nur die Kriegsoffiziere eures Klans können einen Krieg erklären.",
+				"tooLate": "Das Ereignis endet zu bald: Es kann kein Krieg mehr erklärt werden.",
+				"noCastle": "Euer Klan braucht eine stehende Burg, um einen Krieg zu erklären.",
+				"alreadyAtWar": "Euer Klan greift bereits diesen oder einen anderen Klan an.",
+				"noCastleOpponent": "Dieser Klan hat keine stehende Burg, die man angreifen könnte.",
+				"truce": "Dieser Klan hat seine Burg gerade wiederaufgebaut: Es gilt Waffenruhe bis {date}.",
+				"defenderAlreadyUnderAttack": "Dieser Klan wird bereits von der Höchstzahl an Klanen angegriffen.",
+				"notEnoughIngredients": "Die Schatzkammer eures Klans reicht für diesen Krieg nicht aus."
+			},
+			"page": {
+				"versus": "{attacker} greift {defender} an",
+				"life": "Burg: {life} / {max} Lebenspunkte",
+				"noCastle": "Keine Burg",
+				"preparation": "Vorbereitung: Die Angriffe beginnen in {time}",
+				"timeLeft": "Der Krieg endet in {time}",
+				"resolving": "Der Krieg ist vorbei, das Ergebnis folgt…",
+				"dates": "Erklärt am {start}, geplantes Ende am {end}",
+				"result": "Ergebnis",
+				"winner": "Sieger: {clan}",
+				"points": "{points} Ansehen",
+				"curve": "Leben der angegriffenen Burg",
+				"curveAlt": "Leben der angegriffenen Burg im Lauf der {count} Angriffe: von {from} auf {to} Lebenspunkte.",
+				"point": "{player}: {life} Lebenspunkte (-{damage})",
+				"topAttackers": "Beste Angreifer",
+				"assaults": "Angriffe",
+				"totalDamage": "Zugefügter Schaden: {damage}",
+				"noAssault": "Noch kein Angriff.",
+				"player": "Spieler",
+				"damage": "Schaden",
+				"lifeAfter": "Leben",
+				"date": "Datum",
+				"repelled": "Abgewehrt",
+				"replay": "Kampf",
+				"watch": "Ansehen",
+				"showAll": "Alle {count} Angriffe anzeigen",
+				"back": "Zurück zu den Kriegen des Klans",
+				"backToWar": "Zurück zum Krieg",
+				"notFound": "Dieser Krieg wurde nicht gefunden."
+			},
+			"scout": {
+				"title": "Kundschafter",
+				"help": "Nur die Mitglieder eures Klans sehen diesen Bericht.",
+				"candidates": "Hier kann die feindliche Burg stehen ({count}):",
+				"eliminated": "Ausgeschlossene Orte ({count}):",
+				"send": "Kundschafter aussenden",
+				"cost": "Kosten: {cost} :gold:",
+				"done": "Die Kundschafter können keine weiteren Orte ausschließen: Jetzt müsst ihr suchen!",
+				"unavailable": "Kundschafter aussenden kann nur ein Kriegsoffizier, und die Klanschatzkammer muss ausreichen."
+			}
 		},
 		"presence": {
 			"online": "Online",
@@ -4398,7 +4506,8 @@
 			"WAR_PLAYER_ATTACK": "Ich habe euch angegriffen und eurer Burg {damage} Schaden zugefügt.",
 			"WAR_WON": "Wir haben im Krieg gegen den Klan {name} gesiegt!",
 			"WAR_STOLEN": "Der Klan „{destroyedBy}“ hat die Burg von Klan „{defenderName}“ zerstört und den Sieg geraubt.",
-			"UNKNOWN": "Unbekanntes Ereignis."
+			"UNKNOWN": "Unbekanntes Ereignis.",
+			"WAR_SHARED": "Der Klan „{destroyedBy}“ hat die Burg von Klan „{defenderName}“ zerstört: Unser Anteil am Sieg bringt uns {points} Ansehenspunkte."
 		}
 	},
 	"clanSettings": {
@@ -4796,7 +4905,18 @@
 		"OfferBid": "Das **Angebot {offer}** von **{player} ({playerId})** hat ein neues **Gebot von {amount}** Schatzbriefen erhalten.",
 		"OfferCancelled": "**{player} ({playerId}** hat sein **Angebot {offer} abgebrochen**.",
 		"OfferExpired": "Das **Angebot {offer}** von **{player} ({playerId})** ist ohne gewonnen zu werden **abgelaufen**.",
-		"OfferWon": "**{winner}** hat das **Angebot {offer}** von **{player} ({playerId})** für den **Betrag von {amount}** Schatzbriefen **gewonnen**."
+		"OfferWon": "**{winner}** hat das **Angebot {offer}** von **{player} ({playerId})** für den **Betrag von {amount}** Schatzbriefen **gewonnen**.",
+		"ClanWarCastleBuilt": "**{player} ({playerId})** hat die Burg des Klans {clanId} errichtet ({action}).",
+		"ClanWarDeclared": "Krieg {warId}: **{player} ({playerId})** hat für Klan {attackerClanId} dem Klan {defenderClanId} den Krieg erklärt, Ende am {endWar}.",
+		"ClanWarForfeited": "Krieg {warId}: **{player} ({playerId})** hat für Klan {clanId} aufgegeben.",
+		"ClanWarDefenderAdded": "**{player} ({playerId})** hat Dinoz {dinozId} zur Verteidigung des Klans {clanId} hinzugefügt.",
+		"ClanWarDefenderRemoved": "**{player} ({playerId})** hat Dinoz {dinozId} aus der Verteidigung des Klans {clanId} entfernt.",
+		"ClanWarDefenseOrderUpdated": "**{player} ({playerId})** hat die Verteidigungsreihenfolge des Klans {clanId} geändert: {order}.",
+		"ClanWarCastleAttacked": "Krieg {warId}: Dinoz {dinozId} von **{player} ({playerId})** hat der Burg des Klans {defenderClanId} {damage} Schaden zugefügt (übrig: {currentLife}).",
+		"ClanWarCastleRepaired": "Reparatur {repairId} der Burg des Klans {clanId}: +{hpPerTick} alle {frequency} Min. (Takt {tick}).",
+		"ClanWarResolved": "Krieg {warId} beendet: Sieger ist Klan {winnerClanId} ({reason}).",
+		"ClanWarScouted": "Krieg {warId}: **{player} ({playerId})** hat für Klan {clanId} Kundschafter ausgesandt, ausgeschlossene Orte: {places}.",
+		"ClanWarEventClosed": "Krieg der Klane {eventId} abgeschlossen: {clans} gewertete Klane, {wars} Kriege, {rewarded} epische Belohnungen ausgezahlt, Sieger: {winner}."
 	},
 	"dojo": {
 		"ui": {
@@ -5560,7 +5680,11 @@
 			"WAR_FORFEIT": "Wir haben den Angriff auf den Klan „{targetClan}“ abgebrochen.",
 			"WAR_LOSE": "Es ist uns nicht gelungen, die Burg vom Klan „{targetClan}“ zu zerstören.",
 			"WAR_DEFENDED": "Wir haben die Angriffe vom Klan „{targetClan}“ überstanden!",
-			"WAR_STOLEN": "Der Klan „{destroyedBy}“ hat die Burg von Klan „{defenderName}“ zerstört und uns damit den Sieg geraubt."
+			"WAR_STOLEN": "Der Klan „{destroyedBy}“ hat die Burg von Klan „{defenderName}“ zerstört und uns damit den Sieg geraubt.",
+			"WAR_SHARED": "Der Klan „{destroyedBy}“ hat die Burg von Klan „{defenderName}“ zerstört: Unser Anteil am Sieg bringt uns {points} Ansehenspunkte.",
+			"WAR_FIRST_ASSAULT": "Der Klan „{targetClan}“ hat unsere Burg gefunden und startet seinen ersten Angriff!",
+			"WAR_CASTLE_LIFE": "Unsere Burg ist durch die Angriffe vom Klan „{targetClan}“ unter {percent} % ihres Lebens gefallen: Ihr bleiben {life} Lebenspunkte.",
+			"WAR_ENDING_SOON": "Der Krieg gegen den Klan „{targetClan}“ endet in {hours} Std."
 		}
 	},
 	"events": {

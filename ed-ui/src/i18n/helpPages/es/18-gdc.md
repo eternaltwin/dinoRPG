@@ -4,67 +4,140 @@ icon:
   name: small_attack
 ---
 
-![point d'interrogation](@icons/small_question) Cette page n'est pas à jour avec le nouveau fonctionnement de la guerre des clans.
+¡Los **Clanes** pueden enfrentarse entre sí durante la **Guerra de Clanes**! Estos son sus principios y sus reglas.
 
-Les Clans peuvent aussi s'affronter les uns aux autres lors de la Guerre des Clans ! En voici les principes et les règles :
+# La Guerra de Clanes
 
-# Le Trésor du Clan
+La Guerra de Clanes es un evento que dura una o varias semanas. Durante ese tiempo, cada Clan construye un castillo, lo defiende y sale a destruir los de los demás. Las victorias aumentan la **reputación** del Clan, que empieza en 100 y decide la clasificación final.
 
-Chaque Clan possède un Trésor qui correspond à la valeur des ingrédients à disposition dans le Clan.
+Cada evento empieza de cero: los castillos, sus ubicaciones, sus defensores y la reputación no se conservan de una guerra a otra. Solo se conserva el **Tesoro** del Clan.
 
-Pour remplir le Trésor du Clan, chaque membre peut donner tout ou partie de ses ingrédients recueillis lors de ses actions de collecte. À partir de la page Ingrédients dans le menu de droite, vous aurez accès à un bouton permettant de 'Donner au Clan'.
+Las cifras de esta página son los valores habituales. **Un evento puede cambiar algunas de ellas**, por ejemplo las duraciones, los costes o la resistencia de los castillos.
 
-Le trésor a différentes utilités, les voici :
+# El Tesoro del Clan
 
-- _La construction/reconstruction du Château_
-- _La déclaration de guerre contre un autre Clan_
-- _Le paiement du percepteur_
+El Tesoro es el valor de los ingredientes que posee el Clan. Cada miembro puede llenarlo con los ingredientes que ha recolectado, gracias al botón **Donar al clan** de la página Ingredientes. **Las donaciones solo son posibles durante una Guerra de Clanes.**
 
-# Le Château du Clan
+El Tesoro sirve para:
 
-Chaque Clan peut construire son propre Château à partir de l'onglet **'Château'**. Pour le construire, vous avez besoin d'**ingrédients** qui seront retirés de votre Trésor. Seul le leader du Clan peut lancer la première construction du Château.
+- _Construir y reconstruir el castillo_
+- _Declarar una guerra_
+- _Enviar exploradores_
+- _Reparar el castillo_
 
-Une fois le château construit, il est possible de lui assigner des défenseurs qui assureront la protection du château lors des attaques ennemies. Pour assigner un de vos Dinoz à la défense du château, il vous faut vous rendre à l'emplacement de votre château et faire l'action **'Défendre le château'**.
+En cada gasto se utilizan primero los ingredientes más baratos.
 
-Si tous les défenseurs se font tuer lors d'un combat ou qu'il n'y a plus de défenseurs, le château subira des dégâts et sera donc endommagé.
+# El Castillo
 
-Voici un exemple de l'onglet Château :
+Hace falta un castillo en pie para declarar una guerra y para lanzar asaltos. El líder del Clan, o un miembro que tenga el derecho, lo construye desde la pestaña **Información de guerra**. La construcción cuesta **8.000** ![](@icons/small_gold) en ingredientes; el resto del Tesoro no se toca.
 
-![Exemple de page de château](@guide/castle)
+El castillo tiene **300** puntos de vida y aparece en un lugar al azar. Solo los miembros del Clan conocen ese lugar: ¡no lo reveléis!
 
-La page du Château résume ce qui suit :
+Si vuestro castillo es destruido, podéis reconstruirlo por **8.000** ![](@icons/small_gold) en ingredientes:
 
-- _L'emplacement du Château_
-- _Son état : les points de vie, comme indiqué sur l'image ci-dessus. De base, le Château possède 300 :pv: points de vie._
+- _Vuelve con 150 puntos de vida de 300; el resto depende de vuestras reparaciones._
+- _Cambia de lugar y sus antiguos defensores quedan libres: hay que llevar otros nuevos._
+- _Una **tregua** de 12 horas lo protege: nadie puede declararos la guerra. Si vosotros declaráis una, vuestra tregua termina._
 
-# Déclarer une guerre
+# Declarar una guerra
 
-Cet onglet vous permet de consulter toutes les informations à propos des guerres comme les clans que vous attaquez, les clans qui vous attaquent et les batailles que vous avez déjà remportées contre des clans adverses.
+Solo el líder del Clan y sus **oficiales de guerra**, es decir, los miembros con derecho a declarar guerras, pueden iniciar una, desde la página del Clan rival. El coste y las posibles ganancias se muestran antes de confirmar.
 
-Pour lancer une guerre, il vous est nécessaire de disposer des ingrédients suffisants dans votre trésor. Une guerre dure 100 heures au maximum et ne peut être annulée. Pour remporter la guerre, il vous faudra détruire le château ennemi.
+El coste es de **11.250** ![](@icons/small_gold) en ingredientes, más **2.250** por cada 100 puntos completos de reputación de vuestro Clan. Así, un Clan con 100 de reputación paga 13.500 y un Clan con 250 paga 15.750.
 
-# Les Attaques
+Hay algunos límites:
 
-Pour attaquer un château, vous aurez besoin de le localiser, vous devrez donc déplacer votre Dinoz jusqu'à ce que vous trouviez le château ennemi, après quoi vous appuyez simplement sur le bouton 'Attaquer' et vous verrez votre groupe de Dinoz défier les défenseurs du château, ou en l'absence de ces derniers, attaquera le château directement.
+- _Un Clan solo puede llevar a cabo **un ataque** a la vez._
+- _Un castillo puede ser atacado por **3 Clanes** como máximo al mismo tiempo._
+- _Los dos Clanes deben tener un castillo en pie, y el rival no debe estar en tregua._
+- _Una guerra debe poder terminar antes del final del evento: ya no se puede declarar ninguna durante las últimas 54 horas._
 
-Ces assauts ont une limite de temps pour se battre, si vous vainquez les défenseurs dans ce délai, tous vos Dinoz attaqueront le château adversaire.
+Una guerra empieza con **6 horas de preparación**, durante las cuales no se puede lanzar ningún asalto. Aprovechadlas para colocar a vuestros defensores, enviar exploradores y acercar a vuestros Dinos a los lugares posibles. Después vienen **48 horas de asaltos**.
 
-En détruisant le château ennemi, vous gagnerez la guerre, tandis que si votre château est détruit, vous perdrez.
+# Encontrar el castillo enemigo
 
-Voici un exemple d'une attaque de Château :
+El lugar del castillo rival es secreto. Una vez terminada la preparación, moved a vuestros Dinos por Dinoland: la acción **Atacar el castillo** aparece cuando un Dino listo para combatir está en el lugar correcto.
 
-![Exemple d'attaque de château](@guide/attack_castle)
+Para ganar tiempo, un oficial de guerra puede enviar **exploradores** desde la página de la guerra, incluso durante la preparación. Por **2.000** ![](@icons/small_gold) en ingredientes, descartan hasta 4 lugares donde no está el castillo. Podéis repetirlo, pero siempre quedarán al menos 2 lugares posibles: ¡los últimos pasos son cosa vuestra!
 
-# La Défense
+# Lanzar un asalto
 
-Lorsque votre Clan est attaqué, il est important de préparer une bonne défense afin de ne pas perdre la Guerre lancée par un clan adverse ou lorsque vous déclarez la guerre.
+Una vez allí, tu Dino y su grupo se enfrentan a los defensores del castillo.
 
-Le leader du Clan, ainsi que les membres ayant les droits nécessaires pourront ajuster la défense en déplaçant les Dinoz afin d'adapter la meilleure stratégie pour que votre Château ne soit pas touché.
+![Ejemplo de ataque a un castillo](@guide/attack_castle)
 
-Voici un exemple d'une défense de Château :
+Los defensores se presentan **en el orden de su línea de defensa**, hasta que su nivel total alcanza el de tu equipo, con un máximo de **6 Dinos**. Por ejemplo, contra un equipo de nivel total 90, una línea que empieza con Dinos de niveles 50, 30 y 25 envía a esos tres.
 
-![Exemple de défense de château](@guide/def_castle)
+Si ganas, cada uno de tus supervivientes golpea el castillo y le quita una sexta parte de su propio nivel, redondeada hacia arriba. Con tres supervivientes de niveles 45, 38 y 21, el castillo pierde 8 + 7 + 4 = **19** puntos de vida. Un mismo asalto no puede quitarle más de **50**. Si no hay defensores, el castillo recibe los golpes directamente.
 
-# Le Percepteur
+Si pierdes, el castillo no sufre ningún daño.
 
-Le percepteur doit être payé avant de déclarer une attaque. Il passe toujours dans la demi-heure qui suis l'heure qu'il propose ! Par exemple, s'il dit qu'il passera de 16h24 à 17h50, vous pourrez payer de 16h à 16h30.
+Después de un asalto, tus Dinos descansan durante **10 minutos**.
+
+El botón **Ver la guerra** de la pestaña **Información de guerra** muestra la vida del castillo atacado y todos los asaltos; puedes volver a ver los más recientes.
+
+# Defender el castillo
+
+Para añadir un defensor, lleva a uno de tus Dinos al castillo y utiliza la acción **Defender tu castillo**. Se queda allí hasta que lo retires. Un castillo acoge hasta **50** defensores.
+
+![Ejemplo de defensa de un castillo](@guide/def_castle)
+
+El orden de la línea es importante, ya que los primeros son los primeros en luchar. Los oficiales de guerra pueden cambiarlo en la pestaña **Información de guerra**. Un defensor que muere en combate abandona la línea: ¡acordaos de sustituirlo!
+
+La defensa tiene recompensa:
+
+- _Cada asalto rechazado da 1 punto de reputación al Clan, hasta 10 por guerra._
+- _Los defensores que rechazan un asalto ganan toda su experiencia, y la mitad si son vencidos._
+
+Recibes un aviso con el primer asalto de una guerra, cuando vuestro castillo baja del 50 % y luego del 25 % de su vida, y 2 horas antes del final de una guerra.
+
+# Reparar el castillo
+
+Un oficial de guerra puede iniciar una reparación mientras el castillo esté en pie. Cuanto más rápida es, más cuesta. Estas son las reparaciones ya preparadas:
+
+| Reparación | Puntos de vida recuperados | Duración | Coste en ingredientes |
+| ---------- | -------------------------- | -------- | --------------------- |
+| Lenta      | 5 cada 30 minutos          | 7 h 30   | 7.924                 |
+| Normal     | 5 cada 15 minutos          | 3 h 45   | 18.206                |
+| Urgente    | 5 cada 5 minutos           | 1 h 15   | 68.038                |
+
+Una reparación devuelve **75** puntos de vida como máximo, y puede haber **2** reparaciones en curso al mismo tiempo. Se detienen si el castillo queda totalmente reparado o es destruido. Los ajustes avanzados también permiten preparar vuestra propia reparación.
+
+# El final de una guerra
+
+- **El castillo es destruido**: ganan los atacantes y todas las guerras en curso contra ese castillo terminan de inmediato. El defensor pierde reputación, y cada vez más si su castillo cae varias veces seguidas.
+- **Se acaba el tiempo**: gana el defensor y el atacante pierde reputación.
+- **El atacante abandona**: el resultado es el mismo que si se acaba el tiempo.
+
+Vencer a un Clan con más reputación que el vuestro da más puntos. Si no se ha lanzado ningún asalto durante la guerra, el defensor no gana nada, pero el atacante pierde igualmente sus puntos.
+
+**El reparto de los puntos.** Cuando varios Clanes atacan el mismo castillo, cada uno recibe una parte de los puntos igual a su parte del daño. El Clan que da el golpe final recibe además una bonificación del 20 %. Por ejemplo, para una victoria de 100 puntos:
+
+| Clan                        | Daño infligido | Puntos       |
+| --------------------------- | -------------- | ------------ |
+| A, que destruye el castillo | 180 (60 %)     | 60 + 20 = 80 |
+| B                           | 105 (35 %)     | 35           |
+| C                           | 15 (5 %)       | 5            |
+
+Un Clan que ha infligido menos del 10 % del daño sin destruir el castillo, como el Clan C, recupera cerca de la mitad del coste de su declaración, en ingredientes.
+
+**Las guerras repetidas.** Ganar puntos varias veces contra el mismo Clan en 7 días da cada vez menos: todos los puntos la primera vez, la mitad la segunda y después una cuarta parte.
+
+# El Prospector
+
+Durante el evento, el Prospector inspecciona los castillos dos veces al día, una entre las 6:00 y las 11:00 y otra entre las 18:00 y las 23:00.
+
+- _Vuestro castillo está en pie: ganáis 20 puntos, siempre que vuestro Clan tenga una guerra en curso o terminada hace menos de 72 horas. Una guerra que acabó sin ningún asalto no cuenta._
+- _Vuestro castillo está en ruinas: la primera visita no tiene consecuencias, pero las siguientes os cuestan cada vez más puntos. ¡Reconstruidlo rápido!_
+
+# Los miembros del Clan
+
+Un jugador que acaba de unirse a un Clan debe esperar **48 horas** antes de lanzar asaltos para él.
+
+Durante los **7 últimos días** del evento, los miembros de los Clanes participantes quedan bloqueados: nadie puede unirse a ellos, abandonarlos ni ser expulsado, y esos Clanes no se pueden eliminar. ¡Pensad en reclutar antes!
+
+# El final del evento
+
+Al final del evento, las guerras que siguen en curso se detienen a favor del defensor, la clasificación queda fijada y se reparten las recompensas previstas: una para el primer Clan, una para el segundo y el tercero, y una para los demás Clanes clasificados. Los castillos desaparecen y los Dinos que los defendían quedan libres.
+
+Los resultados pasan después al **palmarés**: la clasificación, pero también el asedio más largo, el mayor asalto, el mejor atacante y el mejor defensor. Los Clanes que subieron al podio conservan un recuerdo de ello en su página.
