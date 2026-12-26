@@ -11,7 +11,6 @@
 		"invalidDates": "La fecha de inicio o la duración no es válida, o el evento ya habría terminado.",
 		"invalidReward": "Esta recompensa no es una recompensa de guerra de clanes.",
 		"invalidSetting": "Ajuste {{setting}} no válido: debe ser un número entero entre {{min}} y {{max}}.",
-		"rebuildLifeTooHigh": "La vida de un castillo reconstruido no puede superar la de un castillo nuevo ({{max}}).",
 		"tooShort": "El evento es demasiado corto: una guerra dura {{hours}} horas, preparación incluida."
 	},
 	"clanChampionship": {
@@ -121,13 +120,24 @@
 		"noEvent": "No hay ninguna guerra de clanes en curso.",
 		"tooLate": "Es demasiado tarde para declarar una guerra: no terminaría antes del final del evento.",
 		"alreadyAtWar": "Tu clan ya está llevando a cabo un ataque.",
-		"truce": "Este clan acaba de reconstruir su castillo: una tregua lo protege durante {{hours}} h más.",
+		"shielded": "Un escudo protege a este clan: no puedes declararle la guerra.",
 		"assaultsNotStarted": "Tu clan todavía se está preparando: los asaltos comienzan en menos de {{hours}} h.",
 		"newMember": "Acabas de unirte a este clan: podrás atacar por él en menos de {{hours}} h.",
 		"warNotFound": "Esta guerra no existe.",
 		"notEnoughIngredientsForCastle": "Este castillo cuesta {{cost}} :gold:. Tu clan no tiene suficientes ingredientes en su tesoro para construirlo.",
-		"notEnoughIngredientsForScout": "Enviar exploradores cuesta {{cost}} :gold:. Tu clan no tiene suficientes ingredientes en su tesoro.",
-		"nothingToScout": "Tus exploradores ya no pueden reducir más la búsqueda."
+		"shop": {
+			"noRight": "Reservado a los oficiales de guerra del clan.",
+			"noCastle": "Tu clan necesita un castillo en pie.",
+			"alreadyShielded": "Tu clan ya tiene un escudo.",
+			"atWar": "Imposible durante una guerra, tanto si tu clan ataca como si defiende.",
+			"underAttack": "Imposible mientras un clan te ataque.",
+			"noOtherPlace": "No hay otro lugar disponible para tu castillo.",
+			"notEnoughIngredients": "Esta compra cuesta {{cost}} :gold:. Tu clan no tiene suficientes ingredientes en su tesoro.",
+			"eventEnding": "El escudo ya no funciona durante las últimas 48 horas del evento.",
+			"shieldCooldown": "Tu clan debe esperar 36 h entre dos compras de escudo.",
+			"alreadyActive": "Este hechizo ya está activo en tu castillo."
+		},
+		"fog": "Una niebla mágica rodea el castillo: vuelve a intentarlo en {{seconds}} s."
 	},
 	"error": {
 		"notYourDinoz": "Este Dino no es tuyo.",

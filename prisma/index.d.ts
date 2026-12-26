@@ -600,7 +600,7 @@ export const LogType: {
   ClanWarCastleAttacked: 'ClanWarCastleAttacked',
   ClanWarCastleRepaired: 'ClanWarCastleRepaired',
   ClanWarResolved: 'ClanWarResolved',
-  ClanWarScouted: 'ClanWarScouted',
+  ClanWarShopPurchase: 'ClanWarShopPurchase',
   ClanWarEventClosed: 'ClanWarEventClosed',
   BypassGatheringGridUpdated: 'BypassGatheringGridUpdated'
 };
@@ -63047,7 +63047,8 @@ export namespace Prisma {
     placeId: number | null
     maxLife: number | null
     currentLife: number | null
-    protectedUntil: Date | null
+    shieldedUntil: Date | null
+    shieldBoughtAt: Date | null
   }
 
   export type ClanCastleMaxAggregateOutputType = {
@@ -63056,7 +63057,8 @@ export namespace Prisma {
     placeId: number | null
     maxLife: number | null
     currentLife: number | null
-    protectedUntil: Date | null
+    shieldedUntil: Date | null
+    shieldBoughtAt: Date | null
   }
 
   export type ClanCastleCountAggregateOutputType = {
@@ -63066,7 +63068,9 @@ export namespace Prisma {
     maxLife: number
     currentLife: number
     defenseOrder: number
-    protectedUntil: number
+    shieldedUntil: number
+    shieldBoughtAt: number
+    spells: number
     alertsSent: number
     _all: number
   }
@@ -63098,7 +63102,8 @@ export namespace Prisma {
     placeId?: true
     maxLife?: true
     currentLife?: true
-    protectedUntil?: true
+    shieldedUntil?: true
+    shieldBoughtAt?: true
   }
 
   export type ClanCastleMaxAggregateInputType = {
@@ -63107,7 +63112,8 @@ export namespace Prisma {
     placeId?: true
     maxLife?: true
     currentLife?: true
-    protectedUntil?: true
+    shieldedUntil?: true
+    shieldBoughtAt?: true
   }
 
   export type ClanCastleCountAggregateInputType = {
@@ -63117,7 +63123,9 @@ export namespace Prisma {
     maxLife?: true
     currentLife?: true
     defenseOrder?: true
-    protectedUntil?: true
+    shieldedUntil?: true
+    shieldBoughtAt?: true
+    spells?: true
     alertsSent?: true
     _all?: true
   }
@@ -63215,7 +63223,9 @@ export namespace Prisma {
     maxLife: number
     currentLife: number
     defenseOrder: number[]
-    protectedUntil: Date | null
+    shieldedUntil: Date | null
+    shieldBoughtAt: Date | null
+    spells: string[]
     alertsSent: number[]
     _count: ClanCastleCountAggregateOutputType | null
     _avg: ClanCastleAvgAggregateOutputType | null
@@ -63245,7 +63255,9 @@ export namespace Prisma {
     maxLife?: boolean
     currentLife?: boolean
     defenseOrder?: boolean
-    protectedUntil?: boolean
+    shieldedUntil?: boolean
+    shieldBoughtAt?: boolean
+    spells?: boolean
     alertsSent?: boolean
     clan?: boolean | ClanDefaultArgs<ExtArgs>
     defender?: boolean | ClanCastle$defenderArgs<ExtArgs>
@@ -63260,7 +63272,9 @@ export namespace Prisma {
     maxLife?: boolean
     currentLife?: boolean
     defenseOrder?: boolean
-    protectedUntil?: boolean
+    shieldedUntil?: boolean
+    shieldBoughtAt?: boolean
+    spells?: boolean
     alertsSent?: boolean
     clan?: boolean | ClanDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clanCastle"]>
@@ -63272,7 +63286,9 @@ export namespace Prisma {
     maxLife?: boolean
     currentLife?: boolean
     defenseOrder?: boolean
-    protectedUntil?: boolean
+    shieldedUntil?: boolean
+    shieldBoughtAt?: boolean
+    spells?: boolean
     alertsSent?: boolean
     clan?: boolean | ClanDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clanCastle"]>
@@ -63284,11 +63300,13 @@ export namespace Prisma {
     maxLife?: boolean
     currentLife?: boolean
     defenseOrder?: boolean
-    protectedUntil?: boolean
+    shieldedUntil?: boolean
+    shieldBoughtAt?: boolean
+    spells?: boolean
     alertsSent?: boolean
   }
 
-  export type ClanCastleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clanId" | "placeId" | "maxLife" | "currentLife" | "defenseOrder" | "protectedUntil" | "alertsSent", ExtArgs["result"]["clanCastle"]>
+  export type ClanCastleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clanId" | "placeId" | "maxLife" | "currentLife" | "defenseOrder" | "shieldedUntil" | "shieldBoughtAt" | "spells" | "alertsSent", ExtArgs["result"]["clanCastle"]>
   export type ClanCastleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     clan?: boolean | ClanDefaultArgs<ExtArgs>
     defender?: boolean | ClanCastle$defenderArgs<ExtArgs>
@@ -63317,9 +63335,17 @@ export namespace Prisma {
       currentLife: number
       defenseOrder: number[]
       /**
-       * Truce after a rebuild: nobody can declare war on the clan before this date
+       * End of the shield of the clan shop: until then, nobody can declare war on the clan. Null once broken.
        */
-      protectedUntil: Date | null
+      shieldedUntil: Date | null
+      /**
+       * Last purchase of a shield, for the wait before the next one
+       */
+      shieldBoughtAt: Date | null
+      /**
+       * Active spells of the clan shop (CastleSpell)
+       */
+      spells: string[]
       /**
        * Life thresholds (percent) already notified to the clan, reset when the castle is rebuilt
        */
@@ -63756,7 +63782,9 @@ export namespace Prisma {
     readonly maxLife: FieldRef<"ClanCastle", 'Int'>
     readonly currentLife: FieldRef<"ClanCastle", 'Int'>
     readonly defenseOrder: FieldRef<"ClanCastle", 'Int[]'>
-    readonly protectedUntil: FieldRef<"ClanCastle", 'DateTime'>
+    readonly shieldedUntil: FieldRef<"ClanCastle", 'DateTime'>
+    readonly shieldBoughtAt: FieldRef<"ClanCastle", 'DateTime'>
+    readonly spells: FieldRef<"ClanCastle", 'String[]'>
     readonly alertsSent: FieldRef<"ClanCastle", 'Int[]'>
   }
     
@@ -66535,7 +66563,6 @@ export namespace Prisma {
   export type ClanWarAvgAggregateOutputType = {
     attackerClanId: number | null
     defenderClanId: number | null
-    scoutedPlaces: number | null
     cost: number | null
     attackerPoints: number | null
     defenderPoints: number | null
@@ -66545,7 +66572,6 @@ export namespace Prisma {
   export type ClanWarSumAggregateOutputType = {
     attackerClanId: number | null
     defenderClanId: number | null
-    scoutedPlaces: number[]
     cost: number | null
     attackerPoints: number | null
     defenderPoints: number | null
@@ -66595,7 +66621,6 @@ export namespace Prisma {
     assaultsStartAt: number
     endsAt: number
     endReason: number
-    scoutedPlaces: number
     cost: number
     attackerPoints: number
     defenderPoints: number
@@ -66609,7 +66634,6 @@ export namespace Prisma {
   export type ClanWarAvgAggregateInputType = {
     attackerClanId?: true
     defenderClanId?: true
-    scoutedPlaces?: true
     cost?: true
     attackerPoints?: true
     defenderPoints?: true
@@ -66619,7 +66643,6 @@ export namespace Prisma {
   export type ClanWarSumAggregateInputType = {
     attackerClanId?: true
     defenderClanId?: true
-    scoutedPlaces?: true
     cost?: true
     attackerPoints?: true
     defenderPoints?: true
@@ -66669,7 +66692,6 @@ export namespace Prisma {
     assaultsStartAt?: true
     endsAt?: true
     endReason?: true
-    scoutedPlaces?: true
     cost?: true
     attackerPoints?: true
     defenderPoints?: true
@@ -66774,7 +66796,6 @@ export namespace Prisma {
     assaultsStartAt: Date
     endsAt: Date
     endReason: string | null
-    scoutedPlaces: number[]
     cost: number
     attackerPoints: number
     defenderPoints: number
@@ -66811,7 +66832,6 @@ export namespace Prisma {
     assaultsStartAt?: boolean
     endsAt?: boolean
     endReason?: boolean
-    scoutedPlaces?: boolean
     cost?: boolean
     attackerPoints?: boolean
     defenderPoints?: boolean
@@ -66835,7 +66855,6 @@ export namespace Prisma {
     assaultsStartAt?: boolean
     endsAt?: boolean
     endReason?: boolean
-    scoutedPlaces?: boolean
     cost?: boolean
     attackerPoints?: boolean
     defenderPoints?: boolean
@@ -66857,7 +66876,6 @@ export namespace Prisma {
     assaultsStartAt?: boolean
     endsAt?: boolean
     endReason?: boolean
-    scoutedPlaces?: boolean
     cost?: boolean
     attackerPoints?: boolean
     defenderPoints?: boolean
@@ -66879,7 +66897,6 @@ export namespace Prisma {
     assaultsStartAt?: boolean
     endsAt?: boolean
     endReason?: boolean
-    scoutedPlaces?: boolean
     cost?: boolean
     attackerPoints?: boolean
     defenderPoints?: boolean
@@ -66888,7 +66905,7 @@ export namespace Prisma {
     winnerClanId?: boolean
   }
 
-  export type ClanWarOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "attackerClanId" | "defenderClanId" | "startedAt" | "assaultsStartAt" | "endsAt" | "endReason" | "scoutedPlaces" | "cost" | "attackerPoints" | "defenderPoints" | "endingAlertSent" | "isCastleDestroyed" | "winnerClanId", ExtArgs["result"]["clanWar"]>
+  export type ClanWarOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "attackerClanId" | "defenderClanId" | "startedAt" | "assaultsStartAt" | "endsAt" | "endReason" | "cost" | "attackerPoints" | "defenderPoints" | "endingAlertSent" | "isCastleDestroyed" | "winnerClanId", ExtArgs["result"]["clanWar"]>
   export type ClanWarInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     event?: boolean | ClanEventDefaultArgs<ExtArgs>
     attacker?: boolean | ClanDefaultArgs<ExtArgs>
@@ -66934,10 +66951,6 @@ export namespace Prisma {
        * castleDestroyed | expiration | forfeit | stolen | eventClosed. Null on the wars resolved before this column
        */
       endReason: string | null
-      /**
-       * Places the attacker knows not to hold the castle (scouts)
-       */
-      scoutedPlaces: number[]
       /**
        * Treasure value paid to declare the war, for the partial refund
        */
@@ -67386,7 +67399,6 @@ export namespace Prisma {
     readonly assaultsStartAt: FieldRef<"ClanWar", 'DateTime'>
     readonly endsAt: FieldRef<"ClanWar", 'DateTime'>
     readonly endReason: FieldRef<"ClanWar", 'String'>
-    readonly scoutedPlaces: FieldRef<"ClanWar", 'Int[]'>
     readonly cost: FieldRef<"ClanWar", 'Int'>
     readonly attackerPoints: FieldRef<"ClanWar", 'Int'>
     readonly defenderPoints: FieldRef<"ClanWar", 'Int'>
@@ -67880,12 +67892,14 @@ export namespace Prisma {
     id: number | null
     damage: number | null
     castleLifeAfter: number | null
+    repelledPoints: number | null
   }
 
   export type ClanWarAssaultSumAggregateOutputType = {
     id: number | null
     damage: number | null
     castleLifeAfter: number | null
+    repelledPoints: number | null
   }
 
   export type ClanWarAssaultMinAggregateOutputType = {
@@ -67896,6 +67910,7 @@ export namespace Prisma {
     victory: boolean | null
     damage: number | null
     castleLifeAfter: number | null
+    repelledPoints: number | null
     archiveId: string | null
     createdAt: Date | null
   }
@@ -67908,6 +67923,7 @@ export namespace Prisma {
     victory: boolean | null
     damage: number | null
     castleLifeAfter: number | null
+    repelledPoints: number | null
     archiveId: string | null
     createdAt: Date | null
   }
@@ -67920,6 +67936,7 @@ export namespace Prisma {
     victory: number
     damage: number
     castleLifeAfter: number
+    repelledPoints: number
     archiveId: number
     defenderIds: number
     createdAt: number
@@ -67931,12 +67948,14 @@ export namespace Prisma {
     id?: true
     damage?: true
     castleLifeAfter?: true
+    repelledPoints?: true
   }
 
   export type ClanWarAssaultSumAggregateInputType = {
     id?: true
     damage?: true
     castleLifeAfter?: true
+    repelledPoints?: true
   }
 
   export type ClanWarAssaultMinAggregateInputType = {
@@ -67947,6 +67966,7 @@ export namespace Prisma {
     victory?: true
     damage?: true
     castleLifeAfter?: true
+    repelledPoints?: true
     archiveId?: true
     createdAt?: true
   }
@@ -67959,6 +67979,7 @@ export namespace Prisma {
     victory?: true
     damage?: true
     castleLifeAfter?: true
+    repelledPoints?: true
     archiveId?: true
     createdAt?: true
   }
@@ -67971,6 +67992,7 @@ export namespace Prisma {
     victory?: true
     damage?: true
     castleLifeAfter?: true
+    repelledPoints?: true
     archiveId?: true
     defenderIds?: true
     createdAt?: true
@@ -68071,6 +68093,7 @@ export namespace Prisma {
     victory: boolean
     damage: number
     castleLifeAfter: number
+    repelledPoints: number
     archiveId: string | null
     defenderIds: string[]
     createdAt: Date
@@ -68103,6 +68126,7 @@ export namespace Prisma {
     victory?: boolean
     damage?: boolean
     castleLifeAfter?: boolean
+    repelledPoints?: boolean
     archiveId?: boolean
     defenderIds?: boolean
     createdAt?: boolean
@@ -68118,6 +68142,7 @@ export namespace Prisma {
     victory?: boolean
     damage?: boolean
     castleLifeAfter?: boolean
+    repelledPoints?: boolean
     archiveId?: boolean
     defenderIds?: boolean
     createdAt?: boolean
@@ -68133,6 +68158,7 @@ export namespace Prisma {
     victory?: boolean
     damage?: boolean
     castleLifeAfter?: boolean
+    repelledPoints?: boolean
     archiveId?: boolean
     defenderIds?: boolean
     createdAt?: boolean
@@ -68148,12 +68174,13 @@ export namespace Prisma {
     victory?: boolean
     damage?: boolean
     castleLifeAfter?: boolean
+    repelledPoints?: boolean
     archiveId?: boolean
     defenderIds?: boolean
     createdAt?: boolean
   }
 
-  export type ClanWarAssaultOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "warId" | "playerId" | "playerName" | "victory" | "damage" | "castleLifeAfter" | "archiveId" | "defenderIds" | "createdAt", ExtArgs["result"]["clanWarAssault"]>
+  export type ClanWarAssaultOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "warId" | "playerId" | "playerName" | "victory" | "damage" | "castleLifeAfter" | "repelledPoints" | "archiveId" | "defenderIds" | "createdAt", ExtArgs["result"]["clanWarAssault"]>
   export type ClanWarAssaultInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     war?: boolean | ClanWarDefaultArgs<ExtArgs>
     player?: boolean | ClanWarAssault$playerArgs<ExtArgs>
@@ -68184,6 +68211,10 @@ export namespace Prisma {
       victory: boolean
       damage: number
       castleLifeAfter: number
+      /**
+       * Reputation won by the defending clan for repelling it
+       */
+      repelledPoints: number
       archiveId: string | null
       /**
        * Owners of the dinoz that defended
@@ -68622,6 +68653,7 @@ export namespace Prisma {
     readonly victory: FieldRef<"ClanWarAssault", 'Boolean'>
     readonly damage: FieldRef<"ClanWarAssault", 'Int'>
     readonly castleLifeAfter: FieldRef<"ClanWarAssault", 'Int'>
+    readonly repelledPoints: FieldRef<"ClanWarAssault", 'Int'>
     readonly archiveId: FieldRef<"ClanWarAssault", 'String'>
     readonly defenderIds: FieldRef<"ClanWarAssault", 'String[]'>
     readonly createdAt: FieldRef<"ClanWarAssault", 'DateTime'>
@@ -108027,7 +108059,9 @@ export namespace Prisma {
     maxLife: 'maxLife',
     currentLife: 'currentLife',
     defenseOrder: 'defenseOrder',
-    protectedUntil: 'protectedUntil',
+    shieldedUntil: 'shieldedUntil',
+    shieldBoughtAt: 'shieldBoughtAt',
+    spells: 'spells',
     alertsSent: 'alertsSent'
   };
 
@@ -108068,7 +108102,6 @@ export namespace Prisma {
     assaultsStartAt: 'assaultsStartAt',
     endsAt: 'endsAt',
     endReason: 'endReason',
-    scoutedPlaces: 'scoutedPlaces',
     cost: 'cost',
     attackerPoints: 'attackerPoints',
     defenderPoints: 'defenderPoints',
@@ -108088,6 +108121,7 @@ export namespace Prisma {
     victory: 'victory',
     damage: 'damage',
     castleLifeAfter: 'castleLifeAfter',
+    repelledPoints: 'repelledPoints',
     archiveId: 'archiveId',
     defenderIds: 'defenderIds',
     createdAt: 'createdAt'
@@ -112123,7 +112157,9 @@ export namespace Prisma {
     maxLife?: IntFilter<"ClanCastle"> | number
     currentLife?: IntFilter<"ClanCastle"> | number
     defenseOrder?: IntNullableListFilter<"ClanCastle">
-    protectedUntil?: DateTimeNullableFilter<"ClanCastle"> | Date | string | null
+    shieldedUntil?: DateTimeNullableFilter<"ClanCastle"> | Date | string | null
+    shieldBoughtAt?: DateTimeNullableFilter<"ClanCastle"> | Date | string | null
+    spells?: StringNullableListFilter<"ClanCastle">
     alertsSent?: IntNullableListFilter<"ClanCastle">
     clan?: XOR<ClanScalarRelationFilter, ClanWhereInput>
     defender?: DinozListRelationFilter
@@ -112137,7 +112173,9 @@ export namespace Prisma {
     maxLife?: SortOrder
     currentLife?: SortOrder
     defenseOrder?: SortOrder
-    protectedUntil?: SortOrderInput | SortOrder
+    shieldedUntil?: SortOrderInput | SortOrder
+    shieldBoughtAt?: SortOrderInput | SortOrder
+    spells?: SortOrder
     alertsSent?: SortOrder
     clan?: ClanOrderByWithRelationInput
     defender?: DinozOrderByRelationAggregateInput
@@ -112154,7 +112192,9 @@ export namespace Prisma {
     maxLife?: IntFilter<"ClanCastle"> | number
     currentLife?: IntFilter<"ClanCastle"> | number
     defenseOrder?: IntNullableListFilter<"ClanCastle">
-    protectedUntil?: DateTimeNullableFilter<"ClanCastle"> | Date | string | null
+    shieldedUntil?: DateTimeNullableFilter<"ClanCastle"> | Date | string | null
+    shieldBoughtAt?: DateTimeNullableFilter<"ClanCastle"> | Date | string | null
+    spells?: StringNullableListFilter<"ClanCastle">
     alertsSent?: IntNullableListFilter<"ClanCastle">
     clan?: XOR<ClanScalarRelationFilter, ClanWhereInput>
     defender?: DinozListRelationFilter
@@ -112168,7 +112208,9 @@ export namespace Prisma {
     maxLife?: SortOrder
     currentLife?: SortOrder
     defenseOrder?: SortOrder
-    protectedUntil?: SortOrderInput | SortOrder
+    shieldedUntil?: SortOrderInput | SortOrder
+    shieldBoughtAt?: SortOrderInput | SortOrder
+    spells?: SortOrder
     alertsSent?: SortOrder
     _count?: ClanCastleCountOrderByAggregateInput
     _avg?: ClanCastleAvgOrderByAggregateInput
@@ -112187,7 +112229,9 @@ export namespace Prisma {
     maxLife?: IntWithAggregatesFilter<"ClanCastle"> | number
     currentLife?: IntWithAggregatesFilter<"ClanCastle"> | number
     defenseOrder?: IntNullableListFilter<"ClanCastle">
-    protectedUntil?: DateTimeNullableWithAggregatesFilter<"ClanCastle"> | Date | string | null
+    shieldedUntil?: DateTimeNullableWithAggregatesFilter<"ClanCastle"> | Date | string | null
+    shieldBoughtAt?: DateTimeNullableWithAggregatesFilter<"ClanCastle"> | Date | string | null
+    spells?: StringNullableListFilter<"ClanCastle">
     alertsSent?: IntNullableListFilter<"ClanCastle">
   }
 
@@ -112335,7 +112379,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFilter<"ClanWar"> | Date | string
     endsAt?: DateTimeFilter<"ClanWar"> | Date | string
     endReason?: StringNullableFilter<"ClanWar"> | string | null
-    scoutedPlaces?: IntNullableListFilter<"ClanWar">
     cost?: IntFilter<"ClanWar"> | number
     attackerPoints?: IntFilter<"ClanWar"> | number
     defenderPoints?: IntFilter<"ClanWar"> | number
@@ -112358,7 +112401,6 @@ export namespace Prisma {
     assaultsStartAt?: SortOrder
     endsAt?: SortOrder
     endReason?: SortOrderInput | SortOrder
-    scoutedPlaces?: SortOrder
     cost?: SortOrder
     attackerPoints?: SortOrder
     defenderPoints?: SortOrder
@@ -112384,7 +112426,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFilter<"ClanWar"> | Date | string
     endsAt?: DateTimeFilter<"ClanWar"> | Date | string
     endReason?: StringNullableFilter<"ClanWar"> | string | null
-    scoutedPlaces?: IntNullableListFilter<"ClanWar">
     cost?: IntFilter<"ClanWar"> | number
     attackerPoints?: IntFilter<"ClanWar"> | number
     defenderPoints?: IntFilter<"ClanWar"> | number
@@ -112407,7 +112448,6 @@ export namespace Prisma {
     assaultsStartAt?: SortOrder
     endsAt?: SortOrder
     endReason?: SortOrderInput | SortOrder
-    scoutedPlaces?: SortOrder
     cost?: SortOrder
     attackerPoints?: SortOrder
     defenderPoints?: SortOrder
@@ -112433,7 +112473,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeWithAggregatesFilter<"ClanWar"> | Date | string
     endsAt?: DateTimeWithAggregatesFilter<"ClanWar"> | Date | string
     endReason?: StringNullableWithAggregatesFilter<"ClanWar"> | string | null
-    scoutedPlaces?: IntNullableListFilter<"ClanWar">
     cost?: IntWithAggregatesFilter<"ClanWar"> | number
     attackerPoints?: IntWithAggregatesFilter<"ClanWar"> | number
     defenderPoints?: IntWithAggregatesFilter<"ClanWar"> | number
@@ -112453,6 +112492,7 @@ export namespace Prisma {
     victory?: BoolFilter<"ClanWarAssault"> | boolean
     damage?: IntFilter<"ClanWarAssault"> | number
     castleLifeAfter?: IntFilter<"ClanWarAssault"> | number
+    repelledPoints?: IntFilter<"ClanWarAssault"> | number
     archiveId?: StringNullableFilter<"ClanWarAssault"> | string | null
     defenderIds?: StringNullableListFilter<"ClanWarAssault">
     createdAt?: DateTimeFilter<"ClanWarAssault"> | Date | string
@@ -112468,6 +112508,7 @@ export namespace Prisma {
     victory?: SortOrder
     damage?: SortOrder
     castleLifeAfter?: SortOrder
+    repelledPoints?: SortOrder
     archiveId?: SortOrderInput | SortOrder
     defenderIds?: SortOrder
     createdAt?: SortOrder
@@ -112486,6 +112527,7 @@ export namespace Prisma {
     victory?: BoolFilter<"ClanWarAssault"> | boolean
     damage?: IntFilter<"ClanWarAssault"> | number
     castleLifeAfter?: IntFilter<"ClanWarAssault"> | number
+    repelledPoints?: IntFilter<"ClanWarAssault"> | number
     archiveId?: StringNullableFilter<"ClanWarAssault"> | string | null
     defenderIds?: StringNullableListFilter<"ClanWarAssault">
     createdAt?: DateTimeFilter<"ClanWarAssault"> | Date | string
@@ -112501,6 +112543,7 @@ export namespace Prisma {
     victory?: SortOrder
     damage?: SortOrder
     castleLifeAfter?: SortOrder
+    repelledPoints?: SortOrder
     archiveId?: SortOrderInput | SortOrder
     defenderIds?: SortOrder
     createdAt?: SortOrder
@@ -112522,6 +112565,7 @@ export namespace Prisma {
     victory?: BoolWithAggregatesFilter<"ClanWarAssault"> | boolean
     damage?: IntWithAggregatesFilter<"ClanWarAssault"> | number
     castleLifeAfter?: IntWithAggregatesFilter<"ClanWarAssault"> | number
+    repelledPoints?: IntWithAggregatesFilter<"ClanWarAssault"> | number
     archiveId?: StringNullableWithAggregatesFilter<"ClanWarAssault"> | string | null
     defenderIds?: StringNullableListFilter<"ClanWarAssault">
     createdAt?: DateTimeWithAggregatesFilter<"ClanWarAssault"> | Date | string
@@ -118166,7 +118210,9 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
-    protectedUntil?: Date | string | null
+    shieldedUntil?: Date | string | null
+    shieldBoughtAt?: Date | string | null
+    spells?: ClanCastleCreatespellsInput | string[]
     alertsSent?: ClanCastleCreatealertsSentInput | number[]
     clan: ClanCreateNestedOneWithoutCastleInput
     defender?: DinozCreateNestedManyWithoutCastleInput
@@ -118180,7 +118226,9 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
-    protectedUntil?: Date | string | null
+    shieldedUntil?: Date | string | null
+    shieldBoughtAt?: Date | string | null
+    spells?: ClanCastleCreatespellsInput | string[]
     alertsSent?: ClanCastleCreatealertsSentInput | number[]
     defender?: DinozUncheckedCreateNestedManyWithoutCastleInput
     repairs?: ClanCastleRepairUncheckedCreateNestedManyWithoutCastleInput
@@ -118191,7 +118239,9 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
-    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldBoughtAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    spells?: ClanCastleUpdatespellsInput | string[]
     alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     clan?: ClanUpdateOneRequiredWithoutCastleNestedInput
     defender?: DinozUpdateManyWithoutCastleNestedInput
@@ -118205,7 +118255,9 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
-    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldBoughtAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    spells?: ClanCastleUpdatespellsInput | string[]
     alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     defender?: DinozUncheckedUpdateManyWithoutCastleNestedInput
     repairs?: ClanCastleRepairUncheckedUpdateManyWithoutCastleNestedInput
@@ -118218,7 +118270,9 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
-    protectedUntil?: Date | string | null
+    shieldedUntil?: Date | string | null
+    shieldBoughtAt?: Date | string | null
+    spells?: ClanCastleCreatespellsInput | string[]
     alertsSent?: ClanCastleCreatealertsSentInput | number[]
   }
 
@@ -118227,7 +118281,9 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
-    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldBoughtAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    spells?: ClanCastleUpdatespellsInput | string[]
     alertsSent?: ClanCastleUpdatealertsSentInput | number[]
   }
 
@@ -118238,7 +118294,9 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
-    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldBoughtAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    spells?: ClanCastleUpdatespellsInput | string[]
     alertsSent?: ClanCastleUpdatealertsSentInput | number[]
   }
 
@@ -118372,7 +118430,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -118394,7 +118451,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -118410,7 +118466,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -118432,7 +118487,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -118451,7 +118505,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -118466,7 +118519,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -118483,7 +118535,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -118497,6 +118548,7 @@ export namespace Prisma {
     victory: boolean
     damage: number
     castleLifeAfter: number
+    repelledPoints?: number
     archiveId?: string | null
     defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
     createdAt?: Date | string
@@ -118512,6 +118564,7 @@ export namespace Prisma {
     victory: boolean
     damage: number
     castleLifeAfter: number
+    repelledPoints?: number
     archiveId?: string | null
     defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
     createdAt?: Date | string
@@ -118522,6 +118575,7 @@ export namespace Prisma {
     victory?: BoolFieldUpdateOperationsInput | boolean
     damage?: IntFieldUpdateOperationsInput | number
     castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    repelledPoints?: IntFieldUpdateOperationsInput | number
     archiveId?: NullableStringFieldUpdateOperationsInput | string | null
     defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -118537,6 +118591,7 @@ export namespace Prisma {
     victory?: BoolFieldUpdateOperationsInput | boolean
     damage?: IntFieldUpdateOperationsInput | number
     castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    repelledPoints?: IntFieldUpdateOperationsInput | number
     archiveId?: NullableStringFieldUpdateOperationsInput | string | null
     defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -118550,6 +118605,7 @@ export namespace Prisma {
     victory: boolean
     damage: number
     castleLifeAfter: number
+    repelledPoints?: number
     archiveId?: string | null
     defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
     createdAt?: Date | string
@@ -118560,6 +118616,7 @@ export namespace Prisma {
     victory?: BoolFieldUpdateOperationsInput | boolean
     damage?: IntFieldUpdateOperationsInput | number
     castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    repelledPoints?: IntFieldUpdateOperationsInput | number
     archiveId?: NullableStringFieldUpdateOperationsInput | string | null
     defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -118573,6 +118630,7 @@ export namespace Prisma {
     victory?: BoolFieldUpdateOperationsInput | boolean
     damage?: IntFieldUpdateOperationsInput | number
     castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    repelledPoints?: IntFieldUpdateOperationsInput | number
     archiveId?: NullableStringFieldUpdateOperationsInput | string | null
     defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -124278,7 +124336,9 @@ export namespace Prisma {
     maxLife?: SortOrder
     currentLife?: SortOrder
     defenseOrder?: SortOrder
-    protectedUntil?: SortOrder
+    shieldedUntil?: SortOrder
+    shieldBoughtAt?: SortOrder
+    spells?: SortOrder
     alertsSent?: SortOrder
   }
 
@@ -124298,7 +124358,8 @@ export namespace Prisma {
     placeId?: SortOrder
     maxLife?: SortOrder
     currentLife?: SortOrder
-    protectedUntil?: SortOrder
+    shieldedUntil?: SortOrder
+    shieldBoughtAt?: SortOrder
   }
 
   export type ClanCastleMinOrderByAggregateInput = {
@@ -124307,7 +124368,8 @@ export namespace Prisma {
     placeId?: SortOrder
     maxLife?: SortOrder
     currentLife?: SortOrder
-    protectedUntil?: SortOrder
+    shieldedUntil?: SortOrder
+    shieldBoughtAt?: SortOrder
   }
 
   export type ClanCastleSumOrderByAggregateInput = {
@@ -124424,7 +124486,6 @@ export namespace Prisma {
     assaultsStartAt?: SortOrder
     endsAt?: SortOrder
     endReason?: SortOrder
-    scoutedPlaces?: SortOrder
     cost?: SortOrder
     attackerPoints?: SortOrder
     defenderPoints?: SortOrder
@@ -124436,7 +124497,6 @@ export namespace Prisma {
   export type ClanWarAvgOrderByAggregateInput = {
     attackerClanId?: SortOrder
     defenderClanId?: SortOrder
-    scoutedPlaces?: SortOrder
     cost?: SortOrder
     attackerPoints?: SortOrder
     defenderPoints?: SortOrder
@@ -124480,7 +124540,6 @@ export namespace Prisma {
   export type ClanWarSumOrderByAggregateInput = {
     attackerClanId?: SortOrder
     defenderClanId?: SortOrder
-    scoutedPlaces?: SortOrder
     cost?: SortOrder
     attackerPoints?: SortOrder
     defenderPoints?: SortOrder
@@ -124500,6 +124559,7 @@ export namespace Prisma {
     victory?: SortOrder
     damage?: SortOrder
     castleLifeAfter?: SortOrder
+    repelledPoints?: SortOrder
     archiveId?: SortOrder
     defenderIds?: SortOrder
     createdAt?: SortOrder
@@ -124509,6 +124569,7 @@ export namespace Prisma {
     id?: SortOrder
     damage?: SortOrder
     castleLifeAfter?: SortOrder
+    repelledPoints?: SortOrder
   }
 
   export type ClanWarAssaultMaxOrderByAggregateInput = {
@@ -124519,6 +124580,7 @@ export namespace Prisma {
     victory?: SortOrder
     damage?: SortOrder
     castleLifeAfter?: SortOrder
+    repelledPoints?: SortOrder
     archiveId?: SortOrder
     createdAt?: SortOrder
   }
@@ -124531,6 +124593,7 @@ export namespace Prisma {
     victory?: SortOrder
     damage?: SortOrder
     castleLifeAfter?: SortOrder
+    repelledPoints?: SortOrder
     archiveId?: SortOrder
     createdAt?: SortOrder
   }
@@ -124539,6 +124602,7 @@ export namespace Prisma {
     id?: SortOrder
     damage?: SortOrder
     castleLifeAfter?: SortOrder
+    repelledPoints?: SortOrder
   }
 
   export type FloatFilter<$PrismaModel = never> = {
@@ -131242,6 +131306,10 @@ export namespace Prisma {
     set: number[]
   }
 
+  export type ClanCastleCreatespellsInput = {
+    set: string[]
+  }
+
   export type ClanCastleCreatealertsSentInput = {
     set: number[]
   }
@@ -131283,6 +131351,11 @@ export namespace Prisma {
   export type ClanCastleUpdatedefenseOrderInput = {
     set?: number[]
     push?: number | number[]
+  }
+
+  export type ClanCastleUpdatespellsInput = {
+    set?: string[]
+    push?: string | string[]
   }
 
   export type ClanCastleUpdatealertsSentInput = {
@@ -131396,10 +131469,6 @@ export namespace Prisma {
     update?: XOR<XOR<PlayerUpdateToOneWithWhereWithoutClanJoinRequestInput, PlayerUpdateWithoutClanJoinRequestInput>, PlayerUncheckedUpdateWithoutClanJoinRequestInput>
   }
 
-  export type ClanWarCreatescoutedPlacesInput = {
-    set: number[]
-  }
-
   export type ClanEventCreateNestedOneWithoutClanWarsInput = {
     create?: XOR<ClanEventCreateWithoutClanWarsInput, ClanEventUncheckedCreateWithoutClanWarsInput>
     connectOrCreate?: ClanEventCreateOrConnectWithoutClanWarsInput
@@ -131436,11 +131505,6 @@ export namespace Prisma {
     connectOrCreate?: ClanWarAssaultCreateOrConnectWithoutWarInput | ClanWarAssaultCreateOrConnectWithoutWarInput[]
     createMany?: ClanWarAssaultCreateManyWarInputEnvelope
     connect?: ClanWarAssaultWhereUniqueInput | ClanWarAssaultWhereUniqueInput[]
-  }
-
-  export type ClanWarUpdatescoutedPlacesInput = {
-    set?: number[]
-    push?: number | number[]
   }
 
   export type ClanEventUpdateOneRequiredWithoutClanWarsNestedInput = {
@@ -134595,7 +134659,9 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
-    protectedUntil?: Date | string | null
+    shieldedUntil?: Date | string | null
+    shieldBoughtAt?: Date | string | null
+    spells?: ClanCastleCreatespellsInput | string[]
     alertsSent?: ClanCastleCreatealertsSentInput | number[]
     clan: ClanCreateNestedOneWithoutCastleInput
     repairs?: ClanCastleRepairCreateNestedManyWithoutCastleInput
@@ -134608,7 +134674,9 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
-    protectedUntil?: Date | string | null
+    shieldedUntil?: Date | string | null
+    shieldBoughtAt?: Date | string | null
+    spells?: ClanCastleCreatespellsInput | string[]
     alertsSent?: ClanCastleCreatealertsSentInput | number[]
     repairs?: ClanCastleRepairUncheckedCreateNestedManyWithoutCastleInput
   }
@@ -135522,7 +135590,9 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
-    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldBoughtAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    spells?: ClanCastleUpdatespellsInput | string[]
     alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     clan?: ClanUpdateOneRequiredWithoutCastleNestedInput
     repairs?: ClanCastleRepairUpdateManyWithoutCastleNestedInput
@@ -135535,7 +135605,9 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
-    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldBoughtAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    spells?: ClanCastleUpdatespellsInput | string[]
     alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     repairs?: ClanCastleRepairUncheckedUpdateManyWithoutCastleNestedInput
   }
@@ -140219,6 +140291,7 @@ export namespace Prisma {
     victory: boolean
     damage: number
     castleLifeAfter: number
+    repelledPoints?: number
     archiveId?: string | null
     defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
     createdAt?: Date | string
@@ -140232,6 +140305,7 @@ export namespace Prisma {
     victory: boolean
     damage: number
     castleLifeAfter: number
+    repelledPoints?: number
     archiveId?: string | null
     defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
     createdAt?: Date | string
@@ -141698,6 +141772,7 @@ export namespace Prisma {
     victory?: BoolFilter<"ClanWarAssault"> | boolean
     damage?: IntFilter<"ClanWarAssault"> | number
     castleLifeAfter?: IntFilter<"ClanWarAssault"> | number
+    repelledPoints?: IntFilter<"ClanWarAssault"> | number
     archiveId?: StringNullableFilter<"ClanWarAssault"> | string | null
     defenderIds?: StringNullableListFilter<"ClanWarAssault">
     createdAt?: DateTimeFilter<"ClanWarAssault"> | Date | string
@@ -150727,7 +150802,9 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
-    protectedUntil?: Date | string | null
+    shieldedUntil?: Date | string | null
+    shieldBoughtAt?: Date | string | null
+    spells?: ClanCastleCreatespellsInput | string[]
     alertsSent?: ClanCastleCreatealertsSentInput | number[]
     defender?: DinozCreateNestedManyWithoutCastleInput
     repairs?: ClanCastleRepairCreateNestedManyWithoutCastleInput
@@ -150739,7 +150816,9 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
-    protectedUntil?: Date | string | null
+    shieldedUntil?: Date | string | null
+    shieldBoughtAt?: Date | string | null
+    spells?: ClanCastleCreatespellsInput | string[]
     alertsSent?: ClanCastleCreatealertsSentInput | number[]
     defender?: DinozUncheckedCreateNestedManyWithoutCastleInput
     repairs?: ClanCastleRepairUncheckedCreateNestedManyWithoutCastleInput
@@ -151059,7 +151138,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -151079,7 +151157,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -151105,7 +151182,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -151125,7 +151201,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -151389,7 +151464,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -151410,7 +151484,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -151608,7 +151681,9 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
-    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldBoughtAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    spells?: ClanCastleUpdatespellsInput | string[]
     alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     defender?: DinozUpdateManyWithoutCastleNestedInput
     repairs?: ClanCastleRepairUpdateManyWithoutCastleNestedInput
@@ -151620,7 +151695,9 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
-    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldBoughtAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    spells?: ClanCastleUpdatespellsInput | string[]
     alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     defender?: DinozUncheckedUpdateManyWithoutCastleNestedInput
     repairs?: ClanCastleRepairUncheckedUpdateManyWithoutCastleNestedInput
@@ -151960,7 +152037,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFilter<"ClanWar"> | Date | string
     endsAt?: DateTimeFilter<"ClanWar"> | Date | string
     endReason?: StringNullableFilter<"ClanWar"> | string | null
-    scoutedPlaces?: IntNullableListFilter<"ClanWar">
     cost?: IntFilter<"ClanWar"> | number
     attackerPoints?: IntFilter<"ClanWar"> | number
     defenderPoints?: IntFilter<"ClanWar"> | number
@@ -152523,7 +152599,9 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
-    protectedUntil?: Date | string | null
+    shieldedUntil?: Date | string | null
+    shieldBoughtAt?: Date | string | null
+    spells?: ClanCastleCreatespellsInput | string[]
     alertsSent?: ClanCastleCreatealertsSentInput | number[]
     clan: ClanCreateNestedOneWithoutCastleInput
     defender?: DinozCreateNestedManyWithoutCastleInput
@@ -152536,7 +152614,9 @@ export namespace Prisma {
     maxLife?: number
     currentLife?: number
     defenseOrder?: ClanCastleCreatedefenseOrderInput | number[]
-    protectedUntil?: Date | string | null
+    shieldedUntil?: Date | string | null
+    shieldBoughtAt?: Date | string | null
+    spells?: ClanCastleCreatespellsInput | string[]
     alertsSent?: ClanCastleCreatealertsSentInput | number[]
     defender?: DinozUncheckedCreateNestedManyWithoutCastleInput
   }
@@ -152562,7 +152642,9 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
-    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldBoughtAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    spells?: ClanCastleUpdatespellsInput | string[]
     alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     clan?: ClanUpdateOneRequiredWithoutCastleNestedInput
     defender?: DinozUpdateManyWithoutCastleNestedInput
@@ -152575,7 +152657,9 @@ export namespace Prisma {
     maxLife?: IntFieldUpdateOperationsInput | number
     currentLife?: IntFieldUpdateOperationsInput | number
     defenseOrder?: ClanCastleUpdatedefenseOrderInput | number[]
-    protectedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    shieldBoughtAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    spells?: ClanCastleUpdatespellsInput | string[]
     alertsSent?: ClanCastleUpdatealertsSentInput | number[]
     defender?: DinozUncheckedUpdateManyWithoutCastleNestedInput
   }
@@ -153170,6 +153254,7 @@ export namespace Prisma {
     victory: boolean
     damage: number
     castleLifeAfter: number
+    repelledPoints?: number
     archiveId?: string | null
     defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
     createdAt?: Date | string
@@ -153183,6 +153268,7 @@ export namespace Prisma {
     victory: boolean
     damage: number
     castleLifeAfter: number
+    repelledPoints?: number
     archiveId?: string | null
     defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
     createdAt?: Date | string
@@ -153499,7 +153585,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -153520,7 +153605,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -153710,7 +153794,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -153731,7 +153814,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -154134,7 +154216,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -154154,7 +154235,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -166831,6 +166911,7 @@ export namespace Prisma {
     victory: boolean
     damage: number
     castleLifeAfter: number
+    repelledPoints?: number
     archiveId?: string | null
     defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
     createdAt?: Date | string
@@ -167223,6 +167304,7 @@ export namespace Prisma {
     victory?: BoolFieldUpdateOperationsInput | boolean
     damage?: IntFieldUpdateOperationsInput | number
     castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    repelledPoints?: IntFieldUpdateOperationsInput | number
     archiveId?: NullableStringFieldUpdateOperationsInput | string | null
     defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -167236,6 +167318,7 @@ export namespace Prisma {
     victory?: BoolFieldUpdateOperationsInput | boolean
     damage?: IntFieldUpdateOperationsInput | number
     castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    repelledPoints?: IntFieldUpdateOperationsInput | number
     archiveId?: NullableStringFieldUpdateOperationsInput | string | null
     defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -167248,6 +167331,7 @@ export namespace Prisma {
     victory?: BoolFieldUpdateOperationsInput | boolean
     damage?: IntFieldUpdateOperationsInput | number
     castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    repelledPoints?: IntFieldUpdateOperationsInput | number
     archiveId?: NullableStringFieldUpdateOperationsInput | string | null
     defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -168627,7 +168711,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -168644,7 +168727,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -168724,7 +168806,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -168923,7 +169004,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -168943,7 +169023,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -168961,7 +169040,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -168976,7 +169054,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -168996,7 +169073,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -169014,7 +169090,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -169299,7 +169374,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -169320,7 +169394,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -169338,7 +169411,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -169748,6 +169820,7 @@ export namespace Prisma {
     victory: boolean
     damage: number
     castleLifeAfter: number
+    repelledPoints?: number
     archiveId?: string | null
     defenderIds?: ClanWarAssaultCreatedefenderIdsInput | string[]
     createdAt?: Date | string
@@ -169758,6 +169831,7 @@ export namespace Prisma {
     victory?: BoolFieldUpdateOperationsInput | boolean
     damage?: IntFieldUpdateOperationsInput | number
     castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    repelledPoints?: IntFieldUpdateOperationsInput | number
     archiveId?: NullableStringFieldUpdateOperationsInput | string | null
     defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -169771,6 +169845,7 @@ export namespace Prisma {
     victory?: BoolFieldUpdateOperationsInput | boolean
     damage?: IntFieldUpdateOperationsInput | number
     castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    repelledPoints?: IntFieldUpdateOperationsInput | number
     archiveId?: NullableStringFieldUpdateOperationsInput | string | null
     defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -169783,6 +169858,7 @@ export namespace Prisma {
     victory?: BoolFieldUpdateOperationsInput | boolean
     damage?: IntFieldUpdateOperationsInput | number
     castleLifeAfter?: IntFieldUpdateOperationsInput | number
+    repelledPoints?: IntFieldUpdateOperationsInput | number
     archiveId?: NullableStringFieldUpdateOperationsInput | string | null
     defenderIds?: ClanWarAssaultUpdatedefenderIdsInput | string[]
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -169810,7 +169886,6 @@ export namespace Prisma {
     assaultsStartAt?: Date | string
     endsAt: Date | string
     endReason?: string | null
-    scoutedPlaces?: ClanWarCreatescoutedPlacesInput | number[]
     cost?: number
     attackerPoints?: number
     defenderPoints?: number
@@ -169895,7 +169970,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -169915,7 +169989,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number
@@ -169933,7 +170006,6 @@ export namespace Prisma {
     assaultsStartAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endsAt?: DateTimeFieldUpdateOperationsInput | Date | string
     endReason?: NullableStringFieldUpdateOperationsInput | string | null
-    scoutedPlaces?: ClanWarUpdatescoutedPlacesInput | number[]
     cost?: IntFieldUpdateOperationsInput | number
     attackerPoints?: IntFieldUpdateOperationsInput | number
     defenderPoints?: IntFieldUpdateOperationsInput | number

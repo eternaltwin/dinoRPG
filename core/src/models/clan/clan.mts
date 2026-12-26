@@ -50,8 +50,10 @@ export interface Castle {
 	defender: Defender[];
 	/** Repairs in progress */
 	repairs: ClanCastleRepair[];
-	/** Truce after a rebuild */
-	protectedUntil: Date | null;
+	/** End of the shield of the clan shop, null when there is none. Broken when the clan declares a war. */
+	shieldedUntil: Date | string | null;
+	/** Active spells (`CastleSpell`) of the clan shop */
+	spells: string[];
 	nextProspectorVisit: Date | null; // ISO datetime of the next prospector visit, member-only
 }
 

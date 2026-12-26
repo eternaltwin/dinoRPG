@@ -95,6 +95,10 @@ export default defineComponent({
 						formated = JSON.parse(message);
 					}
 					return this.$t('clanHistory.type.' + type, { ...formated });
+				case ClanHistoryType.CASTLE_SPELL:
+					return this.$t('clanHistory.type.' + type, {
+						spell: this.$t(`clan.war.shop.${JSON.parse(message).spell}.name`)
+					});
 				default:
 					return this.$t('clanHistory.type.' + type);
 			}

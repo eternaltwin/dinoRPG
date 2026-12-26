@@ -1,4 +1,5 @@
 import { readSessionCredentials } from '../utils/server/session.js';
+import { type CastleSpell, ClanShopItem } from '@drpg/core/models/clan/clanShop';
 import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { ConditionEnum } from '@drpg/core/models/enums/Parser';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
@@ -19,7 +20,7 @@ import {
 	FightResult
 } from '@drpg/core/models/fight/FightResult';
 import { MonsterFiche } from '@drpg/core/models/fight/MonsterFiche';
-import { monsterList } from '@drpg/core/models/fight/MonsterList';
+import { Monster, monsterList } from '@drpg/core/models/fight/MonsterList';
 import { groupXpMultiplier } from '@drpg/core/constants';
 import { Item, itemList } from '@drpg/core/models/item/ItemList';
 import { placeList, SWAMP_FOG_DAYS } from '@drpg/core/models/place/PlaceList';
@@ -266,10 +267,18 @@ export function calculateFightBetweenPlayers(
 	cookerB: boolean,
 	place: PlaceEnum,
 	timeout?: number,
-	seed?: string
+	seed?: string,
+	castleSpells: readonly CastleSpell[] = []
 ): FightProcessResult {
 	const rng_seed = seed ?? generateString(20);
 	const rng = seedrandom(rng_seed);
+	const summoned = castleSpells.includes(ClanShopItem.MONSTER) ? [getCastleMonster(teamA)] : [];
+	// Without any defender there is no fight, and these spells are kept for the next assault
+	const defended = teamB.length + summoned.length > 0;
+	const muted = {
+		water: defended && castleSpells.includes(ClanShopItem.DROUGHT),
+		lightning: defended && castleSpells.includes(ClanShopItem.SURGE)
+	};
 
 	const fighters = getFighters(
 		{
@@ -278,10 +287,11 @@ export function calculateFightBetweenPlayers(
 		},
 		{
 			dinozList: teamB,
-			monsterList: []
+			monsterList: summoned
 		},
 		place,
-		rng
+		rng,
+		muted
 	);
 
 	const initialDinozList = [...teamA, ...teamB];
@@ -304,10 +314,30 @@ export function calculateFightBetweenPlayers(
 		fighters,
 
 		// Place
-		place
+		place,
+
+		castleSpells
 	};
 
 	return generateFight(fightConfiguration, place, rng);
+}
+
+/** Monsters of the Horrible Invocation, by level. */
+const CASTLE_MONSTERS = [
+	Monster.GREEN_GIANT,
+	Monster.COBRA,
+	Monster.BORG,
+	Monster.GROMSTER,
+	Monster.PINK_GROMSTER,
+	Monster.SNOW_GROMSTER,
+	Monster.CHIMCHEREE
+].map(id => monsterList[id]);
+
+/** The strongest monster that does not exceed the level of the best attacker. */
+export function getCastleMonster(attackers: { level: number }[]): MonsterFiche {
+	const level = Math.max(...attackers.map(d => d.level));
+	const monster = [...CASTLE_MONSTERS].reverse().find(m => m.level <= level) ?? CASTLE_MONSTERS[0];
+	return { ...monster, canBeCaptured: false };
 }
 
 export type DinozToRewardFight = Parameters<typeof rewardFightVsMonsters>[0][number];

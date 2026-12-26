@@ -3,9 +3,9 @@
 		<DZDisclaimer
 			round
 			:content="rebuild ? 'clan.war.rebuildCost' : 'clan.war.buildCost'"
-			:params="{ cost: formatNumber(value), life: settings.castleRebuildLife, truce: settings.truceHours }"
+			:params="{ cost: formatNumber(settings.castleBuildCost), life: settings.castleLife }"
 		/>
-		<WarIngredients v-if="cost.canAfford" :ingredients="cost.ingredients" />
+		<WarIngredients v-if="!rebuild && cost.canAfford" :ingredients="cost.ingredients" />
 		<p v-if="reason" class="reason">{{ $t(reason) }}</p>
 		<DZButton :off="!!reason || pending" @click="build">{{
 			$t(rebuild ? 'clan.war.rebuildCastle' : 'clan.war.buildCastle')
@@ -29,7 +29,7 @@ import DZDisclaimer from '../../common/DZDisclaimer.vue';
 import WarIngredients from './WarIngredients.vue';
 
 const props = defineProps<{
-	/** The castle was destroyed, else the clan never had one during this event */
+	/** The castle was destroyed: rebuilding it is free. Else the clan never had one during this event */
 	rebuild: boolean;
 	settings: ClanWarSettings;
 	treasure: treasureIngredient[];
@@ -42,21 +42,19 @@ const { t } = useI18n();
 const $toast = useToast();
 const pending = ref(false);
 
-const value = computed(() => (props.rebuild ? props.settings.castleRebuildCost : props.settings.castleBuildCost));
-const cost = computed(() => computeTreasureCost(value.value, props.treasure));
+const cost = computed(() => computeTreasureCost(props.settings.castleBuildCost, props.treasure));
 /** Why the button is disabled */
 const reason = computed(() => {
 	if (!props.allowed) return 'clan.war.buildRight';
-	return cost.value.canAfford ? null : 'clan.war.treasureShort';
+	return props.rebuild || cost.value.canAfford ? null : 'clan.war.treasureShort';
 });
 
 async function build() {
 	if (reason.value || pending.value) return;
 	const accepted = await confirm({
 		message: t(props.rebuild ? 'popup.repairCastle' : 'popup.buildCastle', {
-			cost: formatNumber(value.value),
-			life: props.rebuild ? props.settings.castleRebuildLife : props.settings.castleLife,
-			truce: props.settings.truceHours
+			cost: formatNumber(props.settings.castleBuildCost),
+			life: props.settings.castleLife
 		}),
 		header: t('popup.attention'),
 		acceptLabel: t('popup.accept'),

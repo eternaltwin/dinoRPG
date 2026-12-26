@@ -76,7 +76,6 @@ describe('startClanWarEvent', () => {
 		['invalidReward', { participant: 123456 }],
 		['invalidSetting', { settings: { warHours: 0 } }],
 		['invalidSetting', { settings: { castleLife: '300' } }],
-		['rebuildLifeTooHigh', { settings: { castleLife: 100, castleRebuildLife: 101 } }],
 		['tooShort', { duration: 1, settings: { warHours: 168, preparationHours: 48 } }]
 	])('refuses %s: %j', async (error, body) => {
 		await expect(start(body)).rejects.toThrow(`clanWarEvent.${error}`);

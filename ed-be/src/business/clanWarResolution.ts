@@ -1,5 +1,6 @@
 import { LogType, NotificationSeverity } from '@drpg/prisma';
 import { scheduledJobs } from 'node-schedule';
+import { ClanShopItem, WIND_REPELLED_POINTS } from '@drpg/core/models/clan/clanShop';
 import { ClanHistoryType } from '@drpg/core/models/enums/ClanHistoryType';
 import {
 	ClanWarAlert,
@@ -390,7 +391,8 @@ export async function alertWarEnding(warId: string) {
 	]);
 }
 
-/** Whether a repelled assault still brings reputation, from those already repelled during the war. */
-export function isRepelledAssaultRewarded(alreadyRepelled: number): boolean {
-	return alreadyRepelled < MAX_REPELLED_POINTS_PER_WAR;
+/** Reputation of a repelled assault, from the points already won this way during the war. */
+export function computeRepelledPoints(alreadyWon: number, spells: readonly string[]): number {
+	const points = spells.includes(ClanShopItem.WIND) ? WIND_REPELLED_POINTS : 1;
+	return Math.max(0, Math.min(points, MAX_REPELLED_POINTS_PER_WAR - alreadyWon));
 }

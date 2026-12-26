@@ -1,6 +1,7 @@
 import { Dinoz, DinozCatch, DinozItem, DinozSkill, DinozStatus } from '@drpg/prisma';
 import { DetailedFighter } from './DetailedFighter.mjs';
 import { PlaceEnum } from '../enums/PlaceEnum.mjs';
+import type { CastleSpell } from '../clan/clanShop.mjs';
 
 export type DinozToGetFighter = Pick<
 	Dinoz,
@@ -98,4 +99,7 @@ export interface FightConfiguration {
 
 	// Place
 	place: PlaceEnum;
+
+	// Active spells of the attacked castle
+	castleSpells?: readonly CastleSpell[];
 }

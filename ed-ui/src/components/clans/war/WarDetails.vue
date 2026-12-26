@@ -24,13 +24,6 @@
 				</div>
 			</template>
 
-			<WarScoutingPanel
-				v-if="war.scouting && war.endReason === null"
-				:warId="war.id"
-				:scouting="war.scouting"
-				@scouted="onScouted"
-			/>
-
 			<p v-if="war.assaults.length === 0" class="notice">{{ $t('clan.war.page.noAssault') }}</p>
 			<template v-else>
 				<WarDamageCurve :assaults="war.assaults" :maxLife="war.defenderCastle?.maxLife" />
@@ -97,7 +90,7 @@ import { useRoute } from 'vue-router';
 import { useNow } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
 import { useToast } from 'vue-toast-notification';
-import type { WarDetails, WarScouting } from '@drpg/core/returnTypes/ClanWar';
+import type { WarDetails } from '@drpg/core/returnTypes/ClanWar';
 import { SseDataEnum } from '@drpg/core/models/serverEvents/SseData';
 import { ClanService } from '../../../services';
 import { notificationStream } from '../../../services/notificationStream';
@@ -108,7 +101,6 @@ import DZButton from '../../common/DZButton.vue';
 import DZTable from '../../common/DZTable.vue';
 import WarDamageCurve from './WarDamageCurve.vue';
 import WarLifeBar from './WarLifeBar.vue';
-import WarScoutingPanel from './WarScoutingPanel.vue';
 
 /** The server only pushes the assaults to the attacked clan: everyone else relies on this. */
 const REFRESH_MS = 30_000;
@@ -194,10 +186,6 @@ async function load(silent: boolean) {
 			errorHandler.handle(e, $toast);
 		}
 	}
-}
-
-function onScouted(scouting: WarScouting) {
-	if (war.value) war.value = { ...war.value, scouting };
 }
 
 const stopListening = notificationStream.onMessage(message => {

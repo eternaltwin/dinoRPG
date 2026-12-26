@@ -11,7 +11,6 @@
 		"invalidDates": "Das Startdatum oder die Dauer ist ungültig, oder das Ereignis wäre bereits vorbei.",
 		"invalidReward": "Diese Belohnung ist keine Klankrieg-Belohnung.",
 		"invalidSetting": "Ungültige Einstellung {{setting}}: Es muss eine ganze Zahl zwischen {{min}} und {{max}} sein.",
-		"rebuildLifeTooHigh": "Das Leben einer wiederaufgebauten Burg darf das einer neuen Burg ({{max}}) nicht überschreiten.",
 		"tooShort": "Das Ereignis ist zu kurz: Ein Krieg dauert {{hours}} Stunden, einschließlich der Vorbereitung."
 	},
 	"clanChampionship": {
@@ -121,13 +120,24 @@
 		"noEvent": "Derzeit findet kein Klankrieg statt.",
 		"tooLate": "Es ist zu spät für eine Kriegserklärung: Der Krieg würde nicht vor dem Ende des Ereignisses enden.",
 		"alreadyAtWar": "Dein Klan führt bereits einen Angriff.",
-		"truce": "Dieser Klan hat seine Burg gerade wieder aufgebaut: Ein Waffenstillstand schützt ihn noch {{hours}} Std.",
+		"shielded": "Ein Schild schützt diesen Klan: Du kannst ihm nicht den Krieg erklären.",
 		"assaultsNotStarted": "Dein Klan bereitet sich noch vor: Die Angriffe beginnen in weniger als {{hours}} Std.",
 		"newMember": "Du bist diesem Klan gerade erst beigetreten: In weniger als {{hours}} Std. kannst du für ihn angreifen.",
 		"warNotFound": "Dieser Krieg existiert nicht.",
 		"notEnoughIngredientsForCastle": "Diese Burg kostet {{cost}} :gold:, was von der Schatzkammer deines Klans nicht gedeckt ist.",
-		"notEnoughIngredientsForScout": "Späher auszusenden kostet {{cost}} :gold:, was von der Schatzkammer deines Klans nicht gedeckt ist.",
-		"nothingToScout": "Deine Späher können die Suche nicht weiter eingrenzen."
+		"shop": {
+			"noRight": "Nur für die Kriegsoffiziere des Klans.",
+			"noCastle": "Euer Klan braucht eine intakte Burg.",
+			"alreadyShielded": "Euer Klan hat bereits einen Schild.",
+			"atWar": "Nicht möglich während eines Krieges, egal ob euer Klan angreift oder verteidigt.",
+			"underAttack": "Nicht möglich, solange euch ein Klan angreift.",
+			"noOtherPlace": "Für eure Burg ist kein anderer Ort verfügbar.",
+			"notEnoughIngredients": "Dieser Kauf kostet {{cost}} :gold:, was von der Schatzkammer deines Klans nicht gedeckt ist.",
+			"eventEnding": "In den letzten 48 Stunden des Events wirkt der Schild nicht mehr.",
+			"shieldCooldown": "Euer Klan muss zwischen zwei Schildkäufen 36 Std. warten.",
+			"alreadyActive": "Dieser Zauber ist auf eurer Burg bereits aktiv."
+		},
+		"fog": "Ein magischer Nebel umgibt die Burg: Versuch es in {{seconds}} Sek. erneut."
 	},
 	"error": {
 		"notYourDinoz": "Dieser Dinoz gehört dir nicht.",

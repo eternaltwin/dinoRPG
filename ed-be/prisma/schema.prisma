@@ -737,8 +737,12 @@ model ClanCastle {
   defenseOrder Int[]              @default([])
   repairs      ClanCastleRepair[]
 
-  /// Truce after a rebuild: nobody can declare war on the clan before this date
-  protectedUntil DateTime? @db.Timestamp(6)
+  /// End of the shield of the clan shop: until then, nobody can declare war on the clan. Null once broken.
+  shieldedUntil  DateTime? @db.Timestamp(6)
+  /// Last purchase of a shield, for the wait before the next one
+  shieldBoughtAt DateTime? @db.Timestamp(6)
+  /// Active spells of the clan shop (CastleSpell)
+  spells         String[]  @default([])
   /// Life thresholds (percent) already notified to the clan, reset when the castle is rebuilt
   alertsSent     Int[]     @default([])
 }
@@ -779,21 +783,19 @@ model ClanWar {
   attacker       Clan      @relation("attacker", fields: [attackerClanId], references: [id])
   defender       Clan      @relation("defender", fields: [defenderClanId], references: [id])
 
-  startedAt        DateTime @default(now())
+  startedAt       DateTime         @default(now())
   /// End of the preparation: no assault before this date
-  assaultsStartAt  DateTime @default(now())
-  endsAt           DateTime
+  assaultsStartAt DateTime         @default(now())
+  endsAt          DateTime
   /// castleDestroyed | expiration | forfeit | stolen | eventClosed. Null on the wars resolved before this column
-  endReason        String?
-  /// Places the attacker knows not to hold the castle (scouts)
-  scoutedPlaces    Int[]    @default([])
+  endReason       String?
   /// Treasure value paid to declare the war, for the partial refund
-  cost             Int      @default(0)
+  cost            Int              @default(0)
   /// Reputation points won by each side at the resolution
-  attackerPoints   Int      @default(0)
-  defenderPoints   Int      @default(0)
-  endingAlertSent  Boolean  @default(false)
-  assaults         ClanWarAssault[]
+  attackerPoints  Int              @default(0)
+  defenderPoints  Int              @default(0)
+  endingAlertSent Boolean          @default(false)
+  assaults        ClanWarAssault[]
 
   isCastleDestroyed Boolean @default(false)
   winnerClanId      Int?
@@ -815,6 +817,8 @@ model ClanWarAssault {
   victory         Boolean
   damage          Int
   castleLifeAfter Int
+  /// Reputation won by the defending clan for repelling it
+  repelledPoints  Int      @default(0)
   archiveId       String?
   /// Owners of the dinoz that defended
   defenderIds     String[] @default([]) @db.Uuid
@@ -840,8 +844,8 @@ model ClanWarRanking {
   castleStandingStreak Int @default(0)
   castleDownStreak     Int @default(0)
 
-  totalPWin  Int @default(0)
-  totalPLost Int @default(0)
+  totalPWin        Int @default(0)
+  totalPLost       Int @default(0)
   /// Assaults repelled by the clan, one reputation point each (capped per war)
   repelledAssaults Int @default(0)
 
@@ -1479,7 +1483,7 @@ enum LogType {
   ClanWarCastleAttacked
   ClanWarCastleRepaired
   ClanWarResolved
-  ClanWarScouted
+  ClanWarShopPurchase
   ClanWarEventClosed
   BypassGatheringGridUpdated
 }

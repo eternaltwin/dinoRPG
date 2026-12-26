@@ -22,8 +22,8 @@ El Tesoro sirve para:
 
 - _Construir y reconstruir el castillo_
 - _Declarar una guerra_
-- _Enviar exploradores_
 - _Reparar el castillo_
+- _Comprar mejoras en la tienda del Clan_
 
 En cada gasto se utilizan primero los ingredientes más baratos.
 
@@ -33,11 +33,7 @@ Hace falta un castillo en pie para declarar una guerra y para lanzar asaltos. El
 
 El castillo tiene **300** puntos de vida y aparece en un lugar al azar. Solo los miembros del Clan conocen ese lugar: ¡no lo reveléis!
 
-Si vuestro castillo es destruido, podéis reconstruirlo por **8.000** ![](@icons/small_gold) en ingredientes:
-
-- _Vuelve con 150 puntos de vida de 300; el resto depende de vuestras reparaciones._
-- _Cambia de lugar y sus antiguos defensores quedan libres: hay que llevar otros nuevos._
-- _Una **tregua** de 12 horas lo protege: nadie puede declararos la guerra. Si vosotros declaráis una, vuestra tregua termina._
+Si vuestro castillo es destruido, podéis reconstruirlo **gratis**. Vuelve en el mismo lugar con todos sus puntos de vida, y sus defensores supervivientes siguen allí. Nada lo protege: los demás Clanes pueden declararos la guerra de inmediato.
 
 # Declarar una guerra
 
@@ -49,16 +45,14 @@ Hay algunos límites:
 
 - _Un Clan solo puede llevar a cabo **un ataque** a la vez._
 - _Un castillo puede ser atacado por **3 Clanes** como máximo al mismo tiempo._
-- _Los dos Clanes deben tener un castillo en pie, y el rival no debe estar en tregua._
-- _Una guerra debe poder terminar antes del final del evento: ya no se puede declarar ninguna durante las últimas 54 horas._
+- _Los dos Clanes deben tener un castillo en pie, y el rival no debe tener un escudo._
+- _Una guerra debe poder terminar antes del final del evento: ya no se puede declarar ninguna durante las últimas 30 horas._
 
-Una guerra empieza con **6 horas de preparación**, durante las cuales no se puede lanzar ningún asalto. Aprovechadlas para colocar a vuestros defensores, enviar exploradores y acercar a vuestros Dinos a los lugares posibles. Después vienen **48 horas de asaltos**.
+Una guerra empieza con **6 horas de preparación**, durante las cuales no se puede lanzar ningún asalto. Aprovechadlas para colocar a vuestros defensores y acercar a vuestros Dinos a los lugares posibles. Después vienen **24 horas de asaltos**, 30 horas en total.
 
 # Encontrar el castillo enemigo
 
 El lugar del castillo rival es secreto. Una vez terminada la preparación, moved a vuestros Dinos por Dinoland: la acción **Atacar el castillo** aparece cuando un Dino listo para combatir está en el lugar correcto.
-
-Para ganar tiempo, un oficial de guerra puede enviar **exploradores** desde la página de la guerra, incluso durante la preparación. Por **2.000** ![](@icons/small_gold) en ingredientes, descartan hasta 4 lugares donde no está el castillo. Podéis repetirlo, pero siempre quedarán al menos 2 lugares posibles: ¡los últimos pasos son cosa vuestra!
 
 # Lanzar un asalto
 
@@ -86,7 +80,7 @@ El orden de la línea es importante, ya que los primeros son los primeros en luc
 
 La defensa tiene recompensa:
 
-- _Cada asalto rechazado da 1 punto de reputación al Clan, hasta 10 por guerra._
+- _Cada asalto rechazado da 1 punto de reputación al Clan, hasta 25 por guerra._
 - _Los defensores que rechazan un asalto ganan toda su experiencia, y la mitad si son vencidos._
 
 Recibes un aviso con el primer asalto de una guerra, cuando vuestro castillo baja del 50 % y luego del 25 % de su vida, y 2 horas antes del final de una guerra.
@@ -102,6 +96,41 @@ Un oficial de guerra puede iniciar una reparación mientras el castillo esté en
 | Urgente    | 5 cada 5 minutos           | 1 h 15   | 68.038                |
 
 Una reparación devuelve **75** puntos de vida como máximo, y puede haber **2** reparaciones en curso al mismo tiempo. Se detienen si el castillo queda totalmente reparado o es destruido. Los ajustes avanzados también permiten preparar vuestra propia reparación.
+
+# La tienda del Clan
+
+Los oficiales de guerra pueden gastar el Tesoro en la tienda, al final de la pestaña **Información de guerra**.
+
+- **El escudo** (150.000 ![](@icons/small_gold)): durante **24 horas**, ningún Clan puede declararte la guerra. No se puede comprar durante una guerra, tanto si tu Clan ataca como si defiende, y se rompe en cuanto declaras una. Hay que esperar **36 horas** entre dos compras, y el escudo no funciona durante las **últimas 48 horas** del evento.
+- **El teletransporte** (100.000 ![](@icons/small_gold)): vuestro castillo pasa a otro lugar elegido al azar. Es imposible mientras un Clan os ataque. Los defensores se quedan en el antiguo lugar y quedan libres: ¡llevad otros nuevos!
+
+**Los hechizos del próximo asalto** sirven una sola vez, en el primer asalto sufrido en el que tienen efecto:
+
+| Hechizo                  | Precio | Efecto                                                                                                   |
+| ------------------------ | ------ | -------------------------------------------------------------------------------------------------------- |
+| Curación Encantada Menor | 5.250  | Devuelve hasta 10 puntos de vida a cada defensor superviviente después del combate.                      |
+| Curación Encantada       | 14.000 | Devuelve hasta 30 puntos de vida a cada defensor superviviente después del combate.                      |
+| Curación Encantada Mayor | 35.000 | Devuelve hasta 100 puntos de vida a cada defensor superviviente después del combate.                     |
+| Tropas Celestes          | 17.500 | 2 defensores más participan en el combate, hasta un máximo de 6.                                         |
+| Sequía Milenaria         | 17.500 | El elemento Agua de todos los combatientes se pone a cero.                                               |
+| Sobretensión             | 17.500 | El elemento Rayo de todos los combatientes se pone a cero.                                               |
+| Pánico Azul              | 26.250 | Uno de los atacantes huye, si no está solo.                                                              |
+| Invocación Horrible      | 43.750 | Un monstruo se une a tus defensores.                                                                     |
+| Escudo Zodiacal          | 14.000 | Anula el próximo Equilibrio usado en un combate en el castillo.                                          |
+| Escudo Espejo            | 14.000 | El próximo Dinoz que use Hipnotizar cambia él mismo de bando. ¡Cuidado, también afecta a tus defensores! |
+
+**Los hechizos permanentes** duran hasta el final del evento:
+
+| Hechizo             | Precio  | Efecto                                                                                    |
+| ------------------- | ------- | ----------------------------------------------------------------------------------------- |
+| Tropas del Más Allá | 52.500  | 5 plazas más para los defensores del castillo.                                            |
+| Defensa Reforzada   | 105.000 | 1 defensor más participa en cada combate, hasta un máximo de 6.                           |
+| Niebla Mágica       | 70.000  | Ningún asalto es posible durante los 30 segundos posteriores a un asalto.                 |
+| Viento de Victoria  | 87.500  | Un asalto rechazado da 2 puntos de reputación en lugar de 1, siempre hasta 25 por guerra. |
+| Coloración Roja     | 35.000  | Tu castillo se vuelve rojo. No sirve para nada, pero es bonito.                           |
+| Coloración Negra    | 87.500  | Tu castillo se vuelve negro. No sirve para nada, pero intimida.                           |
+
+Un hechizo solo puede estar activo una vez a la vez. Todos se conservan si tu castillo es destruido y reconstruido. Una coloración sustituye a la otra.
 
 # El final de una guerra
 

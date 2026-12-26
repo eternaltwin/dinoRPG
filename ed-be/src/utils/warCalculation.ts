@@ -6,9 +6,7 @@ import {
 	REFUND_COST_FACTOR,
 	REFUND_DAMAGE_SHARE,
 	REPAIR_MAX_HP,
-	REPEAT_WAR_FACTORS,
-	SCOUT_ELIMINATED_PLACES,
-	SCOUT_MIN_CANDIDATES
+	REPEAT_WAR_FACTORS
 } from '@drpg/core/models/clan/clanWar';
 import type { treasureIngredient } from '@drpg/core/models/clan/clan';
 import { ingredientList } from '@drpg/core/models/ingredient/ingredientList';
@@ -216,26 +214,15 @@ export function computeRepairTick(
 	};
 }
 
-// ---------------------------------------------------------------- Scouts
+/** Largest team of defenders met by an assault. */
+export const MAX_FIGHTING_DEFENDERS = 6;
 
-/** Places of the event that may still hold the castle, for the attacker. */
-export function getScoutCandidates(warPlaces: number[], eliminated: number[]): number[] {
-	return [...new Set(warPlaces)].filter(place => !eliminated.includes(place));
-}
-
-/** Wrong places ruled out by a scouting. Never the one of the castle, and enough places are left to search. */
-export function pickScoutedPlaces(
-	warPlaces: number[],
-	eliminated: number[],
-	castlePlace: number,
-	random: () => number = Math.random
-): number[] {
-	const candidates = getScoutCandidates(warPlaces, eliminated);
-	const wrongPlaces = candidates.filter(place => place !== castlePlace);
-	const count = Math.max(0, Math.min(SCOUT_ELIMINATED_PLACES, candidates.length - SCOUT_MIN_CANDIDATES));
-	const picked: number[] = [];
-	while (picked.length < count && wrongPlaces.length > 0) {
-		picked.push(...wrongPlaces.splice(Math.floor(random() * wrongPlaces.length), 1));
-	}
-	return picked;
+/**
+ * How many defenders, in the order of the line, face an assault: as many as needed to reach the level of the attackers,
+ * and those added by the spells of the castle.
+ */
+export function countFightingDefenders(levels: number[], attackerPower: number, extraDefenders = 0): number {
+	let count = 0;
+	for (let power = 0; count < levels.length && power < attackerPower; count++) power += levels[count];
+	return Math.min(count + extraDefenders, levels.length, MAX_FIGHTING_DEFENDERS);
 }

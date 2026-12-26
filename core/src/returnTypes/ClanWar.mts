@@ -26,22 +26,12 @@ export type WarAssault = {
 	victory: boolean;
 	damage: number;
 	castleLifeAfter: number;
-	/** Null when the fight was purged */
+	/** Null when the fight was purged, or shows the place of a castle to a clan out of the war */
 	archiveId: string | null;
 	createdAt: Date;
 };
 
-/** Scouting of the attacking clan. Never sent to anyone else. */
-export type WarScouting = {
-	/** Places that may still hold the castle */
-	candidates: number[];
-	/** Places ruled out by the scouts */
-	eliminated: number[];
-	cost: number;
-	canScout: boolean;
-};
-
-/** GET /clan/war/details/:warId : readable by any player, except `scouting`. */
+/** GET /clan/war/details/:warId : readable by any player. */
 export type WarDetails = {
 	id: string;
 	eventId: string;
@@ -61,7 +51,6 @@ export type WarDetails = {
 	/** Oldest first */
 	assaults: WarAssault[];
 	totalDamage: number;
-	scouting?: WarScouting;
 };
 
 /** Why a clan cannot declare war on another, in the order they are checked. */
@@ -74,7 +63,8 @@ export type DeclareWarBlocker =
 	| 'noCastle'
 	| 'alreadyAtWar'
 	| 'noCastleOpponent'
-	| 'truce'
+	/** The shield of the clan shop */
+	| 'shielded'
 	| 'defenderAlreadyUnderAttack'
 	| 'notEnoughIngredients';
 
@@ -90,7 +80,6 @@ export type DeclareWarPreview = {
 	reputationIfLost: number;
 	/** 1, 0.5 or 0.25: reduction for the wars already won against this clan during the last 7 days */
 	repeatFactor: number;
-	truceUntil: Date | null;
 };
 
 export type WarHallClan = { clanId: number; clanName: string; rank: number; reputation: number };

@@ -11,7 +11,6 @@
 		"invalidDates": "La date de début ou la durée n'est pas valide, ou l'événement serait déjà terminé.",
 		"invalidReward": "Cette récompense n'est pas une récompense de guerre des clans.",
 		"invalidSetting": "Réglage {{setting}} invalide : il faut un nombre entier entre {{min}} et {{max}}.",
-		"rebuildLifeTooHigh": "La vie d'un château reconstruit ne peut pas dépasser celle d'un château neuf ({{max}}).",
 		"tooShort": "L'événement est trop court : une guerre dure {{hours}} heures, préparation comprise."
 	},
 	"clanChampionship": {
@@ -121,13 +120,24 @@
 		"noEvent": "Aucune guerre de clans n'est en cours.",
 		"tooLate": "Il est trop tard pour déclarer une guerre : elle ne se terminerait pas avant la fin de l'événement.",
 		"alreadyAtWar": "Votre clan mène déjà une attaque.",
-		"truce": "Ce clan vient de reconstruire son château : il est protégé par une trêve pendant encore {{hours}} h.",
+		"shielded": "Un bouclier protège ce clan : vous ne pouvez pas lui déclarer la guerre.",
 		"assaultsNotStarted": "Votre clan se prépare encore : les assauts commencent dans moins de {{hours}} h.",
 		"newMember": "Vous venez de rejoindre ce clan : vous pourrez attaquer pour lui dans moins de {{hours}} h.",
 		"warNotFound": "Cette guerre n'existe pas.",
 		"notEnoughIngredientsForCastle": "Ce château coûte {{cost}} :gold:, votre clan n'a pas assez de trésorerie pour le construire.",
-		"notEnoughIngredientsForScout": "Envoyer des éclaireurs coûte {{cost}} :gold:, votre clan n'a pas assez de trésorerie.",
-		"nothingToScout": "Vos éclaireurs ne peuvent plus réduire les recherches."
+		"shop": {
+			"noRight": "Réservé aux officiers de guerre du clan.",
+			"noCastle": "Votre clan a besoin d'un château debout.",
+			"alreadyShielded": "Votre clan a déjà un bouclier.",
+			"atWar": "Impossible pendant une guerre, menée ou subie par votre clan.",
+			"underAttack": "Impossible tant qu'un clan vous attaque.",
+			"noOtherPlace": "Aucun autre lieu n'est disponible pour votre château.",
+			"notEnoughIngredients": "Cet achat coûte {{cost}} :gold:, votre clan n'a pas assez de trésorerie.",
+			"eventEnding": "Le bouclier ne fonctionne plus pendant les 48 dernières heures de l'événement.",
+			"shieldCooldown": "Votre clan doit attendre 36 h entre deux achats de bouclier.",
+			"alreadyActive": "Ce sort est déjà actif sur votre château."
+		},
+		"fog": "Un brouillard magique entoure le château : réessayez dans {{seconds}} s."
 	},
 	"error": {
 		"notYourDinoz": "Ce Dinoz n'est pas le vôtre.",

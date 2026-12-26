@@ -543,7 +543,9 @@ exports.Prisma.ClanCastleScalarFieldEnum = {
   maxLife: 'maxLife',
   currentLife: 'currentLife',
   defenseOrder: 'defenseOrder',
-  protectedUntil: 'protectedUntil',
+  shieldedUntil: 'shieldedUntil',
+  shieldBoughtAt: 'shieldBoughtAt',
+  spells: 'spells',
   alertsSent: 'alertsSent'
 };
 
@@ -575,7 +577,6 @@ exports.Prisma.ClanWarScalarFieldEnum = {
   assaultsStartAt: 'assaultsStartAt',
   endsAt: 'endsAt',
   endReason: 'endReason',
-  scoutedPlaces: 'scoutedPlaces',
   cost: 'cost',
   attackerPoints: 'attackerPoints',
   defenderPoints: 'defenderPoints',
@@ -592,6 +593,7 @@ exports.Prisma.ClanWarAssaultScalarFieldEnum = {
   victory: 'victory',
   damage: 'damage',
   castleLifeAfter: 'castleLifeAfter',
+  repelledPoints: 'repelledPoints',
   archiveId: 'archiveId',
   defenderIds: 'defenderIds',
   createdAt: 'createdAt'
@@ -1102,7 +1104,7 @@ exports.LogType = exports.$Enums.LogType = {
   ClanWarCastleAttacked: 'ClanWarCastleAttacked',
   ClanWarCastleRepaired: 'ClanWarCastleRepaired',
   ClanWarResolved: 'ClanWarResolved',
-  ClanWarScouted: 'ClanWarScouted',
+  ClanWarShopPurchase: 'ClanWarShopPurchase',
   ClanWarEventClosed: 'ClanWarEventClosed',
   BypassGatheringGridUpdated: 'BypassGatheringGridUpdated'
 };

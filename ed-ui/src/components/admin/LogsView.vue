@@ -341,8 +341,8 @@ const getLogPropsForTranslation = (
 		case 'ClanWarResolved':
 			values = { warId: log.values[0], winnerClanId: log.values[1], reason: log.values[2] };
 			break;
-		case 'ClanWarScouted':
-			values = { warId: log.values[0], clanId: log.values[1], places: log.values[2] };
+		case 'ClanWarShopPurchase':
+			values = { clanId: log.values[0], item: log.values[1], price: log.values[2] };
 			break;
 		case 'ClanWarEventClosed':
 			values = {

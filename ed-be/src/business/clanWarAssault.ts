@@ -1,3 +1,12 @@
+import {
+	castleColor,
+	type CastleSpell,
+	CELESTIAL_DEFENDERS,
+	ClanShopItem,
+	FOG_SECONDS,
+	REINFORCED_DEFENDERS,
+	SPELL_HEALS
+} from '@drpg/core/models/clan/clanShop';
 import { ClanHistoryType } from '@drpg/core/models/enums/ClanHistoryType';
 import { StatTracking } from '@drpg/core/models/enums/statTracking';
 import {
@@ -9,6 +18,7 @@ import {
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
 import { CLAN_WAR_PVP_RULES } from '@drpg/core/models/fight/FightConfiguration';
 import { FightOutcome } from '@drpg/core/models/fight/FightResult';
+import { LifeEffect } from '@drpg/core/models/fight/transpiler';
 import { Item } from '@drpg/core/models/item/ItemList';
 import { SseChannel } from '@drpg/core/models/serverEvents/SseChannel';
 import { SseDataEnum } from '@drpg/core/models/serverEvents/SseData';
@@ -20,7 +30,7 @@ import { Request } from 'express';
 import { LOGGER } from '../context.js';
 import { archiveFight } from '../dao/archiveDao.js';
 import type { LocalTransactionClient } from '../dao/clansDao.js';
-import { addRepelledAssault, changeCastleLife, lockCastles, lockWar, WAR_TRANSACTION } from '../dao/clanWarDao.js';
+import { addRepelledPoints, changeCastleLife, lockCastles, lockWar, WAR_TRANSACTION } from '../dao/clanWarDao.js';
 import { getDinozFightClanDataRequest, updateDinoz } from '../dao/dinozDao.js';
 import { removeItemFromDinoz } from '../dao/dinozItemDao.js';
 import { createLog } from '../dao/logDao.js';
@@ -31,13 +41,13 @@ import { computePvpXp } from '../utils/fight/pvpXp.js';
 import { gameConfig } from '../utils/gameConfig.js';
 import { scheduleJob } from '../utils/server/safeSchedule.js';
 import translate from '../utils/server/translate.js';
-import { crossedCastleAlerts, splitAssaultDamage } from '../utils/warCalculation.js';
+import { countFightingDefenders, crossedCastleAlerts, splitAssaultDamage } from '../utils/warCalculation.js';
 import { getSortedDefenders } from './clanWarCastle.js';
 import { currentWar } from './clanWarEvent.js';
 import {
 	addClanHistory,
 	announceResolution,
-	isRepelledAssaultRewarded,
+	computeRepelledPoints,
 	notifyMembers,
 	resolveDestroyedCastle
 } from './clanWarResolution.js';
@@ -68,6 +78,7 @@ function findAttackingWar(client: LocalTransactionClient, clanId: number, eventI
 							maxLife: true,
 							defenseOrder: true,
 							alertsSent: true,
+							spells: true,
 							_count: { select: { repairs: { where: { finishedAt: null } } } }
 						}
 					}
@@ -102,6 +113,10 @@ export async function attackCastle(req: Request) {
 		}
 		if (war.defender.castle.currentLife <= 0) {
 			throw new ExpectedError(translate('clanWar.castleDestroyed', authed));
+		}
+		if (war.defender.castle.spells.includes(ClanShopItem.FOG)) {
+			const seconds = await getFogSeconds(client, war.defender.id);
+			if (seconds > 0) throw new ExpectedError(translate('clanWar.fog', authed, { seconds }));
 		}
 		return { war, castle: war.defender.castle };
 	};
@@ -170,18 +185,22 @@ export async function attackCastle(req: Request) {
 			throw new ExpectedError(translate('DinozIsDead', authed));
 		}
 
-		const defenders = await computeDefenderTeam(attackersTeamLevel, castle.id, tx);
+		const spells = castle.spells as CastleSpell[];
+		const { defenders, celestialUsed } = await computeDefenderTeam(attackersTeamLevel, castle.id, tx, spells);
 		const fight = calculateFightBetweenPlayers(
 			CLAN_WAR_PVP_RULES,
 			team,
 			player.cooker,
 			defenders,
 			defenders.some(d => d.skills.some(s => s.skillId === Skill.CUISINIER)),
-			castle.placeId
+			castle.placeId,
+			undefined,
+			undefined,
+			spells
 		);
 		const victory = fight.outcome === FightOutcome.AttackerWin;
 		// The castle is attacked if and only if all the defenders were eliminated
-		const survivors = victory ? fight.fighters.filter(f => f.attacker && f.survived) : [];
+		const survivors = victory ? fight.fighters.filter(f => f.attacker && f.survived && !f.escaped) : [];
 		const wantedDamage = computeAssaultDamage(
 			survivors.map(f => f.level),
 			event.settings.maxAssaultDamage,
@@ -192,8 +211,14 @@ export async function attackCastle(req: Request) {
 
 		fight.steps.unshift({
 			action: 'addCastle',
-			castle: { life: castle.currentLife, maxLife: castle.maxLife, repair: castle._count.repairs }
+			castle: {
+				life: castle.currentLife,
+				maxLife: castle.maxLife,
+				repair: castle._count.repairs,
+				color: castleColor(spells)
+			}
 		});
+		const { heals, spellsUsed: healsUsed } = healDefenders(spells, defenders, fight);
 		for (const { survivor, damage: damages } of splitAssaultDamage(survivors, damage)) {
 			fight.steps.push({ action: 'attackCastle', fid: survivor.id, damages });
 		}
@@ -209,9 +234,11 @@ export async function attackCastle(req: Request) {
 		const previousAssaults = await tx.clanWarAssault.groupBy({
 			by: ['victory'],
 			where: { warId: war.id },
-			_count: true
+			_count: true,
+			_sum: { repelledPoints: true }
 		});
-		const repelled = previousAssaults.find(group => !group.victory)?._count ?? 0;
+		const pointsWon = previousAssaults.reduce((sum, group) => sum + (group._sum.repelledPoints ?? 0), 0);
+		const repelledPoints = victory ? 0 : computeRepelledPoints(pointsWon, spells);
 		await tx.clanWarAssault.create({
 			data: {
 				warId: war.id,
@@ -220,6 +247,7 @@ export async function attackCastle(req: Request) {
 				victory,
 				damage,
 				castleLifeAfter: castleLife,
+				repelledPoints,
 				archiveId: archive.id,
 				defenderIds: [...new Set(defenders.map(d => d.playerId).filter(id => id !== null))]
 			},
@@ -279,7 +307,7 @@ export async function attackCastle(req: Request) {
 			await tx.dinoz.update({
 				where: { id: d.id },
 				data: {
-					life: { decrement: fighter.hpLost },
+					life: { decrement: fighter.hpLost - (heals.get(d.id) ?? 0) },
 					experience: { increment: earnedXp },
 					// A dead defender leaves the castle
 					...(dead && { castle: { disconnect: true }, unavailableReason: null })
@@ -290,19 +318,22 @@ export async function attackCastle(req: Request) {
 		}
 
 		const deadDefenders = defenderResults.filter(d => d.dead).map(d => d.id);
-		if (deadDefenders.length > 0 || alerts.length > 0) {
+		const spellsUsed: string[] = [...fight.castleSpellsUsed, ...healsUsed];
+		if (celestialUsed) spellsUsed.push(ClanShopItem.CELESTIAL);
+		if (deadDefenders.length > 0 || alerts.length > 0 || spellsUsed.length > 0) {
 			await tx.clanCastle.update({
 				where: { id: castle.id },
 				data: {
 					defenseOrder: { set: castle.defenseOrder.filter(id => !deadDefenders.includes(id)) },
-					alertsSent: { set: [...castle.alertsSent, ...alerts] }
+					alertsSent: { set: [...castle.alertsSent, ...alerts] },
+					spells: { set: spells.filter(spell => !spellsUsed.includes(spell)) }
 				},
 				select: { id: true }
 			});
 		}
 
-		if (!victory && isRepelledAssaultRewarded(repelled)) {
-			await addRepelledAssault(tx, war.defender.id, war.eventId);
+		if (repelledPoints > 0) {
+			await addRepelledPoints(tx, war.defender.id, war.eventId, repelledPoints);
 		}
 		const resolution = castleLife <= 0 ? await resolveDestroyedCastle(tx, war.id, war.defender.id) : null;
 
@@ -435,10 +466,57 @@ async function consumeFightItems(fight: ReturnType<typeof calculateFightBetweenP
 	}
 }
 
+/** Time left before the Magic Fog of a castle lets another assault through. */
+async function getFogSeconds(client: LocalTransactionClient, defenderClanId: number): Promise<number> {
+	const last = await client.clanWarAssault.findFirst({
+		where: { war: { defenderClanId } },
+		orderBy: { createdAt: 'desc' },
+		select: { createdAt: true }
+	});
+	if (!last) return 0;
+	return Math.ceil((last.createdAt.getTime() + FOG_SECONDS * 1000 - Date.now()) / 1000);
+}
+
+/** Life given back to the surviving defenders by the healing spells, also shown at the end of the fight. */
+function healDefenders(
+	spells: CastleSpell[],
+	defenders: { id: number; life: number; maxLife: number }[],
+	fight: ReturnType<typeof calculateFightBetweenPlayers>
+): { heals: Map<number, number>; spellsUsed: CastleSpell[] } {
+	const healing = spells.filter(spell => SPELL_HEALS[spell]);
+	const hp = healing.reduce((sum, spell) => sum + (SPELL_HEALS[spell] ?? 0), 0);
+	const heals = new Map<number, number>();
+	for (const { id, life, maxLife } of defenders) {
+		const fighter = fight.defenders.find(d => d.dinozId === id);
+		const left = life - (fighter?.hpLost ?? life);
+		const healed = left > 0 ? Math.min(hp, maxLife - left) : 0;
+		if (healed <= 0) continue;
+		// The spells are announced by the first dinoz healed on the scene
+		const recap = fight.fighters.find(f => f.id === id);
+		if (recap && !fighter?.escaped) {
+			if (!fight.steps.some(step => step.action === 'announce' && healing.some(spell => spell === step.txt))) {
+				for (const spell of healing) fight.steps.push({ action: 'announce', fid: id, txt: spell });
+			}
+			const { name, type } = recap;
+			fight.steps.push({
+				action: 'heal',
+				fighter: { id, name, type, attacker: false },
+				hp: healed,
+				fx: LifeEffect.Heal
+			});
+		}
+		heals.set(id, healed);
+	}
+	// Kept for the next assault when nobody could be healed
+	return { heals, spellsUsed: heals.size > 0 ? healing : [] };
+}
+
+/** The defenders that face an assault, and whether the Celestial Troops added any. */
 export async function computeDefenderTeam(
 	attackerPower: number,
 	castleId: number,
-	client: LocalTransactionClient = prisma
+	client: LocalTransactionClient = prisma,
+	spells: readonly CastleSpell[] = []
 ) {
 	const defenderList = await client.clanCastle.findUniqueOrThrow({
 		where: {
@@ -480,23 +558,14 @@ export async function computeDefenderTeam(
 	const { defender, defenseOrder } = defenderList;
 
 	const sortedDefenders = await getSortedDefenders(defender, defenseOrder);
-	let defenderPower = 0;
-	let index = 0;
-	const defenderTeam = [];
-	while (defenderPower < attackerPower) {
-		const def = sortedDefenders[index];
-		if (!def) {
-			break;
-		}
-		defenderTeam.push(def);
-		index++;
-		if (index >= sortedDefenders.length || index >= 6) {
-			defenderPower = attackerPower;
-		}
-		defenderPower += def.level;
-	}
+	const levels = sortedDefenders.map(d => d.level);
+	const reinforced = spells.includes(ClanShopItem.REINFORCED) ? REINFORCED_DEFENDERS : 0;
+	const usual = countFightingDefenders(levels, attackerPower, reinforced);
+	const count = spells.includes(ClanShopItem.CELESTIAL)
+		? countFightingDefenders(levels, attackerPower, reinforced + CELESTIAL_DEFENDERS)
+		: usual;
 
-	return defenderTeam.filter(d => d !== undefined);
+	return { defenders: sortedDefenders.slice(0, count), celestialUsed: count > usual };
 }
 
 async function unrestingAttackingDinoz(dinozId: number) {

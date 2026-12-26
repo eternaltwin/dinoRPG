@@ -22,8 +22,8 @@ The treasure is used to:
 
 - _Build and rebuild the castle_
 - _Declare a war_
-- _Send scouts_
 - _Repair the castle_
+- _Buy improvements in the Clan shop_
 
 For each expense, the cheapest ingredients are used first.
 
@@ -33,11 +33,7 @@ You need a standing castle to declare a war and to launch assaults. The leader o
 
 The castle has **300** hit points and appears in a random location. Only the members of the Clan know this location: do not reveal it!
 
-If your castle is destroyed, you can rebuild it for **8,000** ![](@icons/small_gold) worth of ingredients:
-
-- _It comes back with 150 hit points out of 300, the rest is up to your repairs._
-- _It moves to another location, and its former defenders are released: you need to bring new ones._
-- _A 12-hour **truce** protects it: nobody can declare war on you. If you declare a war yourself, your truce ends._
+If your castle is destroyed, you can rebuild it **for free**. It comes back at the same location with all its hit points, and its surviving defenders are still in place. Nothing protects it: the other Clans can declare war on you right away.
 
 # Declaring a war
 
@@ -49,16 +45,14 @@ There are a few limits:
 
 - _A Clan can only lead **one attack** at a time._
 - _A castle can be attacked by **3 Clans** at most at the same time._
-- _Both Clans must have a standing castle, and the opponent must not be under a truce._
-- _A war must be able to finish before the end of the event: no declaration is possible during the last 54 hours._
+- _Both Clans must have a standing castle, and the opponent must not have a shield._
+- _A war must be able to finish before the end of the event: no declaration is possible during the last 30 hours._
 
-A war starts with **6 hours of preparation**, during which no assault is possible. Use them to place your defenders, send scouts and bring your Dinoz closer to the possible locations. Then come **48 hours of assaults**.
+A war starts with **6 hours of preparation**, during which no assault is possible. Use them to place your defenders and bring your Dinoz closer to the possible locations. Then come **24 hours of assaults**, 30 hours in total.
 
 # Finding the enemy castle
 
 The location of the enemy castle is secret. Once the preparation is over, move your Dinoz around Dinoland: the **Attack the castle** action appears when a Dinoz ready to fight is in the right place.
-
-To save time, a war officer can send **scouts** from the page of the war, even during the preparation. For **2,000** ![](@icons/small_gold) worth of ingredients, they rule out up to 4 locations where the castle is not. You can send them again, but at least 2 possible locations will always remain: the last steps are yours to take!
 
 # Launching an assault
 
@@ -86,7 +80,7 @@ The order of the line matters, since the first ones are the first to fight. War 
 
 Defending is rewarded:
 
-- _Each repelled assault earns the Clan 1 reputation point, up to 10 per war._
+- _Each repelled assault earns the Clan 1 reputation point, up to 25 per war._
 - _Defenders that repel an assault earn all their experience, and half of it if they are beaten._
 
 You are notified of the first assault of a war, when your castle drops below 50% then below 25% of its hit points, and 2 hours before the end of a war.
@@ -102,6 +96,41 @@ A war officer can start a repair as long as the castle is standing. The faster i
 | Urgent | 5 every 5 minutes   | 1 h 15   | 68,038              |
 
 A repair restores **75** hit points at most, and **2** repairs can run at the same time. They stop if the castle is fully repaired or destroyed. The advanced settings also let you set up your own repair.
+
+# The Clan shop
+
+War officers can spend the treasure in the shop, at the bottom of the **War information** tab.
+
+- **The shield** (150,000 ![](@icons/small_gold)): for **24 hours**, no Clan can declare war on you. It cannot be bought during a war, whether your Clan attacks or defends, and it breaks as soon as you declare one. You must wait **36 hours** between two purchases, and the shield does not work during the **last 48 hours** of the event.
+- **The teleportation** (100,000 ![](@icons/small_gold)): your castle moves to another random location. It is not possible while a Clan is attacking you. The defenders stay at the old location and are released: bring new ones!
+
+**The spells of the next assault** work once, on the first assault against you in which they have an effect:
+
+| Spell                   | Price  | Effect                                                                                                |
+| ----------------------- | ------ | ----------------------------------------------------------------------------------------------------- |
+| Minor Enchanted Healing | 5,250  | Gives up to 10 health points back to each surviving defender after the fight.                         |
+| Enchanted Healing       | 14,000 | Gives up to 30 health points back to each surviving defender after the fight.                         |
+| Major Enchanted Healing | 35,000 | Gives up to 100 health points back to each surviving defender after the fight.                        |
+| Celestial Troops        | 17,500 | 2 more defenders join the fight, up to 6.                                                             |
+| Thousand-Year Drought   | 17,500 | The Water element of every fighter is set to zero.                                                    |
+| Power Surge             | 17,500 | The Lightning element of every fighter is set to zero.                                                |
+| Blue Fear               | 26,250 | One of the attackers flees, unless it is alone.                                                       |
+| Horrible Invocation     | 43,750 | A monster joins your defenders.                                                                       |
+| Zodiac Shield           | 14,000 | Cancels the next Scale used in a fight at your castle.                                                |
+| Mirror Shield           | 14,000 | The next Dinoz that casts Hypnosis changes sides itself. Beware, this also applies to your defenders! |
+
+**The permanent spells** last until the end of the event:
+
+| Spell              | Price   | Effect                                                                             |
+| ------------------ | ------- | ---------------------------------------------------------------------------------- |
+| Troops from Beyond | 52,500  | 5 more places for the defenders of the castle.                                     |
+| Reinforced Defence | 105,000 | 1 more defender joins each fight, up to 6.                                         |
+| Magic Fog          | 70,000  | No assault is possible during the 30 seconds after an assault.                     |
+| Wind of Victory    | 87,500  | A repelled assault gives 2 reputation points instead of 1, still up to 25 per war. |
+| Red Colouring      | 35,000  | Your castle turns red. It is useless, but pretty.                                  |
+| Black Colouring    | 87,500  | Your castle turns black. It is useless, but intimidating.                          |
+
+A spell can only be active once at a time. They all stay in place if your castle is destroyed and rebuilt. One colouring replaces the other.
 
 # The end of a war
 

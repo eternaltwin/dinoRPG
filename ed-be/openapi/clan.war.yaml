@@ -38,9 +38,8 @@ paths:
       operationId: buildOrRepairClanCastle
       summary: Build or rebuild the caller's clan castle
       description: >
-        Builds a new castle for the caller's clan (during an ongoing war event), or rebuilds an already-destroyed one.
-        Requires the CLAN_BUILD_CASTLE clan right. On first build, resets clan ingredients/treasure and initializes
-        the war ranking entry.
+        Builds a new castle for the caller's clan (during an ongoing war event), paid with the clan treasure, or rebuilds
+        a destroyed one for free at the same place. Requires the CLAN_BUILD_CASTLE clan right.
       tags: [Clan War]
       security:
         - playerAuth: []
@@ -94,6 +93,132 @@ paths:
           description: Validation error.
         '500':
           description: Unexpected or expected domain error (e.g. not in a clan).
+
+  /shop:
+    get:
+      operationId: getClanShop
+      summary: Items of the clan shop
+      description: Price of each item, and what prevents the caller's clan from buying it.
+      tags: [Clan War]
+      security:
+        - playerAuth: []
+      responses:
+        '200':
+          description: Items of the shop.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    item:
+                      type: string
+                      enum:
+                        [
+                          shield,
+                          teleport,
+                          healMinor,
+                          heal,
+                          healMajor,
+                          celestial,
+                          drought,
+                          surge,
+                          fear,
+                          monster,
+                          zodiac,
+                          mirror,
+                          beyond,
+                          reinforced,
+                          fog,
+                          wind,
+                          red,
+                          black
+                        ]
+                    price:
+                      type: integer
+                    ingredients:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          ingredientId:
+                            type: integer
+                          quantity:
+                            type: integer
+                    blocker:
+                      type: string
+                      nullable: true
+                      enum:
+                        [
+                          noRight,
+                          noCastle,
+                          alreadyShielded,
+                          eventEnding,
+                          shieldCooldown,
+                          atWar,
+                          underAttack,
+                          noOtherPlace,
+                          alreadyActive,
+                          notEnoughIngredients
+                        ]
+                    availableAt:
+                      type: string
+                      format: date-time
+                      nullable: true
+                      description: When another shield can be bought (shieldCooldown only).
+                    activeUntil:
+                      type: string
+                      format: date-time
+                      nullable: true
+                      description: End of the shield if it is bought now.
+        '500':
+          description: Unexpected or expected domain error (e.g. not in a clan, no event in progress).
+
+  /shop/{item}:
+    post:
+      operationId: buyClanShopItem
+      summary: Buy an item with the treasure of the clan
+      description: >
+        Requires the WAR_OFFICER clan right and a standing castle. The shield also requires no open war of the clan,
+        the teleportation no open war against it.
+      tags: [Clan War]
+      security:
+        - playerAuth: []
+      parameters:
+        - name: item
+          in: path
+          required: true
+          schema:
+            type: string
+            enum:
+              [
+                shield,
+                teleport,
+                healMinor,
+                heal,
+                healMajor,
+                celestial,
+                drought,
+                surge,
+                fear,
+                monster,
+                zodiac,
+                mirror,
+                beyond,
+                reinforced,
+                fog,
+                wind,
+                red,
+                black
+              ]
+      responses:
+        '200':
+          description: Item bought, it takes effect at once.
+        '400':
+          description: Validation error (unknown item).
+        '500':
+          description: Unexpected or expected domain error (see the blockers of the shop).
 
   /{clanId}:
     get:

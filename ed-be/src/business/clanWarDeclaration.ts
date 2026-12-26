@@ -1,3 +1,4 @@
+import { isShielded } from '@drpg/core/models/clan/clanShop';
 import { ClanMemberRight } from '@drpg/core/models/enums/ClanMemberRight';
 import { ClanHistoryType } from '@drpg/core/models/enums/ClanHistoryType';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
@@ -36,7 +37,7 @@ const HOUR_MS = 60 * 60 * 1000;
 const clanSelect = {
 	id: true,
 	name: true,
-	castle: { select: { id: true, currentLife: true, protectedUntil: true } },
+	castle: { select: { id: true, currentLife: true, shieldedUntil: true } },
 	members: { select: { playerId: true } }
 } as const;
 
@@ -79,7 +80,7 @@ export function findDeclareWarBlocker(declaration: Declaration, now = new Date()
 	if (!attacker.castle || attacker.castle.currentLife <= 0) return 'noCastle';
 	if (attacker._count.attackingWars > 0) return 'alreadyAtWar';
 	if (!defender?.castle || defender.castle.currentLife <= 0) return 'noCastleOpponent';
-	if (defender.castle.protectedUntil && defender.castle.protectedUntil > now) return 'truce';
+	if (isShielded(defender.castle, now)) return 'shielded';
 	if (defender._count.defendingWars >= MAX_SIMULTANEOUS_ATTACKERS) return 'defenderAlreadyUnderAttack';
 	if (!cost.canAfford) return 'notEnoughIngredients';
 	return null;
@@ -87,13 +88,7 @@ export function findDeclareWarBlocker(declaration: Declaration, now = new Date()
 
 function blockerError(blocker: DeclareWarBlocker, declaration: Declaration, user: Pick<Player, 'lang'>) {
 	const key = blocker === 'noClan' || blocker === 'noRight' ? blocker : `clanWar.${blocker}`;
-	const truceUntil = declaration.defender?.castle?.protectedUntil?.getTime() ?? 0;
-	return new ExpectedError(
-		translate(key, user, {
-			cost: declaration.cost?.trueValue,
-			hours: Math.max(1, Math.ceil((truceUntil - Date.now()) / HOUR_MS))
-		})
-	);
+	return new ExpectedError(translate(key, user, { cost: declaration.cost?.trueValue }));
 }
 
 async function readDeclarationParams(req: Request) {
@@ -132,10 +127,10 @@ export async function declareWar(req: Request) {
 		}
 		// Both clans get their ranking of this event, which the resolution of the war updates
 		await ensureWarRankings(tx, [attacker.id, defender.id], event.id);
-		// A clan that attacks gives up its own truce
+		// A clan that attacks breaks its own shield, and waits as long before the next one
 		await tx.clanCastle.update({
 			where: { id: attacker.castle.id },
-			data: { protectedUntil: null },
+			data: { shieldedUntil: null },
 			select: { id: true }
 		});
 
@@ -179,15 +174,13 @@ export async function previewWar(req: Request): Promise<DeclareWarPreview> {
 	const declaration = await loadDeclaration(prisma, params);
 	const { event, attacker, defender, ranking, cost } = declaration;
 	const now = new Date();
-	const truceUntil = defender?.castle?.protectedUntil ?? null;
 	const preview: DeclareWarPreview = {
 		blocker: findDeclareWarBlocker(declaration, now),
 		cost: cost?.trueValue ?? 0,
 		ingredients: cost?.ingredients ?? [],
 		reputationIfWon: 0,
 		reputationIfLost: 0,
-		repeatFactor: 1,
-		truceUntil: truceUntil && truceUntil > now ? truceUntil : null
+		repeatFactor: 1
 	};
 	if (!event || !attacker || !ranking || !defender || attacker.id === defender.id) return preview;
 

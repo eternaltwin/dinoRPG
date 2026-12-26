@@ -2674,7 +2674,7 @@
 		"accept": "Sí",
 		"reject": "No",
 		"buildCastle": "Construir tu castillo costará {cost} de oro en ingredientes, tomados del tesoro del clan. Tendrá {life} puntos de vida. ¿Continuar?",
-		"repairCastle": "Reconstruir tu castillo costará {cost} de oro en ingredientes. Renacerá en otro lugar con {life} puntos de vida, sus defensores quedarán libres y nadie podrá declararte la guerra durante {truce} h. ¿Continuar?",
+		"repairCastle": "¿Reconstruir tu castillo gratis? Renacerá en el mismo lugar con {life} puntos de vida.",
 		"buyDinoz": "¿Comprar este {race} por {gold} de oro?",
 		"sacrificeDinoz": "¿Sacrificar a {name} a cambio de {tickets} Boletos Demonio? Ya no podrás jugar con este Dino.",
 		"summonDinoz": "¿Invocar a este {race} por {tickets} Boletos Demonio?",
@@ -2688,10 +2688,9 @@
 		"deleteClanPage": "¿Eliminar la página «{name}»?",
 		"resetAccount": "¿Reiniciar tu cuenta? Perderás definitivamente tus Dinos y todo tu progreso.",
 		"bid": "¿Pujar {bid} Bonos del Tesoro por esta oferta?",
-		"declareWar": "¿Declarar la guerra al clan {name} por {cost} de oro en ingredientes? Si tu castillo está en tregua, esta terminará.",
+		"declareWar": "¿Declarar la guerra al clan {name} por {cost} de oro en ingredientes? Si tu clan tiene un escudo, se romperá.",
 		"forfeitWar": "¿Abandonar la guerra contra el clan {name}?",
-		"startRepair": "¿Iniciar esta reparación del castillo por {cost} de oro? Los ingredientes se retirarán del tesoro del clan.",
-		"scoutWar": "¿Enviar exploradores por {cost} de oro en ingredientes? Descartarán lugares donde no está el castillo enemigo."
+		"startRepair": "¿Iniciar esta reparación del castillo por {cost} de oro? Los ingredientes se retirarán del tesoro del clan."
 	},
 	"tooltip": {
 		"gold": "El oro permite comprar nuevos **Dinos** u **objetos** en la tienda.",
@@ -4227,7 +4226,7 @@
 	"clan": {
 		"ingredients": {
 			"price": "{price} :gold:",
-			"help": "El tesoro de tu clan vale **{value}** :gold:. Sus ingredientes pagan el castillo, las guerras, las reparaciones y los exploradores.",
+			"help": "El tesoro de tu clan vale **{value}** :gold:. Sus ingredientes pagan el castillo, las guerras, las reparaciones y la tienda del clan.",
 			"giveAway": "Donar al clan.",
 			"donationsOpen": "Las donaciones de ingredientes están abiertas hasta el **{date}**, fin de la Guerra de Clanes.",
 			"donationsClosed": "Solo se pueden donar ingredientes al clan durante una Guerra de Clanes."
@@ -4310,11 +4309,11 @@
 			"none": "No hay ninguna guerra de clanes en curso.",
 			"rebuildCastle": "Reconstruir tu castillo",
 			"buildCost": "La construcción de tu castillo cuesta **{cost}** :gold: en ingredientes, tomados del tesoro del clan.",
-			"rebuildCost": "Tu castillo está destruido. Reconstruirlo cuesta **{cost}** :gold: en ingredientes: renacerá en otro lugar con {life} :hp_castle:, con una tregua de {truce} h.",
+			"rebuildCost": "Tu castillo está destruido. Reconstruirlo es gratis: renacerá en el mismo lugar con {life} :hp_castle:.",
 			"treasureShort": "El tesoro del clan no alcanza: dónale ingredientes.",
 			"buildRight": "Solo pueden hacerlo los miembros autorizados a construir el castillo.",
 			"officerRight": "Reservado a los oficiales de guerra del clan.",
-			"truce": "Tu castillo está en tregua hasta el **{date}**: nadie puede declararte la guerra. Declarar una guerra le pone fin.",
+			"shielded": "El escudo protege a tu clan hasta el {date}: nadie puede declararte la guerra. Se romperá si declaras una.",
 			"state": "Estado",
 			"preparingUntil": "Preparación hasta el {date}",
 			"endsOn": "Termina el {date}",
@@ -4338,7 +4337,7 @@
 				"noCastle": "Tu clan necesita un castillo en pie para declarar una guerra.",
 				"alreadyAtWar": "Tu clan ya está atacando a este clan o a otro.",
 				"noCastleOpponent": "Este clan no tiene ningún castillo en pie que atacar.",
-				"truce": "Este clan acaba de reconstruir su castillo: está en tregua hasta el {date}.",
+				"shielded": "Un escudo protege a este clan: nadie puede declararle la guerra.",
 				"defenderAlreadyUnderAttack": "Este clan ya sufre el número máximo de ataques.",
 				"notEnoughIngredients": "El tesoro de tu clan no alcanza para pagar esta guerra."
 			},
@@ -4372,15 +4371,110 @@
 				"backToWar": "Volver a la guerra",
 				"notFound": "No se encuentra esta guerra."
 			},
-			"scout": {
-				"title": "Exploradores",
-				"help": "Solo los miembros de tu clan ven este informe.",
-				"candidates": "El castillo enemigo puede estar aquí ({count}):",
-				"eliminated": "Lugares descartados ({count}):",
-				"send": "Enviar exploradores",
-				"cost": "Costo: {cost} :gold:",
-				"done": "Los exploradores ya no pueden descartar más lugares: ¡te toca buscar!",
-				"unavailable": "Para enviar exploradores hay que ser oficial de guerra y que el tesoro del clan alcance."
+			"shop": {
+				"title": "Tienda del clan",
+				"help": "Estas mejoras se pagan con los ingredientes del tesoro del clan. Siguen activas si tu castillo es destruido y reconstruido.",
+				"buy": "Comprar",
+				"shield": {
+					"name": "Escudo",
+					"description": "Durante 24 h, ningún clan puede declararte la guerra. Se rompe si tu clan declara una. Hay que esperar 36 h entre dos compras y no tiene efecto durante las últimas 48 horas del evento.",
+					"confirm": "¿Comprar un escudo por {cost} de oro en ingredientes? Durará hasta el {until}, pero se romperá si tu clan declara una guerra.",
+					"bought": "¡El escudo protege a tu clan!"
+				},
+				"teleport": {
+					"name": "Teletransporte",
+					"description": "Tu castillo pasa a otro lugar elegido al azar. Sus defensores se quedan en el antiguo lugar y quedan libres.",
+					"confirm": "¿Teletransportar tu castillo por {cost} de oro en ingredientes? Sus defensores se quedarán atrás: habrá que llevar otros nuevos.",
+					"bought": "¡Tu castillo ha cambiado de lugar!"
+				},
+				"blocker": {
+					"noRight": "Reservado a los oficiales de guerra del clan.",
+					"noCastle": "Tu clan necesita un castillo en pie.",
+					"alreadyShielded": "Tu clan ya tiene un escudo.",
+					"atWar": "Imposible durante una guerra, tanto si tu clan ataca como si defiende.",
+					"underAttack": "Imposible mientras un clan te ataque.",
+					"noOtherPlace": "No hay otro lugar disponible para tu castillo.",
+					"notEnoughIngredients": "El tesoro del clan no alcanza.",
+					"eventEnding": "El escudo ya no funciona durante las últimas 48 horas del evento.",
+					"shieldCooldown": "Próximo escudo disponible el {date}.",
+					"alreadyActive": "Ya está activo en tu castillo."
+				},
+				"active": "Activo",
+				"confirmSpell": "¿Comprar «{name}» por {cost} de oro en ingredientes?",
+				"boughtSpell": "¡Tu castillo cuenta con «{name}»!",
+				"section": {
+					"castle": "Castillo",
+					"nextAssault": "Próximo asalto sufrido",
+					"permanent": "Hasta el final del evento",
+					"look": "Apariencia"
+				},
+				"sectionHelp": {
+					"nextAssault": "Cada hechizo sirve una sola vez. Se conserva mientras no haya tenido efecto."
+				},
+				"healMinor": {
+					"name": "Curación Encantada Menor",
+					"description": "Devuelve hasta 10 puntos de vida a cada defensor superviviente después del combate."
+				},
+				"heal": {
+					"name": "Curación Encantada",
+					"description": "Devuelve hasta 30 puntos de vida a cada defensor superviviente después del combate."
+				},
+				"healMajor": {
+					"name": "Curación Encantada Mayor",
+					"description": "Devuelve hasta 100 puntos de vida a cada defensor superviviente después del combate."
+				},
+				"celestial": {
+					"name": "Tropas Celestes",
+					"description": "2 defensores más participan en el combate, hasta un máximo de 6."
+				},
+				"drought": {
+					"name": "Sequía Milenaria",
+					"description": "El elemento Agua de todos los combatientes se pone a cero."
+				},
+				"surge": {
+					"name": "Sobretensión",
+					"description": "El elemento Rayo de todos los combatientes se pone a cero."
+				},
+				"fear": {
+					"name": "Pánico Azul",
+					"description": "Uno de los atacantes huye, si no está solo."
+				},
+				"monster": {
+					"name": "Invocación Horrible",
+					"description": "Un monstruo se une a tus defensores."
+				},
+				"zodiac": {
+					"name": "Escudo Zodiacal",
+					"description": "Anula el próximo Equilibrio usado en un combate en el castillo."
+				},
+				"mirror": {
+					"name": "Escudo Espejo",
+					"description": "El próximo Dinoz que use Hipnotizar cambia él mismo de bando. ¡Cuidado, también afecta a tus defensores!"
+				},
+				"beyond": {
+					"name": "Tropas del Más Allá",
+					"description": "5 plazas más para los defensores del castillo."
+				},
+				"reinforced": {
+					"name": "Defensa Reforzada",
+					"description": "1 defensor más participa en cada combate, hasta un máximo de 6."
+				},
+				"fog": {
+					"name": "Niebla Mágica",
+					"description": "Ningún asalto es posible durante los 30 segundos posteriores a un asalto."
+				},
+				"wind": {
+					"name": "Viento de Victoria",
+					"description": "Un asalto rechazado da 2 puntos de reputación en lugar de 1, siempre hasta 25 por guerra."
+				},
+				"red": {
+					"name": "Coloración Roja",
+					"description": "Tu castillo se vuelve rojo. No sirve para nada, pero es bonito."
+				},
+				"black": {
+					"name": "Coloración Negra",
+					"description": "Tu castillo se vuelve negro. No sirve para nada, pero intimida."
+				}
 			}
 		},
 		"presence": {
@@ -4499,6 +4593,9 @@
 			"LEADERSHIP_TRANSFER": "He designado a {newLeader} como nuevo líder del clan.",
 			"CASTLE_BUILD": "He construido el castillo.",
 			"CASTLE_REBUILD": "He reconstruido el castillo.",
+			"CASTLE_SHIELD": "He comprado un escudo para el clan.",
+			"CASTLE_TELEPORT": "He teletransportado el castillo.",
+			"CASTLE_SPELL": "He comprado el hechizo «{spell}» para el castillo.",
 			"WAR_ATTACKED": "Como oficial de guerra del clan {name}, ¡declaro la guerra contra tu clan!",
 			"WAR_START": "¡He declarado la guerra contra el clan {name}!",
 			"WAR_LOSE": "No logramos destruir el castillo del clan {name}.",
@@ -4666,7 +4763,17 @@
 		"clan": "Clan",
 		"vs": "VS",
 		"announcement": {
-			"overtime": "¡Prórroga!"
+			"overtime": "¡Prórroga!",
+			"healMinor": "Curación Encantada Menor!",
+			"heal": "Curación Encantada!",
+			"healMajor": "Curación Encantada Mayor!",
+			"celestial": "Tropas Celestes!",
+			"drought": "Sequía Milenaria!",
+			"surge": "Sobretensión!",
+			"fear": "Pánico Azul!",
+			"monster": "Invocación Horrible!",
+			"zodiac": "Escudo Zodiacal!",
+			"mirror": "Escudo Espejo!"
 		},
 		"tooltip": {
 			"nextTurn": "Próximo turno en",
@@ -4918,7 +5025,7 @@
 		"ClanWarCastleAttacked": "Guerra {warId}: el Dinoz {dinozId} de **{player} ({playerId})** ha infligido {damage} de daño al castillo del clan {defenderClanId} (quedan {currentLife}).",
 		"ClanWarCastleRepaired": "Reparación {repairId} del castillo del clan {clanId}: +{hpPerTick} cada {frequency} min (tick {tick}).",
 		"ClanWarResolved": "Guerra {warId} terminada: gana el clan {winnerClanId} ({reason}).",
-		"ClanWarScouted": "Guerra {warId}: **{player} ({playerId})** ha enviado exploradores por el clan {clanId}, lugares descartados: {places}.",
+		"ClanWarShopPurchase": "**{player} ({playerId})** ha comprado «{item}» en la tienda del clan {clanId} por {price} de oro en ingredientes.",
 		"ClanWarEventClosed": "Guerra de Clanes {eventId} cerrada: {clans} clanes clasificados, {wars} guerras, {rewarded} recompensas épicas pagadas, ganador: {winner}."
 	},
 	"dojo": {

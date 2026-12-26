@@ -1,6 +1,7 @@
 import { ClanMemberRight } from '@drpg/core/models/enums/ClanMemberRight';
 import { ClanHistoryType } from '@drpg/core/models/enums/ClanHistoryType';
 import { Castle, Defender } from '@drpg/core/models/clan/clan';
+import { BEYOND_DEFENDER_PLACES, ClanShopItem } from '@drpg/core/models/clan/clanShop';
 import { computeTreasureCost } from '@drpg/core/models/clan/warCalculation';
 import { ExpectedError, OutdatedError } from '@drpg/core/utils/ExpectedError';
 import { LogType, ServerAction } from '@drpg/prisma';
@@ -19,7 +20,7 @@ import { addClanHistory, cancelJob, finishRepairs } from './clanWarResolution.js
 
 const defenderSelect = { id: true, name: true, display: true, maxLife: true, life: true, level: true } as const;
 
-/** Builds the castle of the clan, or rebuilds it elsewhere once destroyed. */
+/** Builds the castle of the clan. A destroyed one is rebuilt for free at the same place, its defenders still there. */
 export async function buildClanCastle(req: Request) {
 	const authed = await auth(req);
 	const { id: eventId, config, settings } = await currentWar(authed);
@@ -41,43 +42,33 @@ export async function buildClanCastle(req: Request) {
 		await lockClan(tx, clanId);
 		const destroyed = await tx.clanCastle.findUnique({
 			where: { clanId },
-			select: { id: true, currentLife: true, placeId: true }
+			select: { id: true, currentLife: true }
 		});
 		if (destroyed && destroyed.currentLife > 0) {
 			throw new ExpectedError(translate('clanWar.castleAlreadyBuilt', authed));
 		}
 
-		const ingredients = await tx.clanIngredient.findMany({
-			where: { clanId },
-			select: { ingredientId: true, quantity: true }
-		});
-		const cost = computeTreasureCost(destroyed ? settings.castleRebuildCost : settings.castleBuildCost, ingredients);
-		if (!cost.canAfford || !(await consumeTreasure(tx, clanId, cost))) {
-			throw new ExpectedError(translate('clanWar.notEnoughIngredientsForCastle', authed, { cost: cost.trueValue }));
-		}
-
 		let finishedRepairs: number[] = [];
 		if (destroyed) {
-			const otherPlaces = config.warPlaces.filter(place => place !== destroyed.placeId);
 			finishedRepairs = await finishRepairs(tx, destroyed.id);
-			// The defenders that survived are still where the old castle was
-			await tx.dinoz.updateMany({
-				where: { castleId: destroyed.id },
-				data: { castleId: null, unavailableReason: null }
-			});
 			await tx.clanCastle.update({
 				where: { id: destroyed.id },
 				data: {
-					placeId: getRandomArrayElement(otherPlaces.length > 0 ? otherPlaces : config.warPlaces),
-					currentLife: Math.min(settings.castleRebuildLife, settings.castleLife),
+					currentLife: settings.castleLife,
 					maxLife: settings.castleLife,
-					defenseOrder: [],
-					alertsSent: [],
-					protectedUntil: new Date(Date.now() + settings.truceHours * 60 * 60 * 1000)
+					alertsSent: []
 				},
 				select: { id: true }
 			});
 		} else {
+			const ingredients = await tx.clanIngredient.findMany({
+				where: { clanId },
+				select: { ingredientId: true, quantity: true }
+			});
+			const cost = computeTreasureCost(settings.castleBuildCost, ingredients);
+			if (!cost.canAfford || !(await consumeTreasure(tx, clanId, cost))) {
+				throw new ExpectedError(translate('clanWar.notEnoughIngredientsForCastle', authed, { cost: cost.trueValue }));
+			}
 			await tx.clanCastle.create({
 				data: {
 					clanId,
@@ -110,7 +101,8 @@ export async function castleStatus(req: Request): Promise<Castle | null> {
 		select: {
 			maxLife: true,
 			currentLife: true,
-			protectedUntil: true,
+			shieldedUntil: true,
+			spells: true,
 			defenseOrder: true,
 			defender: { select: defenderSelect },
 			repairs: { where: { finishedAt: null } }
@@ -178,7 +170,7 @@ export async function addDefender(req: Request) {
 		await lockCastles(tx, [clanId]);
 		const castle = await tx.clanCastle.findUnique({
 			where: { clanId },
-			select: { placeId: true, currentLife: true, defender: { select: { id: true } } }
+			select: { placeId: true, currentLife: true, spells: true, defender: { select: { id: true } } }
 		});
 
 		if (!castle) {
@@ -190,7 +182,10 @@ export async function addDefender(req: Request) {
 		if (castle.placeId !== dinoz.placeId) {
 			throw new ExpectedError(translate('error.dinozWrongLocation', authed));
 		}
-		if (castle.defender.length >= currentWarEvent.config.fight.defenderActiveMax) {
+		const places =
+			currentWarEvent.config.fight.defenderActiveMax +
+			(castle.spells.includes(ClanShopItem.BEYOND) ? BEYOND_DEFENDER_PLACES : 0);
+		if (castle.defender.length >= places) {
 			throw new ExpectedError(translate('clanWar.defenderActiveMax', authed));
 		}
 		if (castle.defender.some(d => d.id === dinoz.id)) {

@@ -1,9 +1,11 @@
 -- AlterEnum
-ALTER TYPE "LogType" ADD VALUE 'ClanWarScouted';
+ALTER TYPE "LogType" ADD VALUE 'ClanWarShopPurchase';
 ALTER TYPE "LogType" ADD VALUE 'ClanWarEventClosed';
 
 -- AlterTable
-ALTER TABLE "ClanCastle" ADD COLUMN "protectedUntil" TIMESTAMP(6),
+ALTER TABLE "ClanCastle" ADD COLUMN "shieldedUntil" TIMESTAMP(6),
+ADD COLUMN "shieldBoughtAt" TIMESTAMP(6),
+ADD COLUMN "spells" TEXT[] DEFAULT ARRAY[]::TEXT[],
 ADD COLUMN "alertsSent" INTEGER[] DEFAULT ARRAY[]::INTEGER[];
 
 -- AlterTable
@@ -12,7 +14,6 @@ ALTER TABLE "clan_castle_repair" ADD COLUMN "finishedAt" TIMESTAMP(6);
 -- AlterTable
 ALTER TABLE "ClanWar" ADD COLUMN "assaultsStartAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 ADD COLUMN "endReason" TEXT,
-ADD COLUMN "scoutedPlaces" INTEGER[] DEFAULT ARRAY[]::INTEGER[],
 ADD COLUMN "cost" INTEGER NOT NULL DEFAULT 0,
 ADD COLUMN "attackerPoints" INTEGER NOT NULL DEFAULT 0,
 ADD COLUMN "defenderPoints" INTEGER NOT NULL DEFAULT 0,
@@ -34,6 +35,7 @@ CREATE TABLE "clan_war_assault" (
     "victory" BOOLEAN NOT NULL,
     "damage" INTEGER NOT NULL,
     "castleLifeAfter" INTEGER NOT NULL,
+    "repelledPoints" INTEGER NOT NULL DEFAULT 0,
     "archiveId" TEXT,
     "defenderIds" UUID[] DEFAULT ARRAY[]::UUID[],
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
