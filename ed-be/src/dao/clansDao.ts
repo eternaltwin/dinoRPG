@@ -7,13 +7,11 @@ import { ClanMemberRight } from '@drpg/core/models/enums/ClanMemberRight';
 import { StatTracking } from '@drpg/core/models/enums/statTracking';
 import { currentEvents } from '@drpg/core/models/event/Events';
 import { ExpectedError } from '@drpg/core/utils/ExpectedError';
-import { Lang, NotificationSeverity, EventType, $Enums, Prisma, LogType } from '@drpg/prisma';
+import { Lang, NotificationSeverity, EventType, Prisma, LogType } from '@drpg/prisma';
 import { setSpecificStat } from './trackingDao.js';
 import { createNotification } from './notificationDao.js';
 import { withSpan } from '../utils/server/tracing.js';
-import { ProspectorUpdate } from '../utils/warCalculation.js';
-import ClanEventType = $Enums.ClanEventType;
-import { WarCost } from '@drpg/core/models/clan/clanWar';
+import { findVisibleWarEvent } from '../business/clanEventService.js';
 
 export async function getAllClansRequest(page: number) {
 	return withSpan(getAllClansRequest.name, async () => {
@@ -62,24 +60,21 @@ export async function getRankingClansRequest(page: number) {
 	});
 }
 
+/** Order of the ranking of a war event, the same on the pages and at the closure. */
+export const WAR_RANKING_ORDER = [
+	{ reputation: 'desc' },
+	{ totalPWin: 'desc' },
+	{ clanId: 'asc' }
+] satisfies Prisma.ClanWarRankingOrderByWithRelationInput[];
+
 export async function getRankingWarClansRequest(page: number) {
 	return withSpan(getRankingWarClansRequest.name, async () => {
-		const now = new Date();
-
-		const currentEvent = await prisma.clanEvent.findFirst({
-			where: {
-				startDate: { lte: now },
-				endDate: { gte: now },
-				eventType: ClanEventType.war
-			},
-			select: { id: true }
-		});
-
-		if (!currentEvent) return [];
+		const event = await findVisibleWarEvent();
+		if (!event) return [];
 
 		const rankings = await prisma.clanWarRanking.findMany({
 			where: {
-				eventId: currentEvent.id
+				eventId: event.id
 			},
 			select: {
 				reputation: true,
@@ -103,7 +98,7 @@ export async function getRankingWarClansRequest(page: number) {
 					}
 				}
 			},
-			orderBy: { reputation: 'desc' },
+			orderBy: WAR_RANKING_ORDER,
 			take: 20,
 			skip: (page - 1) * 20
 		});
@@ -152,6 +147,7 @@ export async function getEventRankingClansRequest(page: number, event: EventType
 
 export async function getClanRequestPublic(id: number) {
 	return withSpan(getClanRequestPublic.name, async () => {
+		const event = await findVisibleWarEvent();
 		const clans = await prisma.clan.findUnique({
 			where: {
 				id
@@ -167,8 +163,9 @@ export async function getClanRequestPublic(id: number) {
 					}
 				},
 				creationDate: true,
-				attackingWars: true,
-				defendingWars: true,
+				// The scouted places belong to the attacking clan
+				attackingWars: { omit: { scoutedPlaces: true } },
+				defendingWars: { omit: { scoutedPlaces: true } },
 				leader: {
 					select: {
 						id: true,
@@ -176,7 +173,9 @@ export async function getClanRequestPublic(id: number) {
 					}
 				},
 				treasureValue: true,
+				// Ranking of the visible war event only
 				clanWarRanking: {
+					where: { eventId: { in: event ? [event.id] : [] } },
 					select: {
 						reputation: true
 					}
@@ -189,6 +188,7 @@ export async function getClanRequestPublic(id: number) {
 
 export async function getClanRequestPrivate(id: number) {
 	return withSpan(getClanRequestPrivate.name, async () => {
+		const event = await findVisibleWarEvent();
 		const clans = await prisma.clan.findUnique({
 			where: {
 				id
@@ -205,8 +205,9 @@ export async function getClanRequestPrivate(id: number) {
 				},
 				creationDate: true,
 				castle: true,
-				attackingWars: true,
-				defendingWars: true,
+				// The scouted places belong to the attacking clan
+				attackingWars: { omit: { scoutedPlaces: true } },
+				defendingWars: { omit: { scoutedPlaces: true } },
 				leader: {
 					select: {
 						id: true,
@@ -214,7 +215,9 @@ export async function getClanRequestPrivate(id: number) {
 					}
 				},
 				treasureValue: true,
+				// Ranking of the visible war event only
 				clanWarRanking: {
+					where: { eventId: { in: event ? [event.id] : [] } },
 					select: {
 						reputation: true
 					}
@@ -669,6 +672,11 @@ export async function getPlayerJoinRequest(playerId: string) {
 export async function deleteClanRequest(clanId: number) {
 	return withSpan(deleteClanRequest.name, async () => {
 		await prisma.$transaction([
+			// Before the castle and the members go: the relation tells the defenders, defenseOrder may miss some
+			prisma.dinoz.updateMany({
+				where: { castle: { clanId } },
+				data: { castleId: null, unavailableReason: null }
+			}),
 			prisma.player.updateMany({
 				where: { clanId: clanId },
 				data: { clanId: null } // ← ajout
@@ -795,6 +803,32 @@ export async function updateClanMemberRequest(id: number, clanId: number, rights
 	});
 }
 
+/** Takes the Dinoz of a player who leaves their clan out of the castle, and frees them. */
+async function freePlayerDefenders(tx: LocalTransactionClient, playerId: string): Promise<void> {
+	const defenders = await tx.dinoz.findMany({
+		where: { playerId, castleId: { not: null } },
+		select: { id: true, castleId: true }
+	});
+	if (defenders.length === 0) return;
+
+	const dinozIds = defenders.map(d => d.id);
+	const castles = await tx.clanCastle.findMany({
+		where: { id: { in: [...new Set(defenders.map(d => d.castleId as number))] } },
+		select: { id: true, defenseOrder: true }
+	});
+	for (const castle of castles) {
+		await tx.clanCastle.update({
+			where: { id: castle.id },
+			data: { defenseOrder: { set: castle.defenseOrder.filter(id => !dinozIds.includes(id)) } },
+			select: { id: true }
+		});
+	}
+	await tx.dinoz.updateMany({
+		where: { id: { in: dinozIds } },
+		data: { castleId: null, unavailableReason: null }
+	});
+}
+
 /** Excludes a member of `clanId` only: the right of the caller is checked on that clan. */
 export async function excludeClanMemberRequest(clanMemberId: number, clanId: number, acceptorId: string) {
 	return withSpan(excludeClanMemberRequest.name, async () => {
@@ -823,27 +857,25 @@ export async function excludeClanMemberRequest(clanMemberId: number, clanId: num
 		});
 
 		if (clan && clan.leaderId !== member.playerId) {
-			member = await prisma.clanMember.delete({
-				where: {
-					id: clanMemberId
-				}
-			});
-
-			await prisma.$transaction([
-				prisma.player.update({
-					where: { id: member.playerId },
+			const { playerId } = member;
+			member = await prisma.$transaction(async tx => {
+				const excluded = await tx.clanMember.delete({ where: { id: clanMemberId } });
+				await freePlayerDefenders(tx, playerId);
+				await tx.player.update({
+					where: { id: playerId },
 					data: { clanId: null }
-				}),
-				prisma.clanHistory.create({
+				});
+				await tx.clanHistory.create({
 					data: {
-						clan: { connect: { id: member.clanId } },
-						author: { connect: { id: member.playerId } },
+						clan: { connect: { id: clanId } },
+						author: { connect: { id: playerId } },
 						type: ClanHistoryType[ClanHistoryType.PLAYER_EXCLUSION],
 						authorMessage: creator.name
 					},
 					select: { id: true }
-				})
-			]);
+				});
+				return excluded;
+			});
 		}
 
 		return member;
@@ -883,51 +915,22 @@ export async function leaveClanSelfRequest(playerId: string) {
 		});
 
 		if (clan?.leaderId != member.playerId) {
-			const castle = await prisma.clanCastle.findUnique({
-				where: { clanId: member.clanId },
-				select: { id: true, defenseOrder: true }
-			});
-
-			const dinozToUnassign = await prisma.dinoz.findMany({
-				where: { playerId: playerId, castleId: { not: null } },
-				select: { id: true }
-			});
-
-			const transactions: Prisma.PrismaPromise<any>[] = [
-				prisma.clanMember.delete({ where: { playerId } }),
-				prisma.player.update({
+			await prisma.$transaction(async tx => {
+				await tx.clanMember.delete({ where: { playerId } });
+				await freePlayerDefenders(tx, playerId);
+				await tx.player.update({
 					where: { id: playerId },
 					data: { clanId: null }
-				}),
-				prisma.clanHistory.create({
+				});
+				await tx.clanHistory.create({
 					data: {
 						clan: { connect: { id: member.clanId } },
 						author: { connect: { id: playerId } },
 						type: ClanHistoryType[ClanHistoryType.PLAYER_LEAVE],
 						authorMessage: member.player.name
 					}
-				})
-			];
-
-			if (castle && dinozToUnassign.length > 0) {
-				const dinozIds = dinozToUnassign.map(d => d.id);
-				transactions.push(
-					prisma.clanCastle.update({
-						where: { id: castle.id },
-						data: {
-							defenseOrder: {
-								set: castle.defenseOrder.filter(id => !dinozIds.includes(id))
-							}
-						}
-					}),
-					prisma.dinoz.updateMany({
-						where: { id: { in: dinozIds } },
-						data: { castleId: null, unavailableReason: null }
-					})
-				);
-			}
-
-			await prisma.$transaction(transactions);
+				});
+			});
 		}
 
 		return member;
@@ -1363,103 +1366,15 @@ export async function updateClanLeader(clanId: number, newLeaderId: string) {
 
 export async function deleteClanMember(playerId: string) {
 	return withSpan(deleteClanMember.name, async () => {
-		const [member] = await prisma.$transaction([
-			prisma.clanMember.delete({ where: { playerId } }),
-			prisma.player.update({
+		return prisma.$transaction(async tx => {
+			const member = await tx.clanMember.delete({ where: { playerId } });
+			await freePlayerDefenders(tx, playerId);
+			await tx.player.update({
 				where: { id: playerId },
 				data: { clanId: null } // ← ajout
-			})
-		]);
-		return member;
-	});
-}
-
-export type ResolvedWar = NonNullable<Awaited<ReturnType<typeof getWarForResolve>>>;
-export async function getWarForResolve(warId: string) {
-	return withSpan(getWarForResolve.name, async () => {
-		return prisma.clanWar.findUnique({
-			where: { id: warId, winnerClanId: null },
-			select: {
-				id: true,
-				eventId: true,
-				attacker: {
-					select: {
-						id: true,
-						leaderId: true,
-						clanWarRanking: true,
-						name: true,
-						members: {
-							select: {
-								playerId: true
-							}
-						}
-					}
-				},
-				defender: {
-					select: {
-						id: true,
-						leaderId: true,
-						clanWarRanking: true,
-						name: true,
-						members: {
-							select: {
-								playerId: true
-							}
-						}
-					}
-				},
-				isCastleDestroyed: true
-			}
+			});
+			return member;
 		});
-	});
-}
-
-/**
- * Fetches every war-ranking row of an event together with its clan's castle life (to decide the
- * standing/destroyed state) and member ids (to target the Prospector SSE notification).
- */
-export async function getProspectorRankings(eventId: string) {
-	return withSpan(getProspectorRankings.name, async () => {
-		return prisma.clanWarRanking.findMany({
-			where: { eventId },
-			select: {
-				clanId: true,
-				totalPWin: true,
-				totalPLost: true,
-				downtimeCount: true,
-				reputation: true,
-				castleStandingStreak: true,
-				castleDownStreak: true,
-				clan: {
-					select: {
-						castle: { select: { currentLife: true } },
-						members: { select: { playerId: true } }
-					}
-				}
-			}
-		});
-	});
-}
-
-/**
- * Persists a batch of Prospector updates. Writes only the fields the Prospector owns —
- * `downtimeCount` is intentionally left untouched (owned by war resolution) to avoid clobbering a
- * concurrent war resolution.
- */
-export async function applyProspectorUpdates(eventId: string, updates: ProspectorUpdate[]) {
-	return withSpan(applyProspectorUpdates.name, async () => {
-		if (updates.length === 0) {
-			return;
-		}
-
-		await prisma.$transaction(
-			updates.map(({ clanId, totalPWin, totalPLost, reputation, castleStandingStreak, castleDownStreak }) =>
-				prisma.clanWarRanking.update({
-					where: { clanId_eventId: { clanId, eventId } },
-					data: { totalPWin, totalPLost, reputation, castleStandingStreak, castleDownStreak }
-				})
-			)
-		);
 	});
 }
 
@@ -1468,66 +1383,6 @@ export type LocalTransactionClient = Omit<
 	typeof prisma,
 	'$connect' | '$disconnect' | '$on' | '$transaction' | '$use' | '$extends'
 >;
-
-export async function checkCanDeclareWar(attackerClanId: number, tx: LocalTransactionClient = prisma): Promise<void> {
-	return withSpan(checkCanDeclareWar.name, async () => {
-		const activeWar = await tx.clanWar.findFirst({
-			where: {
-				attackerClanId,
-				winnerClanId: null
-			}
-		});
-		if (activeWar) {
-			throw new ExpectedError('alreadyAtWar');
-		}
-	});
-}
-
-export async function consumeWarCost(clanId: number, cost: NonNullable<WarCost>, tx: LocalTransactionClient = prisma) {
-	return withSpan(consumeWarCost.name, async () => {
-		const totalValue = cost.totalValue;
-
-		for (const { ingredientId, quantity } of cost.ingredients) {
-			await tx.clanIngredient.update({
-				where: {
-					ingredientId_clanId: { ingredientId, clanId }
-				},
-				data: {
-					quantity: { decrement: quantity }
-				}
-			});
-		}
-		await tx.clan.update({
-			where: { id: clanId },
-			data: {
-				treasureValue: { decrement: totalValue }
-			}
-		});
-	});
-}
-
-export async function consumeRepairCost(clanId: number, cost: NonNullable<WarCost>) {
-	return withSpan(consumeRepairCost.name, async () => {
-		await prisma.$transaction([
-			...cost.ingredients.map(({ ingredientId, quantity }) =>
-				prisma.clanIngredient.update({
-					where: {
-						ingredientId_clanId: { ingredientId, clanId }
-					},
-					data: {
-						quantity: { decrement: quantity }
-					}
-				})
-			),
-			prisma.clan.update({
-				where: { id: clanId },
-				data: {
-					treasureValue: { decrement: cost.totalValue }
-				}
-			})
-		]);
-	});
-}
 
 export async function getWarHistory(page: number) {
 	const wars = await prisma.clanWar.findMany({
@@ -1540,12 +1395,14 @@ export async function getWarHistory(page: number) {
 			winnerClanId: true,
 			attackerClanId: true,
 			isCastleDestroyed: true,
+			endReason: true,
 			attacker: { select: { id: true, name: true } },
 			defender: { select: { id: true, name: true } }
 		}
 	});
 
-	const resolvedWarIds = wars.filter(w => w.winnerClanId !== null).map(w => w.id);
+	// The wars resolved before the column of the reason only have it in their logs
+	const resolvedWarIds = wars.filter(w => w.winnerClanId !== null && !w.endReason).map(w => w.id);
 	const logs =
 		resolvedWarIds.length > 0
 			? await prisma.log.findMany({
@@ -1559,8 +1416,8 @@ export async function getWarHistory(page: number) {
 	}
 
 	return wars.map(w => {
-		let endReason: string | null = null;
-		if (w.winnerClanId !== null) {
+		let endReason = w.endReason;
+		if (w.winnerClanId !== null && !endReason) {
 			const logReason = logReasonByWarId.get(w.id);
 			if (logReason) {
 				endReason = logReason;

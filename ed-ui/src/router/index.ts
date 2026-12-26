@@ -481,6 +481,11 @@ const router = createRouter({
 							component: () => import('../components/clans/ClanWar.vue')
 						},
 						{
+							path: 'war/:warId',
+							name: 'ClanWarDetails',
+							component: () => import('../components/clans/war/WarDetails.vue')
+						},
+						{
 							path: 'championship',
 							name: 'ClanChampionship',
 							component: () => import('../components/clans/ClanChampionship.vue')

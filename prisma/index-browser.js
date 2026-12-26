@@ -542,7 +542,9 @@ exports.Prisma.ClanCastleScalarFieldEnum = {
   placeId: 'placeId',
   maxLife: 'maxLife',
   currentLife: 'currentLife',
-  defenseOrder: 'defenseOrder'
+  defenseOrder: 'defenseOrder',
+  protectedUntil: 'protectedUntil',
+  alertsSent: 'alertsSent'
 };
 
 exports.Prisma.ClanCastleRepairScalarFieldEnum = {
@@ -553,7 +555,8 @@ exports.Prisma.ClanCastleRepairScalarFieldEnum = {
   hpPerTick: 'hpPerTick',
   frequency: 'frequency',
   totalTicks: 'totalTicks',
-  appliedTicks: 'appliedTicks'
+  appliedTicks: 'appliedTicks',
+  finishedAt: 'finishedAt'
 };
 
 exports.Prisma.ClanJoinRequestScalarFieldEnum = {
@@ -569,9 +572,29 @@ exports.Prisma.ClanWarScalarFieldEnum = {
   attackerClanId: 'attackerClanId',
   defenderClanId: 'defenderClanId',
   startedAt: 'startedAt',
+  assaultsStartAt: 'assaultsStartAt',
   endsAt: 'endsAt',
+  endReason: 'endReason',
+  scoutedPlaces: 'scoutedPlaces',
+  cost: 'cost',
+  attackerPoints: 'attackerPoints',
+  defenderPoints: 'defenderPoints',
+  endingAlertSent: 'endingAlertSent',
   isCastleDestroyed: 'isCastleDestroyed',
   winnerClanId: 'winnerClanId'
+};
+
+exports.Prisma.ClanWarAssaultScalarFieldEnum = {
+  id: 'id',
+  warId: 'warId',
+  playerId: 'playerId',
+  playerName: 'playerName',
+  victory: 'victory',
+  damage: 'damage',
+  castleLifeAfter: 'castleLifeAfter',
+  archiveId: 'archiveId',
+  defenderIds: 'defenderIds',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.ClanWarRankingScalarFieldEnum = {
@@ -584,6 +607,7 @@ exports.Prisma.ClanWarRankingScalarFieldEnum = {
   castleDownStreak: 'castleDownStreak',
   totalPWin: 'totalPWin',
   totalPLost: 'totalPLost',
+  repelledAssaults: 'repelledAssaults',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -593,7 +617,9 @@ exports.Prisma.ClanEventScalarFieldEnum = {
   eventType: 'eventType',
   startDate: 'startDate',
   endDate: 'endDate',
-  config: 'config'
+  config: 'config',
+  closedAt: 'closedAt',
+  results: 'results'
 };
 
 exports.Prisma.ClanChampionshipRegistrationScalarFieldEnum = {
@@ -1076,6 +1102,8 @@ exports.LogType = exports.$Enums.LogType = {
   ClanWarCastleAttacked: 'ClanWarCastleAttacked',
   ClanWarCastleRepaired: 'ClanWarCastleRepaired',
   ClanWarResolved: 'ClanWarResolved',
+  ClanWarScouted: 'ClanWarScouted',
+  ClanWarEventClosed: 'ClanWarEventClosed',
   BypassGatheringGridUpdated: 'BypassGatheringGridUpdated'
 };
 
@@ -1224,6 +1252,7 @@ exports.Prisma.ModelName = {
   ClanCastleRepair: 'ClanCastleRepair',
   ClanJoinRequest: 'ClanJoinRequest',
   ClanWar: 'ClanWar',
+  ClanWarAssault: 'ClanWarAssault',
   ClanWarRanking: 'ClanWarRanking',
   ClanEvent: 'ClanEvent',
   ClanChampionshipRegistration: 'ClanChampionshipRegistration',

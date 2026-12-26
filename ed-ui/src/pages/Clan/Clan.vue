@@ -91,10 +91,15 @@ export default defineComponent({
 			clanStore: clanStore(),
 			isClanMember: false as boolean,
 			hasBannerEditRight: false as boolean,
-			war: false as boolean,
 			hasChampionship: false as boolean,
 			notFound: false as boolean
 		};
+	},
+	computed: {
+		/** The results of the last war stay readable for a few days. */
+		war(): boolean {
+			return !!this.clanStore.getWarEvent;
+		}
 	},
 	methods: {
 		async getClan(): Promise<void> {
@@ -129,7 +134,6 @@ export default defineComponent({
 	},
 	mounted(): void {
 		this.isClanMember = this.playerStore.clanId == Number(this.$route.params.id);
-		this.war = !!this.clanStore.clanEvent;
 	},
 	async created(): Promise<void> {
 		await this.getClan();
@@ -138,11 +142,12 @@ export default defineComponent({
 		await this.loadChampionship();
 	},
 	watch: {
-		// Reload page if player goes on another clan page
+		// Reload page if player goes on another clan page (a notification may open any of them, such as a war)
 		'$route.params.id': async function (to) {
-			if (to !== undefined && this.$route.name === 'Clan') {
+			if (to !== undefined && this.$route.matched.some(record => record.path === '/clan/:id')) {
 				await this.getClan();
 				this.isClanMember = this.playerStore.clanId == Number(this.$route.params.id);
+				if (!this.notFound) await this.getHasBannerEditRight();
 			}
 		}
 	}

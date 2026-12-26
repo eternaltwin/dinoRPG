@@ -111,6 +111,8 @@ export const LogType = {
   ClanWarCastleAttacked: 'ClanWarCastleAttacked',
   ClanWarCastleRepaired: 'ClanWarCastleRepaired',
   ClanWarResolved: 'ClanWarResolved',
+  ClanWarScouted: 'ClanWarScouted',
+  ClanWarEventClosed: 'ClanWarEventClosed',
   BypassGatheringGridUpdated: 'BypassGatheringGridUpdated'
 };
 

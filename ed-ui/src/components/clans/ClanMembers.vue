@@ -1,5 +1,12 @@
 <template>
 	<div class="wrapper">
+		<DZDisclaimer
+			v-if="rosterLockEnd && selfMember"
+			id="roster-locked"
+			round
+			content="clan.war.rosterLocked"
+			:params="{ date: rosterLockEnd }"
+		/>
 		<div class="requests-container" v-if="joinRequestsList && joinRequestsList.length > 0 && selfMember">
 			<table class="request-table">
 				<tbody>
@@ -23,6 +30,7 @@
 						<td>
 							<DZButton
 								class="accept"
+								:off="!!rosterLockEnd"
 								@click="acceptRequest(request.id)"
 								v-if="hasAcceptAndDenyRequestsRight && clanMembersList.length < maxMembers"
 							>
@@ -96,9 +104,11 @@
 							<img
 								:src="getImgURL('icons', 'small_delete')"
 								alt="exclude"
+								:class="{ locked: rosterLockEnd }"
+								:aria-disabled="rosterLockEnd ? true : undefined"
 								v-if="hasExcludeRight && !member.player?.leaderOf?.id"
 								@click="excludeMember(member.id)"
-								v-press
+								v-press="!rosterLockEnd"
 								v-tippy="{
 									content: $t('clansMembers.action.exclude'),
 									theme: 'small'
@@ -120,7 +130,14 @@
 				</tr>
 			</tbody>
 		</table>
-		<a class="button" @click="leaveClan()" v-press v-if="selfMember && !selfMember?.player?.leaderOf?.id">
+		<a
+			class="button"
+			:class="{ locked: rosterLockEnd }"
+			:aria-disabled="rosterLockEnd ? true : undefined"
+			@click="leaveClan()"
+			v-press="!rosterLockEnd"
+			v-if="selfMember && !selfMember?.player?.leaderOf?.id"
+		>
 			{{ $t('clansMembers.action.leave') }}
 		</a>
 	</div>
@@ -139,12 +156,14 @@ import { playerStore } from '../../store';
 import { errorHandler } from '../../utils/index.js';
 import { formatNumber } from '@drpg/core/utils/string';
 import DZButton from '../common/DZButton.vue';
+import { formatWarDate, isRosterLocked } from '../../utils/clanWar';
+import DZDisclaimer from '../common/DZDisclaimer.vue';
 import DZUser from '../common/DZUser.vue';
 import { clanStore } from '../../store/clanStore';
 
 export default defineComponent({
 	name: 'ClanMembers',
-	components: { DZUser, DZButton },
+	components: { DZDisclaimer, DZUser, DZButton },
 	data() {
 		return {
 			seasonalEventStore: useSeasonalEventStore(),
@@ -197,6 +216,7 @@ export default defineComponent({
 			}
 		},
 		async acceptRequest(id: number): Promise<void> {
+			if (this.rosterLockEnd) return;
 			try {
 				const newMember = await ClanService.acceptJoinClanRequest(id);
 				this.addClanMember(newMember);
@@ -216,6 +236,7 @@ export default defineComponent({
 			}
 		},
 		async excludeMember(id: number): Promise<void> {
+			if (this.rosterLockEnd) return;
 			const res: boolean = await this.$confirm({
 				message: this.$t('popup.excludeMember', {
 					name: this.clanMembersList.find(member => member.id === id)?.player.name
@@ -258,6 +279,7 @@ export default defineComponent({
 			}
 		},
 		async leaveClan() {
+			if (this.rosterLockEnd) return;
 			const res: boolean = await this.$confirm({
 				message: this.$t('popup.leaveClan'),
 				header: this.$t('popup.attention'),
@@ -293,6 +315,11 @@ export default defineComponent({
 	computed: {
 		eventInProgress(): boolean {
 			return this.seasonalEventStore.eventInProgress;
+		},
+		/** End of the war event when it freezes the members of this clan */
+		rosterLockEnd(): string | null {
+			const event = this.clanStore.getWarEvent;
+			return isRosterLocked(event, this.clanStore.getClan) ? formatWarDate(event.endDate, this.$i18n.locale) : null;
 		}
 	},
 	created() {
@@ -405,6 +432,10 @@ export default defineComponent({
 
 						img {
 							cursor: pointer;
+
+							&.locked {
+								cursor: not-allowed;
+							}
 						}
 					}
 				}
@@ -421,6 +452,11 @@ export default defineComponent({
 			}
 		}
 	}
+}
+
+.locked {
+	filter: grayscale(100%);
+	cursor: not-allowed;
 }
 
 .requests-container {

@@ -72,7 +72,11 @@ vi.mock('../../dao/rankingDao.js', () => ({ updateDinozCount: vi.fn(), updatePoi
 vi.mock('../../dao/secretDao.js', () => ({ getSpecificSecret: vi.fn() }));
 vi.mock('../../dao/trackingDao.js', () => ({ setSpecificStat: vi.fn() }));
 vi.mock('../../prisma.js', () => ({
-	prisma: { clanEvent: { findFirst: vi.fn() }, dinoz: { updateMany: vi.fn() } }
+	prisma: {
+		clanEvent: { findFirst: vi.fn() },
+		clanWar: { count: vi.fn() },
+		dinoz: { updateMany: vi.fn() }
+	}
 }));
 vi.mock('../../utils/rewarder.js', () => ({ rewarder: vi.fn() }));
 vi.mock('../../utils/server/safeSchedule.js', () => ({ scheduleJob: vi.fn() }));
@@ -415,20 +419,33 @@ describe('getAvailableActions', () => {
 		expect(result.some(a => a.name === Action.WAR_DEFEND)).toBe(true);
 	});
 
-	it('offers war attack when an attacking war targets the dinoz place', async () => {
+	it('offers war attack at the enemy castle, once the assaults have started', async () => {
 		vi.mocked(prisma.clanEvent.findFirst).mockResolvedValue({ id: 'w1' } as never);
 		const warPlayer = {
 			id: 'p1',
 			clan: {
 				castle: { placeId: 9, defender: [] },
-				attackingWars: [{ defender: { castle: { placeId: 1 } } }]
+				attackingWars: [{ id: 'war1', defender: { castle: { placeId: 1 } } }]
 			}
 		} as never;
-		const result = await getAvailableActions(
-			baseDinoz({ placeId: 1, fight: true, followers: [], leaderId: null }) as never,
-			warPlayer
-		);
-		expect(result.some(a => a.name === Action.WAR_ATTACK)).toBe(true);
+		const attacker = () => baseDinoz({ placeId: 1, fight: true, followers: [], leaderId: null }) as never;
+		vi.mocked(prisma.clanWar.count).mockResolvedValue(1 as never);
+		expect((await getAvailableActions(attacker(), warPlayer)).some(a => a.name === Action.WAR_ATTACK)).toBe(true);
+		const where = vi.mocked(prisma.clanWar.count).mock.calls[0][0]!.where;
+		expect(where).toMatchObject({ id: 'war1', winnerClanId: null, assaultsStartAt: { lte: expect.any(Date) } });
+		vi.mocked(prisma.clanWar.count).mockResolvedValue(0 as never);
+		expect((await getAvailableActions(attacker(), warPlayer)).some(a => a.name === Action.WAR_ATTACK)).toBe(false);
+	});
+
+	it('offers only to leave the castle to a defender, without event nor fight', async () => {
+		vi.mocked(prisma.clanEvent.findFirst).mockResolvedValue(null as never);
+		const defending = baseDinoz({
+			unavailableReason: UnavailableReason.defending,
+			fight: false,
+			followers: [{ id: 2, fight: false, remaining: 0, gather: false }]
+		});
+		const result = await getAvailableActions(defending as never, player());
+		expect(result.map(a => a.name)).toEqual([Action.WAR_REMOVE]);
 	});
 
 	it('offers a mission action when one is available', async () => {

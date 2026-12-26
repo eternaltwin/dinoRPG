@@ -4,6 +4,16 @@
 	"clanEvent": {
 		"overlap": "Un autre événement de clan est déjà en cours ou programmé."
 	},
+	"clanWarEvent": {
+		"rosterLocked": "La guerre des clans touche à sa fin : les membres de ce clan ne peuvent plus changer jusqu'à la fin de l'événement.",
+		"donationsClosed": "Vous ne pouvez donner des ingrédients à votre clan que pendant une guerre des clans.",
+		"noPlaces": "Sélectionnez au moins un lieu de guerre valide.",
+		"invalidDates": "La date de début ou la durée n'est pas valide, ou l'événement serait déjà terminé.",
+		"invalidReward": "Cette récompense n'est pas une récompense de guerre des clans.",
+		"invalidSetting": "Réglage {{setting}} invalide : il faut un nombre entier entre {{min}} et {{max}}.",
+		"rebuildLifeTooHigh": "La vie d'un château reconstruit ne peut pas dépasser celle d'un château neuf ({{max}}).",
+		"tooShort": "L'événement est trop court : une guerre dure {{hours}} heures, préparation comprise."
+	},
 	"clanChampionship": {
 		"notMonday": "Le championnat doit commencer un lundi.",
 		"noActive": "Aucun championnat des clans en cours.",
@@ -107,7 +117,17 @@
 		"sameClan": "Vous ne pouvez pas déclarer la guerre à votre propre clan.",
 		"castleAlreadyBuilt": "Le château de votre clan est déjà construit.",
 		"notInDefense": "Ce Dinoz ne fait pas partie de la défense du château.",
-		"outdatedDefense": "Défense obsolète"
+		"outdatedDefense": "Défense obsolète",
+		"noEvent": "Aucune guerre de clans n'est en cours.",
+		"tooLate": "Il est trop tard pour déclarer une guerre : elle ne se terminerait pas avant la fin de l'événement.",
+		"alreadyAtWar": "Votre clan mène déjà une attaque.",
+		"truce": "Ce clan vient de reconstruire son château : il est protégé par une trêve pendant encore {{hours}} h.",
+		"assaultsNotStarted": "Votre clan se prépare encore : les assauts commencent dans moins de {{hours}} h.",
+		"newMember": "Vous venez de rejoindre ce clan : vous pourrez attaquer pour lui dans moins de {{hours}} h.",
+		"warNotFound": "Cette guerre n'existe pas.",
+		"notEnoughIngredientsForCastle": "Ce château coûte {{cost}} :gold:, votre clan n'a pas assez de trésorerie pour le construire.",
+		"notEnoughIngredientsForScout": "Envoyer des éclaireurs coûte {{cost}} :gold:, votre clan n'a pas assez de trésorerie.",
+		"nothingToScout": "Vos éclaireurs ne peuvent plus réduire les recherches."
 	},
 	"error": {
 		"notYourDinoz": "Ce Dinoz n'est pas le vôtre.",

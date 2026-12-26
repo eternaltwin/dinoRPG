@@ -64,7 +64,10 @@ vi.mock('../../dao/playerIngredientDao.js', () => ({
 	decreaseIngredientQuantity: vi.fn(),
 	getAllIngredientsDataRequest: vi.fn()
 }));
-vi.mock('../../dao/dinozDao.js', () => ({ updateDinoz: vi.fn() }));
+vi.mock('../../business/clanEventService.js', () => ({
+	findActiveWarEvent: vi.fn(),
+	isClanRosterLockedByWar: vi.fn()
+}));
 vi.mock('../../utils/server/translate.js', () => ({ default: (k: string) => k }));
 vi.mock('../../context.js', () => ({ LOGGER: { error: vi.fn(), log: vi.fn() } }));
 vi.mock('../../business/playerService.js', () => ({
@@ -73,7 +76,7 @@ vi.mock('../../business/playerService.js', () => ({
 	isPlayerLeaderOfClan: vi.fn()
 }));
 vi.mock('../../prisma.js', () => ({
-	prisma: { clanCastle: { findUnique: vi.fn() }, clanMember: { findUnique: vi.fn() }, clanHistory: { create: vi.fn() } }
+	prisma: { clanMember: { findUnique: vi.fn() }, clanHistory: { create: vi.fn() } }
 }));
 vi.mock('../../business/clanChampionshipMatchService.js', () => ({ removePlayerFromBoards: vi.fn() }));
 vi.mock('../../business/serverEventService.js', () => ({ kickPlayerFromWsChannels: vi.fn() }));
@@ -89,7 +92,7 @@ import { getAllIngredientsDataRequest } from '../../dao/playerIngredientDao.js';
 import { prisma } from '../../prisma.js';
 import { LOGGER } from '../../context.js';
 import { removePlayerFromBoards } from '../../business/clanChampionshipMatchService.js';
-import { updateDinoz } from '../../dao/dinozDao.js';
+import { findActiveWarEvent, isClanRosterLockedByWar } from '../../business/clanEventService.js';
 import { canCreateClan, canJoinClan, isPlayerLeaderOfClan } from '../../business/playerService.js';
 import * as svc from '../../business/clanService.js';
 
@@ -102,6 +105,8 @@ beforeEach(() => {
 	vi.mocked(playerDao.auth).mockResolvedValue(auth as never);
 	vi.mocked(clansDao.playerHasRightRequest).mockResolvedValue(true as never);
 	vi.mocked(currentEvents).mockReturnValue([{ name: 'evt', season: 2026 }] as never);
+	vi.mocked(isClanRosterLockedByWar).mockResolvedValue(false);
+	vi.mocked(findActiveWarEvent).mockResolvedValue({ id: 'war' } as never);
 });
 
 describe('listing & search', () => {
@@ -310,12 +315,11 @@ describe('deleteClan', () => {
 		await expect(svc.deleteClan(req({ id: '3' }))).rejects.toThrow('clanChampionship.registeredNoDelete');
 		expect(clansDao.deleteClanRequest).not.toHaveBeenCalled();
 	});
-	it('deletes when leader, freeing defenders', async () => {
+	it('deletes when leader', async () => {
 		vi.mocked(isPlayerLeaderOfClan).mockResolvedValue(true as never);
 		vi.mocked(isClanInActiveChampionship).mockResolvedValue(false as never);
-		vi.mocked(prisma.clanCastle.findUnique).mockResolvedValue({ defenseOrder: [10, 11] } as never);
 		expect(await svc.deleteClan(req({ id: '3' }))).toBe(3);
-		expect(updateDinoz).toHaveBeenCalledTimes(2);
+		expect(clansDao.deleteClanRequest).toHaveBeenCalledWith(3);
 	});
 	it('throws when not leader', async () => {
 		vi.mocked(isPlayerLeaderOfClan).mockResolvedValue(false as never);
@@ -441,7 +445,52 @@ describe('pages, leave, banner, messages, history', () => {
 	});
 });
 
+describe('roster locked by the end of a war event', () => {
+	beforeEach(() => {
+		vi.mocked(isClanRosterLockedByWar).mockResolvedValue(true);
+		vi.mocked(canJoinClan).mockResolvedValue(true as never);
+		vi.mocked(isPlayerLeaderOfClan).mockResolvedValue(true as never);
+		vi.mocked(clansDao.clanJoinRequest).mockResolvedValue({
+			clanId: 4,
+			playerId: 'joiner',
+			clan: { _count: { members: 1 } }
+		} as never);
+	});
+
+	it('refuses a request before taking any money', async () => {
+		await expect(svc.joinClan(req({ id: '4' }))).rejects.toThrow('clanWarEvent.rosterLocked');
+		expect(isClanRosterLockedByWar).toHaveBeenCalledWith(4);
+		expect(playerDao.removeMoney).not.toHaveBeenCalled();
+		expect(clansDao.joinClanRequest).not.toHaveBeenCalled();
+	});
+	it('refuses an acceptance, on the clan of the request', async () => {
+		await expect(svc.acceptJoinRequest(req({ id: '1' }))).rejects.toThrow('clanWarEvent.rosterLocked');
+		expect(isClanRosterLockedByWar).toHaveBeenCalledWith(4);
+		expect(clansDao.acceptPlayerJoinRequest).not.toHaveBeenCalled();
+	});
+	it('refuses an exclusion, a departure and a deletion', async () => {
+		await expect(svc.excludeClanMember(req({ id: '2', clanId: '4' }))).rejects.toThrow('clanWarEvent.rosterLocked');
+		await expect(svc.leaveClanSelf(req())).rejects.toThrow('clanWarEvent.rosterLocked');
+		await expect(svc.deleteClan(req({ id: '4' }))).rejects.toThrow('clanWarEvent.rosterLocked');
+		expect(clansDao.excludeClanMemberRequest).not.toHaveBeenCalled();
+		expect(clansDao.leaveClanSelfRequest).not.toHaveBeenCalled();
+		expect(clansDao.deleteClanRequest).not.toHaveBeenCalled();
+	});
+	it('still lets a request be denied', async () => {
+		vi.mocked(clansDao.denyPlayerJoinRequest).mockResolvedValue({ id: 1 } as never);
+		await expect(svc.denyJoinRequest(req({ id: '1' }))).resolves.toEqual({ id: 1 });
+	});
+});
+
 describe('ingredients & treasure', () => {
+	it('giveClanIngredients is refused outside a war event', async () => {
+		vi.mocked(clansDao.getClanMembersListRequest).mockResolvedValue([{ player: { id: 'p1' } }] as never);
+		vi.mocked(findActiveWarEvent).mockResolvedValue(null);
+		await expect(
+			svc.giveClanIngredients(req({ id: '1' }, { ingredients: [{ itemId: 1, quantity: 5 }] }))
+		).rejects.toThrow('clanWarEvent.donationsClosed');
+		expect(clansDao.donateIngredientsToClan).not.toHaveBeenCalled();
+	});
 	it('giveClanIngredients donates valid ingredients in one transaction', async () => {
 		vi.mocked(clansDao.getClanMembersListRequest).mockResolvedValue([{ player: { id: 'p1' } }] as never);
 		vi.mocked(clansDao.donateIngredientsToClan).mockResolvedValue(true);

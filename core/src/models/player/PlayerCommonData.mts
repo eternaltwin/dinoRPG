@@ -1,3 +1,4 @@
+import type { WarEventState } from '../../returnTypes/ClanWar.mjs';
 import { DinozFiche } from '../dinoz/DinozFiche.mjs';
 import { PlayerOptions } from './PlayerOptions.mjs';
 import { Notification } from '../notifications/notification.mjs';
@@ -10,7 +11,7 @@ export interface PlayerCommonData {
 	id: string;
 	name: string;
 	clanId: number | undefined;
-	clanEvent?: { id: string; endDate: Date };
+	clanEvent?: WarEventState;
 	playerOptions: PlayerOptions;
 	role: AdminRole;
 	priest: boolean;

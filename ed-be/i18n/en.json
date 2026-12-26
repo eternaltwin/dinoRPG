@@ -4,6 +4,16 @@
 	"clanEvent": {
 		"overlap": "Another clan event is already ongoing or scheduled."
 	},
+	"clanWarEvent": {
+		"rosterLocked": "The clan war is coming to an end: the members of this clan can no longer change until the event is over.",
+		"donationsClosed": "You can only give ingredients to your clan during a clan war.",
+		"noPlaces": "Select at least one valid war place.",
+		"invalidDates": "The start date or the duration is invalid, or the event would already be over.",
+		"invalidReward": "This reward is not a clan war reward.",
+		"invalidSetting": "Invalid setting {{setting}}: it must be a whole number between {{min}} and {{max}}.",
+		"rebuildLifeTooHigh": "The life of a rebuilt castle cannot exceed that of a new castle ({{max}}).",
+		"tooShort": "The event is too short: a war lasts {{hours}} hours, preparation included."
+	},
 	"clanChampionship": {
 		"notMonday": "The championship must start on a Monday.",
 		"noActive": "There is no active clan championship.",
@@ -107,7 +117,17 @@
 		"sameClan": "You cannot declare war to your own clan.",
 		"castleAlreadyBuilt": "The castle of your clan is already built.",
 		"notInDefense": "This Dinoz is not part of the castle's defense.",
-		"outdatedDefense": "Obsolete Defense"
+		"outdatedDefense": "Obsolete Defense",
+		"noEvent": "No clan war is in progress.",
+		"tooLate": "It is too late to declare a war: it would not end before the event does.",
+		"alreadyAtWar": "Your clan is already leading an attack.",
+		"truce": "This clan has just rebuilt its castle: a truce protects it for another {{hours}} h.",
+		"assaultsNotStarted": "Your clan is still preparing: the assaults start in less than {{hours}} h.",
+		"newMember": "You have just joined this clan: you can attack for it in less than {{hours}} h.",
+		"warNotFound": "This war does not exist.",
+		"notEnoughIngredientsForCastle": "This castle costs {{cost}} :gold:, your clan does not have enough treasury to build it.",
+		"notEnoughIngredientsForScout": "Sending scouts costs {{cost}} :gold:, your clan does not have enough treasury.",
+		"nothingToScout": "Your scouts cannot narrow the search any further."
 	},
 	"error": {
 		"notYourDinoz": "This Dinoz is not yours.",

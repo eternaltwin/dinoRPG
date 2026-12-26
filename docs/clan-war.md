@@ -1,354 +1,468 @@
 # Clan Event War — Developer Reference
 
-A maintainer's guide to the **clan event war**: how it is started, the full lifecycle of a
-war, the data model behind it, the REST surface, and the tunable constants and formulas.
+A maintainer's guide to the **clan event war**: the lifecycle of an event and of a war, the data
+model, the REST surface, the settings and formulas, and what happens at a restart.
 
-> **Scope.** This document covers the `war` event type. A second `mana_war` event type
-> exists in the schema (`ClanEventType`) but is not implemented in the war business logic
-> and is out of scope here.
+> **Scope.** The admin form only creates `war` events. `mana_war` (`ClanEventType`) has no rules of its own:
+> `WAR_EVENT_TYPES` makes the code below treat an existing one as a war event.
+
+The player version of the rules is the help page `ed-ui/src/i18n/helpPages/{fr,en,de,es}/18-gdc.md`. It
+quotes the default numbers: update the 4 files when a default of [§5](#5-settings-and-constants) changes.
 
 ---
 
 ## 1. Overview
 
-The event war is a **time-boxed, clan-vs-clan event**. During an active event, clans:
-
-1. **Build a castle** in a random war zone.
-2. **Declare wars** against rival clans (paid in clan ingredients).
-3. **Defend** their own castle with a line of stationed dinoz, and **attack** enemy castles.
-4. **Repair** their castle over time.
-5. Accumulate **reputation**, which drives the event ranking and reward tier.
-
-A war is won by the **attacker** if it destroys the defender's castle before the war timer
-expires; otherwise the **defender** wins (by surviving the timer or by the attacker
-forfeiting).
+During a time-boxed event, clans build a castle at a secret place, declare wars paid in ingredients, defend
+their castle with a line of dinoz, assault and scout the enemy castles, and earn **reputation**, which gives
+the final ranking and the rewards. Castles, defenders, places and rankings belong to one event; only the clan
+treasure is kept from one event to the next.
 
 ### Layers
 
-The feature follows the standard backend layering described in the root `CLAUDE.md`:
-
 ```
-routes/clan.war.routes.ts        REST endpoints under /api/v1/clan/war
-  → business/clanWar.ts          all war mechanics (the spine of the feature)
-      → dao/clansDao.ts          war-aware Prisma queries
-          → Prisma → PostgreSQL
+routes/clan.war.routes.ts            REST endpoints under /api/v1/clan/war
+  → business/clanWar.ts              entry point: re-exports, boot, war status, forfeit
+      → business/clanWar*.ts         one file per subject (below)
+          → dao/clanWarDao.ts        locks, treasure, castle life, rankings
+              → Prisma → PostgreSQL
 ```
 
-Supporting pieces:
+Backend files, in `ed-be/src/`:
 
-| Concern                        | File                                                                                    |
-| ------------------------------ | --------------------------------------------------------------------------------------- |
-| Event creation / config        | `ed-be/src/business/adminService.ts` (`startClanWarEvent`)                              |
-| Reputation power math          | `ed-be/src/utils/warCalculation.ts`                                                     |
-| Cost math (shared FE/BE)       | `core/src/models/clan/warCalculation.mts`                                               |
-| Constants & types              | `core/src/models/clan/clanWar.mts`, `core/src/models/clan/clanEventConfig.mts`          |
-| War expiry / repair scheduling | `node-schedule` jobs in `clanWar.ts`; rescheduled on boot via `scheduleWarExpiration()` |
+| File                                | Content                                                                                                                                                  |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `business/clanWar.ts`               | `scheduleWarExpiration`, `warStatus`, `forfeitWar`; re-exports the functions the routes use                                                              |
+| `business/clanWarEvent.ts`          | `eventState` (for the front), `currentWar` (active event or error), `parseWarEvent` (config + settings)                                                  |
+| `business/clanWarCastle.ts`         | `buildClanCastle` (build and rebuild), `castleStatus`, `addDefender`, `removeDefender`, `updateDefenseOrder`, `getSortedDefenders`                       |
+| `business/clanWarDeclaration.ts`    | `declareWar`, `previewWar`, `findDeclareWarBlocker` (same checks for both), `computeDeclarationStakes`                                                   |
+| `business/clanWarAssault.ts`        | `attackCastle`, `computeDefenderTeam`, alerts to the defenders                                                                                           |
+| `business/clanWarDetails.ts`        | `getWarDetails`, `scoutWar`                                                                                                                              |
+| `business/clanWarRepair.ts`         | `repairCastle`, `applyRepairTick`, `resumeRepairs`                                                                                                       |
+| `business/clanWarResolution.ts`     | `resolveClanWar`, `resolveDestroyedCastle`, `closeEventWars`, `scheduleWarJobs`, `alertWarEnding`, `announceResolution`                                  |
+| `business/clanWarClosureService.ts` | End of an event: `closeWarEvent`, `closeEndedWarEvents`, `scheduleClosureOfWarEvent`, `scheduleWarEventClosure`                                          |
+| `business/clanWarHallService.ts`    | `computeWarHall`, `getWarHall`, `getClanWarTitles`, `getWarRewards`                                                                                      |
+| `business/clanEventService.ts`      | `findActiveWarEvent`, `findVisibleWarEvent`, `isClanRosterLockedByWar`                                                                                   |
+| `business/rewardPayoutService.ts`   | Payment of epic rewards, shared with the clan championship                                                                                               |
+| `business/clanService.ts`           | Roster lock (`assertRosterNotLocked`) and closed donations (`giveClanIngredients`)                                                                       |
+| `business/adminService.ts`          | `startClanWarEvent`: creation of an event                                                                                                                |
+| `business/dinozService.ts`          | `getAvailableActions`: `WAR_DEFEND`, `WAR_REMOVE`, `WAR_ATTACK`                                                                                          |
+| `cron/clanWarProspector.ts`         | `prospector`, `scheduleProspector`                                                                                                                       |
+| `dao/clanWarDao.ts`                 | `lockCastles`, `lockWar`, `lockOpenWarsAgainst`, `lockClan`, `changeCastleLife`, `consumeTreasure`, `refundTreasure`, `getLockedRankings`, `saveRanking` |
+| `dao/clansDao.ts`                   | `WAR_RANKING_ORDER`, `getRankingWarClansRequest`, `getWarHistory`, release of the defenders of a leaving member                                          |
+| `utils/warCalculation.ts`           | Pure functions: reputation, points, shares, refund, Prospector, repair tick, scouts                                                                      |
+
+Shared with the front, in `core/src/`: `models/clan/clanWarSettings.mts` (settings, defaults, bounds),
+`models/clan/clanWar.mts` (constants, damage, repair presets, `ClanWarAlert`),
+`models/clan/warCalculation.mts` (costs), `models/clan/clanEventConfig.mts` and `returnTypes/ClanWar.mts`
+(every API type).
+
+### Concurrency
+
+Every write of a war happens in a transaction (`WAR_TRANSACTION`) that first locks the rows it depends on,
+**always in this order**: castles, wars, clans, rankings. Keep it, or two transactions may deadlock. Read a row
+after its lock, not before. Castle life only changes through `changeCastleLife`, an SQL update bounded between 0
+and `maxLife`. Notifications, history and jobs come after the commit.
 
 ---
 
-## 2. Lifecycle
+## 2. Lifecycle of an event
 
-Each phase below names the controlling function in `ed-be/src/business/clanWar.ts` unless
-stated otherwise.
+### 2.1 Creation
 
-### 2.1 Event start
-
-`startClanWarEvent()` in `adminService.ts` creates a `ClanEvent` row. The admin form
-supplies a start date, a `duration` in **weeks**, the list of war `places`, and the three
-reward tiers. The event's `config` column stores a serialized `ClanEventConfig`
-(`core/src/models/clan/clanEventConfig.mts`):
+`startClanWarEvent()` takes an `EventForm`: start date, `duration` in **weeks**, places, one nullable reward per
+tier, and optional `settings`. It refuses an event that is over, without a valid war place (`placeList[…].warPlace`),
+with a reward that is not of type `RewardType.WAR`, with a setting out of its bounds, with `castleRebuildLife` above
+`castleLife`, too short for a single war, or overlapping another clan event. `ClanEvent.config` holds a serialized
+`ClanWarEventConfig`:
 
 ```ts
-type ClanEventConfig = {
-	eventType: ClanEventType.war;
-	rewards: { winner; podium; participant }; // Reward enum ids
-	fight: { attackTime: 100; defenderTotal: 100; defenderActiveMax: 50 };
-	warPlaces: PlaceEnum[]; // where castles may spawn
-	swampEnable: boolean;
+type ClanWarEventConfig = {
+	eventType: ClanEventType.war | ClanEventType.mana_war;
+	rewards: { winner; podium; participant }; // Reward or null
+	fight: { defenderActiveMax: 50 };
+	warPlaces: PlaceEnum[]; // where castles may appear
+	settings?: Partial<ClanWarSettings>;
 };
 ```
 
-`eventState()` exposes whether an event is currently ongoing (id + end date) and is what the
-frontend polls to decide whether to show the war UI.
+Never read `config.settings` directly: `getClanWarSettings(config)` adds the defaults, also for the events created
+before the settings existed.
 
-### 2.2 Castle build
+### 2.2 Active, visible, closed
 
-`buildClanCastle()` — requires `ClanMemberRight.CLAN_BUILD_CASTLE`.
+- **Active** (`findActiveWarEvent`): `startDate <= now < endDate` and `closedAt` is null. Required by every action of the
+  war.
+- **Visible** (`findVisibleWarEvent`): the active event, else the last closed one, for `RESULT_VISIBLE_DAYS` (7) after its
+  `endDate`. Used by `eventState`, the war ranking and the reputation shown on the clan pages.
+- **Closed**: `closedAt` is set. It is written once, by the closure.
 
-- Castle `placeId` is a **random pick** from `config.warPlaces`.
-- **First build only**: the clan's ingredients and `treasureValue` are reset to 0.
-- A castle cannot be (re)built while one already exists with `currentLife > 0`.
-- Seeds a `ClanWarRanking` row (reputation `100`) for the clan/event if absent.
-- History: `CASTLE_BUILD` or `CASTLE_REBUILD`.
+### 2.3 Roster lock and new members
 
-### 2.3 Declare war
+- During the last `rosterLockDays` of the event, and until its closure, nobody can join (request or acceptance), leave, be
+  excluded from, or delete a clan that has a `ClanWarRanking` in this event (`isClanRosterLockedByWar`). A request can
+  still be denied or canceled. The reason: the closure pays the members of that moment.
+- A member can assault only `newMemberHours` after `ClanMember.dateJoin`. They can defend at once.
 
-`declareWar()` — requires `ClanMemberRight.WAR_OFFICER`.
+### 2.4 Donations
 
-- Both attacker and defender must have a standing castle (`currentLife > 0`).
-- An attacker may only run **one** war at a time; a defender has a cap on simultaneous
-  incoming attacks.
-- Cost is computed by `computeWarCost(reputation, ingredients)` and consumed from the clan
-  treasury, **cheapest ingredients first** (see [§5](#5-constants--formulas)).
-- War duration is **2 days** — `dayjs().add(2, 'day')`, hardcoded at `clanWar.ts:205`
-  (a known magic number; not driven by config).
-- The transaction runs at `Serializable` isolation; a concurrent declare collision
-  (Prisma `P2034`) is surfaced as `ExpectedError('alreadyAtWar')`.
-- Schedules `resolveClanWar` for `endsAt` (job key `war_<warId>`).
-- History: `WAR_START` (attacker) / `WAR_ATTACKED` (defender); notifies clan members.
+`giveClanIngredients()` refuses donations unless a war event is active: the treasure only serves the war.
 
-### 2.4 Defense management
+### 2.5 Closure and payment
 
-- `addDefender()` — stations an owned, alive dinoz that is **at the castle's place**. Capped
-  at `config.fight.defenderActiveMax` (50). The dinoz gets `unavailableReason = defending`
-  and is appended to `defenseOrder[]`.
-- `removeDefender()` — un-stations a dinoz and clears its `unavailableReason`.
-- `updateDefenseOrder()` — reorders `defenseOrder[]`; requires `WAR_OFFICER`.
-- `castleStatus()` — returns HP, defender list, and in-progress repairs.
+`closeWarEvent(eventId)` runs one second after `endDate`:
 
-### 2.5 Castle attack
+1. `closeEventWars(eventId)` resolves every war still open with `endReason: eventClosed` (the defender wins, usual points).
+2. One transaction, under a `FOR UPDATE` lock of the event, stops if `closedAt` is set, the event is not over, or a war is
+   still open. It then:
+   - computes the hall of fame (`computeWarHall`), whose ranking is final;
+   - pays the epic rewards to the current members of each ranked clan. Tiers are **exclusive**: rank 1 `winner`, ranks 2 and
+     3 `podium`, the others `participant`. A reward already owned is not given twice;
+   - frees every defender and deletes every castle. If another war event is already active (a very late closure), the castles
+     are kept and an error is logged;
+   - sets `closedAt` and `results`, and writes the `ClanWarEventClosed` log.
+3. After the commit, players are notified and the announced rewards enter the pantheon.
 
-`attackCastle()` — the attacker leads a team of its own dinoz located at the enemy castle.
+A failure rolls everything back, is reported on Discord and tried again 10 minutes later (`war_event_closure_retry`).
 
-- The defending team is chosen by `computeDefenderTeam()`: it walks `defenseOrder[]` adding
-  defenders until their combined level **≥** the attacker team level, **max 6** defenders;
-  a dinoz with `Skill.BRAVE` counts as **2×** its level. Dead defenders are skipped/removed.
-- The fight runs through `calculateFightBetweenPlayers` with `CLAN_WAR_PVP_RULES`.
-- **Damage applies on attacker victory only**: each surviving attacker deals
-  `max(1, ceil(level / 6))`, capped at the castle's remaining HP.
-- If castle HP reaches **0**: `isCastleDestroyed = true` and the war resolves immediately.
-- Attackers enter a cooldown (`unavailableReason = restingAttack`) cleared after
-  `RESTING_ATTACK_TIMER` (10 min) via a scheduled job.
-- XP is awarded to attackers; defenders earn XP only when the attack is repelled.
+> **Never clear `closedAt`.** It is the only guard of the payment. The migration `20261226120000_clan_war_rework` set it on the
+> events already over, whose rewards were given by hand; it also closed their open wars and deleted their castles.
 
-### 2.6 Repairs
+### 2.6 Hall of fame
 
-`repairCastle()` — requires `WAR_OFFICER`; castle must satisfy `0 < currentLife < maxLife`.
-
-- Parameters: `hpPerTick` (1–10), `frequency` (`RepairFrequency`: 1/5/15/30 min),
-  `ticks` (1–`REPAIR_MAX_TICKS`).
-- Cost from `computeRepairCost(...)` (cheapest ingredients first).
-- A cron job (`*/<frequency> * * * *`, key `repair_<repairId>`) applies HP each tick,
-  incrementing `appliedTicks`. It stops when ticks are exhausted, the castle is destroyed,
-  or HP is full.
-- Caps: at most `REPAIR_MAX_STACK` (2) concurrent repairs; total restored HP per repair is
-  capped at `REPAIR_MAX_HP` (75).
-
-### 2.7 Resolution
-
-`resolveClanWar(warId, forfeit?)` — triggered by castle destruction, timer expiry, or
-`forfeitWar()`.
-
-Winner:
-
-| Trigger           | Winner   |
-| ----------------- | -------- |
-| Castle destroyed  | Attacker |
-| Timer expired     | Defender |
-| Attacker forfeits | Defender |
-
-- `computeWarRankingUpdates()` (`utils/warCalculation.ts`) builds the per-clan ranking deltas —
-  new `totalPWin`/`totalPLost`, `downtimeCount`, and recomputed `reputation` — and
-  `updateWarRankings()` (`dao/clansDao.ts`) persists them in a typed Prisma transaction
-  (see [§5](#5-constants--formulas)).
-- **Stolen wars**: if a castle is destroyed, every other unresolved war where that clan was
-  the defender is auto-resolved in the defender's favor, the attackers are notified
-  (`WAR_STOLEN`), and their scheduled jobs are cancelled.
-- History: `WAR_WON` / `WAR_LOSED` / `WAR_DEFENDED` / `WAR_LOSE` / `WAR_FORFEIT`; clan members
-  notified.
-- On server boot, `scheduleWarExpiration()` reschedules resolution jobs for any wars still
-  open.
+`ClanEvent.results` is the JSON text of a `WarHallOfFame`: final ranking (`WAR_RANKING_ORDER`: reputation, then `totalPWin`,
+then clan id), longest siege, biggest assault, best attacker, best defender, totals. Names are snapshots. For the events
+closed without `results`, it is computed at each read, without the records (they have no assault row). The longest siege only
+considers wars that were assaulted and ended by `expiration` or `eventClosed`. `getClanWarTitles` gives the ranks 1 to 3 of a
+clan.
 
 ---
 
-### 2.8 The Prospector
+## 3. Lifecycle of a war
 
-`prospector()` (`ed-be/src/cron/clanWarProspector.ts`) is a recurring upkeep visit that runs
-**twice a day at random times** — once in a morning window, once in an evening window — and only
-while a war event is active (it no-ops when `eventState()` returns nothing). Per visit, for every
-`ClanWarRanking` row of the active event (joined to its clan's castle):
+### 3.1 Castle
 
-- **Castle standing** (`currentLife > 0`): `castleStandingStreak += 1`, `castleDownStreak = 0`,
-  and an escalating reward is added to `totalPWin`.
-- **Castle destroyed** (`currentLife <= 0`): `castleDownStreak += 1`, `castleStandingStreak = 0`,
-  and (after a short grace window) an escalating penalty is added to `totalPLost`.
-- `reputation` is recomputed with the **unchanged** `computeReputation()` (see
-  [§5](#5-constants--formulas)). `downtimeCount` is **not** touched — it is owned by resolution,
-  and `applyProspectorUpdates()` deliberately omits it to avoid clobbering a concurrent
-  `updateWarRankings()`.
+`buildClanCastle()` requires `CLAN_BUILD_CASTLE` and no standing castle. It creates the `ClanWarRanking` of the clan
+(reputation 100) when missing.
 
-The reward/penalty math is `computeProspectorUpdate()` (`utils/warCalculation.ts`); reads/writes
-go through `getProspectorRankings()` / `applyProspectorUpdates()` (`dao/clansDao.ts`). Affected
-clan members receive a real-time SSE `CLAN_PROSPECTOR` toast (see [§7](#7-observability)).
+|              | First castle                     | Rebuild (castle at 0)                                                             |
+| ------------ | -------------------------------- | --------------------------------------------------------------------------------- |
+| Cost         | `castleBuildCost`                | `castleRebuildCost`                                                               |
+| Life         | `castleLife` / `castleLife`      | `castleRebuildLife` / `castleLife`                                                |
+| Place        | random in `warPlaces`            | random, different from the old one when possible                                  |
+| Also         | the rest of the treasure is kept | truce (`protectedUntil`), `alertsSent` emptied, defenders freed, repairs finished |
+| Clan history | `CASTLE_BUILD`                   | `CASTLE_REBUILD`                                                                  |
 
-Scheduling reuses the self-rescheduling `node-schedule` + `ServerState` pattern: each visit
-persists its next time in `ServerState[prospector]` and re-arms via `scheduleJob`. On boot
-`scheduleProspector()` (registered in `server.ts`) runs it immediately if the stored visit is
-missing or overdue, otherwise reschedules for the stored time.
+The place of a castle is a secret of its clan: no response may give it to anyone else.
+
+### 3.2 Declaration
+
+`declareWar()` and `previewWar()` share `loadDeclaration()` and `findDeclareWarBlocker()`. The first blocker wins, in the
+order of `DeclareWarBlocker`: `noEvent`, `noClan`, `sameClan`, `noRight` (`WAR_OFFICER`), `tooLate`, `noCastle`, `alreadyAtWar`
+(one attack at a time), `noCastleOpponent`, `truce`, `defenderAlreadyUnderAttack` (`MAX_SIMULTANEOUS_ATTACKERS`),
+`notEnoughIngredients`.
+
+- `assaultsStartAt = now + preparationHours`, `endsAt = assaultsStartAt + warHours`. `tooLate` means after
+  `lastDeclarationDate(endDate)`, so that a war ends before its event.
+- `ClanWar.cost` stores the value really taken, for the refund.
+- The attacker loses its own truce.
+- Jobs: `war_<id>` and `war_ending_<id>`. History and notifications: `WAR_START` / `WAR_ATTACKED`.
+
+### 3.3 Scouts
+
+`scoutWar()` — a `WAR_OFFICER` of the attacking clan, while the war is open (preparation included), pays `scoutCost`.
+`pickScoutedPlaces()` adds up to `SCOUT_ELIMINATED_PLACES` wrong places to `ClanWar.scoutedPlaces`, always leaving
+`SCOUT_MIN_CANDIDATES` candidates. `getWarDetails()` sends `scouting` to the members of the attacking clan only, and the
+clan queries omit `scoutedPlaces`.
+
+### 3.4 Defence
+
+- `addDefender()` — an alive and available dinoz of the player, at the place of a standing castle, within
+  `fight.defenderActiveMax`. It becomes `unavailableReason = defending` and goes to the end of `defenseOrder`.
+- `removeDefender()` — works even without an active event, a castle or a clan, so that no dinoz stays stuck.
+- `updateDefenseOrder()` — `WAR_OFFICER`. The client sends the order it knew; a different one gives a 409.
+- A member who leaves or is excluded takes their defenders out.
+
+### 3.5 Assault
+
+`attackCastle()` — the leading dinoz and its followers, at the place of the enemy castle, both castles standing, after
+`assaultsStartAt`, player not a new member. The `WAR_ATTACK` action follows the same dates, so it is **not** shown during the
+preparation.
+
+1. The team is engaged once: `fight` is spent and `unavailableReason = restingAttack`, freed after `RESTING_ATTACK_TIMER` by
+   the job `restingAttack_<dinozId>`.
+2. `computeDefenderTeam()` takes the defenders in the order of the line until their total level reaches the one of the
+   team, 6 at most.
+3. The fight uses `CLAN_WAR_PVP_RULES`.
+4. Victory: `computeAssaultDamage()`, limited by `maxAssaultDamage` and the life left. `splitAssaultDamage()` spreads the
+   applied damage between the survivors in the animation.
+5. Defeat: `repelledAssaults + 1` for the defending clan, for the first `MAX_REPELLED_POINTS_PER_WAR` of the war.
+6. Xp: attackers when they win; defenders in full when they repel, times `DEFEATED_DEFENDER_XP_FACTOR` when beaten. Nothing for
+   a fighter that escaped. A dead defender leaves the castle.
+7. A `ClanWarAssault` row is written in all cases.
+8. Castle at 0: `resolveDestroyedCastle()` in the same transaction.
+
+Alerts to the defending clan: `FIRST_ASSAULT`, and `CASTLE_LIFE` when the life passes under a value of
+`CASTLE_ALERT_THRESHOLDS` (once each per castle; several at once make a single alert, for the lowest). None of them is sent
+for the assault that destroys the castle.
+
+### 3.6 Repairs
+
+`repairCastle()` — `WAR_OFFICER`, `0 < currentLife < maxLife`, at most `REPAIR_MAX_STACK` repairs in progress. `hpPerTick` 1
+to 10, `frequency` in `RepairFrequency`, `tick` 1 to `REPAIR_MAX_TICKS`. Only the useful ticks (`usefulRepairTicks`) are stored
+and billed. The front offers `REPAIR_PRESETS`, and these fields as advanced settings.
+
+The job `repair_<id>` (`*/<frequency> * * * *`) calls `applyRepairTick()`, which reads `appliedTicks` in the database.
+**In progress = `finishedAt` is null.** `finishedAt` is set when the ticks are done, `REPAIR_MAX_HP` is reached, the castle is full,
+destroyed or rebuilt. A deleted castle takes its repairs with it.
+
+### 3.7 Resolution
+
+| `endReason`       | Trigger                                      | `winnerClanId` |
+| ----------------- | -------------------------------------------- | -------------- |
+| `castleDestroyed` | The assault of this war destroyed the castle | attacker       |
+| `stolen`          | Another war destroyed the castle             | defender (\*)  |
+| `expiration`      | Job `war_<id>` at `endsAt`                   | defender       |
+| `forfeit`         | `forfeitWar()`, attacker only                | defender       |
+| `eventClosed`     | `closeEventWars()`                           | defender       |
+
+(\*) For the history only: the defender loses its castle and wins no point, and the attacker may win a share.
+
+A war is over when `winnerClanId` is set. `resolveClanWar()` locks the war and stops if it is already over, so a job, an assault
+and a restart can meet without counting anything twice. `endReason` is null on the wars resolved before the column:
+`getWarHistory` then reads their `ClanWarResolved` log.
+
+**Castle still standing** (`resolveDefendedWar`): the attacker loses its points in all cases. The defender wins points and
+resets its `downtimeCount` only if the war had at least one assault.
+
+**Castle destroyed** (`resolveDestroyedCastle`): every open war against this castle ends at once.
+
+- Each attacker gets the points of a victory times its share of the damage, from its own reputation. The destroyer adds
+  `FINAL_BLOW_BONUS`.
+- The defender loses once (the points of a victory of the destroyer) and gets `downtimeCount + 1`.
+- An attacker, other than the destroyer, whose share is below `REFUND_DAMAGE_SHARE` gets `REFUND_COST_FACTOR` of its `cost` back,
+  as ingredients (`computeRefundIngredients`: the most expensive first, never above the value).
+- `stolen` wars: `WAR_SHARED` (history, every member notified) when points were won, else `WAR_STOLEN` (history, leader notified).
+
+In both cases the points **won** are multiplied by `REPEAT_WAR_FACTORS`, from the number of wars that brought points to this clan
+against the same opponent during the last `REPEAT_WAR_DAYS`, whoever attacked. Losses are never reduced.
+
+### 3.8 The Prospector
+
+`prospector()` visits every ranked clan twice a day, at a random minute of each window, while an event is active.
+
+- **Castle standing**: `castleStandingStreak + 1`, and `prospectorReward` points if the clan is "active": a war in progress, or one
+  that ended within `prospectorActivityHours` and had at least one assault (`getClansAtWarSince`). Otherwise 0.
+- **Castle destroyed**: `castleDownStreak + 1`, and a penalty that grows after `PROSPECTOR_DESTROYED_GRACE_VISITS` visits.
 
 ---
 
-## 3. Data model
+## 4. Data model
 
-Source of truth: `ed-be/prisma/schema.prisma`. The generated client lives in the root
-`prisma/` package and is **not** hand-edited.
+Source of truth: `ed-be/prisma/schema.prisma`.
 
-| Model              | Key fields                                                                                                                                |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `ClanEvent`        | `id` (uuid), `eventType` (`war` \| `mana_war`), `startDate`, `endDate`, `config` (JSON text of `ClanEventConfig`)                         |
-| `ClanWar`          | `id` (uuid), `eventId`, `attackerClanId`, `defenderClanId`, `startedAt`, `endsAt`, `isCastleDestroyed` (default `false`), `winnerClanId?` |
-| `ClanWarRanking`   | `clanId` + `eventId` (unique together), `reputation` (default `100`), `downtimeCount`, `castleStandingStreak`, `castleDownStreak`, `totalPWin`, `totalPLost` |
-| `ClanCastle`       | `clanId` (unique), `placeId`, `maxLife`/`currentLife` (default `300`), `defender` (Dinoz[]), `defenseOrder` (Int[]), `repairs`            |
-| `ClanCastleRepair` | `castleId`, `startedAt`, `endsAt`, `hpPerTick`, `frequency` (minutes), `totalTicks`, `appliedTicks`                                       |
+| Model              | Key fields                                                                                                                                                                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ClanEvent`        | `eventType`, `startDate`, `endDate`, `config` (JSON text), `closedAt?`, `results?` (JSON text of `WarHallOfFame`)                                                                                                                                                     |
+| `ClanWar`          | `eventId`, `attackerClanId`, `defenderClanId`, `startedAt`, `assaultsStartAt`, `endsAt` (brought forward when the war ends early), `winnerClanId?`, `endReason?`, `isCastleDestroyed`, `cost`, `scoutedPlaces`, `attackerPoints`, `defenderPoints`, `endingAlertSent` |
+| `ClanWarAssault`   | `warId`, `playerId?` and `playerName` (snapshot), `victory`, `damage`, `castleLifeAfter`, `archiveId?`, `defenderIds` (owners of the dinoz that defended), `createdAt`                                                                                                |
+| `ClanWarRanking`   | `clanId` + `eventId` (unique), `reputation`, `totalPWin`, `totalPLost`, `downtimeCount`, `repelledAssaults`, `castleStandingStreak`, `castleDownStreak`                                                                                                               |
+| `ClanCastle`       | `clanId` (unique), `placeId`, `maxLife`, `currentLife`, `defender` (Dinoz[]), `defenseOrder`, `protectedUntil?`, `alertsSent`                                                                                                                                         |
+| `ClanCastleRepair` | `castleId`, `hpPerTick`, `frequency` (minutes), `totalTicks`, `appliedTicks`, `startedAt`, `endsAt`, `finishedAt?`                                                                                                                                                    |
 
-War-relevant `Dinoz.unavailableReason` values: `defending` (stationed at castle),
-`restingAttack` (post-attack cooldown).
-
-The `castleStandingStreak` / `castleDownStreak` counters (default `0`) track the Prospector's
-consecutive standing/destroyed streak per clan (see [§2.8](#28-the-prospector)). The Prospector's
-next visit time is persisted in `ServerState` under the `prospector` `ServerAction`.
+`attackerPoints` and `defenderPoints` only hold points **won**; the losses go to `totalPLost`. A fight shows the place of the
+castle, so `getWarDetails` returns a null `archiveId` to the other clans until the castle is destroyed or the event closed. It is also null
+when the fight was purged.
 
 ---
 
-## 4. REST API
+## 5. Settings and constants
 
-All routes are registered in `ed-be/src/routes/clan.war.routes.ts` under the
-`apiRoutes.clanWarRoutes` base (`/api/v1/clan/war`). Endpoint-level authorization was
-hardened in commit `217bb11db` ("fix: clan war secure endpoints"); the permission column
-below reflects the `playerHasRightRequest` / membership checks inside each business call.
+### Settings of an event
 
-| Method   | Path               | Business fn          | Required right           |
-| -------- | ------------------ | -------------------- | ------------------------ |
-| `GET`    | `/`                | `eventState`         | — (public)               |
-| `PUT`    | `/castle`          | `buildClanCastle`    | `CLAN_BUILD_CASTLE`      |
-| `GET`    | `/castle`          | `castleStatus`       | clan member              |
-| `GET`    | `/:clanId`         | `warStatus`          | — (public)               |
-| `POST`   | `/:clanId`         | `declareWar`         | `WAR_OFFICER`            |
-| `DELETE` | `/:warId`          | `forfeitWar`         | `WAR_OFFICER` (attacker) |
-| `PUT`    | `/dinoz/:dinozId`  | `addDefender`        | clan member (owns dinoz) |
-| `DELETE` | `/dinoz/:dinozId`  | `removeDefender`     | clan member (owns dinoz) |
-| `PATCH`  | `/dinoz`           | `updateDefenseOrder` | `WAR_OFFICER`            |
-| `PUT`    | `/attack/:dinozId` | `attackCastle`       | clan member (owns dinoz) |
-| `PUT`    | `/repair`          | `repairCastle`       | `WAR_OFFICER`            |
+`ClanWarSettings`, tuned by the admin at the creation. Integers only.
+
+| Setting                   | Default | Bounds        | Use                                                   |
+| ------------------------- | ------- | ------------- | ----------------------------------------------------- |
+| `preparationHours`        | 6       | 0 – 48        | Hours between a declaration and the first assault     |
+| `warHours`                | 48      | 1 – 168       | Hours of assaults, after the preparation              |
+| `castleLife`              | 300     | 50 – 5 000    | Life of a new castle, maximum life of any castle      |
+| `castleBuildCost`         | 8 000   | 0 – 1 000 000 | Treasure value of the first castle                    |
+| `castleRebuildLife`       | 150     | 1 – 5 000     | Life of a rebuilt castle (at most `castleLife`)       |
+| `castleRebuildCost`       | 8 000   | 0 – 1 000 000 | Treasure value of a rebuild                           |
+| `truceHours`              | 12      | 0 – 72        | Truce after a rebuild                                 |
+| `maxAssaultDamage`        | 50      | 1 – 5 000     | Most damage of one assault                            |
+| `prospectorReward`        | 20      | 0 – 500       | Points of a visit to a standing castle                |
+| `prospectorActivityHours` | 72      | 1 – 336       | How recent the last war must be to get them           |
+| `scoutCost`               | 2 000   | 0 – 1 000 000 | Treasure value of one scouting                        |
+| `newMemberHours`          | 48      | 0 – 336       | Wait of a new member before an assault                |
+| `rosterLockDays`          | 7       | 0 – 60        | Days of roster lock at the end of the event (0: none) |
+
+### Constants
+
+`core/src/models/clan/clanWar.mts`:
+
+| Constant                            | Value             | Use                                                        |
+| ----------------------------------- | ----------------- | ---------------------------------------------------------- |
+| `WAR_BASE_VALUE`                    | `11250`           | Base cost of a declaration                                 |
+| `WAR_SCALE_PER_100_POINTS`          | `2250`            | Added per full 100 reputation points                       |
+| `MAX_SIMULTANEOUS_ATTACKERS`        | `3`               | Open wars against one castle                               |
+| `RESTING_ATTACK_TIMER`              | `600000` (10 min) | Rest after an assault                                      |
+| `MAX_REPELLED_POINTS_PER_WAR`       | `10`              | Repelled assaults that count, per war                      |
+| `DEFEATED_DEFENDER_XP_FACTOR`       | `0.5`             | Xp of beaten defenders                                     |
+| `REPEAT_WAR_FACTORS`                | `[1, 0.5, 0.25]`  | Points of the 1st, 2nd, later victories over the same clan |
+| `REPEAT_WAR_DAYS`                   | `7`               | Window of the above                                        |
+| `FINAL_BLOW_BONUS`                  | `0.2`             | Bonus of the destroyer                                     |
+| `REFUND_DAMAGE_SHARE`               | `0.1`             | Share of the damage below which the cost is refunded       |
+| `REFUND_COST_FACTOR`                | `0.5`             | Part of the cost refunded                                  |
+| `CASTLE_ALERT_THRESHOLDS`           | `[50, 25]`        | Castle life alerts, in percent                             |
+| `WAR_ENDING_ALERT_HOURS`            | `2`               | Alert before the end of a war                              |
+| `SCOUT_ELIMINATED_PLACES`           | `4`               | Places ruled out by a scouting, at most                    |
+| `SCOUT_MIN_CANDIDATES`              | `2`               | Places always left to search                               |
+| `REPAIR_BASE_VALUE`                 | `500`             | Repair cost base                                           |
+| `REPAIR_SCALE_FACTOR`               | `1.2`             | Exponent on the life per hour                              |
+| `REPAIR_MAX_TICKS`                  | `15`              | Ticks of a repair                                          |
+| `REPAIR_MAX_STACK`                  | `2`               | Repairs in progress                                        |
+| `REPAIR_MAX_HP`                     | `75`              | Life restored by one repair                                |
+| `PROSPECTOR_DESTROYED_PENALTY_BASE` | `3`               | Penalty step of a destroyed castle                         |
+| `PROSPECTOR_DESTROYED_GRACE_VISITS` | `1`               | Free visits after a destruction                            |
+| `PROSPECTOR_MORNING_WINDOW`         | 6 h – 11 h        | Morning visit, server time                                 |
+| `PROSPECTOR_EVENING_WINDOW`         | 18 h – 23 h       | Evening visit, server time                                 |
 
 ---
 
-## 5. Constants & formulas
+## 6. Formulas
 
-Constants live in `core/src/models/clan/clanWar.mts`:
-
-| Constant                   | Value                      | Use                             |
-| -------------------------- | -------------------------- | ------------------------------- |
-| `WAR_BASE_VALUE`           | `11250`                    | flat cost to declare war        |
-| `WAR_SCALE_PER_100_POINTS` | `2250`                     | added cost per 100 reputation   |
-| `REPAIR_BASE_VALUE`        | `500`                      | repair cost base                |
-| `REPAIR_SCALE_FACTOR`      | `1.2`                      | repair cost exponent on HP/hour |
-| `REPAIR_MAX_TICKS`         | `15`                       | max ticks per repair            |
-| `REPAIR_MAX_STACK`         | `2`                        | max concurrent repairs          |
-| `REPAIR_MAX_HP`            | `75`                       | max HP restored per repair      |
-| `RESTING_ATTACK_TIMER`     | `600000` (10 min)          | attacker cooldown               |
-| `RepairFrequency`          | `1 \| 5 \| 15 \| 30` (min) | tick cadence                    |
-| `PROSPECTOR_STANDING_REWARD_BASE`  | `20`               | pWin on the first standing visit         |
-| `PROSPECTOR_STANDING_REWARD_GROWTH`| `0.4`              | +pWin per extra consecutive standing visit (uncapped) |
-| `PROSPECTOR_DESTROYED_PENALTY_BASE`| `3`                | pLost per destroyed-streak step past grace (uncapped) |
-| `PROSPECTOR_DESTROYED_GRACE_VISITS`| `1`                | free destroyed visits (~12h) before the penalty bites |
-| `PROSPECTOR_MORNING_WINDOW`        | `{6, 11}` (hours)  | random morning visit window              |
-| `PROSPECTOR_EVENING_WINDOW`        | `{18, 23}` (hours) | random evening visit window              |
-
-### War cost — `computeWarCost` (`core/.../warCalculation.mts`)
+**Costs** (`core/.../warCalculation.mts`). `computeTreasureCost(value, ingredients)` takes the cheapest ingredients first. The value
+really taken (`totalValue`) may exceed `value` a little, since an ingredient is not split.
 
 ```
-trueValue = WAR_BASE_VALUE + floor(reputation / 100) * WAR_SCALE_PER_100_POINTS
+war    = WAR_BASE_VALUE + floor(reputation / 100) * WAR_SCALE_PER_100_POINTS
+repair = round( round(REPAIR_BASE_VALUE * (hpPerTick * 60 / frequency) ^ REPAIR_SCALE_FACTOR)
+                * usefulTicks / REPAIR_MAX_TICKS )
+usefulTicks = min(ticks, ceil(REPAIR_MAX_HP / hpPerTick))
 ```
 
-Paid by consuming ingredients sorted by price ascending until `trueValue` is covered;
-`canAfford` is false if the treasury cannot cover it.
+| Preset   | `hpPerTick` × `ticks` | `frequency` | Duration | Cost   |
+| -------- | --------------------- | ----------- | -------- | ------ |
+| `slow`   | 5 × 15                | 30 min      | 7 h 30   | 7 924  |
+| `normal` | 5 × 15                | 15 min      | 3 h 45   | 18 206 |
+| `urgent` | 5 × 15                | 5 min       | 1 h 15   | 68 038 |
 
-### Repair cost — `computeRepairCost`
-
-```
-hpPerHour   = hpPerTick * 60 / frequency
-totalValue  = round(REPAIR_BASE_VALUE * hpPerHour ^ REPAIR_SCALE_FACTOR)
-cost        = round(totalValue * ticks / REPAIR_MAX_TICKS)
-totalHp     = min(hpPerTick * ticks, REPAIR_MAX_HP)
-```
-
-### Reputation — `computePWin` / `computePLost` (`ed-be/src/utils/warCalculation.ts`)
+**Damage** (`computeAssaultDamage`):
 
 ```
-pWin (you, enemy)  = clamp( 100 * (100 + enemy) / (100 + you), 10, 300 )
-pLost(you, enemy)  = clamp( 100 * (100 + you)   / (100 + enemy), 10, 300 )
+min( sum over survivors of max(1, ceil(level / 6)), maxAssaultDamage, castle life )
 ```
 
-On resolution `computeWarRankingUpdates()` accrues `pWin` into the winner's `totalPWin` and
-`pLost` into the loser's `totalPLost`, then `computeReputation()` recomputes `reputation`:
+**Points** (`ed-be/src/utils/warCalculation.ts`):
+
+```
+pWin (you, enemy) = clamp( 100 * (100 + enemy) / (100 + you), 10, 300 )
+pLost(you, enemy) = clamp( 100 * (100 + you) / (100 + enemy), 10, 300 )
+
+castle destroyed  attacker : round( (share + (destroyer ? FINAL_BLOW_BONUS : 0)) * pWin(attacker, defender) * repeatFactor )
+                  defender : loses round( pWin(destroyer, defender) )
+castle standing   attacker : loses round( pLost(attacker, defender) )
+                  defender : round( pLost(attacker, defender) * repeatFactor ), or 0 without any assault
+```
+
+**Reputation** (`computeReputation`), recomputed at each change of a ranking:
 
 ```
 reputation = max( 0, round( 100 * ((500 + totalPWin) / (500 + totalPLost)) ^ 0.8
-                            - downtime * (downtime - 1) / 2 ) )
+                            - downtimeCount * (downtimeCount - 1) / 2 ) + repelledAssaults )
 ```
 
-`downtimeCount` increments each time the defender's castle is destroyed and resets to 0 on a
-successful defense (the attacker's count never changes); the `downtime * (downtime - 1) / 2`
-term is a compounding penalty for repeated castle losses. The resulting `WarRankingUpdate[]`
-is written by `updateWarRankings()` via typed `clanWarRanking.update` calls in one
-transaction — no raw SQL.
+A point of `totalPWin` is therefore not a point of reputation; `previewWar` returns the real change of the reputation.
 
-### Prospector upkeep — `computeProspectorUpdate` (`ed-be/src/utils/warCalculation.ts`)
-
-Each Prospector visit ([§2.8](#28-the-prospector)) feeds an escalating delta into the same point
-pools and reuses `computeReputation()` unchanged:
+**Prospector** (`computeProspectorUpdate`):
 
 ```
-standing  : castleStandingStreak += 1; castleDownStreak = 0
-            totalPWin  += round(PROSPECTOR_STANDING_REWARD_BASE + PROSPECTOR_STANDING_REWARD_GROWTH * (castleStandingStreak - 1))
-destroyed : castleDownStreak     += 1; castleStandingStreak = 0
-            steps = max(0, castleDownStreak - PROSPECTOR_DESTROYED_GRACE_VISITS)
-            totalPLost += PROSPECTOR_DESTROYED_PENALTY_BASE * steps
-reputation = computeReputation(totalPWin, totalPLost, downtimeCount)   // downtimeCount unchanged
+standing  : totalPWin  += active ? prospectorReward : 0
+destroyed : totalPLost += PROSPECTOR_DESTROYED_PENALTY_BASE * max(0, castleDownStreak - PROSPECTOR_DESTROYED_GRACE_VISITS)
 ```
-
-Both sides are **uncapped** and escalate with the consecutive-visit streak. The reward grows each
-standing visit (a full-event holder, ~86 visits, reaches reputation ~495 — an intentional,
-near-impossible flex, since ~85% of wars end in destruction). The penalty side grants a
-`PROSPECTOR_DESTROYED_GRACE_VISITS`-visit grace window (~12h) so a clan that rebuilds quickly pays
-nothing; past that it compounds every visit (cumulative loss is quadratic), so camping a ruined
-castle becomes ruinous. The reward intentionally outweighs the penalty. `computeReputation` is
-clamped at `0` so the uncapped penalty can never produce negative reputation. The next visit time is
-`computeNextProspectorRun()` (`ed-be/src/utils/date.ts`): a random minute inside the next
-un-fired daily window (morning, then evening), chosen by window-start boundary so exactly one
-visit fires per window per day.
 
 ---
 
-## 6. Frontend touchpoints
+## 7. Jobs and restart
 
-| Concern                                         | File                                                                                      |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Main war UI (castle, defense line, repair form) | `ed-ui/src/components/clans/ClanWar.vue`                                                  |
-| API client                                      | `ed-ui/src/services/ClanService.ts`                                                       |
-| Event state (`clanEvent`, `getOngoingEvent`)    | `ed-ui/src/store/clanStore.ts`                                                            |
-| War ranking tab                                 | `ed-ui/src/components/rankings/ClansRanking.vue`                                          |
-| Admin event creation / logs                     | `ed-ui/src/components/admin/EventCreation.vue`, `WarLogsView.vue`                         |
-| i18n                                            | `ed-ui/src/i18n/locales/{en,fr}.json` — keys under `clan.war.*`, `notification.clanWar.*` |
+`node-schedule` jobs live in memory only. The database holds what is needed to plan them again.
 
-The war tab and ranking tab are only rendered while `clanStore.clanEvent` is active. Enum
-imports on the frontend come from `@drpg/prisma/enums` (e.g. `ClanEventType`), per the
-project's Vite/Prisma rule.
+| Job                       | When                          | At boot                                                                                                   |
+| ------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `war_<warId>`             | `endsAt`                      | `scheduleWarExpiration`: an expired war is resolved at once, the others are planned                       |
+| `war_ending_<warId>`      | 2 h before `endsAt`           | Same function; sent at once if the time has passed and `endingAlertSent` is false                         |
+| `repair_<repairId>`       | every `frequency` minutes     | `resumeRepairs`: resumes from `appliedTicks`. The ticks missed while the server was down are only delayed |
+| `restingAttack_<dinozId>` | 10 min after an assault       | Not planned again: every resting dinoz is freed                                                           |
+| `prospector`              | next random visit             | `scheduleProspector`: date in `ServerState[prospector]`, run at once if overdue                           |
+| `war_event_closure_<id>`  | `endDate` + 1 s               | `scheduleWarEventClosure`: closes the events that ended meanwhile, plans the others                       |
+| `war_event_closure_retry` | 10 min after a failed closure | Not planned again: the boot tries the closure itself                                                      |
+
+The boot functions are startup tasks of `server.ts`. They run side by side; the locks and the conditional writes make their order
+irrelevant.
 
 ---
 
-## 7. Observability
+## 8. REST API
 
-- **Player-facing history** — `ClanHistoryType`: `CASTLE_BUILD`, `CASTLE_REBUILD`,
-  `WAR_START`, `WAR_ATTACKED`, `WAR_WON`, `WAR_LOSED`, `WAR_DEFENDED`, `WAR_LOSE`,
-  `WAR_FORFEIT`, `WAR_STOLEN`.
-- **Admin audit log** — `LogType` `ClanWar*` entries (`ClanWarCastleBuilt`,
-  `ClanWarDeclared`, `ClanWarForfeited`, `ClanWarDefenderAdded`/`Removed`,
-  `ClanWarDefenseOrderUpdated`, `ClanWarCastleAttacked`, `ClanWarCastleRepaired`,
-  `ClanWarResolved`), surfaced in `WarLogsView.vue`.
-- **Real-time** — when a castle is attacked, defending clan members receive an SSE
-  `SseDataEnum.CLAN_WAR` notification `{ attacker, hpLost }`. On each Prospector visit
-  ([§2.8](#28-the-prospector)), the affected clan's members receive an SSE
-  `SseDataEnum.CLAN_PROSPECTOR` notification `{ standing, reputation }`, shown as a success
-  (reward) or warning (penalty) toast on the war page.
+Base `/api/v1/clan/war`, in `routes/clan.war.routes.ts`. The routes with a fixed first segment must stay before `GET /:clanId`.
+The leader of a clan has every right.
+
+| Method   | Path               | Business fn          | Access                              | Returns                  |
+| -------- | ------------------ | -------------------- | ----------------------------------- | ------------------------ |
+| `GET`    | `/`                | `eventState`         | anyone                              | `WarEventState` or empty |
+| `PUT`    | `/castle`          | `buildClanCastle`    | `CLAN_BUILD_CASTLE`                 | —                        |
+| `GET`    | `/castle`          | `castleStatus`       | clan member                         | `Castle` or null         |
+| `GET`    | `/hall`            | `getWarHall`         | player                              | `WarHallEvent[]`         |
+| `GET`    | `/titles/:clanId`  | `getClanWarTitles`   | player                              | `ClanWarTitle[]`         |
+| `GET`    | `/details/:warId`  | `getWarDetails`      | player (`scouting`: attacking clan) | `WarDetails`             |
+| `GET`    | `/preview/:clanId` | `previewWar`         | player                              | `DeclareWarPreview`      |
+| `POST`   | `/scout/:warId`    | `scoutWar`           | `WAR_OFFICER` of the attacking clan | `WarScouting`            |
+| `GET`    | `/:clanId`         | `warStatus`          | anyone                              | `AttackStatus[]`         |
+| `POST`   | `/:clanId`         | `declareWar`         | `WAR_OFFICER`                       | —                        |
+| `DELETE` | `/:warId`          | `forfeitWar`         | `WAR_OFFICER` of the attacking clan | —                        |
+| `PUT`    | `/dinoz/:dinozId`  | `addDefender`        | clan member, owner of the dinoz     | defence line             |
+| `DELETE` | `/dinoz/:dinozId`  | `removeDefender`     | owner of the dinoz                  | defence line             |
+| `PATCH`  | `/dinoz`           | `updateDefenseOrder` | `WAR_OFFICER`                       | `Defender[]`             |
+| `PUT`    | `/attack/:dinozId` | `attackCastle`       | member of the attacking clan, owner | `FightResult`            |
+| `PUT`    | `/repair`          | `repairCastle`       | `WAR_OFFICER`                       | —                        |
+
+An event is created by `PUT /event/start` of the admin routes (`AdminRole.ADMIN`).
+
+---
+
+## 9. Frontend touchpoints
+
+In `ed-ui/src/`:
+
+| Concern                                | File                                                                                                 |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| War tab of a clan                      | `components/clans/ClanWar.vue`                                                                       |
+| Its parts                              | `components/clans/war/`: `CastleBuild`, `CastleDefence`, `CastleRepair`, `DeclareWar`, `WarTable`    |
+| Page of a war (`/clan/:id/war/:warId`) | `components/clans/war/WarDetails.vue`, with `WarLifeBar`, `WarDamageCurve`, `WarScoutingPanel`       |
+| War ranking, history, hall of fame     | `components/rankings/ClansRanking.vue`, `WarHistory.vue`, `WarHall.vue`                              |
+| Donations                              | `pages/Ingredients.vue`                                                                              |
+| API client                             | `services/ClanService.ts`                                                                            |
+| Event state                            | `store/clanStore.ts` (`getWarEvent`, `isWarActive`, `isRosterLocked`), helpers in `utils/clanWar.ts` |
+| Admin                                  | `components/admin/EventCreation.vue`, `WarLogsView.vue`, `LogsView.vue`                              |
+| Texts                                  | `i18n/locales/{fr,en,de,es}.json`: `clan.war.*`, `ranking.hall.*`, `notification.clanWar.*`          |
+
+`clanStore.clanEvent` may be an event that is over (`active: false`): test `isWarActive()`, not its presence, before offering an action.
+Enums of Prisma come from `@drpg/prisma/enums`.
+
+---
+
+## 10. Observability
+
+- **Clan history** (`ClanHistoryType`): `CASTLE_BUILD`, `CASTLE_REBUILD`, `WAR_START`, `WAR_ATTACKED`, `WAR_PLAYER_ATTACKED`,
+  `WAR_PLAYER_ATTACK`, `WAR_WON`, `WAR_LOSED`, `WAR_DEFENDED`, `WAR_LOSE`, `WAR_FORFEIT`, `WAR_SHARED`, `WAR_STOLEN`.
+- **Notifications** (severity `clanWar`): the `clanEvent` of the message is one of the war types above, or a `ClanWarAlert`
+  (`WAR_FIRST_ASSAULT`, `WAR_CASTLE_LIFE`, `WAR_ENDING_SOON`), which links to the page of the war.
+- **Admin log** (`LogType`): `ClanWarCastleBuilt`, `ClanWarDeclared`, `ClanWarForfeited`, `ClanWarDefenderAdded`,
+  `ClanWarDefenderRemoved`, `ClanWarDefenseOrderUpdated`, `ClanWarCastleAttacked`, `ClanWarCastleRepaired`, `ClanWarResolved`,
+  `ClanWarScouted`, `ClanWarEventClosed`.
+- **Real time (SSE)**: `CLAN_WAR` `{ attacker, hpLost }` to the defending clan at each assault, `CLAN_PROSPECTOR`
+  `{ standing, reputation }` to each visited clan.
+- **Discord**: a failed closure of an event is reported there.
+- **Tests**: `ed-be/src/test/business/clanWar*.test.ts`, `ed-be/src/test/utils/warCalculation.test.ts`.
