@@ -1,6 +1,6 @@
 {
   "name": "eternal-twin",
-  "version": "0.21.4",
+  "version": "0.21.5",
   "private": true,
   "scripts": {
     "etwin": "yarn eternaltwin start",
@@ -10,7 +10,7 @@
     "git": false
   },
   "devDependencies": {
-    "@eternaltwin/cli": "^0.17.3"
+    "@eternaltwin/cli": "^0.17.9"
   },
   "packageManager": "yarn@4.1.0"
 }

@@ -1,3 +1,5 @@
+import { SseChannel } from '@drpg/core/models/serverEvents/SseChannel';
+import { SseDataEnum } from '@drpg/core/models/serverEvents/SseData';
 import { EternaltwinNodeClient } from '@eternaltwin/client-node';
 import type { UserStoreEvent } from '@eternaltwin/core/user/user-store-event';
 import { UserStoreEventKind } from '@eternaltwin/core/user/user-store-event-kind';
@@ -6,7 +8,7 @@ import { GLOBAL, LOGGER } from '../context.js';
 import { deleteToken, getToken } from '../dao/eternaltwinTokenDao.js';
 import { archiveOldUsername, getPlayerName, setPlayer, updateUsernameOnRelatedTables } from '../dao/playerDao.js';
 import { deletePlayerSessions } from '../dao/sessionDao.js';
-import { kickPlayerFromAllWsChannels } from './serverEventService.js';
+import { kickPlayerFromAllWsChannels, sendSseMessageToUserInChannel } from './serverEventService.js';
 
 /**
  * Kinds of Eternaltwin events after which the player must sign in again: the account was disabled,
@@ -134,6 +136,10 @@ export async function handleEternaltwinEvent(event: UserStoreEvent): Promise<voi
 		case UserStoreEventKind.UserEmailUpdated:
 			// DinoRPG does not keep the email of its players.
 			LOGGER.log(`Eternaltwin event ${event.event.description} for user ${userId} ignored`);
+			return;
+		case UserStoreEventKind.MessageReceived:
+			// Says nothing of the message: the page asks for the number of unread threads.
+			await sendSseMessageToUserInChannel(userId, SseChannel.NOTIFICATION, { type: SseDataEnum.ETERNALTWIN_MESSAGE });
 			return;
 		default: {
 			// A kind added by a new `@eternaltwin/core` must be handled above.

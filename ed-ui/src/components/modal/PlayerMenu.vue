@@ -12,9 +12,9 @@
 				<img :src="getImgURL('icons', 'mail')" alt="sendMessage" /><br />
 				{{ $t('playerMenu.gridMenu.sendMSG') }}
 			</a>
-			<a class="link-block">
-				<img :src="getImgURL('icons', 'addContact')" alt="addContact" /><br />
-				{{ $t('playerMenu.gridMenu.addContact') }}
+			<a v-if="!isMe && !isFriend" class="link-block" data-testid="add-friend" @click="toggleRequest()" v-press>
+				<img :src="getImgURL('icons', 'addContact')" alt="" /><br />
+				{{ $t(isRequested ? 'social.friends.cancel' : 'playerMenu.gridMenu.addContact') }}
 			</a>
 		</div>
 		<div class="report">
@@ -27,7 +27,7 @@
 			<div class="profil-info" v-if="loadedPlayer.customText">
 				<div class="player-desc" v-html="sanitizeHtml(loadedPlayer.customText)"></div>
 			</div>
-			<p class="contact">{{ $t('playerMenu.contact') }}</p>
+			<p v-if="!isMe && contactText" class="contact">{{ $t(contactText) }}</p>
 		</div>
 	</div>
 </template>
@@ -35,10 +35,10 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
 import { AdminService, PlayerService } from '../../services/index.js';
-import { errorHandler } from '../../utils/index.js';
+import { errorHandler, handleSocialError } from '../../utils/index.js';
 import EventBus from '../../events/index.js';
 import { Player } from '@drpg/prisma';
-import { playerStore } from '../../store';
+import { playerStore, useEternaltwinStore } from '../../store';
 import { AdminRole } from '@drpg/prisma/enums';
 
 export default defineComponent({
@@ -46,6 +46,8 @@ export default defineComponent({
 	data() {
 		return {
 			loadedPlayer: undefined as undefined | Pick<Player, 'id' | 'name' | 'customText'>,
+			social: useEternaltwinStore(),
+			sending: false,
 			isAdmin: playerStore().getRole === AdminRole.ADMIN
 		};
 	},
@@ -55,7 +57,42 @@ export default defineComponent({
 			required: true
 		}
 	},
+	computed: {
+		isMe(): boolean {
+			return this.playerId === playerStore().getPlayerId;
+		},
+		isFriend(): boolean {
+			return this.social.isFriend(this.playerId);
+		},
+		isRequested(): boolean {
+			return this.social.requested.includes(this.playerId);
+		},
+		/** Nothing while the friends are unknown. */
+		contactText(): string | null {
+			if (this.isFriend) return 'social.friends.isFriend';
+			if (this.isRequested) return 'social.friends.isRequested';
+			return this.social.friends === null ? null : 'playerMenu.contact';
+		}
+	},
 	methods: {
+		async toggleRequest() {
+			if (!this.loadedPlayer || this.sending) return;
+			const { id, name } = this.loadedPlayer;
+			this.sending = true;
+			try {
+				const action = this.isRequested ? 'Cancel' : 'Request';
+				const status = await this.social.updateFriend(id, action);
+				if (action === 'Request') {
+					const key = status === 'Friend' ? 'social.friends.accepted' : 'social.friends.requested';
+					this.$toast.open({ message: this.$t(key, { name }), type: 'success' });
+				}
+			} catch (err) {
+				// The page of the friends offers to sign in again
+				if (handleSocialError(err, this.$toast) === 'reauthorize') this.$router.push({ name: 'Friends' });
+			} finally {
+				this.sending = false;
+			}
+		},
 		leave() {
 			this.$emit('leavePlayerMenu');
 		},
@@ -87,6 +124,8 @@ export default defineComponent({
 		}
 	},
 	async mounted() {
+		// Without the friends, the player can still be added
+		if (!this.isMe && this.social.friends === null) this.social.loadFriends().catch(() => undefined);
 		try {
 			this.loadedPlayer = await PlayerService.getPlayerMenuInfos(this.playerId);
 		} catch (e) {

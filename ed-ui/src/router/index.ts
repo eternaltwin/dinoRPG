@@ -43,6 +43,11 @@ const router = createRouter({
 					component: () => import('../pages/ForumPage.vue')
 				},
 				{
+					path: '/friends',
+					name: 'Friends',
+					component: () => import('../pages/FriendsPage.vue')
+				},
+				{
 					path: '/terms',
 					name: 'Terms',
 					component: () => import('../pages/TermsPage.vue')

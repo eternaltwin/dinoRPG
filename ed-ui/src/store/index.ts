@@ -5,3 +5,4 @@ export * from './menuStore.js';
 export * from './loadingStore.js';
 export * from './playerStore.js';
 export * from './dojoStore.js';
+export * from './eternaltwinStore.js';

@@ -1,6 +1,6 @@
 import { localStore } from '../store';
 
-function format(d: string, options: object) {
+function format(d: string | Date, options: object) {
 	const date = new Date(d);
 	const lang = localStore().getLanguage ?? 'fr';
 
@@ -9,7 +9,7 @@ function format(d: string, options: object) {
 	return dateFormatter.format(date);
 }
 
-export function formatDateTime(d: string) {
+export function formatDateTime(d: string | Date) {
 	return format(d, {
 		day: '2-digit',
 		month: 'short',

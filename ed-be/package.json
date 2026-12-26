@@ -1,6 +1,6 @@
 {
 	"name": "ed-be",
-	"version": "0.21.4",
+	"version": "0.21.5",
 	"description": "EternalDino API",
 	"scripts": {
 		"serve": "yarn tsc-watch --build ./tsconfig.json --onSuccess \"node dist/main.js\"",
@@ -27,10 +27,10 @@
 	"dependencies": {
 		"@drpg/core": "workspace:^",
 		"@drpg/renderer": "workspace:^",
-		"@eternaltwin/client-node": "^0.17.4",
-		"@eternaltwin/core": "^0.17.5",
+		"@eternaltwin/client-node": "^0.17.9",
+		"@eternaltwin/core": "^0.17.9",
 		"@eternaltwin/marktwin": "^0.6.1",
-		"@eternaltwin/oauth-client-http": "^0.17.5",
+		"@eternaltwin/oauth-client-http": "^0.17.9",
 		"@opentelemetry/api": "^1.9.0",
 		"@opentelemetry/exporter-trace-otlp-proto": "^0.223.2",
 		"@opentelemetry/instrumentation": "^0.223.2",

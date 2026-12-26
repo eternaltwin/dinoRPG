@@ -219,7 +219,9 @@ event_stream_uri = "http://localhost:8081/api/v1/eternaltwin/events"
 # edit page, or, on a fresh database, uncomment:
 # event_stream_topics = ["UserDeleted", "UserDisabled", "UserEnabled", "UserUpdated", "UserAccessRevoked"]
 secret = "dev_secret"
-allowed_scopes = "forum:write"
+# friends:write and messages:write need Eternaltwin 0.17.7. Only read when the app is created: on an existing
+# database, tick them on the app edit page.
+allowed_scopes = "forum:write friends:write messages:write"
 
 # Default forum sections configuration
 # You can define any number of forum sections using `[seed.forum_section.<key>]` blocks (one block per
@@ -285,3 +287,12 @@ locale = "fr-FR"
 [seed.forum_section.popotamo_main]
 display_name = "[Popotamo] Le mot le plus long"
 locale = "fr-FR"
+
+# Required to start, even if nobody signs in with Discord or GitLab: any value will do.
+[discord]
+client_id = "0"
+secret = "dev"
+
+[gitlab]
+client_id = "0"
+secret = "dev"

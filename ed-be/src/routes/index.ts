@@ -17,6 +17,7 @@ import rankingRoutes from './ranking.routes.js';
 import offerRoutes from './offer.routes.js';
 import logRoutes from './log.routes.js';
 import eternaltwinRoutes from './eternaltwin.routes.js';
+import eternaltwinSocialRoutes from './eternaltwinSocial.routes.js';
 import serverEventsRoutes from './serverEvents.routes.js';
 import testingRoutes from './testing.routes.js';
 import clanRoutes from './clan.routes.js';
@@ -64,6 +65,7 @@ export default function initRoutes(app: Express, config: Config) {
 	app.use(offerRoutes);
 	app.use(logRoutes);
 	app.use(eternaltwinRoutes);
+	app.use(eternaltwinSocialRoutes);
 	app.use(serverEventsRoutes);
 	app.use(clanRoutes);
 	app.use(pantheonRoutes);

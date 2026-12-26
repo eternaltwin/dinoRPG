@@ -43,11 +43,13 @@ export interface EternaltwinConfig {
 	readonly secret: string;
 
 	/**
-	 * OAuth scope requested when authorizing a player.
+	 * OAuth scopes requested when authorizing a player, separated by spaces.
 	 *
-	 * Scopes are nested: `base` (identity only) is included in `forum:read`,
-	 * itself included in `forum:write`. Asking for one grants the ones below,
-	 * so a single value is enough. Ask for the narrowest one that does the job.
+	 * The forum ones are nested: `base` (identity only) is included in `forum:read`,
+	 * itself included in `forum:write`. Asking for one grants the ones below.
+	 * `friends:write` and `messages:write` open the friends and the private messages of
+	 * Eternaltwin in the game: without them, the interface says they are not available.
+	 * Not requested by default: an Eternaltwin that does not allow them refuses every login.
 	 *
 	 * The instance caps this with `seed.app.<key>.allowed_scopes`: an app that
 	 * was never given one may only request `base`, and a wider request is

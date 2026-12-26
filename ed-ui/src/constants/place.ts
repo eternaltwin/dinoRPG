@@ -72,8 +72,8 @@ export const placeList: Array<PlaceDisplayed> = [
 	{
 		placeId: 7,
 		name: 'fountj', //OK
-		posLeft: 167,
-		posTop: 227,
+		posLeft: 177,
+		posTop: 237,
 		icon: PlaceIcon.FOUNT,
 		map: MapZone.DINOLAND,
 		hidden: false,
@@ -803,7 +803,7 @@ export const placeList: Array<PlaceDisplayed> = [
 	{
 		placeId: 71,
 		name: 'sinto1',
-		posLeft: 392,
+		posLeft: 382,
 		posTop: 242,
 		icon: PlaceIcon.DEFAULT,
 		map: MapZone.STEPPE,
@@ -815,7 +815,7 @@ export const placeList: Array<PlaceDisplayed> = [
 	{
 		placeId: 101,
 		name: 'sinto1',
-		posLeft: 392,
+		posLeft: 382,
 		posTop: 242,
 		icon: PlaceIcon.DEFAULT,
 		map: MapZone.STEPPE,
@@ -1036,7 +1036,7 @@ export const placeList: Array<PlaceDisplayed> = [
 	{
 		placeId: 91,
 		name: 'tourup',
-		posLeft: 418,
+		posLeft: 417,
 		posTop: 112,
 		icon: PlaceIcon.DEFAULT,
 		map: MapZone.NIMBAO,
