@@ -1192,9 +1192,6 @@ export async function startClanWarEvent(req: Request) {
 
 	const settings = checkWarSettings(settingsInput, authed);
 	const rules = getClanWarSettings({ settings });
-	if (rules.castleRebuildLife > rules.castleLife) {
-		throw new ExpectedError(translate('clanWarEvent.rebuildLifeTooHigh', authed, { max: rules.castleLife }));
-	}
 	if (lastDeclarationDate(endTime, rules) <= startTime) {
 		throw new ExpectedError(
 			translate('clanWarEvent.tooShort', authed, { hours: rules.preparationHours + rules.warHours })

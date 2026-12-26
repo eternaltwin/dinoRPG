@@ -2672,7 +2672,7 @@
 		"accept": "Oui",
 		"reject": "Non",
 		"buildCastle": "Construire votre château coûtera {cost} or d'ingrédients, pris dans le trésor du clan. Il aura {life} points de vie. Continuer ?",
-		"repairCastle": "Reconstruire votre château coûtera {cost} or d'ingrédients. Il renaîtra ailleurs avec {life} points de vie, ses défenseurs seront libérés et personne ne pourra vous déclarer la guerre pendant {truce} h. Continuer ?",
+		"repairCastle": "Reconstruire votre château gratuitement ? Il renaîtra au même endroit avec {life} points de vie.",
 		"buyDinoz": "Acheter ce {race} pour {gold} or ?",
 		"sacrificeDinoz": "Sacrifier {name} contre {tickets} Tickets Démons ? Vous ne pourrez plus jouer avec ce Dinoz.",
 		"summonDinoz": "Invoquer ce {race} pour {tickets} Tickets Démons ?",
@@ -2686,10 +2686,9 @@
 		"deleteClanPage": "Supprimer la page « {name} » ?",
 		"resetAccount": "Réinitialiser votre compte ? Vos Dinoz et toute votre progression seront définitivement perdus.",
 		"bid": "Miser {bid} Bons du Trésor sur cette offre ?",
-		"declareWar": "Déclarer la guerre au clan {name} pour {cost} or d'ingrédients ? Si votre château est sous trêve, elle prendra fin.",
+		"declareWar": "Déclarer la guerre au clan {name} pour {cost} or d'ingrédients ? Si votre clan a un bouclier, il se brisera.",
 		"forfeitWar": "Abandonner la guerre contre le clan {name} ?",
-		"startRepair": "Lancer cette réparation du château pour {cost} or ? Les ingrédients seront retirés du trésor du clan.",
-		"scoutWar": "Envoyer des éclaireurs pour {cost} or d'ingrédients ? Ils écarteront des lieux où le château ennemi ne se trouve pas."
+		"startRepair": "Lancer cette réparation du château pour {cost} or ? Les ingrédients seront retirés du trésor du clan."
 	},
 	"tooltip": {
 		"gold": "L'or permet d'acheter de nouveaux **Dinoz** ou des **objets** en boutique.",
@@ -4224,7 +4223,7 @@
 	"clan": {
 		"ingredients": {
 			"price": "{price} :gold:",
-			"help": "Le trésor de votre clan vaut **{value}** :gold:. Ses ingrédients paient le château, les guerres, les réparations et les éclaireurs.",
+			"help": "Le trésor de votre clan vaut **{value}** :gold:. Ses ingrédients paient le château, les guerres, les réparations et la boutique du clan.",
 			"giveAway": "Donner au clan.",
 			"donationsOpen": "Les dons d'ingrédients sont ouverts jusqu'au **{date}**, fin de la Guerre des Clans.",
 			"donationsClosed": "Les dons d'ingrédients au clan ne sont ouverts que pendant une Guerre des Clans."
@@ -4307,11 +4306,11 @@
 			"none": "Aucune guerre de clans n'est en cours.",
 			"rebuildCastle": "Reconstruire votre château",
 			"buildCost": "La construction de votre château coûte **{cost}** :gold: d'ingrédients, pris dans le trésor du clan.",
-			"rebuildCost": "Votre château est détruit. Le reconstruire coûte **{cost}** :gold: d'ingrédients : il renaîtra ailleurs avec {life} :hp_castle:, sous une trêve de {truce} h.",
+			"rebuildCost": "Votre château est détruit. Le reconstruire est gratuit : il renaîtra au même endroit avec {life} :hp_castle:.",
 			"treasureShort": "Le trésor du clan ne suffit pas : donnez-lui des ingrédients.",
 			"buildRight": "Seuls les membres autorisés à construire le château peuvent le faire.",
 			"officerRight": "Réservé aux officiers de guerre du clan.",
-			"truce": "Votre château est sous trêve jusqu'au **{date}** : personne ne peut vous déclarer la guerre. Déclarer une guerre y met fin.",
+			"shielded": "Le bouclier protège votre clan jusqu'au {date} : personne ne peut vous déclarer la guerre. Il se brisera si vous en déclarez une.",
 			"state": "État",
 			"preparingUntil": "Préparation jusqu'au {date}",
 			"endsOn": "Fin le {date}",
@@ -4335,7 +4334,7 @@
 				"noCastle": "Votre clan a besoin d'un château debout pour déclarer une guerre.",
 				"alreadyAtWar": "Votre clan attaque déjà ce clan ou un autre.",
 				"noCastleOpponent": "Ce clan n'a pas de château debout à attaquer.",
-				"truce": "Ce clan vient de reconstruire son château : il est sous trêve jusqu'au {date}.",
+				"shielded": "Un bouclier protège ce clan : personne ne peut lui déclarer la guerre.",
 				"defenderAlreadyUnderAttack": "Ce clan subit déjà le nombre maximum d'attaques.",
 				"notEnoughIngredients": "Le trésor de votre clan ne suffit pas pour payer cette guerre."
 			},
@@ -4369,15 +4368,110 @@
 				"backToWar": "Retour à la guerre",
 				"notFound": "Cette guerre est introuvable."
 			},
-			"scout": {
-				"title": "Éclaireurs",
-				"help": "Seuls les membres de votre clan voient ce rapport.",
-				"candidates": "Le château ennemi peut être ici ({count}) :",
-				"eliminated": "Lieux écartés ({count}) :",
-				"send": "Envoyer des éclaireurs",
-				"cost": "Coût : {cost} :gold:",
-				"done": "Les éclaireurs ne peuvent plus écarter de lieu : à vous de chercher !",
-				"unavailable": "Il faut être officier de guerre, et que le trésor du clan suffise, pour envoyer des éclaireurs."
+			"shop": {
+				"title": "Boutique du clan",
+				"help": "Ces améliorations sont payées avec les ingrédients du trésor du clan. Elles restent actives si votre château est détruit puis reconstruit.",
+				"buy": "Acheter",
+				"shield": {
+					"name": "Bouclier",
+					"description": "Pendant 24 h, aucun clan ne peut vous déclarer la guerre. Il se brise si votre clan en déclare une. 36 h d'attente entre deux achats, et aucun effet pendant les 48 dernières heures de l'événement.",
+					"confirm": "Acheter un bouclier pour {cost} or d'ingrédients ? Il durera jusqu'au {until}, mais se brisera si votre clan déclare une guerre.",
+					"bought": "Le bouclier protège votre clan !"
+				},
+				"teleport": {
+					"name": "Téléportation",
+					"description": "Votre château rejoint un autre lieu choisi au hasard. Ses défenseurs restent à l'ancien lieu et sont libérés.",
+					"confirm": "Téléporter votre château pour {cost} or d'ingrédients ? Ses défenseurs resteront sur place : il faudra en amener de nouveaux.",
+					"bought": "Votre château a changé de lieu !"
+				},
+				"blocker": {
+					"noRight": "Réservé aux officiers de guerre du clan.",
+					"noCastle": "Votre clan a besoin d'un château debout.",
+					"alreadyShielded": "Votre clan a déjà un bouclier.",
+					"atWar": "Impossible pendant une guerre, menée ou subie par votre clan.",
+					"underAttack": "Impossible tant qu'un clan vous attaque.",
+					"noOtherPlace": "Aucun autre lieu n'est disponible pour votre château.",
+					"notEnoughIngredients": "Le trésor du clan ne suffit pas.",
+					"eventEnding": "Le bouclier ne fonctionne plus pendant les 48 dernières heures de l'événement.",
+					"shieldCooldown": "Prochain bouclier possible le {date}.",
+					"alreadyActive": "Déjà actif sur votre château."
+				},
+				"active": "Actif",
+				"confirmSpell": "Acheter « {name} » pour {cost} or d'ingrédients ?",
+				"boughtSpell": "Votre château bénéficie de « {name} » !",
+				"section": {
+					"castle": "Château",
+					"nextAssault": "Prochain assaut subi",
+					"permanent": "Jusqu'à la fin de l'événement",
+					"look": "Apparence"
+				},
+				"sectionHelp": {
+					"nextAssault": "Chaque sort sert une seule fois. Il est conservé tant qu'il n'a pas eu d'effet."
+				},
+				"healMinor": {
+					"name": "Soin Enchanté Mineur",
+					"description": "Rend jusqu'à 10 points de vie à chaque défenseur survivant après le combat."
+				},
+				"heal": {
+					"name": "Soin Enchanté",
+					"description": "Rend jusqu'à 30 points de vie à chaque défenseur survivant après le combat."
+				},
+				"healMajor": {
+					"name": "Soin Enchanté Majeur",
+					"description": "Rend jusqu'à 100 points de vie à chaque défenseur survivant après le combat."
+				},
+				"celestial": {
+					"name": "Troupes Célestes",
+					"description": "2 défenseurs de plus participent au combat, dans la limite de 6."
+				},
+				"drought": {
+					"name": "Sécheresse Millénaire",
+					"description": "L'élément Eau de tous les combattants est mis à zéro."
+				},
+				"surge": {
+					"name": "Surtension",
+					"description": "L'élément Foudre de tous les combattants est mis à zéro."
+				},
+				"fear": {
+					"name": "Peur Bleue",
+					"description": "Un des attaquants s'enfuit, s'il n'est pas seul."
+				},
+				"monster": {
+					"name": "Invocation Horrible",
+					"description": "Un monstre se joint à vos défenseurs."
+				},
+				"zodiac": {
+					"name": "Bouclier Zodiacal",
+					"description": "Annule la prochaine Balance utilisée pendant un combat au château."
+				},
+				"mirror": {
+					"name": "Bouclier Miroir",
+					"description": "Le prochain Dinoz qui lance Hypnose change lui-même de camp. Attention, vos défenseurs sont aussi concernés !"
+				},
+				"beyond": {
+					"name": "Troupes de l'Au-delà",
+					"description": "5 places de plus pour les défenseurs du château."
+				},
+				"reinforced": {
+					"name": "Défense Renforcée",
+					"description": "1 défenseur de plus participe à chaque combat, dans la limite de 6."
+				},
+				"fog": {
+					"name": "Brouillard Magique",
+					"description": "Aucun assaut n'est possible pendant les 30 secondes qui suivent un assaut."
+				},
+				"wind": {
+					"name": "Vent de Victoire",
+					"description": "Un assaut repoussé rapporte 2 points de réputation au lieu de 1, toujours dans la limite de 25 par guerre."
+				},
+				"red": {
+					"name": "Coloration Rouge",
+					"description": "Votre château devient rouge. Ça ne sert à rien, mais c'est joli."
+				},
+				"black": {
+					"name": "Coloration Noire",
+					"description": "Votre château devient noir. Ça ne sert à rien, mais c'est intimidant."
+				}
 			}
 		},
 		"presence": {
@@ -4496,6 +4590,9 @@
 			"LEADERSHIP_TRANSFER": "J'ai désigné {newLeader} comme nouveau chef du clan.",
 			"CASTLE_BUILD": "J'ai construit le chateau.",
 			"CASTLE_REBUILD": "J'ai reconstruit le chateau.",
+			"CASTLE_SHIELD": "J'ai acheté un bouclier pour le clan.",
+			"CASTLE_TELEPORT": "J'ai téléporté le château.",
+			"CASTLE_SPELL": "J'ai acheté le sort « {spell} » pour le château.",
 			"WAR_ATTACKED": "En temps qu'officier de guerre de {name}, je lance une attaque contre votre clan !",
 			"WAR_START": "J'ai lancé une attaque contre le clan {name} !",
 			"WAR_LOSE": "Nous n'avons pas réussi à détruire le chateau du clan {name}.",
@@ -4663,7 +4760,17 @@
 		"clan": "Clan",
 		"vs": "VS",
 		"announcement": {
-			"overtime": "Prolongations !"
+			"overtime": "Prolongations !",
+			"healMinor": "Soin Enchanté Mineur !",
+			"heal": "Soin Enchanté !",
+			"healMajor": "Soin Enchanté Majeur !",
+			"celestial": "Troupes Célestes !",
+			"drought": "Sécheresse Millénaire !",
+			"surge": "Surtension !",
+			"fear": "Peur Bleue !",
+			"monster": "Invocation Horrible !",
+			"zodiac": "Bouclier Zodiacal !",
+			"mirror": "Bouclier Miroir !"
 		},
 		"tooltip": {
 			"nextTurn": "Prochain tour dans",
@@ -4915,7 +5022,7 @@
 		"ClanWarCastleAttacked": "Guerre {warId} : le Dinoz {dinozId} de **{player} ({playerId})** a infligé {damage} dégâts au château du clan {defenderClanId} (reste {currentLife}).",
 		"ClanWarCastleRepaired": "Réparation {repairId} du château du clan {clanId} : +{hpPerTick} toutes les {frequency} min (tick {tick}).",
 		"ClanWarResolved": "Guerre {warId} terminée : clan {winnerClanId} vainqueur ({reason}).",
-		"ClanWarScouted": "Guerre {warId} : **{player} ({playerId})** a envoyé des éclaireurs pour le clan {clanId}, lieux écartés : {places}.",
+		"ClanWarShopPurchase": "**{player} ({playerId})** a acheté « {item} » dans la boutique du clan {clanId} pour {price} or d'ingrédients.",
 		"ClanWarEventClosed": "Guerre des Clans {eventId} clôturée : {clans} clans classés, {wars} guerres, {rewarded} récompenses épiques versées, vainqueur : {winner}."
 	},
 	"dojo": {

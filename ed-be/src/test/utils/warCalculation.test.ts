@@ -13,8 +13,6 @@ import {
 	computeReputation,
 	computeWarRefund,
 	crossedCastleAlerts,
-	getScoutCandidates,
-	pickScoutedPlaces,
 	splitAssaultDamage
 } from '../../utils/warCalculation.js';
 import { PROSPECTOR_DESTROYED_PENALTY_BASE, REPAIR_MAX_HP } from '@drpg/core/models/clan/clanWar';
@@ -218,31 +216,5 @@ describe('computeRepairTick', () => {
 		expect(run({ hpPerTick: 5, totalTicks: 15, appliedTicks: 0 }, 297)).toEqual({ healed: 3, ticks: 1, life: 300 });
 		expect(run({ hpPerTick: 5, totalTicks: 15, appliedTicks: 0 }, 300).healed).toBe(0);
 		expect(run({ hpPerTick: 5, totalTicks: 15, appliedTicks: 0 }, 0)).toEqual({ healed: 0, ticks: 1, life: 0 });
-	});
-});
-
-describe('pickScoutedPlaces', () => {
-	const places = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-	it('never rules out the castle and always leaves two candidates', () => {
-		for (const castle of places) {
-			for (let seed = 0; seed < 50; seed++) {
-				let eliminated: number[] = [];
-				const sizes = [];
-				for (;;) {
-					const found = pickScoutedPlaces(places, eliminated, castle);
-					if (found.length === 0) break;
-					sizes.push(found.length);
-					eliminated = [...eliminated, ...found];
-				}
-				expect(sizes).toEqual([4, 4]);
-				expect(new Set(eliminated).size).toBe(8);
-				expect(eliminated).not.toContain(castle);
-				expect(getScoutCandidates(places, eliminated)).toHaveLength(2);
-			}
-		}
-	});
-	it('leaves two candidates of a short list, repeated places included', () => {
-		expect(pickScoutedPlaces([1, 2, 2, 3], [], 2)).toHaveLength(1);
-		expect(pickScoutedPlaces([1, 2], [], 2)).toEqual([]);
 	});
 });

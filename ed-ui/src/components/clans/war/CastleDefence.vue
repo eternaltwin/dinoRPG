@@ -27,6 +27,7 @@ import { useToast } from 'vue-toast-notification';
 import { VueDraggable as VueDraggableComponent } from 'vue-draggable-plus';
 import { Fight, type FightData } from '@eternaltwin/dinorpg_animations';
 import type { Castle, Defender } from '@drpg/core/models/clan/clan';
+import { castleColor } from '@drpg/core/models/clan/clanShop';
 import { DinoAction, EntranceEffect, type transpiled } from '@drpg/core/models/fight/transpiler';
 import { ClanService } from '../../../services';
 import { errorHandler } from '../../../utils';
@@ -101,7 +102,8 @@ function showAnimation() {
 				castle: {
 					life: props.castle.currentLife,
 					maxLife: props.castle.maxLife,
-					repair: props.castle.repairs.length
+					repair: props.castle.repairs.length,
+					color: castleColor(props.castle.spells)
 				}
 			},
 			...defense,

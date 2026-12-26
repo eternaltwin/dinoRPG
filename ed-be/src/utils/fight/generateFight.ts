@@ -13,10 +13,12 @@ import {
 	updateStat,
 	hasItem,
 	hasSkill,
-	loseHp
+	loseHp,
+	useCastleSpell
 } from './fightMethods.js';
 import { initializeMonster } from './getFighters.js';
 import { CYCLE, FIGHT_INFINITE, OVERTIME_THRESHOLD, TIME_FACTOR } from '@drpg/core/utils/fightConstants';
+import { type CastleSpell, ClanShopItem } from '@drpg/core/models/clan/clanShop';
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
 import { ElementType } from '@drpg/core/models/enums/ElementType';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
@@ -37,7 +39,7 @@ import { LifeEffect, NotificationList } from '@drpg/core/models/fight/transpiler
 import { ItemType } from '@drpg/core/models/enums/ItemType';
 import seedrandom from 'seedrandom';
 import { LOGGER } from '../../context.js';
-import { getRandomInteger } from '../tools.js';
+import { getRandomArrayElement, getRandomInteger } from '../tools.js';
 import { powerOf } from './getDamage.js';
 
 export type DetailedFight = {
@@ -74,6 +76,9 @@ export type DetailedFight = {
 	rules: FightRules;
 	timeManipulatorUsed?: boolean;
 	temporalStabilityUsed?: boolean;
+	/** Spells of the attacked castle, and those that had an effect. Each works once. */
+	castleSpells: readonly CastleSpell[];
+	castleSpellsUsed: CastleSpell[];
 	stats: {
 		attack: FightStats;
 		defense: FightStats;
@@ -141,6 +146,8 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		nextCycleTrigger: FIGHT_INFINITE,
 		lastFighterId: undefined,
 		place: config.place,
+		castleSpells: config.castleSpells ?? [],
+		castleSpellsUsed: [],
 		stats: {
 			attack: {
 				startingHp: 0,
@@ -274,6 +281,8 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 	// Prepare the fight: fighters arrive, some special skills and items are handled *before* the start of the fight
 	prepareFight(fightData);
 
+	announceCastleSpells(fightData);
+
 	// Start the fight: handle skills and items that trigger at the beginning of the fight
 	startFight(fightData);
 
@@ -283,6 +292,8 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 	// Do not start the fight if one side has no fighter
 	if (fightData.fighters.filter(f => !f.attacker).length === 0) {
 		fightData.outcome = FightOutcome.AttackerWin;
+		// One less to attack the castle
+		frightenAttacker(fightData);
 	} else if (fightData.fighters.filter(f => f.attacker).length === 0) {
 		fightData.outcome = FightOutcome.DefenderWin;
 	} else {
@@ -305,6 +316,9 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 				});
 			}
 		});
+
+		// Once the times are set, and before they are sent: the one that flees must not be among them
+		frightenAttacker(fightData);
 
 		// Send the starting time and speed of every fighter
 		pushFighterTimes(fightData);
@@ -330,6 +344,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 
 		if (fightData.isOvertime) {
 			fightData.fighters.forEach(fighter => {
+				if (fighter.escaped) return;
 				loseHp(fightData, fighter, overtimePoisonDamage, LifeEffect.Acid);
 			});
 
@@ -474,6 +489,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 		steps: fightData.steps,
 		stats: fightData.stats,
 		place: place,
+		castleSpellsUsed: fightData.castleSpellsUsed,
 		fighters: config.fighters.map(f => {
 			return {
 				id: f.id,
@@ -482,6 +498,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: seedra
 				display: f.display,
 				level: f.level,
 				survived: f.hp > 0,
+				escaped: f.escaped ?? false,
 				costume: f.costume?.skin,
 				dark: f.dark,
 				size: f.size,
@@ -758,6 +775,26 @@ const startFight = (fightData: DetailedFight) => {
 			// TODO check items in MT's code
 		});
 	}
+};
+
+/** The spells applied when the fighters were created. */
+const announceCastleSpells = (fightData: DetailedFight) => {
+	const defender = fightData.fighters.find(f => !f.attacker);
+	if (!defender) return;
+	useCastleSpell(fightData, ClanShopItem.DROUGHT, defender);
+	useCastleSpell(fightData, ClanShopItem.SURGE, defender);
+	const monster = fightData.fighters.find(f => !f.attacker && f.type === FighterType.MONSTER);
+	if (monster) useCastleSpell(fightData, ClanShopItem.MONSTER, monster);
+};
+
+/** Blue Fear: one of the attacking dinoz flees, unless it is alone. */
+const frightenAttacker = (fightData: DetailedFight) => {
+	const attackers = fightData.fighters.filter(f => f.attacker && f.type === FighterType.DINOZ && f.hp > 0);
+	if (attackers.length <= 1 || !useCastleSpell(fightData, ClanShopItem.FEAR, attackers[0])) return;
+
+	const coward = getRandomArrayElement(attackers, fightData.rng);
+	fightData.steps.push({ action: 'leave', fighter: stepFighter(coward) });
+	coward.escaped = true;
 };
 
 export default generateFight;

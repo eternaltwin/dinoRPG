@@ -95,9 +95,9 @@ beforeEach(() => {
 describe('eventState / currentWar', () => {
 	it('returns the event in progress with its settings and key dates', async () => {
 		const state = await eventState();
-		expect(state).toMatchObject({ id: 'ev1', active: true, settings: { castleLife: 400, warHours: 48 } });
+		expect(state).toMatchObject({ id: 'ev1', active: true, settings: { castleLife: 400, warHours: 24 } });
 		expect(state!.endDate.getTime() - state!.rosterLockAt.getTime()).toBe(7 * 24 * HOUR);
-		expect(state!.endDate.getTime() - state!.lastDeclarationAt.getTime()).toBe(54 * HOUR);
+		expect(state!.endDate.getTime() - state!.lastDeclarationAt.getTime()).toBe(30 * HOUR);
 	});
 	it('marks a closed event as inactive', async () => {
 		const endDate = new Date(Date.now() - HOUR);
@@ -123,16 +123,13 @@ describe('buildClanCastle', () => {
 		expect(consumeTreasure).toHaveBeenCalledWith(tx, 1, expect.objectContaining({ trueValue: 8000 }));
 		expect(ensureWarRankings).toHaveBeenCalledWith(tx, [1], 'ev1');
 	});
-	it('rebuilds a destroyed castle elsewhere, with a truce and without its former defenders', async () => {
-		tx.clanCastle.findUnique.mockResolvedValue({ id: 7, currentLife: 0, placeId: 1 });
+	it('rebuilds a destroyed castle for free at the same place, with its whole life and its defenders', async () => {
+		tx.clanCastle.findUnique.mockResolvedValue({ id: 7, currentLife: 0 });
+		tx.clanIngredient.findMany.mockResolvedValue([]);
 		await buildClanCastle(req());
-		const { data } = tx.clanCastle.update.mock.calls[0][0];
-		expect(data).toMatchObject({ placeId: 2, currentLife: 150, maxLife: 400, defenseOrder: [], alertsSent: [] });
-		expect(Math.round((data.protectedUntil.getTime() - Date.now()) / HOUR)).toBe(12);
-		expect(tx.dinoz.updateMany).toHaveBeenCalledWith({
-			where: { castleId: 7 },
-			data: { castleId: null, unavailableReason: null }
-		});
+		expect(tx.clanCastle.update.mock.calls[0][0].data).toEqual({ currentLife: 400, maxLife: 400, alertsSent: [] });
+		expect(consumeTreasure).not.toHaveBeenCalled();
+		expect(tx.dinoz.updateMany).not.toHaveBeenCalled();
 		expect(finishRepairs).toHaveBeenCalledWith(tx, 7);
 	});
 	it('refuses a clan that cannot pay', async () => {
@@ -233,7 +230,7 @@ describe('addDefender', () => {
 			...overrides
 		} as never);
 	beforeEach(() => {
-		tx.clanCastle.findUnique.mockResolvedValue({ placeId: 1, currentLife: 300, defender: [] });
+		tx.clanCastle.findUnique.mockResolvedValue({ placeId: 1, currentLife: 300, spells: [], defender: [] });
 		tx.clanCastle.update.mockResolvedValue({ defender: [{ id: 5 }] });
 	});
 	it('adds a defender', async () => {
@@ -248,7 +245,14 @@ describe('addDefender', () => {
 	it('throws when the defense is full', async () => {
 		dinoz();
 		const defender = [1, 2, 3, 4, 6].map(id => ({ id }));
-		tx.clanCastle.findUnique.mockResolvedValue({ placeId: 1, currentLife: 300, defender });
+		tx.clanCastle.findUnique.mockResolvedValue({ placeId: 1, currentLife: 300, spells: [], defender });
+		await expect(addDefender(req({ dinozId: '5' }))).rejects.toThrow('defenderActiveMax');
+		// Troops from Beyond: 5 more places
+		const spells = ['beyond'];
+		tx.clanCastle.findUnique.mockResolvedValue({ placeId: 1, currentLife: 300, spells, defender });
+		await addDefender(req({ dinozId: '5' }));
+		const ten = [...defender, ...[7, 8, 9, 10, 11].map(id => ({ id }))];
+		tx.clanCastle.findUnique.mockResolvedValue({ placeId: 1, currentLife: 300, spells, defender: ten });
 		await expect(addDefender(req({ dinozId: '5' }))).rejects.toThrow('defenderActiveMax');
 	});
 	it('throws when dinoz is not found, not yours or dead', async () => {

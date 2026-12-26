@@ -163,9 +163,8 @@ export async function getClanRequestPublic(id: number) {
 					}
 				},
 				creationDate: true,
-				// The scouted places belong to the attacking clan
-				attackingWars: { omit: { scoutedPlaces: true } },
-				defendingWars: { omit: { scoutedPlaces: true } },
+				attackingWars: true,
+				defendingWars: true,
 				leader: {
 					select: {
 						id: true,
@@ -205,9 +204,8 @@ export async function getClanRequestPrivate(id: number) {
 				},
 				creationDate: true,
 				castle: true,
-				// The scouted places belong to the attacking clan
-				attackingWars: { omit: { scoutedPlaces: true } },
-				defendingWars: { omit: { scoutedPlaces: true } },
+				attackingWars: true,
+				defendingWars: true,
 				leader: {
 					select: {
 						id: true,

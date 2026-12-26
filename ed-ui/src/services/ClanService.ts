@@ -18,7 +18,8 @@ import { FightResult } from '@drpg/core/models/fight/FightResult';
 import { ClanHistory } from '@drpg/core/models/clan/clanHistory';
 import { CreateClanMessage } from '@drpg/core/models/clan/CreateClanMessage';
 import { WarHistoryResponse } from '@drpg/core/returnTypes/WarHistory';
-import { ClanWarTitle, DeclareWarPreview, WarDetails, WarHallEvent, WarScouting } from '@drpg/core/returnTypes/ClanWar';
+import type { ClanShopItem, ClanShopOffer } from '@drpg/core/models/clan/clanShop';
+import { ClanWarTitle, DeclareWarPreview, WarDetails, WarHallEvent } from '@drpg/core/returnTypes/ClanWar';
 import { RepairFrequency } from '@drpg/core/models/clan/clanWar';
 import { RawWarEvent } from '../utils/clanWar';
 
@@ -168,9 +169,12 @@ export const ClanService = {
 		const res = await http().get(`/clan/war/preview/${clanId}`);
 		return res.data;
 	},
-	async scoutWar(warId: string): Promise<WarScouting> {
-		const res = await http().post(`/clan/war/scout/${warId}`);
+	async getClanShop(): Promise<ClanShopOffer[]> {
+		const res = await http().get(`/clan/war/shop`);
 		return res.data;
+	},
+	async buyClanShopItem(item: ClanShopItem): Promise<void> {
+		await http().post(`/clan/war/shop/${item}`);
 	},
 	async getWarHall(): Promise<WarHallEvent[]> {
 		const res = await http().get(`/clan/war/hall`);

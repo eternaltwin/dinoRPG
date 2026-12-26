@@ -25,7 +25,8 @@ export {
 	updateDefenseOrder
 } from './clanWarCastle.js';
 export { declareWar, previewWar } from './clanWarDeclaration.js';
-export { getWarDetails, scoutWar } from './clanWarDetails.js';
+export { buyClanShopItem, getClanShop } from './clanWarShop.js';
+export { getWarDetails } from './clanWarDetails.js';
 export { currentWar, eventState } from './clanWarEvent.js';
 export { repairCastle } from './clanWarRepair.js';
 export { closeEventWars } from './clanWarResolution.js';

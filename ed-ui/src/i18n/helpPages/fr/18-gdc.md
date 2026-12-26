@@ -22,8 +22,8 @@ Le Trésor sert à :
 
 - _Construire et reconstruire le château_
 - _Déclarer une guerre_
-- _Envoyer des éclaireurs_
 - _Réparer le château_
+- _Acheter des améliorations dans la boutique du Clan_
 
 Pour chaque dépense, les ingrédients les moins chers sont utilisés en premier.
 
@@ -33,11 +33,7 @@ Il faut un château debout pour déclarer une guerre et pour donner l'assaut. Le
 
 Le château a **300** points de vie et apparaît dans un lieu choisi au hasard. Seuls les membres du Clan connaissent ce lieu : ne le divulguez pas !
 
-Si votre château est détruit, vous pouvez le reconstruire pour **8.000** ![](@icons/small_gold) d'ingrédients :
-
-- _Il revient avec 150 points de vie sur 300, à vous de le réparer._
-- _Il change de lieu, et ses anciens défenseurs sont libérés : il faut en amener de nouveaux._
-- _Une **trêve** de 12 heures le protège : personne ne peut vous déclarer la guerre. Si vous en déclarez une vous-même, votre trêve prend fin._
+Si votre château est détruit, vous pouvez le reconstruire **gratuitement**. Il revient au même endroit, avec tous ses points de vie, et ses défenseurs survivants sont toujours en place. Rien ne le protège : les autres Clans peuvent vous déclarer la guerre aussitôt.
 
 # Déclarer une guerre
 
@@ -49,16 +45,14 @@ Quelques limites :
 
 - _Un Clan ne peut mener qu'**une seule attaque** à la fois._
 - _Un château peut être attaqué par **3 Clans** au maximum en même temps._
-- _Les deux Clans doivent avoir un château debout, et l'adversaire ne doit pas être en trêve._
-- _Une guerre doit pouvoir se terminer avant la fin de l'événement : plus aucune déclaration n'est possible pendant les 54 dernières heures._
+- _Les deux Clans doivent avoir un château debout, et l'adversaire ne doit pas avoir de bouclier._
+- _Une guerre doit pouvoir se terminer avant la fin de l'événement : plus aucune déclaration n'est possible pendant les 30 dernières heures._
 
-Une guerre commence par **6 heures de préparation**, pendant lesquelles aucun assaut n'est possible. Profitez-en pour placer vos défenseurs, envoyer des éclaireurs et rapprocher vos Dinoz des lieux possibles. Viennent ensuite **48 heures d'assauts**.
+Une guerre commence par **6 heures de préparation**, pendant lesquelles aucun assaut n'est possible. Profitez-en pour placer vos défenseurs et rapprocher vos Dinoz des lieux possibles. Viennent ensuite **24 heures d'assauts**, soit 30 heures en tout.
 
 # Trouver le château ennemi
 
 Le lieu du château adverse est secret. Une fois la préparation terminée, déplacez vos Dinoz dans Dinoland : l'action **Attaquer le château** apparaît lorsqu'un Dinoz prêt à combattre est au bon endroit.
-
-Pour gagner du temps, un officier de guerre peut envoyer des **éclaireurs** depuis la page de la guerre, dès la préparation. Pour **2.000** ![](@icons/small_gold) d'ingrédients, ils éliminent jusqu'à 4 lieux où le château ne se trouve pas. Vous pouvez recommencer, mais il restera toujours au moins 2 lieux possibles : les derniers pas sont pour vous !
 
 # Donner l'assaut
 
@@ -86,7 +80,7 @@ L'ordre de la ligne est important, puisque les premiers sont les premiers à se 
 
 La défense est récompensée :
 
-- _Chaque assaut repoussé rapporte 1 point de réputation au Clan, jusqu'à 10 par guerre._
+- _Chaque assaut repoussé rapporte 1 point de réputation au Clan, jusqu'à 25 par guerre._
 - _Les défenseurs qui repoussent un assaut gagnent toute leur expérience, et la moitié s'ils sont battus._
 
 Vous êtes prévenu au premier assaut d'une guerre, lorsque votre château passe sous 50 % puis sous 25 % de sa vie, et 2 heures avant la fin d'une guerre.
@@ -102,6 +96,41 @@ Un officier de guerre peut lancer une réparation tant que le château est debou
 | Urgente    | 5 toutes les 5 minutes  | 1 h 15 | 68.038              |
 
 Une réparation rend au maximum **75** points de vie, et **2** réparations peuvent avancer en même temps. Elles s'arrêtent si le château est entièrement réparé ou s'il est détruit. Les réglages avancés permettent aussi de composer votre propre réparation.
+
+# La boutique du Clan
+
+Les officiers de guerre peuvent dépenser le Trésor dans la boutique, en bas de l'onglet **Infos de guerre**.
+
+- **Le bouclier** (150.000 ![](@icons/small_gold)) : pendant **24 heures**, aucun Clan ne peut vous déclarer la guerre. Il ne s'achète pas pendant une guerre, menée ou subie par votre Clan, et il se brise dès que vous en déclarez une. Il faut attendre **36 heures** entre deux achats, et le bouclier ne fonctionne pas pendant les **48 dernières heures** de l'événement.
+- **La téléportation** (100.000 ![](@icons/small_gold)) : votre château rejoint un autre lieu choisi au hasard. Elle est impossible tant qu'un Clan vous attaque. Les défenseurs restent à l'ancien lieu et sont libérés : amenez-en de nouveaux !
+
+**Les sorts du prochain assaut** servent une seule fois, au premier assaut subi où ils ont un effet :
+
+| Sort                  | Prix   | Effet                                                                                                         |
+| --------------------- | ------ | ------------------------------------------------------------------------------------------------------------- |
+| Soin Enchanté Mineur  | 5.250  | Rend jusqu'à 10 points de vie à chaque défenseur survivant après le combat.                                   |
+| Soin Enchanté         | 14.000 | Rend jusqu'à 30 points de vie à chaque défenseur survivant après le combat.                                   |
+| Soin Enchanté Majeur  | 35.000 | Rend jusqu'à 100 points de vie à chaque défenseur survivant après le combat.                                  |
+| Troupes Célestes      | 17.500 | 2 défenseurs de plus participent au combat, dans la limite de 6.                                              |
+| Sécheresse Millénaire | 17.500 | L'élément Eau de tous les combattants est mis à zéro.                                                         |
+| Surtension            | 17.500 | L'élément Foudre de tous les combattants est mis à zéro.                                                      |
+| Peur Bleue            | 26.250 | Un des attaquants s'enfuit, s'il n'est pas seul.                                                              |
+| Invocation Horrible   | 43.750 | Un monstre se joint à vos défenseurs.                                                                         |
+| Bouclier Zodiacal     | 14.000 | Annule la prochaine Balance utilisée pendant un combat au château.                                            |
+| Bouclier Miroir       | 14.000 | Le prochain Dinoz qui lance Hypnose change lui-même de camp. Attention, vos défenseurs sont aussi concernés ! |
+
+**Les sorts permanents** durent jusqu'à la fin de l'événement :
+
+| Sort                 | Prix    | Effet                                                                                                      |
+| -------------------- | ------- | ---------------------------------------------------------------------------------------------------------- |
+| Troupes de l'Au-delà | 52.500  | 5 places de plus pour les défenseurs du château.                                                           |
+| Défense Renforcée    | 105.000 | 1 défenseur de plus participe à chaque combat, dans la limite de 6.                                        |
+| Brouillard Magique   | 70.000  | Aucun assaut n'est possible pendant les 30 secondes qui suivent un assaut.                                 |
+| Vent de Victoire     | 87.500  | Un assaut repoussé rapporte 2 points de réputation au lieu de 1, toujours dans la limite de 25 par guerre. |
+| Coloration Rouge     | 35.000  | Votre château devient rouge. Ça ne sert à rien, mais c'est joli.                                           |
+| Coloration Noire     | 87.500  | Votre château devient noir. Ça ne sert à rien, mais c'est intimidant.                                      |
+
+Un sort ne peut être actif qu'une fois à la fois. Tous restent en place si votre château est détruit puis reconstruit. Une coloration remplace l'autre.
 
 # La fin d'une guerre
 

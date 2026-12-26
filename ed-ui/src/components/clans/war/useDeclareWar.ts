@@ -6,16 +6,15 @@ import { formatNumber } from '@drpg/core/utils/string';
 import { confirm } from '../../../mixin/confirmPlugin';
 import { ClanService } from '../../../services';
 import { errorHandler } from '../../../utils';
-import { formatWarDate } from '../../../utils/clanWar';
 
 /** Declaration of war, from the page of a clan or in answer to its attack. */
 export function useDeclareWar(onDeclared: () => Promise<void> | void) {
-	const { t, locale } = useI18n();
+	const { t } = useI18n();
 	const $toast = useToast();
 	const pending = ref(false);
 
-	function blockerText({ blocker, truceUntil }: DeclareWarPreview): string {
-		return t(`clan.war.blocker.${blocker}`, { date: truceUntil ? formatWarDate(truceUntil, locale.value) : '' });
+	function blockerText({ blocker }: DeclareWarPreview): string {
+		return t(`clan.war.blocker.${blocker}`);
 	}
 
 	async function declare(clan: { id: number; name: string }, preview: DeclareWarPreview): Promise<void> {

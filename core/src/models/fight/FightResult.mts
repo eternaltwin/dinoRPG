@@ -1,3 +1,4 @@
+import type { CastleSpell } from '../clan/clanShop.mjs';
 import { FightStep } from './FightStep.mjs';
 import { FighterResultFiche, FighterType } from './DetailedFighter.mjs';
 import { Monster } from './MonsterList.mjs';
@@ -49,6 +50,8 @@ export interface FighterRecap {
 	level: number;
 	display: string | undefined;
 	survived: boolean;
+	/** Left the fight before its end */
+	escaped?: boolean;
 	attacker: boolean;
 	maxHp: number;
 	startingHp: number;
@@ -177,6 +180,8 @@ export interface FightProcessResult {
 	stats: FullFightStats;
 	place: PlaceEnum;
 	fighters: FighterRecap[];
+	// Spells of the castle that had an effect
+	castleSpellsUsed: CastleSpell[];
 }
 
 export interface FullFightStats {

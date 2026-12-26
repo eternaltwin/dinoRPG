@@ -905,7 +905,27 @@ const applyGlobalDefenseBonus = (fighter: DetailedFighter, element: ElementType,
 	fighter.stats.defense[elementWheel[(elementWheel.indexOf(element) + 4) % elementWheel.length]] += 0.5 * bonus;
 };
 
-const getFighters = (team1: Team, team2: Team, place: PlaceEnum, random: seedrandom.PRNG): DetailedFighter[] => {
+/** Elements that a spell of the attacked castle sets to zero. */
+export type MutedElements = { water?: boolean; lightning?: boolean };
+
+const muteDinoz = (dinoz: DinozToGetFighter, { water, lightning }: MutedElements): DinozToGetFighter => ({
+	...dinoz,
+	...(water && { nbrUpWater: 0 }),
+	...(lightning && { nbrUpLightning: 0 })
+});
+
+const muteMonster = (monster: MonsterFiche, { water, lightning }: MutedElements): MonsterFiche => ({
+	...monster,
+	elements: { ...monster.elements, ...(water && { water: 0 }), ...(lightning && { lightning: 0 }) }
+});
+
+const getFighters = (
+	team1: Team,
+	team2: Team,
+	place: PlaceEnum,
+	random: seedrandom.PRNG,
+	muted: MutedElements = {}
+): DetailedFighter[] => {
 	const fighters: DetailedFighter[] = [];
 
 	const memory = {
@@ -922,7 +942,7 @@ const getFighters = (team1: Team, team2: Team, place: PlaceEnum, random: seedran
 		// Dinoz
 		fighters.push(
 			...dinozList.map(dinoz => {
-				const fighter = initializeDinoz(team, index, dinoz, place, bossFight, random);
+				const fighter = initializeDinoz(team, index, muteDinoz(dinoz, muted), place, bossFight, random);
 
 				// Catches
 				for (let i = 0; i < dinoz.catches.length; i++) {
@@ -944,7 +964,7 @@ const getFighters = (team1: Team, team2: Team, place: PlaceEnum, random: seedran
 						memory,
 						team,
 						index,
-						{ ...monsterList[dinozCatch.monsterId as Monster] },
+						muteMonster(monsterList[dinozCatch.monsterId as Monster], muted),
 						place,
 						true,
 						random
@@ -963,7 +983,11 @@ const getFighters = (team1: Team, team2: Team, place: PlaceEnum, random: seedran
 		);
 
 		// Monsters
-		fighters.push(...monsters.map(monster => initializeMonster(memory, team, index, monster, place, false, random)));
+		fighters.push(
+			...monsters.map(monster =>
+				initializeMonster(memory, team, index, muteMonster(monster, muted), place, false, random)
+			)
+		);
 	});
 
 	// Handle team wide modifiers

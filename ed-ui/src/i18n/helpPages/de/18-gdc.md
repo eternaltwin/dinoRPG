@@ -22,8 +22,8 @@ Die Schatzkammer hat folgende Verwendungszwecke:
 
 - _Bau und Wiederaufbau der Burg_
 - _Kriegserklärung_
-- _Aussenden von Kundschaftern_
 - _Reparatur der Burg_
+- _Kauf von Verbesserungen im Klanladen_
 
 Bei jeder Ausgabe werden die günstigsten Zutaten zuerst verwendet.
 
@@ -33,11 +33,7 @@ Um einen Krieg zu erklären und um anzugreifen, braucht ihr eine intakte Burg. D
 
 Die Burg hat **300** Lebenspunkte und erscheint an einem zufälligen Ort. Nur die Mitglieder des Klans kennen diesen Ort: Verratet ihn nicht!
 
-Wird eure Burg zerstört, könnt ihr sie für Zutaten im Wert von **8.000** ![](@icons/small_gold) wieder aufbauen:
-
-- _Sie kehrt mit 150 von 300 Lebenspunkten zurück, den Rest müsst ihr reparieren._
-- _Sie wechselt den Standort und ihre früheren Verteidiger werden freigestellt: Ihr müsst neue hinbringen._
-- _Eine **Waffenruhe** von 12 Stunden schützt sie: Niemand kann euch den Krieg erklären. Erklärt ihr selbst einen Krieg, endet eure Waffenruhe._
+Wird eure Burg zerstört, könnt ihr sie **kostenlos** wieder aufbauen. Sie kehrt am selben Ort mit allen Lebenspunkten zurück und ihre überlebenden Verteidiger sind noch da. Nichts schützt sie: Die anderen Klane können euch sofort den Krieg erklären.
 
 # Krieg erklären
 
@@ -49,16 +45,14 @@ Dabei gelten einige Grenzen:
 
 - _Ein Klan kann nur **einen Angriffskrieg** gleichzeitig führen._
 - _Eine Burg kann von höchstens **3 Klanen** gleichzeitig angegriffen werden._
-- _Beide Klane müssen eine intakte Burg haben und für den Gegner darf keine Waffenruhe gelten._
-- _Ein Krieg muss vor dem Ende des Events abgeschlossen sein können: In den letzten 54 Stunden ist keine Kriegserklärung mehr möglich._
+- _Beide Klane müssen eine intakte Burg haben und der Gegner darf keinen Schild haben._
+- _Ein Krieg muss vor dem Ende des Events abgeschlossen sein können: In den letzten 30 Stunden ist keine Kriegserklärung mehr möglich._
 
-Ein Krieg beginnt mit **6 Stunden Vorbereitung**, in denen kein Angriff möglich ist. Nutzt sie, um eure Verteidiger aufzustellen, Kundschafter auszusenden und eure Dinoz näher an die möglichen Orte zu bringen. Danach folgen **48 Stunden, in denen angegriffen werden kann**.
+Ein Krieg beginnt mit **6 Stunden Vorbereitung**, in denen kein Angriff möglich ist. Nutzt sie, um eure Verteidiger aufzustellen und eure Dinoz näher an die möglichen Orte zu bringen. Danach folgen **24 Stunden, in denen angegriffen werden kann**, insgesamt also 30 Stunden.
 
 # Die feindliche Burg finden
 
 Der Standort der gegnerischen Burg ist geheim. Bewegt eure Dinoz nach Ablauf der Vorbereitung durch Dinoland: Die Aktion **Burg angreifen** erscheint, sobald ein kampfbereiter Dinoz am richtigen Ort ist.
-
-Um Zeit zu sparen, kann ein Kriegsoffizier auf der Seite des Kriegs **Kundschafter** aussenden, auch schon während der Vorbereitung. Für Zutaten im Wert von **2.000** ![](@icons/small_gold) schließen sie bis zu 4 Orte aus, an denen sich die Burg nicht befindet. Ihr könnt dies wiederholen, aber es bleiben immer mindestens 2 mögliche Orte übrig: Die letzten Schritte müsst ihr selbst gehen!
 
 # Angriff
 
@@ -86,7 +80,7 @@ Die Reihenfolge der Linie ist wichtig, denn die Ersten kämpfen auch zuerst. Kri
 
 Verteidigen wird belohnt:
 
-- _Jeder abgewehrte Angriff bringt dem Klan 1 Ansehenspunkt, bis zu 10 pro Krieg._
+- _Jeder abgewehrte Angriff bringt dem Klan 1 Ansehenspunkt, bis zu 25 pro Krieg._
 - _Verteidiger, die einen Angriff abwehren, erhalten ihre volle Erfahrung, und die Hälfte, wenn sie besiegt werden._
 
 Du wirst beim ersten Angriff eines Kriegs benachrichtigt, wenn eure Burg unter 50 % und dann unter 25 % ihrer Lebenspunkte fällt, sowie 2 Stunden vor dem Ende eines Kriegs.
@@ -102,6 +96,41 @@ Ein Kriegsoffizier kann eine Reparatur starten, solange die Burg steht. Je schne
 | Dringend  | 5 alle 5 Minuten                | 1 Std. 15 | 68.038            |
 
 Eine Reparatur stellt höchstens **75** Lebenspunkte wieder her und **2** Reparaturen können gleichzeitig laufen. Sie enden, sobald die Burg vollständig repariert ist oder zerstört wird. Mit den erweiterten Einstellungen könnt ihr auch eine eigene Reparatur zusammenstellen.
+
+# Der Klanladen
+
+Kriegsoffiziere können die Schatzkammer im Laden ausgeben, unten im Reiter **Infos zum Krieg**.
+
+- **Der Schild** (150.000 ![](@icons/small_gold)): **24 Stunden** lang kann euch kein Klan den Krieg erklären. Er kann nicht während eines Krieges gekauft werden, egal ob euer Klan angreift oder verteidigt, und er zerbricht, sobald ihr einen erklärt. Zwischen zwei Käufen müsst ihr **36 Stunden** warten, und in den **letzten 48 Stunden** des Events wirkt der Schild nicht.
+- **Die Teleportation** (100.000 ![](@icons/small_gold)): Eure Burg wechselt an einen anderen zufälligen Ort. Das ist nicht möglich, solange euch ein Klan angreift. Die Verteidiger bleiben am alten Ort und werden freigestellt: Bringt neue hin!
+
+**Die Zauber für den nächsten Angriff** wirken nur einmal, beim ersten Angriff auf euch, bei dem sie eine Wirkung haben:
+
+| Zauber                   | Preis  | Wirkung                                                                                                          |
+| ------------------------ | ------ | ---------------------------------------------------------------------------------------------------------------- |
+| Kleine Zauberheilung     | 5.250  | Gibt jedem überlebenden Verteidiger nach dem Kampf bis zu 10 Lebenspunkte zurück.                                |
+| Zauberheilung            | 14.000 | Gibt jedem überlebenden Verteidiger nach dem Kampf bis zu 30 Lebenspunkte zurück.                                |
+| Große Zauberheilung      | 35.000 | Gibt jedem überlebenden Verteidiger nach dem Kampf bis zu 100 Lebenspunkte zurück.                               |
+| Himmlische Truppen       | 17.500 | 2 weitere Verteidiger nehmen am Kampf teil, höchstens 6.                                                         |
+| Tausendjährige Dürre     | 17.500 | Das Element Wasser aller Kämpfer wird auf null gesetzt.                                                          |
+| Überspannung             | 17.500 | Das Element Blitz aller Kämpfer wird auf null gesetzt.                                                           |
+| Blaue Angst              | 26.250 | Einer der Angreifer flieht, sofern er nicht allein ist.                                                          |
+| Schreckliche Beschwörung | 43.750 | Ein Monster schließt sich euren Verteidigern an.                                                                 |
+| Tierkreisschild          | 14.000 | Hebt die nächste Waage auf, die in einem Kampf an eurer Burg benutzt wird.                                       |
+| Spiegelschild            | 14.000 | Der nächste Dinoz, der Hypnose einsetzt, wechselt selbst die Seite. Achtung, das gilt auch für eure Verteidiger! |
+
+**Die dauerhaften Zauber** halten bis zum Ende des Events:
+
+| Zauber                   | Preis   | Wirkung                                                                                      |
+| ------------------------ | ------- | -------------------------------------------------------------------------------------------- |
+| Truppen aus dem Jenseits | 52.500  | 5 weitere Plätze für die Verteidiger der Burg.                                               |
+| Verstärkte Verteidigung  | 105.000 | 1 weiterer Verteidiger nimmt an jedem Kampf teil, höchstens 6.                               |
+| Magischer Nebel          | 70.000  | In den 30 Sekunden nach einem Angriff ist kein weiterer Angriff möglich.                     |
+| Wind des Sieges          | 87.500  | Ein abgewehrter Angriff bringt 2 statt 1 Reputationspunkt, weiterhin höchstens 25 pro Krieg. |
+| Rote Färbung             | 35.000  | Eure Burg wird rot. Das nützt nichts, sieht aber hübsch aus.                                 |
+| Schwarze Färbung         | 87.500  | Eure Burg wird schwarz. Das nützt nichts, schüchtert aber ein.                               |
+
+Ein Zauber kann nur einmal gleichzeitig aktiv sein. Alle bleiben erhalten, wenn eure Burg zerstört und wiederaufgebaut wird. Eine Färbung ersetzt die andere.
 
 # Das Ende eines Kriegs
 

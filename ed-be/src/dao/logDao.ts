@@ -79,7 +79,7 @@ const warLogTypes: LogType[] = [
 	LogType.ClanWarCastleAttacked,
 	LogType.ClanWarCastleRepaired,
 	LogType.ClanWarResolved,
-	LogType.ClanWarScouted,
+	LogType.ClanWarShopPurchase,
 	LogType.ClanWarEventClosed
 ];
 

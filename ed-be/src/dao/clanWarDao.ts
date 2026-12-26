@@ -70,9 +70,9 @@ export async function saveRanking(
 }
 
 /** Reputation of a repelled assault for the defending clan. */
-export async function addRepelledAssault(tx: LocalTransactionClient, clanId: number, eventId: string) {
+export async function addRepelledPoints(tx: LocalTransactionClient, clanId: number, eventId: string, points: number) {
 	const ranking = (await getLockedRankings(tx, [clanId], eventId)).get(clanId);
-	if (ranking) await saveRanking(tx, clanId, eventId, applyRankingChange(ranking, { repelled: 1 }));
+	if (ranking) await saveRanking(tx, clanId, eventId, applyRankingChange(ranking, { repelled: points }));
 }
 
 /**

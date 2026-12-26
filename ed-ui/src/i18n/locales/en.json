@@ -2672,7 +2672,7 @@
 		"accept": "Yes",
 		"reject": "No",
 		"buildCastle": "Building your castle will cost {cost} gold worth of ingredients, taken from the clan treasure. It will have {life} hit points. Continue?",
-		"repairCastle": "Rebuilding your castle will cost {cost} gold worth of ingredients. It will rise somewhere else with {life} hit points, its defenders will be released and nobody will be able to declare war on you for {truce} h. Continue?",
+		"repairCastle": "Rebuild your castle for free? It will rise again at the same place with {life} hit points.",
 		"buyDinoz": "Buy this {race} for {gold} gold?",
 		"sacrificeDinoz": "Sacrifice {name} for {tickets} Demon Tickets? You will no longer be able to play this Dinoz.",
 		"summonDinoz": "Summon this {race} for {tickets} Demon Tickets?",
@@ -2686,10 +2686,9 @@
 		"deleteClanPage": "Delete the page \"{name}\"?",
 		"resetAccount": "Reset your account? Your Dinoz and all your progress will be permanently lost.",
 		"bid": "Bid {bid} Treasure Coupons on this offer?",
-		"declareWar": "Declare war on the clan {name} for {cost} gold worth of ingredients? If your castle is under a truce, it will end.",
+		"declareWar": "Declare war on the clan {name} for {cost} gold worth of ingredients? If your clan has a shield, it will break.",
 		"forfeitWar": "Forfeit the war against the clan {name}?",
-		"startRepair": "Start this repair of the castle for {cost} gold? The ingredients will be taken from the clan treasure.",
-		"scoutWar": "Send scouts for {cost} gold worth of ingredients? They will rule out places where the enemy castle is not."
+		"startRepair": "Start this repair of the castle for {cost} gold? The ingredients will be taken from the clan treasure."
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",
@@ -4224,7 +4223,7 @@
 	"clan": {
 		"ingredients": {
 			"price": "{price} :gold:",
-			"help": "The treasure of your clan is worth **{value}** :gold:. Its ingredients pay for the castle, the wars, the repairs and the scouts.",
+			"help": "The treasure of your clan is worth **{value}** :gold:. Its ingredients pay for the castle, the wars, the repairs and the clan shop.",
 			"giveAway": "Donate to the clan.",
 			"donationsOpen": "Ingredient donations are open until **{date}**, the end of the Clan War.",
 			"donationsClosed": "Ingredients can only be donated to the clan during a Clan War."
@@ -4307,11 +4306,11 @@
 			"none": "There is no clan war at the moment.",
 			"rebuildCastle": "Rebuild your castle",
 			"buildCost": "Building your castle costs **{cost}** :gold: worth of ingredients, taken from the clan treasure.",
-			"rebuildCost": "Your castle is destroyed. Rebuilding it costs **{cost}** :gold: worth of ingredients: it will rise somewhere else with {life} :hp_castle:, under a truce of {truce} h.",
+			"rebuildCost": "Your castle is destroyed. Rebuilding it is free: it will rise again at the same place with {life} :hp_castle:.",
 			"treasureShort": "The clan treasure is not enough: donate ingredients to it.",
 			"buildRight": "Only members allowed to build the castle can do this.",
 			"officerRight": "Only for the war officers of the clan.",
-			"truce": "Your castle is under a truce until **{date}**: nobody can declare war on you. Declaring a war ends it.",
+			"shielded": "The shield protects your clan until {date}: nobody can declare war on you. It will break if you declare one.",
 			"state": "State",
 			"preparingUntil": "Preparation until {date}",
 			"endsOn": "Ends on {date}",
@@ -4335,7 +4334,7 @@
 				"noCastle": "Your clan needs a standing castle to declare a war.",
 				"alreadyAtWar": "Your clan is already attacking this clan or another one.",
 				"noCastleOpponent": "This clan has no standing castle to attack.",
-				"truce": "This clan has just rebuilt its castle: it is under a truce until {date}.",
+				"shielded": "A shield protects this clan: nobody can declare war on it.",
 				"defenderAlreadyUnderAttack": "This clan is already under the maximum number of attacks.",
 				"notEnoughIngredients": "The treasure of your clan is not enough to pay for this war."
 			},
@@ -4369,15 +4368,110 @@
 				"backToWar": "Back to the war",
 				"notFound": "This war cannot be found."
 			},
-			"scout": {
-				"title": "Scouts",
-				"help": "Only the members of your clan can see this report.",
-				"candidates": "The enemy castle may be here ({count}):",
-				"eliminated": "Places ruled out ({count}):",
-				"send": "Send scouts",
-				"cost": "Cost: {cost} :gold:",
-				"done": "The scouts cannot rule out any more places: it is up to you to search!",
-				"unavailable": "Sending scouts takes a war officer and enough ingredients in the clan treasure."
+			"shop": {
+				"title": "Clan shop",
+				"help": "These improvements are paid with the ingredients of the clan treasure. They stay active if your castle is destroyed and rebuilt.",
+				"buy": "Buy",
+				"shield": {
+					"name": "Shield",
+					"description": "For 24 h, no clan can declare war on you. It breaks if your clan declares a war. You must wait 36 h between two purchases, and it has no effect during the last 48 hours of the event.",
+					"confirm": "Buy a shield for {cost} gold worth of ingredients? It will last until {until}, but will break if your clan declares a war.",
+					"bought": "The shield protects your clan!"
+				},
+				"teleport": {
+					"name": "Teleportation",
+					"description": "Your castle moves to another random place. Its defenders stay at the old place and are released.",
+					"confirm": "Teleport your castle for {cost} gold worth of ingredients? Its defenders will stay behind: you will have to bring new ones.",
+					"bought": "Your castle has moved!"
+				},
+				"blocker": {
+					"noRight": "Reserved for the war officers of the clan.",
+					"noCastle": "Your clan needs a standing castle.",
+					"alreadyShielded": "Your clan already has a shield.",
+					"atWar": "Not possible during a war, whether your clan attacks or defends.",
+					"underAttack": "Not possible while a clan is attacking you.",
+					"noOtherPlace": "No other place is available for your castle.",
+					"notEnoughIngredients": "The clan treasure is not enough.",
+					"eventEnding": "The shield no longer works during the last 48 hours of the event.",
+					"shieldCooldown": "Next shield available on {date}.",
+					"alreadyActive": "Already active on your castle."
+				},
+				"active": "Active",
+				"confirmSpell": "Buy \"{name}\" for {cost} gold worth of ingredients?",
+				"boughtSpell": "Your castle now has \"{name}\"!",
+				"section": {
+					"castle": "Castle",
+					"nextAssault": "Next assault on your castle",
+					"permanent": "Until the end of the event",
+					"look": "Appearance"
+				},
+				"sectionHelp": {
+					"nextAssault": "Each spell works once. It is kept as long as it has had no effect."
+				},
+				"healMinor": {
+					"name": "Minor Enchanted Healing",
+					"description": "Gives up to 10 health points back to each surviving defender after the fight."
+				},
+				"heal": {
+					"name": "Enchanted Healing",
+					"description": "Gives up to 30 health points back to each surviving defender after the fight."
+				},
+				"healMajor": {
+					"name": "Major Enchanted Healing",
+					"description": "Gives up to 100 health points back to each surviving defender after the fight."
+				},
+				"celestial": {
+					"name": "Celestial Troops",
+					"description": "2 more defenders join the fight, up to 6."
+				},
+				"drought": {
+					"name": "Thousand-Year Drought",
+					"description": "The Water element of every fighter is set to zero."
+				},
+				"surge": {
+					"name": "Power Surge",
+					"description": "The Lightning element of every fighter is set to zero."
+				},
+				"fear": {
+					"name": "Blue Fear",
+					"description": "One of the attackers flees, unless it is alone."
+				},
+				"monster": {
+					"name": "Horrible Invocation",
+					"description": "A monster joins your defenders."
+				},
+				"zodiac": {
+					"name": "Zodiac Shield",
+					"description": "Cancels the next Scale used in a fight at your castle."
+				},
+				"mirror": {
+					"name": "Mirror Shield",
+					"description": "The next Dinoz that casts Hypnosis changes sides itself. Beware, this also applies to your defenders!"
+				},
+				"beyond": {
+					"name": "Troops from Beyond",
+					"description": "5 more places for the defenders of the castle."
+				},
+				"reinforced": {
+					"name": "Reinforced Defence",
+					"description": "1 more defender joins each fight, up to 6."
+				},
+				"fog": {
+					"name": "Magic Fog",
+					"description": "No assault is possible during the 30 seconds after an assault."
+				},
+				"wind": {
+					"name": "Wind of Victory",
+					"description": "A repelled assault gives 2 reputation points instead of 1, still up to 25 per war."
+				},
+				"red": {
+					"name": "Red Colouring",
+					"description": "Your castle turns red. It is useless, but pretty."
+				},
+				"black": {
+					"name": "Black Colouring",
+					"description": "Your castle turns black. It is useless, but intimidating."
+				}
 			}
 		},
 		"presence": {
@@ -4496,6 +4590,9 @@
 			"LEADERSHIP_TRANSFER": "I transferred leadership to {newLeader}.",
 			"CASTLE_BUILD": "I built the castle.",
 			"CASTLE_REBUILD": "I rebuilt the castle.",
+			"CASTLE_SHIELD": "I bought a shield for the clan.",
+			"CASTLE_TELEPORT": "I teleported the castle.",
+			"CASTLE_SPELL": "I bought the spell \"{spell}\" for the castle.",
 			"WAR_ATTACKED": "As war officer of {name}, I declare war against your clan!",
 			"WAR_START": "I launched a war against {name}!",
 			"WAR_LOSE": "We failed to destroy the castle of {name}.",
@@ -4663,7 +4760,17 @@
 		"clan": "Clan",
 		"vs": "VS",
 		"announcement": {
-			"overtime": "Overtime!"
+			"overtime": "Overtime!",
+			"healMinor": "Minor Enchanted Healing!",
+			"heal": "Enchanted Healing!",
+			"healMajor": "Major Enchanted Healing!",
+			"celestial": "Celestial Troops!",
+			"drought": "Thousand-Year Drought!",
+			"surge": "Power Surge!",
+			"fear": "Blue Fear!",
+			"monster": "Horrible Invocation!",
+			"zodiac": "Zodiac Shield!",
+			"mirror": "Mirror Shield!"
 		},
 		"tooltip": {
 			"nextTurn": "Next turn in",
@@ -4915,7 +5022,7 @@
 		"ClanWarCastleAttacked": "War {warId}: the Dinoz {dinozId} of **{player} ({playerId})** dealt {damage} damage to the castle of clan {defenderClanId} ({currentLife} left).",
 		"ClanWarCastleRepaired": "Repair {repairId} of the castle of clan {clanId}: +{hpPerTick} every {frequency} min (tick {tick}).",
 		"ClanWarResolved": "War {warId} is over: clan {winnerClanId} won ({reason}).",
-		"ClanWarScouted": "War {warId}: **{player} ({playerId})** sent scouts for clan {clanId}, places ruled out: {places}.",
+		"ClanWarShopPurchase": "**{player} ({playerId})** bought \"{item}\" in the shop of clan {clanId} for {price} gold worth of ingredients.",
 		"ClanWarEventClosed": "Clan War {eventId} closed: {clans} ranked clans, {wars} wars, {rewarded} epic rewards paid, winner: {winner}."
 	},
 	"dojo": {

@@ -1,4 +1,7 @@
-import { expect, openSession, test } from '../support/fixtures.js';
+import { expect as baseExpect, openSession, test } from '../support/fixtures.js';
+
+// Whole pages are loaded several times, several seconds each with the development server
+const expect = baseExpect.configure({ timeout: 20_000 });
 
 const WAR_PLACES = [1, 2, 3, 4, 5, 6, 7, 8];
 const HOUR = 60 * 60 * 1000;
@@ -7,25 +10,25 @@ const DAY = 24 * HOUR;
 // The backend serves a single active war event
 test.describe.configure({ mode: 'serial' });
 
-test('a clan builds its castle, declares a war, sends scouts, then finds the event in the hall of fame', async ({
+test('a clan builds its castle, uses the clan shop, declares a war, then finds the event in the hall of fame', async ({
 	page,
 	player,
 	createPlayer,
 	context,
 	db
 }) => {
-	test.setTimeout(90_000);
+	test.setTimeout(240_000);
 	const suffix = player.id.slice(0, 8);
 	const rival = await createPlayer();
 	const now = Date.now();
 
 	const createClan = async (name: string, leaderId: string) => {
-		const clan = await db.clan.create({ data: { name, leaderId, treasureValue: 100_000 } });
+		const clan = await db.clan.create({ data: { name, leaderId, treasureValue: 500_000 } });
 		await db.clanMember.create({
 			data: { clanId: clan.id, playerId: leaderId, rights: [], dateJoin: new Date(now - 10 * DAY) }
 		});
 		await db.player.update({ where: { id: leaderId }, data: { clanId: clan.id } });
-		await db.clanIngredient.create({ data: { clanId: clan.id, ingredientId: 1, quantity: 1000 } });
+		await db.clanIngredient.create({ data: { clanId: clan.id, ingredientId: 1, quantity: 5000 } });
 		return clan;
 	};
 	const clanA = await createClan(`e2e-WA-${suffix}`, player.id);
@@ -51,35 +54,52 @@ test('a clan builds its castle, declares a war, sends scouts, then finds the eve
 		// The castle, paid by the treasure
 		await page.goto(`/clan/${clanA.id}/war`);
 		await page.getByText('Construire votre château', { exact: true }).click();
-		await page.getByRole('button', { name: 'Oui' }).click();
+		await page.getByTestId('confirm-accept').click();
 		await expect.poll(() => db.clanCastle.count({ where: { clanId: clanA.id } })).toBe(1);
 		await expect(page.getByText('300', { exact: false }).first()).toBeVisible();
+
+		// The shop: the castle moves, then a shield protects it
+		const castle = () => db.clanCastle.findUniqueOrThrow({ where: { clanId: clanA.id } });
+		const { placeId } = await castle();
+		await page.getByTestId('shop-teleport').getByText('Acheter', { exact: true }).click();
+		await page.getByTestId('confirm-accept').click();
+		await expect.poll(async () => (await castle()).placeId).not.toBe(placeId);
+		await page.getByTestId('shop-shield').getByText('Acheter', { exact: true }).click();
+		await page.getByTestId('confirm-accept').click();
+		await expect.poll(async () => (await castle()).shieldedUntil).not.toBeNull();
+		await expect(page.getByTestId('shop-shield').getByText('Actif', { exact: true })).toBeVisible();
+		for (const spell of ['fog', 'red']) {
+			await page.getByTestId(`shop-${spell}`).getByText('Acheter', { exact: true }).click();
+			await page.getByTestId('confirm-accept').click();
+			await expect(page.getByTestId(`shop-${spell}`).getByText('Actif', { exact: true })).toBeVisible();
+		}
+		expect((await castle()).spells).toEqual(['fog', 'red']);
+
+		// Another clan cannot declare war on it
+		await context.clearCookies();
+		await openSession(db, context, rival);
+		await page.goto(`/clan/${clanA.id}/war`);
+		await expect(page.getByText('Un bouclier protège ce clan', { exact: false })).toBeVisible();
+		await context.clearCookies();
+		await openSession(db, context, player);
 
 		// The war, declared from the page of the other clan
 		await page.goto(`/clan/${clanB.id}/war`);
 		await page.getByText('Attaquer ce clan', { exact: true }).click();
-		await page.getByRole('button', { name: 'Oui' }).click();
+		await page.getByTestId('confirm-accept').click();
 		await expect.poll(() => db.clanWar.count({ where: { attackerClanId: clanA.id } })).toBe(1);
 		const war = await db.clanWar.findFirstOrThrow({ where: { attackerClanId: clanA.id } });
 		expect(war.assaultsStartAt.getTime() - war.startedAt.getTime()).toBeGreaterThan(5.9 * HOUR);
+		expect(war.endsAt.getTime() - war.assaultsStartAt.getTime()).toBe(24 * HOUR);
+		// The shield breaks
+		expect((await castle()).shieldedUntil).toBeNull();
 
-		// The scouts rule out wrong places only
+		// Both clans can follow it
 		await page.goto(`/clan/${clanA.id}/war/${war.id}`);
 		await expect(page.getByTestId('war-countdown')).toBeVisible();
-		await page.getByText('Envoyer des éclaireurs', { exact: true }).click();
-		await page.getByRole('button', { name: 'Oui' }).click();
-		await expect
-			.poll(async () => (await db.clanWar.findUniqueOrThrow({ where: { id: war.id } })).scoutedPlaces.length)
-			.toBeGreaterThan(0);
-		const { scoutedPlaces } = await db.clanWar.findUniqueOrThrow({ where: { id: war.id } });
-		expect(scoutedPlaces).not.toContain(3);
-
-		// The defender sees the war but nothing about the scouts
 		await context.clearCookies();
 		await openSession(db, context, rival);
-		const details = page.waitForResponse(response => response.url().endsWith(`/details/${war.id}`) && response.ok());
 		await page.goto(`/clan/${clanB.id}/war/${war.id}`);
-		expect(await (await details).json()).not.toHaveProperty('scouting');
 		await expect(page.getByTestId('war-countdown')).toBeVisible();
 
 		// Closed event: the hall of fame

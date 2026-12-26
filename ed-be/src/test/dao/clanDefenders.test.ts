@@ -103,6 +103,6 @@ describe('war ranking', () => {
 		const [open, none] = p.clan.findUnique.mock.calls.map((c: any) => c[0].select);
 		expect(open.clanWarRanking.where).toEqual({ eventId: { in: ['e1'] } });
 		expect(none.clanWarRanking.where).toEqual({ eventId: { in: [] } });
-		expect(open.attackingWars).toEqual({ omit: { scoutedPlaces: true } });
+		expect(open.attackingWars).toBe(true);
 	});
 });

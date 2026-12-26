@@ -78,6 +78,8 @@ test('the lists without content say so', async ({ page, db, player }) => {
 	test.slow();
 	const clan = await db.clan.create({ data: { name: `clan-${player.name}`, leaderId: player.id } });
 
+	// Another spec may have started a war event on the same server
+	await page.route(/\/api\/v1\/clan\/war\/?$/, route => route.fulfill({ body: '' }));
 	await page.goto(`/clan/${clan.id}/war`);
 	await expect(page.getByText("Aucune guerre de clans n'est en cours")).toBeVisible({ timeout: 20_000 });
 

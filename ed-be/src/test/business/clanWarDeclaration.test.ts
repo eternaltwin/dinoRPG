@@ -42,7 +42,7 @@ import type { DeclareWarBlocker } from '@drpg/core/returnTypes/ClanWar';
 
 const HOUR = 60 * 60 * 1000;
 const inHours = (hours: number) => new Date(Date.now() + hours * HOUR);
-const castle = (overrides = {}) => ({ id: 7, currentLife: 300, protectedUntil: null, ...overrides });
+const castle = (overrides = {}) => ({ id: 7, currentLife: 300, shieldedUntil: null, ...overrides });
 const request = (clanId = '2') => makeRequest({ params: { clanId } });
 
 const attacker = (overrides = {}) => ({
@@ -86,7 +86,7 @@ beforeEach(() => {
 		downtimeCount: 0,
 		repelledAssaults: 0
 	});
-	vi.mocked(prisma.clanWar.create).mockResolvedValue({ id: 'w1', endsAt: inHours(54) } as never);
+	vi.mocked(prisma.clanWar.create).mockResolvedValue({ id: 'w1', endsAt: inHours(30) } as never);
 	given();
 });
 
@@ -96,15 +96,15 @@ describe('declareWar', () => {
 		const { data } = vi.mocked(prisma.clanWar.create).mock.calls[0][0];
 		expect(data).toMatchObject({ attackerClanId: 1, defenderClanId: 2, eventId: 'ev1', cost: 13_500 });
 		expect(Math.round(((data.assaultsStartAt as Date).getTime() - Date.now()) / HOUR)).toBe(6);
-		expect(Math.round(((data.endsAt as Date).getTime() - Date.now()) / HOUR)).toBe(54);
+		expect(Math.round(((data.endsAt as Date).getTime() - Date.now()) / HOUR)).toBe(30);
 		expect(ensureWarRankings).toHaveBeenCalledWith(expect.anything(), [1, 2], 'ev1');
 		expect(scheduleWarJobs).toHaveBeenCalledWith('w1', expect.any(Date));
 	});
-	it('gives up the truce of the attacker', async () => {
+	it('breaks the shield of the attacker', async () => {
 		await declareWar(request());
 		expect(vi.mocked(prisma.clanCastle.update).mock.calls[0][0]).toMatchObject({
 			where: { id: 6 },
-			data: { protectedUntil: null }
+			data: { shieldedUntil: null }
 		});
 	});
 	it('stops when the treasure was spent meanwhile', async () => {
@@ -120,12 +120,12 @@ describe('blockers, the same for the preview and the declaration', () => {
 		['noClan', () => vi.mocked(auth).mockResolvedValue({ id: 'p1', clanId: null } as never)],
 		['sameClan', () => {}, '1'],
 		['noRight', () => vi.mocked(playerHasRightRequest).mockResolvedValue(false as never)],
-		['tooLate', () => given({ endsIn: 53 })],
+		['tooLate', () => given({ endsIn: 29 })],
 		['noCastle', () => given({ us: attacker({ castle: castle({ currentLife: 0 }) }) })],
 		['alreadyAtWar', () => given({ us: attacker({ _count: { attackingWars: 1 } }) })],
 		['noCastleOpponent', () => given({ them: defender({ castle: null }) })],
 		['noCastleOpponent', () => given({ them: null })],
-		['truce', () => given({ them: defender({ castle: castle({ protectedUntil: inHours(3) }) }) })],
+		['shielded', () => given({ them: defender({ castle: castle({ shieldedUntil: new Date(Date.now() + 60_000) }) }) })],
 		['defenderAlreadyUnderAttack', () => given({ them: defender({ _count: { defendingWars: 3 } }) })],
 		['notEnoughIngredients', () => given({ us: attacker({ ingredients: [] }) })]
 	];
@@ -146,17 +146,13 @@ describe('previewWar', () => {
 			// 120 points won, final blow included, or 100 lost
 			reputationIfWon: Math.round(100 * Math.pow(620 / 500, 0.8)) - 100,
 			reputationIfLost: Math.round(100 * Math.pow(500 / 600, 0.8)) - 100,
-			repeatFactor: 1,
-			truceUntil: null
+			repeatFactor: 1
 		});
 	});
-	it('announces the reduction of a repeated war and the truce', async () => {
+	it('announces the reduction of a repeated war', async () => {
 		vi.mocked(countRecentVictories).mockResolvedValue(1);
-		const protectedUntil = inHours(3);
-		given({ them: defender({ castle: castle({ protectedUntil }) }) });
 		expect(await previewWar(request())).toMatchObject({
 			repeatFactor: 0.5,
-			truceUntil: protectedUntil,
 			reputationIfWon: Math.round(100 * Math.pow(560 / 500, 0.8)) - 100
 		});
 	});

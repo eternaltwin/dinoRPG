@@ -8,41 +8,35 @@ export type ClanWarSettings = {
 	warHours: number;
 	/** Life of a new castle */
 	castleLife: number;
-	/** Treasure value taken for the first castle of the event */
+	/** Treasure value taken for the first castle of the event. Rebuilding a destroyed one is free. */
 	castleBuildCost: number;
-	/** Life of a rebuilt castle */
-	castleRebuildLife: number;
-	castleRebuildCost: number;
-	/** Hours without a possible declaration against a clan that rebuilt its castle */
-	truceHours: number;
 	/** Most damage a single assault can deal to a castle */
 	maxAssaultDamage: number;
 	/** Points of a Prospector visit to a standing castle whose clan fought recently */
 	prospectorReward: number;
 	/** How recent the last war of the clan must be to get the Prospector reward */
 	prospectorActivityHours: number;
-	/** Treasure value of one scouting */
-	scoutCost: number;
 	/** Hours a member waits after joining a clan before attacking for it */
 	newMemberHours: number;
 	/** Days at the end of the event during which the members of the participating clans cannot change */
 	rosterLockDays: number;
+	/** Prices of the clan shop, in treasure value */
+	shieldCost: number;
+	teleportCost: number;
 };
 
 export const DEFAULT_CLAN_WAR_SETTINGS: ClanWarSettings = {
 	preparationHours: 6,
-	warHours: 48,
+	warHours: 24,
 	castleLife: 300,
 	castleBuildCost: 8_000,
-	castleRebuildLife: 150,
-	castleRebuildCost: 8_000,
-	truceHours: 12,
 	maxAssaultDamage: 50,
 	prospectorReward: 20,
 	prospectorActivityHours: 72,
-	scoutCost: 2_000,
 	newMemberHours: 48,
-	rosterLockDays: 7
+	rosterLockDays: 7,
+	shieldCost: 150_000,
+	teleportCost: 100_000
 };
 
 /** Accepted bounds of each setting, checked by the server and used by the admin form. */
@@ -51,15 +45,13 @@ export const CLAN_WAR_SETTINGS_BOUNDS: Record<keyof ClanWarSettings, { min: numb
 	warHours: { min: 1, max: 168 },
 	castleLife: { min: 50, max: 5_000 },
 	castleBuildCost: { min: 0, max: 1_000_000 },
-	castleRebuildLife: { min: 1, max: 5_000 },
-	castleRebuildCost: { min: 0, max: 1_000_000 },
-	truceHours: { min: 0, max: 72 },
 	maxAssaultDamage: { min: 1, max: 5_000 },
 	prospectorReward: { min: 0, max: 500 },
 	prospectorActivityHours: { min: 1, max: 336 },
-	scoutCost: { min: 0, max: 1_000_000 },
 	newMemberHours: { min: 0, max: 336 },
-	rosterLockDays: { min: 0, max: 60 }
+	rosterLockDays: { min: 0, max: 60 },
+	shieldCost: { min: 0, max: 10_000_000 },
+	teleportCost: { min: 0, max: 10_000_000 }
 };
 
 /** Settings of an event: those stored in its config, the defaults for the others. */

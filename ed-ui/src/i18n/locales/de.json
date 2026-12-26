@@ -2672,7 +2672,7 @@
 		"accept": "Ja",
 		"reject": "Nein",
 		"buildCastle": "Der Bau eurer Burg kostet Zutaten im Wert von {cost} Gold aus der Klanschatzkammer. Sie wird {life} Lebenspunkte haben. Fortfahren?",
-		"repairCastle": "Der Wiederaufbau eurer Burg kostet Zutaten im Wert von {cost} Gold. Sie entsteht an einem anderen Ort mit {life} Lebenspunkten, ihre Verteidiger werden freigestellt und {truce} Std. lang kann euch niemand den Krieg erklären. Fortfahren?",
+		"repairCastle": "Eure Burg kostenlos wiederaufbauen? Sie entsteht am selben Ort mit {life} Lebenspunkten.",
 		"buyDinoz": "Diesen {race} für {gold} Gold kaufen?",
 		"sacrificeDinoz": "{name} für {tickets} Dämonentickets opfern? Du kannst mit diesem Dinoz nicht mehr spielen.",
 		"summonDinoz": "Diesen {race} für {tickets} Dämonentickets beschwören?",
@@ -2686,10 +2686,9 @@
 		"deleteClanPage": "Die Seite „{name}“ löschen?",
 		"resetAccount": "Dein Konto zurücksetzen? Deine Dinoz und dein gesamter Fortschritt gehen endgültig verloren.",
 		"bid": "{bid} Schatzbriefe auf dieses Angebot bieten?",
-		"declareWar": "Dem Clan {name} für Zutaten im Wert von {cost} Gold den Krieg erklären? Steht eure Burg unter Waffenruhe, endet diese.",
+		"declareWar": "Dem Clan {name} für Zutaten im Wert von {cost} Gold den Krieg erklären? Hat euer Klan einen Schild, zerbricht dieser.",
 		"forfeitWar": "Den Krieg gegen den Clan {name} aufgeben?",
-		"startRepair": "Diese Reparatur der Burg für {cost} Gold starten? Die Zutaten werden dem Clanschatz entnommen.",
-		"scoutWar": "Kundschafter für Zutaten im Wert von {cost} Gold aussenden? Sie schließen Orte aus, an denen die feindliche Burg nicht steht."
+		"startRepair": "Diese Reparatur der Burg für {cost} Gold starten? Die Zutaten werden dem Clanschatz entnommen."
 	},
 	"tooltip": {
 		"gold": "Mit Gold kann man neue **Dinoz** oder **Gegenstände** in der Boutique kaufen.",
@@ -4224,7 +4223,7 @@
 	"clan": {
 		"ingredients": {
 			"price": "{price} :gold:",
-			"help": "Die Schatzkammer eures Klans ist **{value}** :gold: wert. Mit ihren Zutaten werden Burg, Kriege, Reparaturen und Kundschafter bezahlt.",
+			"help": "Die Schatzkammer eures Klans ist **{value}** :gold: wert. Mit ihren Zutaten werden Burg, Kriege, Reparaturen und der Klanladen bezahlt.",
 			"giveAway": "Dem Klan spenden",
 			"donationsOpen": "Zutaten können bis **{date}** gespendet werden, dem Ende des Krieges der Klane.",
 			"donationsClosed": "Zutaten können dem Klan nur während eines Krieges der Klane gespendet werden."
@@ -4307,11 +4306,11 @@
 			"none": "Derzeit läuft kein Clankrieg.",
 			"rebuildCastle": "Eure Burg wiederaufbauen",
 			"buildCost": "Der Bau eurer Burg kostet Zutaten im Wert von **{cost}** :gold: aus der Klanschatzkammer.",
-			"rebuildCost": "Eure Burg ist zerstört. Der Wiederaufbau kostet Zutaten im Wert von **{cost}** :gold:. Sie entsteht an einem anderen Ort mit {life} :hp_castle: und einer Waffenruhe von {truce} Std.",
+			"rebuildCost": "Eure Burg ist zerstört. Der Wiederaufbau ist kostenlos: Sie entsteht am selben Ort mit {life} :hp_castle:.",
 			"treasureShort": "Die Klanschatzkammer reicht nicht aus: Spendet ihr Zutaten.",
 			"buildRight": "Das dürfen nur Mitglieder, die die Burg errichten dürfen.",
 			"officerRight": "Den Kriegsoffizieren des Klans vorbehalten.",
-			"truce": "Für eure Burg gilt bis **{date}** Waffenruhe: Niemand kann euch den Krieg erklären. Erklärt ihr selbst einen Krieg, endet sie.",
+			"shielded": "Der Schild schützt euren Klan bis {date}: Niemand kann euch den Krieg erklären. Er zerbricht, wenn ihr selbst einen Krieg erklärt.",
 			"state": "Stand",
 			"preparingUntil": "Vorbereitung bis {date}",
 			"endsOn": "Endet am {date}",
@@ -4335,7 +4334,7 @@
 				"noCastle": "Euer Klan braucht eine stehende Burg, um einen Krieg zu erklären.",
 				"alreadyAtWar": "Euer Klan greift bereits diesen oder einen anderen Klan an.",
 				"noCastleOpponent": "Dieser Klan hat keine stehende Burg, die man angreifen könnte.",
-				"truce": "Dieser Klan hat seine Burg gerade wiederaufgebaut: Es gilt Waffenruhe bis {date}.",
+				"shielded": "Ein Schild schützt diesen Klan: Niemand kann ihm den Krieg erklären.",
 				"defenderAlreadyUnderAttack": "Dieser Klan wird bereits von der Höchstzahl an Klanen angegriffen.",
 				"notEnoughIngredients": "Die Schatzkammer eures Klans reicht für diesen Krieg nicht aus."
 			},
@@ -4369,15 +4368,110 @@
 				"backToWar": "Zurück zum Krieg",
 				"notFound": "Dieser Krieg wurde nicht gefunden."
 			},
-			"scout": {
-				"title": "Kundschafter",
-				"help": "Nur die Mitglieder eures Klans sehen diesen Bericht.",
-				"candidates": "Hier kann die feindliche Burg stehen ({count}):",
-				"eliminated": "Ausgeschlossene Orte ({count}):",
-				"send": "Kundschafter aussenden",
-				"cost": "Kosten: {cost} :gold:",
-				"done": "Die Kundschafter können keine weiteren Orte ausschließen: Jetzt müsst ihr suchen!",
-				"unavailable": "Kundschafter aussenden kann nur ein Kriegsoffizier, und die Klanschatzkammer muss ausreichen."
+			"shop": {
+				"title": "Klanladen",
+				"help": "Diese Verbesserungen werden mit den Zutaten der Klanschatzkammer bezahlt. Sie bleiben aktiv, wenn eure Burg zerstört und wiederaufgebaut wird.",
+				"buy": "Kaufen",
+				"shield": {
+					"name": "Schild",
+					"description": "24 Std. lang kann euch kein Klan den Krieg erklären. Er zerbricht, wenn euer Klan einen Krieg erklärt. Zwischen zwei Käufen müsst ihr 36 Std. warten, und in den letzten 48 Stunden des Events wirkt er nicht.",
+					"confirm": "Einen Schild für Zutaten im Wert von {cost} Gold kaufen? Er hält bis {until}, zerbricht aber, wenn euer Klan einen Krieg erklärt.",
+					"bought": "Der Schild schützt euren Klan!"
+				},
+				"teleport": {
+					"name": "Teleportation",
+					"description": "Eure Burg wechselt an einen anderen zufälligen Ort. Ihre Verteidiger bleiben am alten Ort und werden freigestellt.",
+					"confirm": "Eure Burg für Zutaten im Wert von {cost} Gold teleportieren? Ihre Verteidiger bleiben zurück: Ihr müsst neue hinbringen.",
+					"bought": "Eure Burg hat den Ort gewechselt!"
+				},
+				"blocker": {
+					"noRight": "Nur für die Kriegsoffiziere des Klans.",
+					"noCastle": "Euer Klan braucht eine intakte Burg.",
+					"alreadyShielded": "Euer Klan hat bereits einen Schild.",
+					"atWar": "Nicht möglich während eines Krieges, egal ob euer Klan angreift oder verteidigt.",
+					"underAttack": "Nicht möglich, solange euch ein Klan angreift.",
+					"noOtherPlace": "Für eure Burg ist kein anderer Ort verfügbar.",
+					"notEnoughIngredients": "Die Klanschatzkammer reicht nicht aus.",
+					"eventEnding": "In den letzten 48 Stunden des Events wirkt der Schild nicht mehr.",
+					"shieldCooldown": "Nächster Schild möglich am {date}.",
+					"alreadyActive": "Auf eurer Burg bereits aktiv."
+				},
+				"active": "Aktiv",
+				"confirmSpell": "„{name}“ für Zutaten im Wert von {cost} Gold kaufen?",
+				"boughtSpell": "Eure Burg hat jetzt „{name}“!",
+				"section": {
+					"castle": "Burg",
+					"nextAssault": "Nächster Angriff auf eure Burg",
+					"permanent": "Bis zum Ende des Events",
+					"look": "Aussehen"
+				},
+				"sectionHelp": {
+					"nextAssault": "Jeder Zauber wirkt nur einmal. Er bleibt erhalten, solange er keine Wirkung hatte."
+				},
+				"healMinor": {
+					"name": "Kleine Zauberheilung",
+					"description": "Gibt jedem überlebenden Verteidiger nach dem Kampf bis zu 10 Lebenspunkte zurück."
+				},
+				"heal": {
+					"name": "Zauberheilung",
+					"description": "Gibt jedem überlebenden Verteidiger nach dem Kampf bis zu 30 Lebenspunkte zurück."
+				},
+				"healMajor": {
+					"name": "Große Zauberheilung",
+					"description": "Gibt jedem überlebenden Verteidiger nach dem Kampf bis zu 100 Lebenspunkte zurück."
+				},
+				"celestial": {
+					"name": "Himmlische Truppen",
+					"description": "2 weitere Verteidiger nehmen am Kampf teil, höchstens 6."
+				},
+				"drought": {
+					"name": "Tausendjährige Dürre",
+					"description": "Das Element Wasser aller Kämpfer wird auf null gesetzt."
+				},
+				"surge": {
+					"name": "Überspannung",
+					"description": "Das Element Blitz aller Kämpfer wird auf null gesetzt."
+				},
+				"fear": {
+					"name": "Blaue Angst",
+					"description": "Einer der Angreifer flieht, sofern er nicht allein ist."
+				},
+				"monster": {
+					"name": "Schreckliche Beschwörung",
+					"description": "Ein Monster schließt sich euren Verteidigern an."
+				},
+				"zodiac": {
+					"name": "Tierkreisschild",
+					"description": "Hebt die nächste Waage auf, die in einem Kampf an eurer Burg benutzt wird."
+				},
+				"mirror": {
+					"name": "Spiegelschild",
+					"description": "Der nächste Dinoz, der Hypnose einsetzt, wechselt selbst die Seite. Achtung, das gilt auch für eure Verteidiger!"
+				},
+				"beyond": {
+					"name": "Truppen aus dem Jenseits",
+					"description": "5 weitere Plätze für die Verteidiger der Burg."
+				},
+				"reinforced": {
+					"name": "Verstärkte Verteidigung",
+					"description": "1 weiterer Verteidiger nimmt an jedem Kampf teil, höchstens 6."
+				},
+				"fog": {
+					"name": "Magischer Nebel",
+					"description": "In den 30 Sekunden nach einem Angriff ist kein weiterer Angriff möglich."
+				},
+				"wind": {
+					"name": "Wind des Sieges",
+					"description": "Ein abgewehrter Angriff bringt 2 statt 1 Reputationspunkt, weiterhin höchstens 25 pro Krieg."
+				},
+				"red": {
+					"name": "Rote Färbung",
+					"description": "Eure Burg wird rot. Das nützt nichts, sieht aber hübsch aus."
+				},
+				"black": {
+					"name": "Schwarze Färbung",
+					"description": "Eure Burg wird schwarz. Das nützt nichts, schüchtert aber ein."
+				}
 			}
 		},
 		"presence": {
@@ -4496,6 +4590,9 @@
 			"LEADERSHIP_TRANSFER": "Ich habe {newLeader} zum neuen Anführer des Klans erklärt.",
 			"CASTLE_BUILD": "Ich habe die Burg errichtet.",
 			"CASTLE_REBUILD": "Ich habe die Burg wiederaufgebaut.",
+			"CASTLE_SHIELD": "Ich habe einen Schild für den Klan gekauft.",
+			"CASTLE_TELEPORT": "Ich habe die Burg teleportiert.",
+			"CASTLE_SPELL": "Ich habe den Zauber „{spell}“ für die Burg gekauft.",
 			"WAR_ATTACKED": "Als amtierender Kriegsoffizier von Klan {name} habe ich eurem Klan den Krieg erklärt!",
 			"WAR_START": "Ich habe dem Klan {name} den Krieg erklärt!",
 			"WAR_LOSE": "Es ist uns nicht gelungen, die Burg von {name} zu zerstören.",
@@ -4663,7 +4760,17 @@
 		"clan": "Klan",
 		"vs": "VS",
 		"announcement": {
-			"overtime": "Verlängerung! "
+			"overtime": "Verlängerung! ",
+			"healMinor": "Kleine Zauberheilung!",
+			"heal": "Zauberheilung!",
+			"healMajor": "Große Zauberheilung!",
+			"celestial": "Himmlische Truppen!",
+			"drought": "Tausendjährige Dürre!",
+			"surge": "Überspannung!",
+			"fear": "Blaue Angst!",
+			"monster": "Schreckliche Beschwörung!",
+			"zodiac": "Tierkreisschild!",
+			"mirror": "Spiegelschild!"
 		},
 		"tooltip": {
 			"nextTurn": "Nächster Zug in",
@@ -4915,7 +5022,7 @@
 		"ClanWarCastleAttacked": "Krieg {warId}: Dinoz {dinozId} von **{player} ({playerId})** hat der Burg des Klans {defenderClanId} {damage} Schaden zugefügt (übrig: {currentLife}).",
 		"ClanWarCastleRepaired": "Reparatur {repairId} der Burg des Klans {clanId}: +{hpPerTick} alle {frequency} Min. (Takt {tick}).",
 		"ClanWarResolved": "Krieg {warId} beendet: Sieger ist Klan {winnerClanId} ({reason}).",
-		"ClanWarScouted": "Krieg {warId}: **{player} ({playerId})** hat für Klan {clanId} Kundschafter ausgesandt, ausgeschlossene Orte: {places}.",
+		"ClanWarShopPurchase": "**{player} ({playerId})** hat im Laden des Klans {clanId} „{item}“ für Zutaten im Wert von {price} Gold gekauft.",
 		"ClanWarEventClosed": "Krieg der Klane {eventId} abgeschlossen: {clans} gewertete Klane, {wars} Kriege, {rewarded} epische Belohnungen ausgezahlt, Sieger: {winner}."
 	},
 	"dojo": {

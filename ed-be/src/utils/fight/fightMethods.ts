@@ -1,6 +1,7 @@
 /* eslint-disable no-param-reassign */
 
 import { SkillDetails } from '@drpg/core/models/dinoz/SkillDetails';
+import { type CastleSpell, ClanShopItem } from '@drpg/core/models/clan/clanShop';
 import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
 import { SkillLevel } from '@drpg/core/models/dinoz/SkillLevel';
 import { ElementType } from '@drpg/core/models/enums/ElementType';
@@ -106,6 +107,14 @@ export const getAllies = (fightData: DetailedFight, fighter: DetailedFighter, li
 // Facilitates getting all opponents still in play
 // Opponents that are dead or escaped are not counted
 // Handles HYPNOSE too
+/** Uses a spell of the attacked castle, announced by a fighter. False when the castle does not have it (any more). */
+export const useCastleSpell = (fightData: DetailedFight, spell: CastleSpell, fighter: DetailedFighter): boolean => {
+	if (!fightData.castleSpells.includes(spell) || fightData.castleSpellsUsed.includes(spell)) return false;
+	fightData.castleSpellsUsed.push(spell);
+	fightData.steps.push({ action: 'announce', fid: fighter.id, txt: spell });
+	return true;
+};
+
 export const getOpponents = (fightData: DetailedFight, fighter: DetailedFighter, limitTypes?: FighterType[]) => {
 	let opponents = [];
 
@@ -2613,6 +2622,18 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean =
 					fighter: stepFighter(opponentWithMask),
 					itemId: Item.CUZCUSSIAN_MASK
 				});
+			} else if (useCastleSpell(fightData, ClanShopItem.MIRROR, opponent)) {
+				// The caster changes side instead, unless its team would be left empty: Hypnosis is then only cancelled
+				if (getAllies(fightData, fighter).some(ally => ally.id !== fighter.id)) {
+					fightData.steps.push({
+						action: 'hypnotize',
+						fighter: stepFighter(opponent),
+						target: stepFighter(fighter)
+					});
+					// A caster that is itself hypnotized goes back to its team
+					fighter.hypnotized = fighter.hypnotized ? undefined : 4 * CYCLE;
+					fighter.attacker = !fighter.attacker;
+				}
 			} else {
 				// Hypnotized for 4 cycles
 				opponent.hypnotized = 4 * CYCLE;
@@ -4976,10 +4997,11 @@ export const checkDeaths = (fightData: DetailedFight) => {
 
 			// Check if dinoz has SCALE
 			if (fighter.items.some(item => item.itemId === Item.SCALE)) {
-				// Get random opponent
-				const opponent = getRandomOpponent(fightData, fighter);
+				// Only a dinoz can be killed, and none may be left
+				const opponents = getOpponents(fightData, fighter, [FighterType.DINOZ]);
 
-				if (opponent) {
+				if (opponents.length > 0 && !useCastleSpell(fightData, ClanShopItem.ZODIAC, fighter)) {
+					const opponent = getRandomArrayElement(opponents, fightData.rng);
 					// Add item use step
 					fightData.steps.push({
 						action: 'itemUse',
@@ -4987,8 +5009,8 @@ export const checkDeaths = (fightData: DetailedFight) => {
 						itemId: Item.SCALE
 					});
 
-					// Kill opponent
-					loseHp(fightData, fighter, opponent.hp, LifeEffect.Skull);
+					// Kill opponent, its death is handled by the next check
+					loseHp(fightData, opponent, opponent.hp, LifeEffect.Skull);
 				}
 			}
 

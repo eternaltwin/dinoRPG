@@ -16,9 +16,11 @@ import {
 	repairCastle,
 	getWarDetails,
 	previewWar,
-	scoutWar
+	buyClanShopItem,
+	getClanShop
 } from '../business/clanWar.js';
 import { getClanWarTitles, getWarHall } from '../business/clanWarHallService.js';
+import { CLAN_SHOP_ITEMS } from '@drpg/core/models/clan/clanShop';
 import { OutdatedError } from '@drpg/core/utils/ExpectedError';
 
 const routes: Router = Router();
@@ -41,8 +43,10 @@ GET 				/details/:warId
 	Page of a war
 GET 				/preview/:clanId
 	Cost and stakes of a war against an opponent
-POST 				/scout/:warId
-	Send scouts to rule out places of the enemy castle
+GET 				/shop
+	Items of the clan shop
+POST 				/shop/:item
+	Buy an item with the treasure of the clan
 GET 				/:clanId
 	Get war status of a clan
 POST 				/:clanId
@@ -160,13 +164,26 @@ routes.get(
 	}
 );
 
-routes.post(`${commonPath}/scout/:warId`, [param('warId').exists().isUUID()], async (req: Request, res: Response) => {
+routes.get(`${commonPath}/shop`, async (req: Request, res: Response) => {
 	if (!validationResult(req).isEmpty()) {
 		return res.status(400).json({ errors: validationResult(req) });
 	}
 
 	try {
-		const response = await scoutWar(req);
+		const response = await getClanShop(req);
+		return res.status(200).send(response);
+	} catch (err) {
+		sendError(res, err);
+	}
+});
+
+routes.post(`${commonPath}/shop/:item`, [param('item').isIn(CLAN_SHOP_ITEMS)], async (req: Request, res: Response) => {
+	if (!validationResult(req).isEmpty()) {
+		return res.status(400).json({ errors: validationResult(req) });
+	}
+
+	try {
+		const response = await buyClanShopItem(req);
 		return res.status(200).send(response);
 	} catch (err) {
 		sendError(res, err);

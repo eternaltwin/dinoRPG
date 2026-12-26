@@ -38,7 +38,7 @@
 					:settings="event.settings"
 					:treasure="treasure"
 					:allowed="canBuild"
-					@built="onBuilt"
+					@built="reloadClan"
 				/>
 				<template v-if="castle">
 					<DZDisclaimer
@@ -47,7 +47,13 @@
 						content="clan.war.disclaimerCastle"
 						:params="{ place: $t(placeNameKey(placeId)) }"
 					/>
-					<DZDisclaimer v-if="truceUntil" round timer content="clan.war.truce" :params="{ date: date(truceUntil) }" />
+					<DZDisclaimer
+						v-if="castle.currentLife > 0 && castle.shieldedUntil && isShielded(castle, now)"
+						round
+						timer
+						content="clan.war.shielded"
+						:params="{ date: date(castle.shieldedUntil) }"
+					/>
 					<DZDisclaimer
 						v-if="castle.nextProspectorVisit"
 						round
@@ -63,6 +69,7 @@
 					/>
 					<CastleDefence :castle="castle" :placeId="placeId" :allowed="isOfficer" @outdated="load" />
 					<CastleRepair :castle="castle" :treasure="treasure" :allowed="isOfficer" @started="load" />
+					<ClanShop :offers="shop" @bought="reloadClan" />
 				</template>
 			</template>
 			<DeclareWar v-else-if="clans.getClan" :clan="clans.getClan" @declared="load" />
@@ -76,6 +83,7 @@ import { useRoute } from 'vue-router';
 import { useNow } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
 import { useToast } from 'vue-toast-notification';
+import { type ClanShopOffer, isShielded } from '@drpg/core/models/clan/clanShop';
 import type { AttackStatus, Castle, treasureIngredient } from '@drpg/core/models/clan/clan';
 import { PROSPECTOR_EVENING_WINDOW, PROSPECTOR_MORNING_WINDOW } from '@drpg/core/models/clan/clanWar';
 import { ClanMemberRight } from '@drpg/core/models/enums/ClanMemberRight';
@@ -92,6 +100,7 @@ import DZDisclaimer from '../common/DZDisclaimer.vue';
 import CastleBuild from './war/CastleBuild.vue';
 import CastleDefence from './war/CastleDefence.vue';
 import CastleRepair from './war/CastleRepair.vue';
+import ClanShop from './war/ClanShop.vue';
 import DeclareWar from './war/DeclareWar.vue';
 import WarTable from './war/WarTable.vue';
 import { useDeclareWar } from './war/useDeclareWar';
@@ -107,6 +116,7 @@ const { declareBack } = useDeclareWar(load);
 const wars = ref<AttackStatus[]>([]);
 const castle = ref<Castle | null>(null);
 const treasure = ref<treasureIngredient[]>([]);
+const shop = ref<ClanShopOffer[]>([]);
 const isOfficer = ref(false);
 const canBuild = ref(false);
 /** Clan the data above belongs to */
@@ -117,10 +127,6 @@ const isMember = computed(() => player.clanId === clanId.value);
 const event = computed(() => clans.getWarEvent);
 const active = computed(() => isWarActive(event.value) && event.value.endDate > now.value);
 const placeId = computed(() => clans.getClan?.castle?.placeId);
-const truceUntil = computed(() => {
-	const until = castle.value && castle.value.currentLife > 0 ? castle.value.protectedUntil : null;
-	return until && new Date(until) > now.value ? until : null;
-});
 
 function date(value: Date | string): string {
 	return formatWarDate(value, locale.value);
@@ -136,10 +142,11 @@ async function load() {
 	const id = clanId.value;
 	const member = isMember.value;
 	try {
-		const [newWars, newCastle, newTreasure, officer, builder] = await Promise.all([
+		const [newWars, newCastle, newTreasure, newShop, officer, builder] = await Promise.all([
 			ClanService.warStatus(id),
 			member ? ClanService.castleStatus() : null,
 			member ? ClanService.getClanTreasure(id) : [],
+			member ? ClanService.getClanShop() : [],
 			member && ClanService.getPlayerHasRight(id, ClanMemberRight.WAR_OFFICER),
 			member && ClanService.getPlayerHasRight(id, ClanMemberRight.CLAN_BUILD_CASTLE)
 		]);
@@ -148,6 +155,7 @@ async function load() {
 		// The server answers an empty body when the clan has no castle
 		castle.value = newCastle || null;
 		treasure.value = newTreasure;
+		shop.value = newShop;
 		isOfficer.value = !!officer;
 		canBuild.value = !!builder;
 		loadedClanId.value = id;
@@ -156,8 +164,8 @@ async function load() {
 	}
 }
 
-/** The place and life of the new castle are also shown by the header of the clan. */
-async function onBuilt() {
+/** The place and life of the castle are also shown by the header of the clan. */
+async function reloadClan() {
 	try {
 		await clans.loadClan(clanId.value);
 	} catch (e) {

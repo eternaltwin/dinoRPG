@@ -22,14 +22,11 @@ export const REFUND_COST_FACTOR = 0.5;
 /** Part of the xp the beaten defenders still get */
 export const DEFEATED_DEFENDER_XP_FACTOR = 0.5;
 /** Repelled assaults giving a reputation point, per war */
-export const MAX_REPELLED_POINTS_PER_WAR = 10;
+export const MAX_REPELLED_POINTS_PER_WAR = 25;
 /** Castle life thresholds (percent) that notify its clan */
 export const CASTLE_ALERT_THRESHOLDS = [50, 25];
 /** Hours before the end of a war at which both clans are notified */
 export const WAR_ENDING_ALERT_HOURS = 2;
-/** Wrong places ruled out by one scouting, and places always left to search */
-export const SCOUT_ELIMINATED_PLACES = 4;
-export const SCOUT_MIN_CANDIDATES = 2;
 
 /** `clanEvent` of the clanWar notifications that are not a ClanHistoryType. */
 export enum ClanWarAlert {
