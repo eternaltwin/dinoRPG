@@ -63,15 +63,14 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.UNIVERSITE,
 		data: PROFESSOR,
 		condition: undefined,
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.sofia]: {
 		name: NpcName.sofia,
 		id: 4,
 		placeId: PlaceEnum.VILLA,
 		data: SOFIA,
-		flashvars: 'frame=plage&background=2',
+		look: { frame: 'plage', background: 2 },
 		condition: undefined,
 		missions: undefined
 	},
@@ -83,8 +82,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		condition: {
 			[ConditionEnum.ACTIVE]: false
 		},
-		missions: M_MMEX,
-		flashvars: undefined
+		missions: M_MMEX
 	},
 	[NpcName.mineur]: {
 		name: NpcName.mineur,
@@ -92,8 +90,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.MINES_DE_CORAIL,
 		data: MINEUR,
 		condition: undefined,
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.papy]: {
 		name: NpcName.papy,
@@ -101,8 +98,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.PAPY_JOE,
 		missions: M_PAPY_JOE,
 		data: PAPYJOE,
-		condition: undefined,
-		flashvars: undefined
+		condition: undefined
 	},
 	[NpcName.forgeron]: {
 		name: NpcName.forgeron,
@@ -110,7 +106,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.FORGES_DU_GTC,
 		condition: { [ConditionEnum.ACTIVE]: false }, //TODO use fmedal as condition
 		data: FORGERON,
-		flashvars: 'frame=blabla',
+		look: { frame: 'stop' },
 		missions: undefined
 	},
 	[NpcName.bob]: {
@@ -119,8 +115,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.BAO_BOB,
 		missions: M_BAO_BOB,
 		data: BAOBOB,
-		condition: undefined,
-		flashvars: undefined
+		condition: undefined
 	},
 	[NpcName.baofan]: {
 		name: NpcName.baofan,
@@ -128,8 +123,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.BAO_BOB,
 		data: BAOFAN,
 		condition: undefined,
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.dian]: {
 		name: NpcName.dian,
@@ -137,8 +131,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.CAMP_KORGON,
 		data: DIANKORGSEY,
 		missions: M_DIANKORGSEY,
-		condition: undefined,
-		flashvars: undefined
+		condition: undefined
 	},
 	[NpcName.merguez]: {
 		name: NpcName.merguez,
@@ -146,8 +139,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.RUINES_ASHPOUK,
 		data: MERGUEZ,
 		condition: undefined,
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.shaman]: {
 		name: NpcName.shaman,
@@ -155,8 +147,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.FOSSELAVE,
 		data: SHAMAN,
 		missions: M_SHAMAN_MOU,
-		condition: undefined,
-		flashvars: undefined
+		condition: undefined
 	},
 	[NpcName.gardien]: {
 		name: NpcName.gardien,
@@ -165,7 +156,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		data: GARDIEN,
 		missions: M_GARDIEN,
 		condition: undefined,
-		flashvars: undefined
+		display: 'arbre'
 	},
 	[NpcName.fou]: {
 		name: NpcName.fou,
@@ -173,8 +164,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.COLLINES_HANTEES,
 		data: FOU,
 		condition: { [Operator.NOT]: { [ConditionEnum.STATUS]: DinozStatusId.LANTERN } },
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.garde_atlante]: {
 		name: NpcName.garde_atlante,
@@ -182,8 +172,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.CHUTES_MUTANTES,
 		data: GARDE_ATLANTE,
 		condition: undefined,
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.joveboze]: {
 		name: NpcName.joveboze,
@@ -204,8 +193,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 			]
 		},
 		data: JOVEBOZE_RASCA,
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.archis]: {
 		name: NpcName.archis,
@@ -213,8 +201,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.DOME_SOULAFLOTTE,
 		condition: { [Operator.NOT]: { [ConditionEnum.STATUS]: DinozStatusId.ZORS_GLOVE } },
 		data: ARCHISAGE,
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.hydargol]: {
 		name: NpcName.hydargol,
@@ -222,8 +209,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.CHUTES_MUTANTES,
 		data: HYDARGOL,
 		condition: undefined,
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.padamoine]: {
 		name: NpcName.padamoine,
@@ -236,8 +222,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 			]
 		},
 		data: PADAMOINE,
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.hulot]: {
 		name: NpcName.hulot,
@@ -245,8 +230,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		placeId: PlaceEnum.AUREE_DE_LA_FORET,
 		data: HULOT,
 		missions: M_HULOT,
-		condition: undefined,
-		flashvars: undefined
+		condition: undefined
 	},
 	[NpcName.rodeur]: {
 		name: NpcName.rodeur,
@@ -276,8 +260,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 					]
 				}
 			]
-		},
-		flashvars: undefined
+		}
 	},
 	[NpcName.spelele]: {
 		name: NpcName.spelele,
@@ -287,8 +270,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		missions: undefined,
 		condition: {
 			[Operator.NOT]: { [ConditionEnum.STATUS]: DinozStatusId.FSPELE }
-		},
-		flashvars: undefined
+		}
 	},
 	[NpcName.pteroz]: {
 		name: NpcName.pteroz,
@@ -298,8 +280,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		missions: undefined,
 		condition: {
 			[Operator.AND]: [{ [Operator.NOT]: { [ConditionEnum.COLLEC]: Reward.PTEROZ } }, { [ConditionEnum.MINLEVEL]: 8 }]
-		},
-		flashvars: undefined
+		}
 	},
 	[NpcName.hippo]: {
 		name: NpcName.hippo,
@@ -309,8 +290,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		missions: undefined,
 		condition: {
 			[Operator.AND]: [{ [Operator.NOT]: { [ConditionEnum.COLLEC]: Reward.HIPPO } }, { [ConditionEnum.MINLEVEL]: 8 }]
-		},
-		flashvars: undefined
+		}
 	},
 	[NpcName.rocky]: {
 		name: NpcName.rocky,
@@ -320,16 +300,14 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		missions: undefined,
 		condition: {
 			[Operator.AND]: [{ [Operator.NOT]: { [ConditionEnum.COLLEC]: Reward.ROCKY } }, { [ConditionEnum.MINLEVEL]: 13 }]
-		},
-		flashvars: undefined
+		}
 	},
 	[NpcName.vener]: {
 		name: NpcName.vener,
 		id: 27,
 		placeId: PlaceEnum.REPAIRE_DU_VENERABLE,
 		data: VENERABLE,
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.baobabe]: {
 		name: NpcName.baobabe,
@@ -373,8 +351,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 				}
 			]
 		},
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.skully]: {
 		name: NpcName.skully,
@@ -388,8 +365,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 			]
 		},
 		display: 'skully',
-		missions: M_SKULLY,
-		flashvars: undefined
+		missions: M_SKULLY
 	},
 	[NpcName.mouldeur]: {
 		name: NpcName.mouldeur,
@@ -400,8 +376,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 			[Operator.AND]: [{ [ConditionEnum.CURRENT_MISSION]: MissionID.SKULLY_END }, { [ConditionEnum.CURRENT_STEP]: 1 }]
 		},
 		display: 'moulder',
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	},
 	[NpcName.fb_tournament]: {
 		name: NpcName.fb_tournament,
@@ -410,8 +385,7 @@ export const npcList: Partial<Record<NpcName, Npc>> = {
 		data: FB_TOURNAMENT,
 		condition: { [Operator.NOT]: { [ConditionEnum.STATUS]: DinozStatusId.TOURNA } },
 		display: 'tournament',
-		missions: undefined,
-		flashvars: undefined
+		missions: undefined
 	}
 };
 

@@ -268,7 +268,6 @@ export async function getNpcSpeech(req: Request): Promise<NpcTalk> {
 		name: npcName,
 		speech: nextStepWantedData.stepName,
 		playerChoice: playerChoices,
-		flashvars: npc.flashvars,
 		service: nextStepServices(nextStepWantedData),
 		rewards: speechRewards.reduce(
 			(acc, [item, quantity]) => {
