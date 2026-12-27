@@ -31,6 +31,12 @@ describe('every animation', () => {
 });
 
 describe('every NPC', () => {
+	it('has a file of its own', () => {
+		// Two identical files are a failed conversion, or a duplicate to replace with `display`
+		const contents = readdirSync(ASSETS).map(file => readFileSync(`${ASSETS}${file}`, 'base64'));
+		expect(new Set(contents).size).toBe(contents.length);
+	});
+
 	it.each(Object.values(npcList))('$name has a portrait, with the looks it asks for', npc => {
 		const file = npc.display ?? npc.name;
 		if (existsSync(`${ASSETS}${file}.webp`)) {
