@@ -17,31 +17,6 @@
 		<meta property="og:description" lang="en" content="DinoRPG is a fan-made remake of the original game by MotionTwin. With a completely free-to-play model, come raise dinos and become the greatest master of all Dinoland!">
 		<meta name="twitter:card" content="summary">
 		<title>DinoRPG</title>
-      <script defer async>
-          function hasFlashSupport() {
-              for (const plugin of navigator.plugins) {
-                  if (plugin["application/x-shockwave-flash"] !== undefined) {
-                      return true;
-                  }
-              }
-              return false;
-          }
-          if (!hasFlashSupport()) {
-              const doc = document.documentElement;
-              const script = document.createElement("script");
-              script.type = "text/javascript";
-              window.RufflePlayer = window.RufflePlayer || {};
-              window.RufflePlayer.config = {
-                  "contextMenu": "off",
-                  "menu": false,
-                  "autoplay": "on",
-                  "unmuteOverlay": "hidden",
-                  "preloader": false
-              };
-              script.src = `${window.location.origin}/ruffle/ruffle.js`;
-              doc.appendChild(script);
-          }
-      </script>
         <script>
             if (typeof navigator.serviceWorker !== 'undefined') {
               navigator.serviceWorker.register('/sw.js')

@@ -150,8 +150,8 @@ media files) in this repository, notably under `ed-ui/src/assets/` and
 (https://motion-twin.com) and are licensed under Creative Commons
 Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
 
-Third-party components bundled in this repository (such as Ruffle under
-`ed-ui/public/ruffle/`) remain under their own licenses.
+Third-party components bundled in this repository remain under their own
+licenses.
 
 See [CC BY-NC-SA 4.0 License](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode)
 for the full legal code, reproduced below.
