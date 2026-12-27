@@ -58,6 +58,6 @@ export default defineConfig(({ mode }) => {
 		build: {
 			target: 'esnext'
 		},
-		assetsInclude: ['**/*.swf', '**/*.md']
+		assetsInclude: ['**/*.md']
 	};
 });

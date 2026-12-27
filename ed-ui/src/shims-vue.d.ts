@@ -14,7 +14,6 @@ declare module 'vue' {
 		formatContent(value: string): string;
 		sanitizeHtml(html: string | null | undefined): string;
 		getImgURL(path: string, imgName: string, pixel?: boolean): string;
-		getSWFUrl(path: string, imgName: string): string;
 		$t: (key: string, options?: Record<string, unknown>) => string;
 		$globalConfirm(options: ConfirmOptions): Promise<boolean>;
 		$refreshGold(): Promise<void>;

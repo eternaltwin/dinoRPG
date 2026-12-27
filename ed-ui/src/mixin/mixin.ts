@@ -45,9 +45,6 @@ export const mixin = {
 		getImgURL(path: string, imgName: string, pixel?: boolean): string {
 			return getImgURL(path, imgName, pixel);
 		},
-		getSWFUrl(path: string, imgName: string): string {
-			return new URL(`/src/assets/${path}/${imgName}.swf`, import.meta.url).toString();
-		},
 		$confirm(this: ComponentPublicInstance, options: ConfirmOptions): Promise<boolean> {
 			if (this.$globalConfirm) {
 				return this.$globalConfirm(options);
