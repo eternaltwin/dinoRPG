@@ -1,6 +1,6 @@
 # PNJ en canvas, sans Ruffle : conception
 
-Date : 2026-12-26. Statut : à valider.
+Date : 2026-12-26. Statut : validée le 2026-12-26, réalisée le 2026-12-27.
 
 ## Intention
 
@@ -17,11 +17,11 @@ visuelle. Les deux autres, `baobabe` et `moulder`, sont des vidéos intégrées.
 - Afficher en canvas les 30 PNJ actuels, à l'identique du SWF.
 - Choisir `frame` et `background` par PNJ et par étape de dialogue.
 - Retirer Ruffle : 28 Mo dans le dépôt, environ 4,8 Mo compressés à charger par le joueur.
-- Pouvoir ajouter un PNJ en déposant seulement son SWF.
+- Avoir dès maintenant les portraits de tous les PNJ connus, même pas encore intégrés.
 
 ## Hors périmètre
 
-- Intégrer de nouveaux PNJ ou dialogues. 49 SWF supplémentaires sont prêts à l'emploi.
+- Intégrer de nouveaux PNJ ou dialogues. Leurs portraits sont déjà convertis.
 - Changer de personnage au milieu d'un dialogue (`gfx` par phase dans l'original, par exemple Sofia puis le Rôdeur).
 - Lire des FLA, le son, ou les scripts AVM2 (les 4 SWF AVM2 actuels ne contiennent aucun code utile).
 
@@ -42,7 +42,7 @@ visuelle. Les deux autres, `baobabe` et `moulder`, sont des vidéos intégrées.
 
 ## Approches
 
-1. **Convertir les SWF pendant le build, et les jouer avec un lecteur maison (retenue).** Les interpolations sont déjà
+1. **Convertir les SWF une fois, et les jouer avec un lecteur maison (retenue).** Les interpolations sont déjà
    calculées dans les SWF. Demande d'écrire et de maintenir un convertisseur et un lecteur.
 2. **Convertir les FLA.** Couvre des PNJ sans SWF, mais il faut recalculer les interpolations, et 5 FLA sont dans
    l'ancien format binaire.
@@ -51,10 +51,10 @@ visuelle. Les deux autres, `baobabe` et `moulder`, sont des vidéos intégrées.
 
 L'approche 1 a été choisie par le porteur du projet, puis validée par le prototype.
 
-### Précision : convertir au build plutôt que versionner le JSON
+### Précision : versionner le résultat de la conversion
 
-L'étude proposait de versionner le JSON. Le prototype convertit 79 SWF en moins d'une seconde : un plugin Vite peut donc
-le faire à la volée. Les SWF restent la seule source, et aucun fichier généré n'est à tenir à jour.
+Il n'y aura plus de nouveau SWF : une conversion pendant le build ne servirait à rien. Les fichiers convertis sont donc
+versionnés et les SWF retirés. Le convertisseur reste dans le dépôt, pour référence.
 
 ## Conception
 
@@ -77,22 +77,28 @@ export interface NpcLook {
 `flashvars` disparaît de `NpcTalk`, de `npcService.ts`, de `npc.yaml` et des tests. Le front connaît déjà `npcList` et le
 nom de l'étape (`speech`) : il calcule l'apparence lui-même. Cela corrige le bug pour toutes les réponses à la fois.
 
-### 3. Conversion (`ed-ui/build/npc/`)
+### 3. Conversion (`scripts/npc/convert.mjs`)
 
-Un plugin Vite traite les imports `*.swf?npc`. Il lit le SWF et renvoie un module contenant les formes, les images, les
-clips (image par image) et les scripts décodés. L'import est dynamique : un fichier par PNJ, avec un hash, chargé à la
-demande. Une instruction, un filtre ou un type de contenu non géré **fait échouer le build**, avec le nom du SWF.
+`node scripts/npc/convert.mjs <dossier de sortie> <fichier.swf>...` écrit un JSON par SWF : formes, images, clips (image
+par image) et scripts décodés. Un contenu non géré arrête la conversion, avec une erreur.
+
+Le résultat est dans `ed-ui/src/assets/npc/`. Le build donne à chaque fichier une adresse avec un hash, et le navigateur
+ne charge que celui du PNJ affiché. Tous les fichiers viennent du dossier Drive ; les doublons exacts n'y sont qu'une fois.
+
+**`gardien`** : dans le Drive, `gardien.swf` est le Conseiller du Roi. Le gardien de la forêt y est `arbre.swf`,
+identique au `gardien.swf` de production. Le PNJ `gardien` a donc `display: 'arbre'`, comme dans le jeu d'origine.
 
 ### 4. Lecteur (`ed-ui/src/utils/npc/`)
 
 Trois parties séparées, pour tester les deux premières sans navigateur :
 
-- **clips** : tête de lecture, liste d'affichage de chaque image, sauts vers une étiquette ou un numéro ;
-- **scripts** : petite machine à pile limitée aux instructions présentes dans les PNJ, avec un hasard injectable ;
-- **rendu** : formes, dégradés, images, masques, fusions et filtres.
+- **clips** (`movie.ts`, `stage.ts`) : tête de lecture, liste d'affichage de chaque image, sauts vers une étiquette ou un numéro ;
+- **scripts** (`script.ts`) : petite machine à pile limitée aux instructions présentes dans les PNJ, avec un hasard injectable ;
+- **rendu** (`renderer.ts`, `filters.ts`) : formes, dégradés, images, masques, fusions et filtres.
 
 Règles apprises avec le prototype :
 
+- le script d'un clip passe avant ceux des enfants qui apparaissent avec lui ;
 - les filtres passent avant la transformation de couleur de l'objet ;
 - les filtres sont calculés en logiciel, sans `ctx.filter`, seulement sur la zone visible de l'objet ;
 - un objet filtré qui n'a pas changé est repris d'un cache de taille bornée ;
@@ -100,19 +106,18 @@ Règles apprises avec le prototype :
 
 ### 5. Composant (`AnimatedNPC.vue`)
 
-- Propriétés : `name` (fichier) et `look`. Il garde le cadre et la taille actuels (100 px), avec un canvas à la densité
+- Propriétés : `name` (fichier), `label` (nom traduit) et `look`. Il garde le cadre et la taille actuels (100 px), avec un canvas à la densité
   de l'écran, plafonnée à 2 pour limiter le coût des filtres.
 - Un changement d'étape ne relance l'animation que si l'apparence change.
-- Il s'arrête quand le composant est démonté ou quand l'onglet est caché.
+- Il s'arrête quand le composant est démonté. Dans un onglet caché, le navigateur suspend `requestAnimationFrame`.
 - Avec `prefers-reduced-motion`, il montre une image fixe.
 - `role="img"` et le nom traduit du PNJ servent d'alternative textuelle.
 - Si le chargement échoue, le cadre reste vide et le dialogue continue ; l'erreur va dans la console.
 
 ### 6. `baobabe` et `moulder`
 
-Leurs vidéos sont capturées une fois avec Ruffle et versionnées en WebP : animé pour `baobabe` (25 images), fixe pour
-`moulder` (1 image). Le composant affiche alors une simple `<img>`. Avec `prefers-reduced-motion`, `baobabe` utilise une
-version fixe. Leurs SWF sont ensuite retirés.
+Ce sont des vidéos, remplacées par une image WebP fixe dans une simple `<img>`. Celle de `baobabe` a 25 images, mais
+elles ne diffèrent que par le bruit de compression.
 
 ### 7. Nettoyage
 
@@ -122,30 +127,26 @@ il n'est pas réécrit.
 
 ## Vérification
 
-- **Tests unitaires** : `ed-ui` n'en a pas ; on y ajoute Vitest, déjà utilisé par `ed-be`, et un passage dans la CI. Ils
-  couvrent la conversion de tous les SWF du dossier, les sauts, les boucles, les scripts, et l'existence dans le SWF de
-  chaque `frame` et `background` déclarés dans `npcList`.
-- **`core` et `ed-be`** : fusion des apparences, et tests de `npcService` sans `flashvars`.
-- **Playwright** : la page d'un PNJ dessine un canvas non vide, et change d'apparence quand l'étape le demande.
-- **Comparaison visuelle** avec Ruffle, avant son retrait, pour les 30 PNJ et chacune de leurs animations. Le prototype
-  n'avait pas parcouru toutes les animations.
-- **À la main** : Firefox, Safari et un téléphone. Cible : tenir la cadence du SWF à 200 px. Le forgeron, le plus lourd,
-  prend 14 ms par image sur PC pour 25 ms disponibles. S'il est trop lent sur téléphone, le lecteur saute des images
-  au dessin, sans ralentir l'animation.
+- **Tests unitaires** : Vitest, ajouté à `ed-ui` et à la CI. Ils jouent chaque animation de chaque fichier, vérifient que
+  chaque PNJ de `npcList` a un portrait et les `frame` et `background` qu'il demande, et couvrent sauts, boucles, scripts
+  et filtres.
+- **`core` et `ed-be`** : fusion des apparences, et `npcService` sans `flashvars`.
+- **Playwright** : le portrait de Sofia n'est pas vide, garde la même tenue après le premier choix, et ni Ruffle ni SWF
+  ne sont demandés.
+- **Comparaison visuelle** avec Ruffle de toutes les animations et de tous les décors : 231 apparences, à l'œil.
+- **Cadence** sur PC, à 200 px, avec Chrome : tenue. Le forgeron, le plus lourd, occupe environ 80 % d'un cœur.
+- **Reste à faire à la main** : Firefox, Safari et un téléphone. Un appareil trop lent dessine moins d'images, sans
+  ralentir l'animation.
 
 ## Livraison
 
-Une branche `feat/pnj-canvas` et une PR vers `staging`, en commits séparés : données et API, conversion, lecteur,
-composant, vidéos, puis retrait de Ruffle en dernier. Front et back sont livrés ensemble. Un ancien front resté ouvert
+Une branche `feat/pnj-canvas` et une PR vers `staging`, en commits séparés : conversion, lecteur, données, API et
+composant, puis retrait de Ruffle. Front et back sont livrés ensemble. Un ancien front resté ouvert
 pendant la mise à jour affichera l'animation par défaut, sans erreur.
 
-## Choix laissés à l'exécution
+## Décisions du porteur du projet
 
-Noms des fichiers internes, format exact du module généré, taille du cache.
-
-## Points décidés par le rédacteur, à relire
-
-- Convertir au build au lieu de versionner le JSON.
-- Calculer l'apparence dans le front et retirer `flashvars` de l'API.
+- Tout convertir maintenant, sans conversion pendant le build.
+- Retirer `flashvars` de l'API.
 - Supprimer `DinozGenerator.vue` et `DinozSWF.vue`.
-- Garder le `gardien.swf` de production, différent de celui du dossier Drive.
+- Prendre le `gardien.swf` du Drive.
