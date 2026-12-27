@@ -20,6 +20,7 @@ jobs:
       - run: yarn install --immutable
       - run: yarn build:ci
       - run: yarn lint:test
+      - run: yarn workspace ed-ui test
 
   back-coverage:
     runs-on: ubuntu-latest

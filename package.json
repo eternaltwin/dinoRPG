@@ -49,6 +49,7 @@
 		"build:core": "cd core && yarn run build",
 		"etwin": "cd Eternaltwin && yarn run eternaltwin db sync",
 		"test:ci": "yarn build:core && yarn type-check:front && cd ed-be && yarn run test:ci",
+		"test:front": "yarn build:core && cd ed-ui && yarn test",
 		"type-check:front": "cd ed-ui && yarn type-check",
 		"coverage": "cd ed-be && yarn run coverage",
 		"test:e2e": "cd e2e && yarn test",
