@@ -1,6 +1,7 @@
 import { NpcData } from './NpcData.mjs';
 import { Mission } from '../missions/mission.mjs';
 import { Condition } from './NpcConditions.mjs';
+import { NpcLook } from './NpcLook.mjs';
 
 export enum NpcName {
 	street_shouter = 'street_shouter',
@@ -45,5 +46,6 @@ export interface Npc {
 	data: Readonly<Record<string, NpcData>>;
 	missions?: Mission[];
 	display?: string;
-	flashvars?: string;
+	/** Look of the portrait, unless the step has its own. */
+	look?: NpcLook;
 }

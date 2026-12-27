@@ -10,6 +10,7 @@ export const FORGERON: Readonly<Record<string, NpcData>> = {
 	},
 	repair: {
 		stepName: 'repair',
+		look: { frame: 'blabla' },
 		condition: {
 			[ConditionEnum.STATUS]: DinozStatusId.BROKEN_SHOVEL
 		},
@@ -32,6 +33,7 @@ export const FORGERON: Readonly<Record<string, NpcData>> = {
 	},
 	repair2: {
 		stepName: 'repair2',
+		look: { frame: 'blabla' },
 		condition: {
 			[ConditionEnum.STATUS]: DinozStatusId.BROKEN_ENHANCED_SHOVEL
 		},
@@ -54,14 +56,17 @@ export const FORGERON: Readonly<Record<string, NpcData>> = {
 	},
 	pelle: {
 		stepName: 'pelle',
+		look: { frame: 'blabla' },
 		nextStep: []
 	},
 	no: {
 		stepName: 'no',
+		look: { frame: 'blabla' },
 		nextStep: []
 	},
 	thanks: {
 		stepName: 'thanks',
+		look: { frame: 'blabla' },
 		nextStep: []
 	}
 };

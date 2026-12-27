@@ -1,5 +1,6 @@
 import { Rewarder } from '../reward/Rewarder.mjs';
 import { Condition } from './NpcConditions.mjs';
+import { NpcLook } from './NpcLook.mjs';
 import { MonsterFiche } from '../fight/MonsterFiche.mjs';
 
 export interface NpcData {
@@ -13,4 +14,6 @@ export interface NpcData {
 	reward?: Rewarder[];
 	// To redirect to another existing step of the NPC. Equivalent to "target" in MT source xml.
 	redirect?: string;
+	/** Overrides the look of the NPC during this step. */
+	look?: NpcLook;
 }

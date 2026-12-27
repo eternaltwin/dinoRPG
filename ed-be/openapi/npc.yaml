@@ -84,8 +84,6 @@ components:
           type: array
           items:
             type: string
-        flashvars:
-          type: string
         service:
           type: array
           items:

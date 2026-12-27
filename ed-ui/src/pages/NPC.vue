@@ -15,7 +15,12 @@
 				/>
 				<span class="dialog" v-else v-html="formatContent($t(`missions.dialog.${npcSpeech.speech}`))" />
 				<div class="portrait">
-					<AnimatedNPC :NPC="swfName" :flashvars="npcSpeech.flashvars" />
+					<AnimatedNPC
+						v-if="npc && npcSpeech.speech"
+						:name="npc.display ?? npc.name"
+						:label="$t(`npc.name.${npc.name}`)"
+						:look="look"
+					/>
 					<DZButton @click="stop()">{{ $t(`npc.stop`) }}</DZButton>
 				</div>
 			</div>
@@ -31,8 +36,11 @@
 
 <script lang="ts">
 import { ServiceEnum } from '@drpg/core/models/enums/ServiceEnum';
+import { Npc } from '@drpg/core/models/npc/npc';
+import { NpcLook } from '@drpg/core/models/npc/NpcLook';
 import { npcList } from '@drpg/core/models/npc/NpcList';
 import { NpcTalk } from '@drpg/core/models/npc/NpcTalk';
+import { getNpcLook } from '@drpg/core/utils/npcLook';
 import { defineComponent } from 'vue';
 import { NavigationFailure } from 'vue-router';
 import AnimatedNPC from '../components/common/AnimatedNPC.vue';
@@ -53,8 +61,7 @@ export default defineComponent({
 			npcSpeech: {} as NpcTalk,
 			loaded: false as boolean,
 			playerStore: playerStore(),
-			sessionStore: sessionStore(),
-			swfName: undefined as string | undefined
+			sessionStore: sessionStore()
 		};
 	},
 	props: {
@@ -67,6 +74,14 @@ export default defineComponent({
 		DZButton,
 		TitleHeader,
 		AnimatedNPC
+	},
+	computed: {
+		npc(): Npc | undefined {
+			return Object.values(npcList).find(npc => npc.name === this.npcName);
+		},
+		look(): NpcLook {
+			return this.npc ? getNpcLook(this.npc, this.npcSpeech.speech) : {};
+		}
 	},
 	methods: {
 		async choiseStep(choice: string): Promise<void | NavigationFailure> {
@@ -159,13 +174,6 @@ export default defineComponent({
 				errorHandler.handle(err, this.$toast);
 				return;
 			}
-		}
-
-		const npcCore = Object.values(npcList).find(npc => npc.name === this.npcName);
-		if (npcCore) {
-			this.swfName = npcCore.display ?? npcCore.name;
-		} else {
-			this.swfName = this.npcName;
 		}
 	},
 	beforeRouteLeave(to, from, next) {

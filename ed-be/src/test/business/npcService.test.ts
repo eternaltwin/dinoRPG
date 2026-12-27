@@ -68,7 +68,6 @@ const baseNpc = {
 	name: 'michel',
 	id: NPC_ID,
 	placeId: PLACE_ID,
-	flashvars: 'fv',
 	data: {
 		begin: { stepName: 'begin', initialStep: true, nextStep: ['choice1', 'choiceReward'] },
 		choice1: { stepName: 'choice1', nextStep: ['end'] },
@@ -316,7 +315,7 @@ describe('getNpcSpeech - initial step processing', () => {
 });
 
 describe('getNpcSpeech - ongoing conversation', () => {
-	it('advances to a plain next step and returns choices, flashvars and rewards', async () => {
+	it('advances to a plain next step and returns choices and rewards', async () => {
 		mockGetNPC.mockResolvedValue(buildPlayer({}, [{ npcId: NPC_ID, step: 'begin' }]) as never);
 		const result = await getNpcSpeech(req({ step: 'choice1' }));
 
@@ -325,7 +324,6 @@ describe('getNpcSpeech - ongoing conversation', () => {
 			name: 'michel',
 			speech: 'choice1',
 			playerChoice: ['end'],
-			flashvars: 'fv',
 			rewards: {}
 		});
 	});
@@ -351,7 +349,6 @@ describe('getNpcSpeech - ongoing conversation', () => {
 			name: 'michel',
 			speech: 'end',
 			playerChoice: [],
-			flashvars: 'fv',
 			rewards: {},
 			service: undefined
 		});
