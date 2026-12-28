@@ -4762,9 +4762,9 @@
 	"dojo": {
 		"ui": {
 			"raceCounter": "Razas diferentes: {count}/{min}",
-			"notEnoughRaces": "Tu equipo solo tiene {count} raza(s) diferente(s): se necesitan al menos {min}.",
+			"notEnoughRaces": "Tu equipo solo tiene {count} raza(s) diferente(s). Se necesitan al menos {min}.",
 			"minRacesDisclaimer": "Tu equipo debe tener **al menos {min} razas diferentes** y **como máximo {max} Dinoz de la misma raza** (un Dinoz demonio cuenta como su raza). Tus rivales se eligen entre las razas de tu equipo.",
-			"tooManyOfRace": "Tu equipo tiene demasiados Dinoz de la raza {race}: {max} como máximo.",
+			"tooManyOfRace": "Tu equipo tiene demasiados Dinos de la raza {race}. Usa {max} como máximo.",
 			"featuredRace": {
 				"title": "Raza del día: **{race}**",
 				"rule": "+50% de reputación si tu Dino es de esta raza, +50% si tu rival lo es (acumulable entre ellos). +1 punto por cada 5 niveles que tu rival te supere.",
@@ -4782,7 +4782,7 @@
 				"none": "No has ganado ningún punto de reputación en este combate."
 			},
 			"archetype": {
-				"teamSize": "Equipo de {qty} Dinoz",
+				"teamSize": "Equipo de {qty} Dinos",
 				"raceMinimum": "Al menos {qty} razas diferentes",
 				"levelLimit": "Nivel máximo: {level}",
 				"poisonOn": "Veneno activado",
@@ -5796,7 +5796,7 @@
 			"meta": {
 				"races": {
 					"name": "Razas",
-					"description": "Quién puede participar: solo se permiten algunas razas o algunos Dinoz."
+					"description": "Quién puede participar: solo se permiten algunas razas o algunos Dinos."
 				},
 				"restrictive": {
 					"name": "Restrictivos",
