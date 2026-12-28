@@ -4763,7 +4763,7 @@
 		"ui": {
 			"raceCounter": "Razas diferentes: {count}/{min}",
 			"notEnoughRaces": "Tu equipo solo tiene {count} raza(s) diferente(s). Se necesitan al menos {min}.",
-			"minRacesDisclaimer": "Tu equipo debe tener **al menos {min} razas diferentes** y **como máximo {max} Dinoz de la misma raza** (un Dinoz demonio cuenta como su raza). Tus rivales se eligen entre las razas de tu equipo.",
+			"minRacesDisclaimer": "Tu equipo debe tener **al menos {min} razas diferentes** y **como máximo {max} Dinos de la misma raza** (un Dino demonio cuenta como su raza). Tus adversarios se eligen al azar entre los Dinos de las clasificatorias de este TID y del anterior, con una diferencia máxima de ±2 niveles respecto a tus 5 Dinos más fuertes.",
 			"tooManyOfRace": "Tu equipo tiene demasiados Dinos de la raza {race}. Usa {max} como máximo.",
 			"featuredRace": {
 				"title": "Raza del día: **{race}**",
@@ -5696,7 +5696,7 @@
 		"lost": "derrota",
 		"journalAttack": "Nuestro ataque contra {clan}: {outcome}",
 		"journalDefence": "{clan} nos ataca: {outcome}",
-		"journalSide": "{clan}: {count} dinoz, {dead} muertos",
+		"journalSide": "{clan}: {count} Dinos, {dead} muertos",
 		"replay": "Ver de nuevo",
 		"noFights": "Aún no hay combates.",
 		"moreFights": "Ver más",
@@ -5878,7 +5878,7 @@
 				},
 				"element_min": {
 					"name": "Elemento mínimo",
-					"description": "Cada Dino debe tener al menos {min} caídas en {element}."
+					"description": "Cada Dino debe tener al menos {min} del elemento {element}."
 				},
 				"element_dominant": {
 					"name": "Elemento dominante",
@@ -5894,23 +5894,23 @@
 				},
 				"specialists": {
 					"name": "Especialistas",
-					"description": "Cada Dinoz debe tener al menos el {pct} % de sus subidas en un solo elemento."
+					"description": "Cada Dino debe tener al menos el {pct}% de un solo elemento."
 				},
 				"balanced": {
 					"name": "Equilibrados",
-					"description": "Ningún Dinoz puede tener más del {pct} % de sus subidas en un mismo elemento."
+					"description": "Ningún Dino puede tener más del {pct}% de un solo elemento."
 				},
 				"skill_required": {
-					"name": "Habilidad obligatoria",
-					"description": "Cada Dinoz debe tener la habilidad {skill}."
+					"name": "Competencia obligatoria",
+					"description": "Cada Dino debe tener la competencia {skill}."
 				},
 				"skill_forbidden": {
-					"name": "Habilidad prohibida",
-					"description": "La habilidad {skill} está prohibida."
+					"name": "Competencia prohibida",
+					"description": "La competencia {skill} está prohibida."
 				},
 				"summoners": {
 					"name": "Invocadores",
-					"description": "Cada Dinoz debe tener al menos una invocación."
+					"description": "Cada Dino debe tener al menos una invocación."
 				},
 				"no_summon": {
 					"name": "Sin invocación",
@@ -5918,43 +5918,43 @@
 				},
 				"ether_adepts": {
 					"name": "Adeptos del Éter",
-					"description": "Cada Dinoz debe tener al menos {min} habilidades del árbol del Éter."
+					"description": "Cada Dino debe tener al menos {min} competencias del árbol del Éter."
 				},
 				"purists": {
 					"name": "Puristas",
-					"description": "No se permite ninguna habilidad del árbol del Éter ni de esfera."
+					"description": "No se permite ninguna competencia esférica ni del árbol del Éter."
 				},
 				"full_diversity": {
 					"name": "Diversidad total",
-					"description": "Todos los Dinoz del equipo deben ser de razas diferentes."
+					"description": "Todos los Dinos del equipo deben ser de razas diferentes."
 				},
 				"level_budget": {
 					"name": "Presupuesto de niveles",
-					"description": "La suma de los niveles del equipo no debe superar el {pct} % del nivel máximo multiplicado por el tamaño del equipo."
+					"description": "La suma de los niveles del equipo no debe superar el {pct}% del nivel máximo multiplicado por el tamaño del equipo."
 				},
 				"promotion": {
-					"name": "Promoción",
-					"description": "La diferencia de nivel entre el Dinoz más alto y el más bajo del equipo no debe superar {max}."
+					"name": "De la misma clase",
+					"description": "La diferencia entre el nivel máximo y mínimo del equipo no debe superar {max}."
 				},
 				"ffa_solo": {
 					"name": "Solo",
-					"description": "Todas las razas, un solo Dinoz por equipo."
+					"description": "Todas las razas, un solo Dino por equipo."
 				},
 				"ffa_duo": {
 					"name": "Dúo",
-					"description": "Todas las razas, equipos de 2 Dinoz."
+					"description": "Todas las razas, equipos de 2 Dinos."
 				},
 				"ffa_trio": {
 					"name": "Trío",
-					"description": "Todas las razas, equipos de 3 Dinoz."
+					"description": "Todas las razas, equipos de 3 Dinos."
 				},
 				"ffa_squad": {
 					"name": "Escuadra",
-					"description": "Todas las razas, equipos de 5 Dinoz."
+					"description": "Todas las razas, equipos de 5 Dinos."
 				},
 				"ffa_legion": {
 					"name": "Legión",
-					"description": "Todas las razas, equipos de 6 Dinoz."
+					"description": "Todas las razas, equipos de 6 Dinos."
 				},
 				"ffa_open": {
 					"name": "Abierto",
@@ -5965,7 +5965,7 @@
 					"description": "Las razas más presentes entre los clasificados del último torneo están prohibidas: {forbidden}."
 				},
 				"outsiders": {
-					"name": "Tapados",
+					"name": "Subestimados",
 					"description": "Solo se permiten las razas menos inscritas en los 3 últimos torneos: {races}."
 				},
 				"vedettes": {
@@ -5978,56 +5978,56 @@
 				},
 				"heritage": {
 					"name": "Herencia",
-					"description": "El equipo debe tener al menos un Dinoz de una raza del equipo campeón del último torneo: {required}."
+					"description": "El equipo debe tener al menos un Dino de una raza del equipo campeón del último torneo: {required}."
 				},
 				"skill_echo": {
-					"name": "Eco de habilidad",
-					"description": "La habilidad más extendida entre los finalistas del último torneo está prohibida: {skill}."
+					"name": "Eco de competencia",
+					"description": "Los Dinos con la competencia más extendida entre los finalistas del último torneo está prohibida: {skill}."
 				}
 			},
 			"rule": {
 				"forbiddenRaces": "Razas prohibidas: {races}.",
 				"demon_only": "Solo Dinos demonio.",
 				"demon_none": "Ningún Dino demonio.",
-				"demon_exactlyOne": "Exactamente un Dinoz demonio.",
+				"demon_exactlyOne": "Exactamente un Dino demonio.",
 				"sameRace": "Todo el equipo es de la misma raza.",
 				"pairs": "Equipo formado por parejas de la misma raza.",
-				"distinctRaces": "Todos los Dinoz son de razas diferentes.",
-				"requireOneOf": "Al menos un Dinoz de raza {races}.",
-				"elementMin": "Al menos {min} subidas en {element} por Dinoz.",
-				"elementDominant": "Elemento dominante de cada Dinoz: {element}.",
-				"elementPurity": "Todos los Dinoz comparten el mismo elemento dominante.",
-				"rainbow": "Cada Dinoz tiene un elemento dominante diferente.",
-				"specialistPct": "Al menos el {value} % de las subidas en un solo elemento.",
-				"balancedPct": "Como máximo el {value} % de las subidas en un mismo elemento.",
-				"skillRequired": "Habilidad obligatoria: {skill}.",
-				"skillForbidden": "Habilidad prohibida: {skill}.",
-				"summon_required": "Al menos una invocación por Dinoz.",
+				"distinctRaces": "Todos los Dinos son de razas diferentes.",
+				"requireOneOf": "Al menos un Dino de raza {races}.",
+				"elementMin": "Al menos {min} de {element} por Dino.",
+				"elementDominant": "Elemento dominante de cada Dino: {element}.",
+				"elementPurity": "Todos los Dinos comparten el mismo elemento dominante.",
+				"rainbow": "Cada Dino tiene un elemento dominante diferente.",
+				"specialistPct": "Cada Dino con al menos el {value}% en un solo elemento.",
+				"balancedPct": "Cada Dino con un máximo de {value}% en un mismo elemento.",
+				"skillRequired": "Competencia obligatoria: {skill}.",
+				"skillForbidden": "Competencia prohibida: {skill}.",
+				"summon_required": "Al menos una invocación por Dino.",
 				"summon_none": "Ninguna invocación.",
-				"purist": "Ninguna habilidad del Éter ni de esfera.",
-				"etherMin": "Al menos {value} habilidades del Éter por Dinoz.",
-				"levelBudgetPct": "Suma de los niveles como máximo el {value} % del nivel máximo × el tamaño del equipo.",
+				"purist": "Ninguna competencia esférica ni del Éter.",
+				"etherMin": "Al menos {value} competencias del Éter por Dino.",
+				"levelBudgetPct": "Suma de los niveles como máximo el {value}% del nivel máximo × el tamaño del equipo.",
 				"levelSpread": "Diferencia de nivel de {value} como máximo en el equipo."
 			},
 			"error": {
-				"teamSize": "Tu equipo debe estar formado por exactamente {qty} Dinoz.",
+				"teamSize": "Tu equipo debe estar formado por exactamente {qty} Dinos.",
 				"wrongRace": "La raza {race} no está permitida en este torneo.",
-				"levelTooHigh": "Un Dinoz supera el nivel máximo permitido ({max}).",
+				"levelTooHigh": "Un Dino supera el nivel máximo permitido ({max}).",
 				"notEnoughRaces": "Tu equipo debe tener al menos {qty} razas diferentes.",
 				"forbiddenRace": "La raza {race} está prohibida en este torneo.",
-				"demonOnly": "Solo se permiten los Dinoz demonio.",
-				"demonNone": "Los Dinoz demonio están prohibidos.",
-				"demonExactlyOne": "Tu equipo debe tener exactamente un Dinoz demonio.",
-				"sameRace": "Todos los Dinoz de tu equipo deben ser de la misma raza.",
-				"pairs": "Tu equipo debe estar formado por parejas de Dinoz de la misma raza.",
+				"demonOnly": "Solo se permiten los Dinos demonio.",
+				"demonNone": "Los Dinos demonio están prohibidos.",
+				"demonExactlyOne": "Tu equipo debe tener exactamente un Dino demonio.",
+				"sameRace": "Todos los Dinos de tu equipo deben ser de la misma raza.",
+				"pairs": "Tu equipo debe estar formado por parejas de Dinos de la misma raza.",
 				"distinctRaces": "Todos los Dinos de tu equipo deben ser de razas diferentes.",
 				"requireOneOf": "Tu equipo debe tener al menos un Dino de una de estas razas: {races}.",
-				"elementMin": "Cada Dino debe tener al menos {min} caídas en {element}.",
+				"elementMin": "Cada Dino debe tener al menos {min} del elemento {element}.",
 				"elementDominant": "El elemento dominante de cada Dino debe ser {element}.",
 				"elementPurity": "Todos los Dinos de tu equipo deben compartir el mismo elemento dominante.",
 				"rainbow": "Los Dinos de tu equipo deben tener elementos dominantes diferentes.",
-				"specialist": "Cada Dino debe tener al menos el {pct}% de sus caídas en un solo elemento.",
-				"balanced": "Ningún Dino puede tener más del {pct}% de sus caídas en un mismo elemento.",
+				"specialist": "Cada Dino debe tener al menos el {pct}% de un solo elemento.",
+				"balanced": "Ningún Dino puede tener más del {pct}% de un solo elemento.",
 				"skillRequired": "Cada Dino debe tener la competencia {skill}.",
 				"skillForbidden": "La competencia {skill} está prohibida en este torneo.",
 				"summonRequired": "Cada Dino debe tener al menos una invocación.",
