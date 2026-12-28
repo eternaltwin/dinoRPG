@@ -23,7 +23,7 @@ visuelle. Les deux autres, `baobabe` et `moulder`, sont des vidéos intégrées.
 
 - Intégrer de nouveaux PNJ ou dialogues. Leurs portraits sont déjà convertis.
 - Changer de personnage au milieu d'un dialogue (`gfx` par phase dans l'original, par exemple Sofia puis le Rôdeur).
-- Lire des FLA, le son, ou les scripts AVM2 (les 4 SWF AVM2 actuels ne contiennent aucun code utile).
+- Le son, ou les scripts AVM2 (les 4 SWF AVM2 actuels ne contiennent aucun code utile).
 
 ## Ce qu'il faut éviter
 
@@ -85,6 +85,20 @@ par image) et scripts décodés. Un contenu non géré arrête la conversion, av
 Le résultat est dans `ed-ui/src/assets/npc/`. Le build donne à chaque fichier une adresse avec un hash, et le navigateur
 ne charge que celui du PNJ affiché. Tous les fichiers viennent du dossier Drive ; les doublons exacts n'y sont qu'une fois.
 
+#### PNJ sans SWF (`scripts/npc/convert-fla.mjs`)
+
+Les dialogues d'origine utilisent 93 portraits, dont 21 n'ont pas de SWF connu. 20 sont convertis depuis leur FLA, dans le
+même format : `al_zaimeur2`, `belius`, `bodygard`, `cassandre`, `chrysanthe`, `grizorg`, `igor`, `irma`, `leprechaun`,
+`lutin`, `master`, `morg`, `pin`, `serrurier`, `soldat`, `sommelier`, `spielborg`, `taurus`, `trader2`, `yakuziSerious`. Il
+manque `igorBad`, dont le FLA est dans l'ancien format binaire.
+
+Un FLA ne contient que les images clés : le convertisseur recalcule le reste comme Flash.
+
+- L'accélération négative démarre vite puis ralentit. Le pivot de départ sert pendant toute l'interpolation.
+- Un symbole graphique suit l'image de son parent ; un clip a sa propre horloge.
+- « Ajuster la couleur » applique la luminosité, le contraste, la saturation puis la teinte.
+- Les membres d'un groupe ont déjà leur position finale.
+
 **`gardien`** : dans le Drive, `gardien.swf` est le Conseiller du Roi. Le gardien de la forêt y est `arbre.swf`,
 identique au `gardien.swf` de production. Le PNJ `gardien` a donc `display: 'arbre'`, comme dans le jeu d'origine.
 
@@ -134,6 +148,9 @@ il n'est pas réécrit.
 - **Playwright** : le portrait de Sofia n'est pas vide, garde la même tenue après le premier choix, et ni Ruffle ni SWF
   ne sont demandés.
 - **Comparaison visuelle** avec Ruffle de toutes les animations et de tous les décors : 231 apparences, à l'œil.
+- **FLA** : 61 PNJ ayant un FLA et un SWF, convertis des deux façons et comparés pixel à pixel, animation par animation.
+  51 ont moins de 1 % de pixels différents, et 8 moins de 6 %. Les deux autres, `yakuzi` et `rocky`,
+  ont un autre décor dans le FLA.
 - **Cadence** sur PC, à 200 px, avec Chrome : tenue. Le forgeron, le plus lourd, occupe environ 80 % d'un cœur.
 - **Reste à faire à la main** : Firefox, Safari et un téléphone. Un appareil trop lent dessine moins d'images, sans
   ralentir l'animation.
