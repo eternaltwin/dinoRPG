@@ -1,4 +1,4 @@
-/** Format of `assets/npc/*.json`, written by `scripts/npc/convert.mjs`. Lengths are in pixels of the original SWF. */
+/** Format of `assets/npc/*.json`, written by the converters of `scripts/npc`. Lengths are in pixels of the original. */
 
 /** `[a, b, c, d, x, y]`, as for a canvas. */
 export type Matrix = readonly [number, number, number, number, number, number];
