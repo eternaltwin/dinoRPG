@@ -5800,7 +5800,7 @@
 				},
 				"restrictive": {
 					"name": "Restrictivo",
-					"description": "Todas las razas, pero con una restricción sobre la construcción de los Dinos: elementos, habilidades o niveles."
+					"description": "Todas las razas, pero con una restricción sobre la construcción de los Dinos: elementos, competencias o niveles."
 				},
 				"ffa": {
 					"name": "Todos contra todos",
