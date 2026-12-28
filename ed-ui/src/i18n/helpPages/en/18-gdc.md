@@ -6,65 +6,65 @@ icon:
 
 ![point d'interrogation](@icons/small_question) Cette page n'est pas à jour avec le nouveau fonctionnement de la guerre des clans.
 
-Les Clans peuvent aussi s'affronter les uns aux autres lors de la Guerre des Clans ! En voici les principes et les règles :
+**Clans** can fight each other during the **Clan War**! Here are its principles and rules.
 
-# Le Trésor du Clan
+# The Clan Treasure
 
-Chaque Clan possède un Trésor qui correspond à la valeur des ingrédients à disposition dans le Clan.
+The treasure is the value of the ingredients owned by the Clan. Each member can fill it with the ingredients they gathered, using the **Donate to the clan** button of the Ingredients page.
 
 Pour remplir le Trésor du Clan, chaque membre peut donner tout ou partie de ses ingrédients recueillis lors de ses actions de collecte. À partir de la page Ingrédients dans le menu de droite, vous aurez accès à un bouton permettant de 'Donner au Clan'.
 
-Le trésor a différentes utilités, les voici :
+The treasure is used to:
 
-- _La construction/reconstruction du Château_
-- _La déclaration de guerre contre un autre Clan_
+- _Build and rebuild the castle_
+- _Declare a war_
 - _Le paiement du percepteur_
 
-# Le Château du Clan
+# The Castle
 
 Chaque Clan peut construire son propre Château à partir de l'onglet **'Château'**. Pour le construire, vous avez besoin d'**ingrédients** qui seront retirés de votre Trésor. Seul le leader du Clan peut lancer la première construction du Château.
 
-Une fois le château construit, il est possible de lui assigner des défenseurs qui assureront la protection du château lors des attaques ennemies. Pour assigner un de vos Dinoz à la défense du château, il vous faut vous rendre à l'emplacement de votre château et faire l'action **'Défendre le château'**.
+The location of the enemy castle is secret. Once the preparation is over, move your Dinoz around Dinoland: the **Attack the castle** action appears when a Dinoz ready to fight is in the right place.
 
-Si tous les défenseurs se font tuer lors d'un combat ou qu'il n'y a plus de défenseurs, le château subira des dégâts et sera donc endommagé.
+If your castle is destroyed, you can rebuild it **for free**. It comes back at the same location with all its hit points, and its surviving defenders are still in place.
 
 Voici un exemple de l'onglet Château :
 
-![Exemple de page de château](@guide/castle)
+![Example of a castle attack](@guide/attack_castle)
 
 La page du Château résume ce qui suit :
 
-- _L'emplacement du Château_
-- _Son état : les points de vie, comme indiqué sur l'image ci-dessus. De base, le Château possède 300 :pv: points de vie._
+- _Repair the castle_
+- _Son état : les points de vie, comme indiqué sur l'image ci-dessus. The castle has **300** hit points and appears in a random location.
 
-# Déclarer une guerre
+# Declaring a war
 
 Cet onglet vous permet de consulter toutes les informations à propos des guerres comme les clans que vous attaquez, les clans qui vous attaquent et les batailles que vous avez déjà remportées contre des clans adverses.
 
-Pour lancer une guerre, il vous est nécessaire de disposer des ingrédients suffisants dans votre trésor. Une guerre dure 100 heures au maximum et ne peut être annulée. Pour remporter la guerre, il vous faudra détruire le château ennemi.
+Pour lancer une guerre, il vous est nécessaire de disposer des ingrédients suffisants dans votre trésor. Une guerre dure 100 heures au maximum et ne peut être annulée. You need a standing castle to declare a war and to launch assaults.
 
 # Les Attaques
 
-Pour attaquer un château, vous aurez besoin de le localiser, vous devrez donc déplacer votre Dinoz jusqu'à ce que vous trouviez le château ennemi, après quoi vous appuyez simplement sur le bouton 'Attaquer' et vous verrez votre groupe de Dinoz défier les défenseurs du château, ou en l'absence de ces derniers, attaquera le château directement.
+Defending your castle
 
-Ces assauts ont une limite de temps pour se battre, si vous vainquez les défenseurs dans ce délai, tous vos Dinoz attaqueront le château adversaire.
+Once there, your Dinoz and its group face the defenders of the castle.
 
-En détruisant le château ennemi, vous gagnerez la guerre, tandis que si votre château est détruit, vous perdrez.
+If you lose, the castle takes no damage.
 
 Voici un exemple d'une attaque de Château :
 
-![Exemple d'attaque de château](@guide/attack_castle)
+_A castle can be attacked by **3 Clans** at most at the same time._
 
-# La Défense
+# Reinforced Defence
 
-Lorsque votre Clan est attaqué, il est important de préparer une bonne défense afin de ne pas perdre la Guerre lancée par un clan adverse ou lorsque vous déclarez la guerre.
+It cannot be bought during a war, whether your Clan attacks or defends, and it breaks as soon as you declare one.
 
 Le leader du Clan, ainsi que les membres ayant les droits nécessaires pourront ajuster la défense en déplaçant les Dinoz afin d'adapter la meilleure stratégie pour que votre Château ne soit pas touché.
 
 Voici un exemple d'une défense de Château :
 
-![Exemple de défense de château](@guide/def_castle)
+![Example of a castle defense](@guide/def_castle)
 
-# Le Percepteur
+# The Prospector
 
 Le percepteur doit être payé avant de déclarer une attaque. Il passe toujours dans la demi-heure qui suis l'heure qu'il propose ! Par exemple, s'il dit qu'il passera de 16h24 à 17h50, vous pourrez payer de 16h à 16h30.
