@@ -276,8 +276,8 @@
 	},
 	"dojo": {
 		"qualif": {
-			"notEnoughRaces": "Tu equipo de clasificación debe incluir al menos {{qty}} razas diferentes.",
-			"tooManyOfRace": "Tu equipo de clasificación no puede incluir más de {{max}} dinoz de la misma raza."
+			"notEnoughRaces": "Tu equipo para desafíos debe incluir al menos {{qty}} razas diferentes.",
+			"tooManyOfRace": "Tu equipo para desafíos no puede incluir más de {{max}} Dinos de la misma raza."
 		},
 		"inexistantDojo": "El dojo seleccionado no existe.",
 		"dinozNotPlayer": "Un Dino no pertenece al jugador.",
@@ -408,7 +408,7 @@
 		"demons": "únicamente demonios",
 		"vote": {
 			"newsTitle": "Torneo Inter Dojo {{number}}: ¡vota por el formato!",
-			"newsCorpus": "# Votación para el Torneo {{number}}\n¡Las clasificatorias han terminado! Elige el formato del próximo torneo entre las siguientes propuestas:\n\n{{candidates}}\n\nLa votación está abierta hasta el {{endDate}}. El formato se sorteará al crear el torneo: cada propuesta tiene tantas posibilidades como su número de votos más uno.\nEl límite de nivel, el veneno, así como el tamaño de los equipos y el número de razas (cuando el formato no los impone) se sortearán al crear el torneo.",
+			"newsCorpus": "# Votación para el Torneo {{number}}\n¡Las clasificatorias han terminado! Elige el formato del próximo torneo entre las siguientes propuestas:\n\n{{candidates}}\n\nLa votación está abierta hasta el {{endDate}}. El formato se sorteará al crear el torneo. Cada propuesta tiene tantas posibilidades como su número de votos más uno.\nEl límite de nivel, el veneno, así como el tamaño de los equipos y el número de razas (cuando el formato no los impone) se sortearán al crear el torneo.",
 			"teamSize": "Los equipos están formados por {{nb}} miembros.",
 			"teamSizes": "Los equipos están formados por {{sizes}} miembros.",
 			"raceMinimum": "Al menos {{races}} razas diferentes por equipo.",
@@ -419,19 +419,19 @@
 			"meta": {
 				"races": {
 					"name": "Razas",
-					"description": "Quién puede participar: solo se permiten algunas razas o algunos Dinoz."
+					"description": "Quién puede participar: solo se permiten algunas razas o algunos Dinos."
 				},
 				"restrictive": {
-					"name": "Restrictivos",
-					"description": "Todas las razas, pero con una restricción sobre la construcción de los Dinoz: elementos, habilidades o niveles."
+					"name": "Restrictivo",
+					"description": "Todas las razas, pero con una restricción sobre la construcción de los Dinos: elementos, competencias o niveles."
 				},
 				"ffa": {
 					"name": "Todos contra todos",
-					"description": "Todas las razas, sin restricción de raza ni de construcción: solo cambia el tamaño del equipo."
+					"description": "Todas las razas, sin restricción de raza ni de construcción. Solo cambia el tamaño del equipo."
 				},
 				"echo": {
 					"name": "Eco",
-					"description": "Reglas calculadas a partir de los torneos anteriores, para romper los metas establecidos y hacer rotar las razas."
+					"description": "Reglas calculadas a partir de los torneos anteriores para romper los metas establecidos y hacer rotar las razas."
 				}
 			},
 			"sub": {
@@ -441,19 +441,19 @@
 				},
 				"clan": {
 					"name": "Clan",
-					"description": "Todo el equipo debe ser de la misma raza, a elegir."
+					"description": "Todo el equipo debe ser de la misma raza de tu elección."
 				},
 				"duo_race": {
 					"name": "Dúo de razas",
-					"description": "Solo se permiten las razas {{races}}, con al menos un Dinoz de cada una."
+					"description": "Solo se permiten las razas {{races}}, con al menos un Dino de cada una."
 				},
 				"trio_race": {
 					"name": "Trío de razas",
-					"description": "Solo se permiten las razas {{races}}, con al menos un Dinoz de cada una."
+					"description": "Solo se permiten las razas {{races}}, con al menos un Dino de cada una."
 				},
 				"binomes": {
 					"name": "Parejas",
-					"description": "El equipo está formado por parejas de Dinoz de la misma raza (4 o 6 Dinoz)."
+					"description": "El equipo está formado por parejas de Dinos de la misma raza (4 o 6 Dinos)."
 				},
 				"common": {
 					"name": "Razas comunes",
@@ -485,55 +485,55 @@
 				},
 				"demons": {
 					"name": "Demonios",
-					"description": "Solo se permiten los Dinoz demonio."
+					"description": "Solo se permiten los Dinos demonio."
 				},
 				"no_demon": {
 					"name": "Sin demonio",
-					"description": "Los Dinoz demonio están prohibidos."
+					"description": "Los Dinos demonio están prohibidos."
 				},
 				"demon_captain": {
 					"name": "Capitán demonio",
-					"description": "El equipo debe tener exactamente un Dinoz demonio."
+					"description": "El equipo debe tener exactamente un Dino demonio."
 				},
 				"follow_the_demon": {
 					"name": "Sigue al demonio",
-					"description": "Un capitán demonio lidera el equipo: exactamente un Dinoz demonio, todos los demás de su misma raza y no demonios."
+					"description": "Un capitán demonio lidera el equipo: exactamente un Dino demonio, mientras que todos los demás son de su misma raza y no demonios."
 				},
 				"element_min": {
 					"name": "Elemento mínimo",
-					"description": "Cada Dinoz debe tener al menos {{min}} subidas en {{element}}."
+					"description": "Cada Dino debe tener al menos {{min}} del elemento {{element}}."
 				},
 				"element_dominant": {
 					"name": "Elemento dominante",
-					"description": "El elemento más subido de cada Dinoz debe ser {{element}}."
+					"description": "El elemento dominante en cada Dino debe ser {{element}}."
 				},
 				"elemental_purity": {
 					"name": "Pureza elemental",
-					"description": "Todos los Dinoz deben compartir el mismo elemento dominante, a elegir."
+					"description": "Todos los Dinos deben compartir el mismo elemento dominante de tu elección."
 				},
 				"rainbow": {
 					"name": "Arcoíris",
-					"description": "Cada Dinoz debe tener un elemento dominante diferente (de 3 a 5 Dinoz)."
+					"description": "Cada Dino debe tener un elemento dominante diferente (de 3 a 5 Dinos)."
 				},
 				"specialists": {
 					"name": "Especialistas",
-					"description": "Cada Dinoz debe tener al menos el {{pct}} % de sus subidas en un solo elemento."
+					"description": "Cada Dino debe tener al menos el {{pct}}% de un solo elemento."
 				},
 				"balanced": {
 					"name": "Equilibrados",
-					"description": "Ningún Dinoz puede tener más del {{pct}} % de sus subidas en un mismo elemento."
+					"description": "Ningún Dino puede tener más del {{pct}}% de un solo elemento."
 				},
 				"skill_required": {
-					"name": "Habilidad obligatoria",
-					"description": "Cada Dinoz debe tener la habilidad {{skill}}."
+					"name": "Competencia obligatoria",
+					"description": "Cada Dino debe tener la competencia {{skill}}."
 				},
 				"skill_forbidden": {
-					"name": "Habilidad prohibida",
-					"description": "La habilidad {{skill}} está prohibida."
+					"name": "Competencia prohibida",
+					"description": "La competencia {{skill}} está prohibida."
 				},
 				"summoners": {
 					"name": "Invocadores",
-					"description": "Cada Dinoz debe tener al menos una invocación."
+					"description": "Cada Dino debe tener al menos una invocación."
 				},
 				"no_summon": {
 					"name": "Sin invocación",
@@ -541,43 +541,43 @@
 				},
 				"ether_adepts": {
 					"name": "Adeptos del Éter",
-					"description": "Cada Dinoz debe tener al menos {{min}} habilidades del árbol del Éter."
+					"description": "Cada Dino debe tener al menos {{min}} competencias del árbol del Éter."
 				},
 				"purists": {
 					"name": "Puristas",
-					"description": "No se permite ninguna habilidad del árbol del Éter ni de esfera."
+					"description": "No se permite ninguna competencia esférica ni del árbol del Éter."
 				},
 				"full_diversity": {
 					"name": "Diversidad total",
-					"description": "Todos los Dinoz del equipo deben ser de razas diferentes."
+					"description": "Todos los Dinos del equipo deben ser de razas diferentes."
 				},
 				"level_budget": {
 					"name": "Presupuesto de niveles",
-					"description": "La suma de los niveles del equipo no debe superar el {{pct}} % del nivel máximo multiplicado por el tamaño del equipo."
+					"description": "La suma de los niveles del equipo no debe superar el {{pct}}% del nivel máximo multiplicado por el tamaño del equipo."
 				},
 				"promotion": {
-					"name": "Promoción",
-					"description": "La diferencia de nivel entre el Dinoz más alto y el más bajo del equipo no debe superar {{max}}."
+					"name": "De la misma clase",
+					"description": "La diferencia entre el nivel máximo y mínimo del equipo no debe superar {{max}}."
 				},
 				"ffa_solo": {
 					"name": "Solo",
-					"description": "Todas las razas, un solo Dinoz por equipo."
+					"description": "Todas las razas, un solo Dino por equipo."
 				},
 				"ffa_duo": {
 					"name": "Dúo",
-					"description": "Todas las razas, equipos de 2 Dinoz."
+					"description": "Todas las razas, equipos de 2 Dinos."
 				},
 				"ffa_trio": {
 					"name": "Trío",
-					"description": "Todas las razas, equipos de 3 Dinoz."
+					"description": "Todas las razas, equipos de 3 Dinos."
 				},
 				"ffa_squad": {
 					"name": "Escuadra",
-					"description": "Todas las razas, equipos de 5 Dinoz."
+					"description": "Todas las razas, equipos de 5 Dinos."
 				},
 				"ffa_legion": {
 					"name": "Legión",
-					"description": "Todas las razas, equipos de 6 Dinoz."
+					"description": "Todas las razas, equipos de 6 Dinos."
 				},
 				"ffa_open": {
 					"name": "Abierto",
@@ -601,10 +601,10 @@
 				},
 				"heritage": {
 					"name": "Herencia",
-					"description": "El equipo debe tener al menos un Dinoz de una raza del equipo campeón del último torneo: {{required}}."
+					"description": "El equipo debe tener al menos un Dino de una raza del equipo campeón del último torneo: {{required}}."
 				},
 				"skill_echo": {
-					"name": "Eco de habilidad",
+					"name": "Eco de competencia",
 					"description": "La habilidad más extendida entre los finalistas del último torneo está prohibida: {{skill}}."
 				}
 			},
