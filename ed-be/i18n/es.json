@@ -588,7 +588,7 @@
 					"description": "Las razas más presentes entre los clasificados del último torneo están prohibidas: {{forbidden}}."
 				},
 				"outsiders": {
-					"name": "Tapados",
+					"name": "Subestimados",
 					"description": "Solo se permiten las razas menos inscritas en los 3 últimos torneos: {{races}}."
 				},
 				"vedettes": {
