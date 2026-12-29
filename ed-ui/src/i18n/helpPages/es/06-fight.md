@@ -60,7 +60,7 @@ Muchos monstruos efectúan asaltos de elemento Vacío. Esto quiere decir que tod
 
 ## Ganancias
 
-Al final del combate, tu Dino gana **monedas de oro** ![](@icons/small_gold) que le permitirán curarse, y **puntos de experiencia** ![xp](@icons/small_xp) que le permitirán subir de nivel.
+Al final del combate, tu Dino gana **monedas de oro** :gold: que le permitirán curarse, y **puntos de experiencia** ![xp](@icons/small_xp) que le permitirán subir de nivel.
 
 ## La Energía
 
