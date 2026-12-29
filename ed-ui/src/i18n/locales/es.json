@@ -5914,7 +5914,7 @@
 				},
 				"no_summon": {
 					"name": "Sin invocación",
-					"description": "Las invocaciones están prohibidas."
+					"description": "Los Dinos con invocaciones están prohibidos."
 				},
 				"ether_adepts": {
 					"name": "Adeptos del Éter",
@@ -5922,7 +5922,7 @@
 				},
 				"purists": {
 					"name": "Puristas",
-					"description": "No se permite ninguna competencia esférica ni del árbol del Éter."
+					"description": "No se permite ningún Dino que posea competencias esféricas o del árbol del Éter."
 				},
 				"full_diversity": {
 					"name": "Diversidad total",
@@ -5982,7 +5982,7 @@
 				},
 				"skill_echo": {
 					"name": "Eco de competencia",
-					"description": "Los Dinos con la competencia más extendida entre los finalistas del último torneo está prohibida: {skill}."
+					"description": "Los Dinos con la competencia más usada entre los finalistas del último torneo está prohibida: {skill}."
 				}
 			},
 			"rule": {
@@ -6004,7 +6004,7 @@
 				"skillForbidden": "Competencia prohibida: {skill}.",
 				"summon_required": "Al menos una invocación por Dino.",
 				"summon_none": "Ninguna invocación.",
-				"purist": "Ninguna competencia esférica ni del Éter.",
+				"purist": "Ningún Dino con competencias esféricas ni del Éter.",
 				"etherMin": "Al menos {value} competencias del Éter por Dino.",
 				"levelBudgetPct": "Suma de los niveles como máximo el {value}% del nivel máximo × el tamaño del equipo.",
 				"levelSpread": "Diferencia de nivel de {value} como máximo en el equipo."
@@ -6029,10 +6029,10 @@
 				"specialist": "Cada Dino debe tener al menos el {pct}% de un solo elemento.",
 				"balanced": "Ningún Dino puede tener más del {pct}% de un solo elemento.",
 				"skillRequired": "Cada Dino debe tener la competencia {skill}.",
-				"skillForbidden": "La competencia {skill} está prohibida en este torneo.",
+				"skillForbidden": "Dinos con la competencia {skill} están prohibidos en este torneo.",
 				"summonRequired": "Cada Dino debe tener al menos una invocación.",
 				"summonNone": "Las invocaciones están prohibidas en este torneo.",
-				"purist": "Las competencias del árbol del Éter y las competencias esféricas están prohibidas en este torneo.",
+				"purist": "Dinos con competencias del árbol del Éter o con competencias esféricas están prohibidas en este torneo.",
 				"etherMin": "Cada Dino debe tener al menos {min} competencias del árbol del Éter.",
 				"levelBudget": "La suma de los niveles de tu equipo ({sum}) supera el máximo permitido ({max}).",
 				"levelSpread": "La diferencia de nivel entre tus Dinos no debe superar {max}."
