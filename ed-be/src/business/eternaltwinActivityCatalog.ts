@@ -23,6 +23,9 @@ export interface ActivityCatalog {
 /** Stats without an image in `ed-ui/src/assets/achievements`. */
 const STATS_WITHOUT_ICON: ReadonlySet<string> = new Set(['medgol', 'medsil', 'medbro', 'medpla', 'lvlup1', 'lvlup2']);
 
+/** Names a news of the game on Eternaltwin. */
+export const activityNewsKey = (newsId: number) => `news-${newsId}`;
+
 /** The languages that are not translated are left out; `undefined` if none is. */
 export function toActivityText(text: Partial<Record<keyof typeof LOCALES, string>> | undefined) {
 	const entries = Object.entries(LOCALES)

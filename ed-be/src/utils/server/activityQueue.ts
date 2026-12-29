@@ -14,7 +14,11 @@ export interface ActivityNews {
 	/** The player it is about; without it, the news is about the game. */
 	user_id?: string;
 	text: Record<string, string>;
+	/** The whole news, in plain text */
+	body?: Record<string, string>;
 	url?: string;
+	/** Address of the illustration */
+	image?: string;
 }
 
 /** Players to send, with their deleted stats. */

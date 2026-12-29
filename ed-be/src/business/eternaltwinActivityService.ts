@@ -2,6 +2,7 @@ import { StatTracking } from '@drpg/core/models/enums/statTracking';
 import cron from 'cron';
 import urlJoin from 'url-join';
 import { GLOBAL, LOGGER } from '../context.js';
+import { applyNewsLikes, getNewsLikeChanges } from '../dao/newsDao.js';
 import { getTrackedPlayers, TrackedPlayer } from '../dao/trackingDao.js';
 import {
 	getActivityNews,
@@ -13,7 +14,7 @@ import {
 	removeForgottenPlayer,
 	takeChangedPlayers
 } from '../utils/server/activityQueue.js';
-import { buildActivityCatalog } from './eternaltwinActivityCatalog.js';
+import { activityNewsKey, buildActivityCatalog } from './eternaltwinActivityCatalog.js';
 
 /*
  * Tells Eternaltwin what the players reach: https://eternaltwin.org/docs/app/etwin-activity
@@ -25,13 +26,18 @@ import { buildActivityCatalog } from './eternaltwinActivityCatalog.js';
 const TIMEOUT_MS = 10_000;
 /** Limit of `POST /stats` */
 const BATCH = 100;
+/** Limits of `POST /likes` */
+const LIKES_NEWS = 50;
+const LIKES_CHANGES = 500;
+/** News whose likes are read each minute. The older ones are each night, or as soon as they change in the game. */
+const LATEST_NEWS = 10;
 const STATS: ReadonlySet<string> = new Set(Object.values(StatTracking));
 
 /** Eternaltwin cannot answer now: try again later. */
 class UnavailableError extends Error {}
 
-/** What Eternaltwin refuses is logged and dropped: it would be refused again. */
-async function send(method: string, path: string, body?: unknown): Promise<void> {
+/** What Eternaltwin refuses is logged and dropped: it would be refused again. Returns `null` then. */
+async function send(method: string, path: string, body?: unknown): Promise<Response | null> {
 	const { url, clientRef, secret } = GLOBAL.config.eternaltwin;
 	let response: Response;
 	try {
@@ -47,13 +53,14 @@ async function send(method: string, path: string, body?: unknown): Promise<void>
 	} catch (error) {
 		throw new UnavailableError(error instanceof Error ? error.message : String(error));
 	}
-	if (response.ok) return;
+	if (response.ok) return response;
 	const message = `${method} ${path}: HTTP ${response.status} ${(await response.text().catch(() => '')).slice(0, 500)}`;
 	// Nothing can be sent without the catalog. An Eternaltwin too old for it answers 404.
 	if (response.status >= 500 || response.status === 401 || response.status === 403 || path === 'catalog') {
 		throw new UnavailableError(message);
 	}
 	LOGGER.warn(`Eternaltwin activity refused: ${message}`);
+	return null;
 }
 
 function toStats(player: TrackedPlayer, deleted: Iterable<string> = []): Record<string, number> {
@@ -72,6 +79,8 @@ let isReady = false;
 /** Last player of the full synchronisation in progress; `null`: none is. */
 let fullSyncAfter: string | null = null;
 let isFullSyncDue = true;
+/** The likes of every news were synchronized since the startup. */
+let areLikesRead = false;
 let isAway = false;
 let isRunning = false;
 
@@ -113,6 +122,98 @@ async function syncChangedPlayers(): Promise<void> {
 	}
 }
 
+interface LikeChanges {
+	newsId: number;
+	liked: { user_id: string; at: Date }[];
+	unliked: string[];
+}
+
+interface SyncedLikes {
+	items: { key: string; status: 'Ok' | 'UnknownNews'; user_ids: string[] }[];
+}
+
+/** Within the limits of a call, and a news once per call. */
+function toLikeCalls(changes: LikeChanges[]): LikeChanges[][] {
+	const calls: LikeChanges[][] = [];
+	let call: LikeChanges[] = [];
+	let room = LIKES_CHANGES;
+	const next = () => {
+		if (call.length > 0) calls.push(call);
+		call = [];
+		room = LIKES_CHANGES;
+	};
+	for (const { newsId, liked, unliked } of changes) {
+		let [likedFrom, unlikedFrom] = [0, 0];
+		do {
+			if (room === 0 || call.length === LIKES_NEWS || call.some(item => item.newsId === newsId)) next();
+			const item = { newsId, liked: liked.slice(likedFrom, likedFrom + room), unliked: [] as string[] };
+			room -= item.liked.length;
+			item.unliked = unliked.slice(unlikedFrom, unlikedFrom + room);
+			room -= item.unliked.length;
+			likedFrom += item.liked.length;
+			unlikedFrom += item.unliked.length;
+			call.push(item);
+		} while (likedFrom < liked.length || unlikedFrom < unliked.length);
+	}
+	next();
+	return calls;
+}
+
+/** The news and the likes that Eternaltwin ignored: not sent again before the next full synchronisation. */
+const ignoredNews = new Set<number>();
+const ignoredLikes = new Set<string>();
+/** `false`: this Eternaltwin is too old to share the likes. */
+let areLikesShared = true;
+
+/**
+ * Both sides end up with the same likes, a player counting once wherever they like the news.
+ *
+ * @param latest - Only this number of news, and those with a change. All of them without it.
+ */
+async function syncLikes(latest?: number): Promise<void> {
+	if (latest === undefined) {
+		ignoredNews.clear();
+		ignoredLikes.clear();
+		areLikesShared = true;
+	}
+	if (!areLikesShared) return;
+	const changes = (await getNewsLikeChanges(latest))
+		.filter(({ id }) => !ignoredNews.has(id))
+		.map(({ id, likedBy, unlikedBy }) => {
+			const unliked = unlikedBy.map(({ playerId }) => playerId);
+			return {
+				newsId: id,
+				liked: likedBy
+					.filter(({ playerId }) => !unliked.includes(playerId) && !ignoredLikes.has(`${id}:${playerId}`))
+					.map(({ playerId, createdAt }) => ({ user_id: playerId, at: createdAt })),
+				unliked
+			};
+		});
+	for (const call of toLikeCalls(changes)) {
+		const response = await send('POST', 'likes', {
+			items: call.map(({ newsId, liked, unliked }) => ({ key: activityNewsKey(newsId), liked, unliked }))
+		});
+		if (response === null) {
+			areLikesShared = false;
+			return;
+		}
+		const { items } = (await response.json()) as SyncedLikes;
+		const synced = new Map(items.map(item => [item.key, item]));
+		for (const { newsId, liked, unliked } of call) {
+			const item = synced.get(activityNewsKey(newsId));
+			if (item?.status !== 'Ok') {
+				ignoredNews.add(newsId);
+				continue;
+			}
+			await applyNewsLikes(newsId, unliked, item.user_ids);
+			const known = new Set(item.user_ids);
+			for (const { user_id } of liked) {
+				if (!known.has(user_id)) ignoredLikes.add(`${newsId}:${user_id}`);
+			}
+		}
+	}
+}
+
 async function sync(): Promise<void> {
 	if (!isReady) {
 		await send('PUT', 'catalog', buildActivityCatalog(GLOBAL.config.selfUrl));
@@ -134,7 +235,11 @@ async function sync(): Promise<void> {
 		await send('DELETE', `news/${key}`);
 		removeActivityNewsWithdrawal(key);
 	}
+	const areAllLikesDue = isFullSyncDue || !areLikesRead;
 	if (isFullSyncDue) await syncEverybody();
+	// After the news: Eternaltwin only knows the likes of those it has.
+	await syncLikes(areAllLikesDue ? undefined : LATEST_NEWS);
+	areLikesRead = true;
 }
 
 /** One run of the job. Never throws. */
