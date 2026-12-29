@@ -4435,6 +4435,18 @@
 					"name": "Sobretensión",
 					"description": "El elemento Rayo de todos los combatientes se pone a cero."
 				},
+				"polarStorm": {
+					"name": "Tormenta Polar",
+					"description": "El elemento Fuego de todos los combatientes se pone a cero."
+				},
+				"deforestation": {
+					"name": "Deforestación",
+					"description": "El elemento Madera de todos los combatientes se pone a cero."
+				},
+				"anticyclone": {
+					"name": "Anticiclón",
+					"description": "El elemento Aire de todos los combatientes se pone a cero."
+				},
 				"fear": {
 					"name": "Pánico Azul",
 					"description": "Uno de los atacantes huye, si no está solo."
@@ -4770,6 +4782,9 @@
 			"celestial": "Tropas Celestes!",
 			"drought": "Sequía Milenaria!",
 			"surge": "Sobretensión!",
+			"polarStorm": "Tormenta Polar!",
+			"deforestation": "Deforestación!",
+			"anticyclone": "Anticiclón!",
 			"fear": "Pánico Azul!",
 			"monster": "Invocación Horrible!",
 			"zodiac": "Escudo Zodiacal!",

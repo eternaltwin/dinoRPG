@@ -1,5 +1,5 @@
 import { readSessionCredentials } from '../utils/server/session.js';
-import { type CastleSpell, ClanShopItem } from '@drpg/core/models/clan/clanShop';
+import { type CastleSpell, ClanShopItem, ELEMENT_SPELLS } from '@drpg/core/models/clan/clanShop';
 import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { ConditionEnum } from '@drpg/core/models/enums/Parser';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
@@ -34,7 +34,7 @@ import { addStatusToDinoz, removeStatusFromDinoz } from '../dao/dinozStatusDao.j
 import { createLog } from '../dao/logDao.js';
 import { addMoney, auth, removeMoney } from '../dao/playerDao.js';
 import generateFight from '../utils/fight/generateFight.js';
-import getFighters from '../utils/fight/getFighters.js';
+import getFighters, { type MutedElements } from '../utils/fight/getFighters.js';
 import { generateString, getRandomInteger, getRandomNumber } from '../utils/index.js';
 import { checkMissionFight, DinozToCheckMissionFight } from './missionsService.js';
 import { addItemToDinoz, removeItemFromDinoz } from '../dao/dinozItemDao.js';
@@ -275,10 +275,9 @@ export function calculateFightBetweenPlayers(
 	const summoned = castleSpells.includes(ClanShopItem.MONSTER) ? [getCastleMonster(teamA)] : [];
 	// Without any defender there is no fight, and these spells are kept for the next assault
 	const defended = teamB.length + summoned.length > 0;
-	const muted = {
-		water: defended && castleSpells.includes(ClanShopItem.DROUGHT),
-		lightning: defended && castleSpells.includes(ClanShopItem.SURGE)
-	};
+	const muted: MutedElements = Object.fromEntries(
+		ELEMENT_SPELLS.map(({ spell, element }) => [element, defended && castleSpells.includes(spell)])
+	);
 
 	const fighters = getFighters(
 		{

@@ -1,3 +1,4 @@
+import type { MutableElement } from '@drpg/core/models/clan/clanShop';
 import { Skill, skillList } from '@drpg/core/models/dinoz/SkillList';
 import { DinozStatusId } from '@drpg/core/models/dinoz/StatusList';
 import { ElementType } from '@drpg/core/models/enums/ElementType';
@@ -906,17 +907,27 @@ const applyGlobalDefenseBonus = (fighter: DetailedFighter, element: ElementType,
 };
 
 /** Elements that a spell of the attacked castle sets to zero. */
-export type MutedElements = { water?: boolean; lightning?: boolean };
+export type MutedElements = Partial<Record<MutableElement, boolean>>;
 
-const muteDinoz = (dinoz: DinozToGetFighter, { water, lightning }: MutedElements): DinozToGetFighter => ({
+const muteDinoz = (dinoz: DinozToGetFighter, muted: MutedElements): DinozToGetFighter => ({
 	...dinoz,
-	...(water && { nbrUpWater: 0 }),
-	...(lightning && { nbrUpLightning: 0 })
+	...(muted.fire && { nbrUpFire: 0 }),
+	...(muted.wood && { nbrUpWood: 0 }),
+	...(muted.water && { nbrUpWater: 0 }),
+	...(muted.lightning && { nbrUpLightning: 0 }),
+	...(muted.air && { nbrUpAir: 0 })
 });
 
-const muteMonster = (monster: MonsterFiche, { water, lightning }: MutedElements): MonsterFiche => ({
+const muteMonster = (monster: MonsterFiche, muted: MutedElements): MonsterFiche => ({
 	...monster,
-	elements: { ...monster.elements, ...(water && { water: 0 }), ...(lightning && { lightning: 0 }) }
+	elements: {
+		...monster.elements,
+		...(muted.fire && { fire: 0 }),
+		...(muted.wood && { wood: 0 }),
+		...(muted.water && { water: 0 }),
+		...(muted.lightning && { lightning: 0 }),
+		...(muted.air && { air: 0 })
+	}
 });
 
 const getFighters = (

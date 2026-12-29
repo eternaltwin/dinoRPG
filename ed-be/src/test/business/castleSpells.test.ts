@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { type CastleSpell, ClanShopItem } from '@drpg/core/models/clan/clanShop';
+import { type CastleSpell, ClanShopItem, ELEMENT_SPELLS } from '@drpg/core/models/clan/clanShop';
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
 import { ElementType } from '@drpg/core/models/enums/ElementType';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
@@ -117,6 +117,44 @@ describe('spells of the castle during a fight', () => {
 		expect(announced(fight([dinoz(1)], [dinoz(3)], [DROUGHT, SURGE])).slice(0, 2)).toEqual([DROUGHT, SURGE]);
 		// Nobody to fight: kept for the next assault
 		expect(fight([dinoz(1)], [], [DROUGHT, SURGE]).castleSpellsUsed).toEqual([]);
+	});
+
+	it.each([
+		['fire', ElementType.FIRE, ClanShopItem.POLAR_STORM],
+		['wood', ElementType.WOOD, ClanShopItem.DEFORESTATION],
+		['water', ElementType.WATER, DROUGHT],
+		['lightning', ElementType.LIGHTNING, SURGE],
+		['air', ElementType.AIR, ClanShopItem.ANTICYCLONE]
+	] as const)('sets only %s to zero, for the dinoz and the monsters', (element, type, spell) => {
+		const elements = [ElementType.FIRE, ElementType.WOOD, ElementType.WATER, ElementType.LIGHTNING, ElementType.AIR];
+		const monster = { ...monsterList[Monster.COBRA], elements: { ...monsterList[Monster.COBRA].elements } };
+		Object.assign(monster.elements, { fire: 2, wood: 3, water: 4, lightning: 5, air: 6 });
+		const base = (muted: Parameters<typeof getFighters>[4]) =>
+			getFighters(
+				{ dinozList: [dinoz(1)], monsterList: [] },
+				{ dinozList: [dinoz(3)], monsterList: [monster] },
+				PlaceEnum.PORT_DE_PRECHE,
+				seedrandom('s'),
+				muted
+			).map(({ stats }) => elements.map(e => stats.base[e]));
+		expect(base({ [element]: true })).toEqual(
+			base({}).map(values => values.map((value, i) => (elements[i] === type ? 0 : value)))
+		);
+		expect(ELEMENT_SPELLS).toContainEqual({ spell, element });
+		const result = fight([dinoz(1)], [dinoz(3)], [spell]);
+		expect(result.castleSpellsUsed).toEqual([spell]);
+		expect(announced(result)[0]).toBe(spell);
+		expect(fight([dinoz(1)], [], [spell]).castleSpellsUsed).toEqual([]);
+	});
+
+	it('fights with every element at zero', () => {
+		const spells = ELEMENT_SPELLS.map(({ spell }) => spell);
+		for (const seed of SEEDS) {
+			const result = fight([dinoz(1), dinoz(2)], [dinoz(3)], [...spells, MONSTER], seed);
+			expect(result.castleSpellsUsed).toEqual([...spells, MONSTER]);
+			for (const { hpLost } of [...result.attackers, ...result.defenders]) expect(Number.isFinite(hpLost)).toBe(true);
+		}
+		expect(error).not.toHaveBeenCalled();
 	});
 
 	it('kills an opponent with the Scale, unless the Zodiac Shield cancels it once', () => {

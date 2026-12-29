@@ -18,7 +18,7 @@ import {
 } from './fightMethods.js';
 import { initializeMonster } from './getFighters.js';
 import { CYCLE, FIGHT_INFINITE, OVERTIME_THRESHOLD, TIME_FACTOR } from '@drpg/core/utils/fightConstants';
-import { type CastleSpell, ClanShopItem } from '@drpg/core/models/clan/clanShop';
+import { type CastleSpell, ClanShopItem, ELEMENT_SPELLS } from '@drpg/core/models/clan/clanShop';
 import { Skill } from '@drpg/core/models/dinoz/SkillList';
 import { ElementType } from '@drpg/core/models/enums/ElementType';
 import { PlaceEnum } from '@drpg/core/models/enums/PlaceEnum';
@@ -781,8 +781,7 @@ const startFight = (fightData: DetailedFight) => {
 const announceCastleSpells = (fightData: DetailedFight) => {
 	const defender = fightData.fighters.find(f => !f.attacker);
 	if (!defender) return;
-	useCastleSpell(fightData, ClanShopItem.DROUGHT, defender);
-	useCastleSpell(fightData, ClanShopItem.SURGE, defender);
+	for (const { spell } of ELEMENT_SPELLS) useCastleSpell(fightData, spell, defender);
 	const monster = fightData.fighters.find(f => !f.attacker && f.type === FighterType.MONSTER);
 	if (monster) useCastleSpell(fightData, ClanShopItem.MONSTER, monster);
 };

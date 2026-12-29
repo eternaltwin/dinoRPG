@@ -114,6 +114,9 @@ Kriegsoffiziere können die Schatzkammer im Laden ausgeben, unten im Reiter **In
 | Himmlische Truppen       | 17.500 | 2 weitere Verteidiger nehmen am Kampf teil, höchstens 6.                                                         |
 | Tausendjährige Dürre     | 17.500 | Das Element Wasser aller Kämpfer wird auf null gesetzt.                                                          |
 | Überspannung             | 17.500 | Das Element Blitz aller Kämpfer wird auf null gesetzt.                                                           |
+| Polarsturm               | 17.500 | Das Element Feuer aller Kämpfer wird auf null gesetzt.                                                           |
+| Abholzung                | 17.500 | Das Element Holz aller Kämpfer wird auf null gesetzt.                                                            |
+| Hochdruckgebiet          | 17.500 | Das Element Luft aller Kämpfer wird auf null gesetzt.                                                            |
 | Blaue Angst              | 26.250 | Einer der Angreifer flieht, sofern er nicht allein ist.                                                          |
 | Schreckliche Beschwörung | 43.750 | Ein Monster schließt sich euren Verteidigern an.                                                                 |
 | Tierkreisschild          | 14.000 | Hebt die nächste Waage auf, die in einem Kampf an eurer Burg benutzt wird.                                       |

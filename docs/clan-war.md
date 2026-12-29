@@ -192,20 +192,21 @@ shortens it. `SHIELD_COOLDOWN_HOURS` (36) runs from the purchase (`shieldBoughtA
 **Spells** (`CastleSpell`). They survive a destruction, and go with the castle when the event closes. An assault reads them
 under the lock of the castle and removes, in the same transaction, those that had an effect.
 
-| Spell                              | Used up when                                 | Where                                                                   |
-| ---------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------- |
-| `healMinor` / `heal` / `healMajor` | a surviving defender was hurt                | `healDefenders()`: 10 / 30 / 100, added together                        |
-| `celestial`                        | it added a defender                          | `computeDefenderTeam()`: +2, team of `MAX_FIGHTING_DEFENDERS` at most   |
-| `drought` / `surge`                | there was a fight                            | `getFighters()`: water / lightning of all the fighters at zero          |
-| `fear`                             | there were two attacking dinoz or more       | `frightenAttacker()`: one leaves, without xp nor damage to the castle   |
-| `monster`                          | always, even without any defender            | `getCastleMonster()`: by the level of the best attacker, never captured |
-| `zodiac`                           | a `Scale` was cancelled                      | `checkDeaths()`                                                         |
-| `mirror`                           | an Hypnosis was sent back, whatever the camp | `Skill.HYPNOSE`: only cancelled when its caster is alone in its team    |
-| `beyond`                           | never                                        | `addDefender()`: 5 more places                                          |
-| `reinforced`                       | never                                        | `computeDefenderTeam()`: +1                                             |
-| `fog`                              | never                                        | `getFogSeconds()`: 30 s after the last assault, whoever led it          |
-| `wind`                             | never                                        | `computeRepelledPoints()`: 2 points, within the same limit per war      |
-| `red` / `black`                    | never, one replaces the other                | `castleColor()`: `color` of the castle in the animation                 |
+| Spell                                          | Used up when                                 | Where                                                                   |
+| ---------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------- |
+| `healMinor` / `heal` / `healMajor`             | a surviving defender was hurt                | `healDefenders()`: 10 / 30 / 100, added together                        |
+| `celestial`                                    | it added a defender                          | `computeDefenderTeam()`: +2, team of `MAX_FIGHTING_DEFENDERS` at most   |
+| `drought` / `surge`                            | there was a fight                            | `getFighters()`: water / lightning of all the fighters at zero          |
+| `polarStorm` / `deforestation` / `anticyclone` | there was a fight                            | `getFighters()`: fire / wood / air of all the fighters at zero          |
+| `fear`                                         | there were two attacking dinoz or more       | `frightenAttacker()`: one leaves, without xp nor damage to the castle   |
+| `monster`                                      | always, even without any defender            | `getCastleMonster()`: by the level of the best attacker, never captured |
+| `zodiac`                                       | a `Scale` was cancelled                      | `checkDeaths()`                                                         |
+| `mirror`                                       | an Hypnosis was sent back, whatever the camp | `Skill.HYPNOSE`: only cancelled when its caster is alone in its team    |
+| `beyond`                                       | never                                        | `addDefender()`: 5 more places                                          |
+| `reinforced`                                   | never                                        | `computeDefenderTeam()`: +1                                             |
+| `fog`                                          | never                                        | `getFogSeconds()`: 30 s after the last assault, whoever led it          |
+| `wind`                                         | never                                        | `computeRepelledPoints()`: 2 points, within the same limit per war      |
+| `red` / `black`                                | never, one replaces the other                | `castleColor()`: `color` of the castle in the animation                 |
 
 In the fight engine, `useCastleSpell()` announces a spell (`fight.announcement.<spell>`) and lists it in
 `castleSpellsUsed`. A fight without spells draws the same random numbers as before.

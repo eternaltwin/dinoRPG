@@ -114,6 +114,9 @@ Los oficiales de guerra pueden gastar el Tesoro en la tienda, al final de la pes
 | Tropas Celestes          | 17.500 | 2 defensores más participan en el combate, hasta un máximo de 6.                                         |
 | Sequía Milenaria         | 17.500 | El elemento Agua de todos los combatientes se pone a cero.                                               |
 | Sobretensión             | 17.500 | El elemento Rayo de todos los combatientes se pone a cero.                                               |
+| Tormenta Polar           | 17.500 | El elemento Fuego de todos los combatientes se pone a cero.                                              |
+| Deforestación            | 17.500 | El elemento Madera de todos los combatientes se pone a cero.                                             |
+| Anticiclón               | 17.500 | El elemento Aire de todos los combatientes se pone a cero.                                               |
 | Pánico Azul              | 26.250 | Uno de los atacantes huye, si no está solo.                                                              |
 | Invocación Horrible      | 43.750 | Un monstruo se une a tus defensores.                                                                     |
 | Escudo Zodiacal          | 14.000 | Anula el próximo Equilibrio usado en un combate en el castillo.                                          |

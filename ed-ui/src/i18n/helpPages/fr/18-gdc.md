@@ -114,6 +114,9 @@ Les officiers de guerre peuvent dépenser le Trésor dans la boutique, en bas de
 | Troupes Célestes      | 17.500 | 2 défenseurs de plus participent au combat, dans la limite de 6.                                              |
 | Sécheresse Millénaire | 17.500 | L'élément Eau de tous les combattants est mis à zéro.                                                         |
 | Surtension            | 17.500 | L'élément Foudre de tous les combattants est mis à zéro.                                                      |
+| Tempête Polaire       | 17.500 | L'élément Feu de tous les combattants est mis à zéro.                                                         |
+| Déforestation         | 17.500 | L'élément Bois de tous les combattants est mis à zéro.                                                        |
+| Anticyclone           | 17.500 | L'élément Air de tous les combattants est mis à zéro.                                                         |
 | Peur Bleue            | 26.250 | Un des attaquants s'enfuit, s'il n'est pas seul.                                                              |
 | Invocation Horrible   | 43.750 | Un monstre se joint à vos défenseurs.                                                                         |
 | Bouclier Zodiacal     | 14.000 | Annule la prochaine Balance utilisée pendant un combat au château.                                            |

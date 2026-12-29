@@ -4435,6 +4435,18 @@
 					"name": "Power Surge",
 					"description": "The Lightning element of every fighter is set to zero."
 				},
+				"polarStorm": {
+					"name": "Polar Storm",
+					"description": "The Fire element of every fighter is set to zero."
+				},
+				"deforestation": {
+					"name": "Deforestation",
+					"description": "The Wood element of every fighter is set to zero."
+				},
+				"anticyclone": {
+					"name": "Anticyclone",
+					"description": "The Air element of every fighter is set to zero."
+				},
 				"fear": {
 					"name": "Blue Fear",
 					"description": "One of the attackers flees, unless it is alone."
@@ -4770,6 +4782,9 @@
 			"celestial": "Celestial Troops!",
 			"drought": "Thousand-Year Drought!",
 			"surge": "Power Surge!",
+			"polarStorm": "Polar Storm!",
+			"deforestation": "Deforestation!",
+			"anticyclone": "Anticyclone!",
 			"fear": "Blue Fear!",
 			"monster": "Horrible Invocation!",
 			"zodiac": "Zodiac Shield!",

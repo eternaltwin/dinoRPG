@@ -114,6 +114,9 @@ War officers can spend the treasure in the shop, at the bottom of the **War info
 | Celestial Troops        | 17,500 | 2 more defenders join the fight, up to 6.                                                             |
 | Thousand-Year Drought   | 17,500 | The Water element of every fighter is set to zero.                                                    |
 | Power Surge             | 17,500 | The Lightning element of every fighter is set to zero.                                                |
+| Polar Storm             | 17,500 | The Fire element of every fighter is set to zero.                                                     |
+| Deforestation           | 17,500 | The Wood element of every fighter is set to zero.                                                     |
+| Anticyclone             | 17,500 | The Air element of every fighter is set to zero.                                                      |
 | Blue Fear               | 26,250 | One of the attackers flees, unless it is alone.                                                       |
 | Horrible Invocation     | 43,750 | A monster joins your defenders.                                                                       |
 | Zodiac Shield           | 14,000 | Cancels the next Scale used in a fight at your castle.                                                |

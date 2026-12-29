@@ -17,6 +17,12 @@ export enum ClanShopItem {
 	DROUGHT = 'drought',
 	/** The lightning element of every fighter is set to zero */
 	SURGE = 'surge',
+	/** The fire element of every fighter is set to zero */
+	POLAR_STORM = 'polarStorm',
+	/** The wood element of every fighter is set to zero */
+	DEFORESTATION = 'deforestation',
+	/** The air element of every fighter is set to zero */
+	ANTICYCLONE = 'anticyclone',
 	/** One of the attackers flees */
 	FEAR = 'fear',
 	/** A monster joins the defenders */
@@ -53,6 +59,9 @@ export const CLAN_SHOP_SECTIONS = {
 		ClanShopItem.CELESTIAL,
 		ClanShopItem.DROUGHT,
 		ClanShopItem.SURGE,
+		ClanShopItem.POLAR_STORM,
+		ClanShopItem.DEFORESTATION,
+		ClanShopItem.ANTICYCLONE,
 		ClanShopItem.FEAR,
 		ClanShopItem.MONSTER,
 		ClanShopItem.ZODIAC,
@@ -74,6 +83,9 @@ const SPELL_PRICES: Record<CastleSpell, number> = {
 	[ClanShopItem.CELESTIAL]: 17_500,
 	[ClanShopItem.DROUGHT]: 17_500,
 	[ClanShopItem.SURGE]: 17_500,
+	[ClanShopItem.POLAR_STORM]: 17_500,
+	[ClanShopItem.DEFORESTATION]: 17_500,
+	[ClanShopItem.ANTICYCLONE]: 17_500,
 	[ClanShopItem.FEAR]: 26_250,
 	[ClanShopItem.MONSTER]: 43_750,
 	[ClanShopItem.ZODIAC]: 14_000,
@@ -104,6 +116,15 @@ export const SPELL_HEALS: Partial<Record<ClanShopItem, number>> = {
 	[ClanShopItem.HEAL]: 30,
 	[ClanShopItem.HEAL_MAJOR]: 100
 };
+/** Spells that set an element of every fighter to zero, in the order they are announced. */
+export const ELEMENT_SPELLS = [
+	{ spell: ClanShopItem.DROUGHT, element: 'water' },
+	{ spell: ClanShopItem.SURGE, element: 'lightning' },
+	{ spell: ClanShopItem.POLAR_STORM, element: 'fire' },
+	{ spell: ClanShopItem.DEFORESTATION, element: 'wood' },
+	{ spell: ClanShopItem.ANTICYCLONE, element: 'air' }
+] as const;
+export type MutableElement = (typeof ELEMENT_SPELLS)[number]['element'];
 export const CELESTIAL_DEFENDERS = 2;
 export const REINFORCED_DEFENDERS = 1;
 export const BEYOND_DEFENDER_PLACES = 5;

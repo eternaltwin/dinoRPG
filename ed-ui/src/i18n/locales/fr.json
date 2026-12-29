@@ -4435,6 +4435,18 @@
 					"name": "Surtension",
 					"description": "L'élément Foudre de tous les combattants est mis à zéro."
 				},
+				"polarStorm": {
+					"name": "Tempête Polaire",
+					"description": "L'élément Feu de tous les combattants est mis à zéro."
+				},
+				"deforestation": {
+					"name": "Déforestation",
+					"description": "L'élément Bois de tous les combattants est mis à zéro."
+				},
+				"anticyclone": {
+					"name": "Anticyclone",
+					"description": "L'élément Air de tous les combattants est mis à zéro."
+				},
 				"fear": {
 					"name": "Peur Bleue",
 					"description": "Un des attaquants s'enfuit, s'il n'est pas seul."
@@ -4770,6 +4782,9 @@
 			"celestial": "Troupes Célestes !",
 			"drought": "Sécheresse Millénaire !",
 			"surge": "Surtension !",
+			"polarStorm": "Tempête Polaire !",
+			"deforestation": "Déforestation !",
+			"anticyclone": "Anticyclone !",
 			"fear": "Peur Bleue !",
 			"monster": "Invocation Horrible !",
 			"zodiac": "Bouclier Zodiacal !",

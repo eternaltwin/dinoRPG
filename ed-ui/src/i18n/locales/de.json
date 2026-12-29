@@ -4435,6 +4435,18 @@
 					"name": "Überspannung",
 					"description": "Das Element Blitz aller Kämpfer wird auf null gesetzt."
 				},
+				"polarStorm": {
+					"name": "Polarsturm",
+					"description": "Das Element Feuer aller Kämpfer wird auf null gesetzt."
+				},
+				"deforestation": {
+					"name": "Abholzung",
+					"description": "Das Element Holz aller Kämpfer wird auf null gesetzt."
+				},
+				"anticyclone": {
+					"name": "Hochdruckgebiet",
+					"description": "Das Element Luft aller Kämpfer wird auf null gesetzt."
+				},
 				"fear": {
 					"name": "Blaue Angst",
 					"description": "Einer der Angreifer flieht, sofern er nicht allein ist."
@@ -4770,6 +4782,9 @@
 			"celestial": "Himmlische Truppen!",
 			"drought": "Tausendjährige Dürre!",
 			"surge": "Überspannung!",
+			"polarStorm": "Polarsturm!",
+			"deforestation": "Abholzung!",
+			"anticyclone": "Hochdruckgebiet!",
 			"fear": "Blaue Angst!",
 			"monster": "Schreckliche Beschwörung!",
 			"zodiac": "Tierkreisschild!",
