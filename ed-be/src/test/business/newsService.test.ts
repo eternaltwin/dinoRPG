@@ -79,6 +79,32 @@ describe('postNews', () => {
 		expect(newsDao.createNews).toHaveBeenCalled();
 		expect(result).toEqual({ id: 1 });
 	});
+
+	it('tells the whole news to Eternaltwin, in plain text', async () => {
+		vi.mocked(newsDao.createNews).mockResolvedValue({
+			id: 7,
+			frenchTitle: ':fire: Saison 4',
+			frenchText: `**Au programme**\n- un tournoi\n\n${'é'.repeat(2000)}`,
+			image: Buffer.from('x')
+		} as never);
+		await postNews(req({ title: 't' }));
+		const [news] = vi.mocked(queueActivityNews).mock.calls[0];
+		expect(news).toMatchObject({ key: 'news-7', text: { 'fr-FR': 'Saison 4' } });
+		expect(news.image).toMatch(/^https?:\/\/[^/]+\/api\/v1\/news\/7\/illustration$/);
+		expect(news.body?.['fr-FR']).toMatch(/^Au programme\n- un tournoi\n\né+…$/);
+		expect([...(news.body?.['fr-FR'] ?? '')]).toHaveLength(2000);
+	});
+
+	it('leaves out the illustration and the text that a news does not have', async () => {
+		vi.mocked(newsDao.createNews).mockResolvedValue({
+			id: 8,
+			frenchTitle: 'Titre',
+			frenchText: '',
+			image: null
+		} as never);
+		await postNews(req({ title: 't' }));
+		expect(queueActivityNews).toHaveBeenCalledWith(expect.objectContaining({ body: undefined, image: undefined }));
+	});
 });
 
 describe('createTranslatedNews', () => {

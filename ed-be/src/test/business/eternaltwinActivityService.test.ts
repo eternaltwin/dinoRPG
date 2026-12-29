@@ -9,6 +9,7 @@ vi.mock('../../context.js', () => ({
 	},
 	LOGGER: { error: vi.fn(), log: vi.fn(), warn: vi.fn() }
 }));
+vi.mock('../../dao/newsDao.js', () => ({ applyNewsLikes: vi.fn(), getNewsLikeChanges: vi.fn(async () => []) }));
 vi.mock('../../dao/trackingDao.js', () => ({ getTrackedPlayers: vi.fn() }));
 
 const fetchMock = vi.fn();

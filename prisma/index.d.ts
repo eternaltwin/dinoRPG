@@ -89,6 +89,11 @@ export type PollVote = $Result.DefaultSelection<Prisma.$PollVotePayload>
  */
 export type NewsLike = $Result.DefaultSelection<Prisma.$NewsLikePayload>
 /**
+ * Model NewsUnlike
+ * A like taken back in the game, until Eternaltwin knows it
+ */
+export type NewsUnlike = $Result.DefaultSelection<Prisma.$NewsUnlikePayload>
+/**
  * Model NPC
  * 
  */
@@ -1039,6 +1044,16 @@ export class PrismaClient<
     * ```
     */
   get newsLike(): Prisma.NewsLikeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.newsUnlike`: Exposes CRUD operations for the **NewsUnlike** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more NewsUnlikes
+    * const newsUnlikes = await prisma.newsUnlike.findMany()
+    * ```
+    */
+  get newsUnlike(): Prisma.NewsUnlikeDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.nPC`: Exposes CRUD operations for the **NPC** model.
@@ -2161,6 +2176,7 @@ export namespace Prisma {
     PollOption: 'PollOption',
     PollVote: 'PollVote',
     NewsLike: 'NewsLike',
+    NewsUnlike: 'NewsUnlike',
     NPC: 'NPC',
     Player: 'Player',
     PlayerEternaltwinToken: 'PlayerEternaltwinToken',
@@ -2242,7 +2258,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "nPC" | "player" | "playerEternaltwinToken" | "playerSession" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarAssault" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "eventClosure" | "eventClanRanking" | "rankRewardTier" | "serverState" | "dungeonRun" | "dungeon"
+      modelProps: "concentration" | "dinoz" | "dinozItem" | "dinozItemToDinoz" | "dinozMission" | "dinozSkill" | "dinozSkillUnlockable" | "dinozStatus" | "dinozBuild" | "migrations" | "news" | "poll" | "pollOption" | "pollVote" | "newsLike" | "newsUnlike" | "nPC" | "player" | "playerEternaltwinToken" | "playerSession" | "playerIp" | "dojo" | "dojoTeam" | "dojoOpponents" | "dojoChallengeHistory" | "usernameHistory" | "playerDinozShop" | "playerDemonShop" | "demonSkill" | "demonSkillUnlockable" | "playerGather" | "playerIngredient" | "playerItem" | "playerQuest" | "playerReward" | "ranking" | "secret" | "offerItem" | "offerBid" | "offer" | "log" | "dinozCatch" | "playerTracking" | "pantheon" | "clan" | "clanCastle" | "clanCastleRepair" | "clanJoinRequest" | "clanWar" | "clanWarAssault" | "clanWarRanking" | "clanEvent" | "clanChampionshipRegistration" | "clanChampionshipMatch" | "clanChampionshipPiece" | "clanChampionshipFight" | "clanChampionshipFrame" | "clanIngredient" | "clanMessage" | "clanHistory" | "clanMember" | "clanPage" | "moderation" | "conversation" | "participants" | "message" | "notification" | "fightArchive" | "fightWatched" | "tournament" | "dojoQualifPool" | "tournamentTeam" | "fBTournament" | "gameDinoz" | "events" | "eventClanContribution" | "eventClosure" | "eventClanRanking" | "rankRewardTier" | "serverState" | "dungeonRun" | "dungeon"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3353,6 +3369,80 @@ export namespace Prisma {
           count: {
             args: Prisma.NewsLikeCountArgs<ExtArgs>
             result: $Utils.Optional<NewsLikeCountAggregateOutputType> | number
+          }
+        }
+      }
+      NewsUnlike: {
+        payload: Prisma.$NewsUnlikePayload<ExtArgs>
+        fields: Prisma.NewsUnlikeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NewsUnlikeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NewsUnlikeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload>
+          }
+          findFirst: {
+            args: Prisma.NewsUnlikeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NewsUnlikeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload>
+          }
+          findMany: {
+            args: Prisma.NewsUnlikeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload>[]
+          }
+          create: {
+            args: Prisma.NewsUnlikeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload>
+          }
+          createMany: {
+            args: Prisma.NewsUnlikeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NewsUnlikeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload>[]
+          }
+          delete: {
+            args: Prisma.NewsUnlikeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload>
+          }
+          update: {
+            args: Prisma.NewsUnlikeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload>
+          }
+          deleteMany: {
+            args: Prisma.NewsUnlikeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NewsUnlikeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NewsUnlikeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload>[]
+          }
+          upsert: {
+            args: Prisma.NewsUnlikeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NewsUnlikePayload>
+          }
+          aggregate: {
+            args: Prisma.NewsUnlikeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNewsUnlike>
+          }
+          groupBy: {
+            args: Prisma.NewsUnlikeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NewsUnlikeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NewsUnlikeCountArgs<ExtArgs>
+            result: $Utils.Optional<NewsUnlikeCountAggregateOutputType> | number
           }
         }
       }
@@ -8378,6 +8468,7 @@ export namespace Prisma {
     pollOption?: PollOptionOmit
     pollVote?: PollVoteOmit
     newsLike?: NewsLikeOmit
+    newsUnlike?: NewsUnlikeOmit
     nPC?: NPCOmit
     player?: PlayerOmit
     playerEternaltwinToken?: PlayerEternaltwinTokenOmit
@@ -8802,10 +8893,12 @@ export namespace Prisma {
 
   export type NewsCountOutputType = {
     likedBy: number
+    unlikedBy: number
   }
 
   export type NewsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     likedBy?: boolean | NewsCountOutputTypeCountLikedByArgs
+    unlikedBy?: boolean | NewsCountOutputTypeCountUnlikedByArgs
   }
 
   // Custom InputTypes
@@ -8824,6 +8917,13 @@ export namespace Prisma {
    */
   export type NewsCountOutputTypeCountLikedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: NewsLikeWhereInput
+  }
+
+  /**
+   * NewsCountOutputType without action
+   */
+  export type NewsCountOutputTypeCountUnlikedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NewsUnlikeWhereInput
   }
 
 
@@ -22662,6 +22762,7 @@ export namespace Prisma {
     updatedDate?: boolean
     poll?: boolean | News$pollArgs<ExtArgs>
     likedBy?: boolean | News$likedByArgs<ExtArgs>
+    unlikedBy?: boolean | News$unlikedByArgs<ExtArgs>
     _count?: boolean | NewsCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["news"]>
 
@@ -22720,6 +22821,7 @@ export namespace Prisma {
   export type NewsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     poll?: boolean | News$pollArgs<ExtArgs>
     likedBy?: boolean | News$likedByArgs<ExtArgs>
+    unlikedBy?: boolean | News$unlikedByArgs<ExtArgs>
     _count?: boolean | NewsCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type NewsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -22730,6 +22832,7 @@ export namespace Prisma {
     objects: {
       poll: Prisma.$PollPayload<ExtArgs> | null
       likedBy: Prisma.$NewsLikePayload<ExtArgs>[]
+      unlikedBy: Prisma.$NewsUnlikePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -23142,6 +23245,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     poll<T extends News$pollArgs<ExtArgs> = {}>(args?: Subset<T, News$pollArgs<ExtArgs>>): Prisma__PollClient<$Result.GetResult<Prisma.$PollPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     likedBy<T extends News$likedByArgs<ExtArgs> = {}>(args?: Subset<T, News$likedByArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsLikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    unlikedBy<T extends News$unlikedByArgs<ExtArgs> = {}>(args?: Subset<T, News$unlikedByArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -23627,6 +23731,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: NewsLikeScalarFieldEnum | NewsLikeScalarFieldEnum[]
+  }
+
+  /**
+   * News.unlikedBy
+   */
+  export type News$unlikedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
+    where?: NewsUnlikeWhereInput
+    orderBy?: NewsUnlikeOrderByWithRelationInput | NewsUnlikeOrderByWithRelationInput[]
+    cursor?: NewsUnlikeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NewsUnlikeScalarFieldEnum | NewsUnlikeScalarFieldEnum[]
   }
 
   /**
@@ -27126,18 +27254,21 @@ export namespace Prisma {
     newsId: number | null
     playerId: string | null
     createdAt: Date | null
+    synced: boolean | null
   }
 
   export type NewsLikeMaxAggregateOutputType = {
     newsId: number | null
     playerId: string | null
     createdAt: Date | null
+    synced: boolean | null
   }
 
   export type NewsLikeCountAggregateOutputType = {
     newsId: number
     playerId: number
     createdAt: number
+    synced: number
     _all: number
   }
 
@@ -27154,18 +27285,21 @@ export namespace Prisma {
     newsId?: true
     playerId?: true
     createdAt?: true
+    synced?: true
   }
 
   export type NewsLikeMaxAggregateInputType = {
     newsId?: true
     playerId?: true
     createdAt?: true
+    synced?: true
   }
 
   export type NewsLikeCountAggregateInputType = {
     newsId?: true
     playerId?: true
     createdAt?: true
+    synced?: true
     _all?: true
   }
 
@@ -27259,6 +27393,7 @@ export namespace Prisma {
     newsId: number
     playerId: string
     createdAt: Date
+    synced: boolean
     _count: NewsLikeCountAggregateOutputType | null
     _avg: NewsLikeAvgAggregateOutputType | null
     _sum: NewsLikeSumAggregateOutputType | null
@@ -27284,6 +27419,7 @@ export namespace Prisma {
     newsId?: boolean
     playerId?: boolean
     createdAt?: boolean
+    synced?: boolean
     news?: boolean | NewsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["newsLike"]>
 
@@ -27291,6 +27427,7 @@ export namespace Prisma {
     newsId?: boolean
     playerId?: boolean
     createdAt?: boolean
+    synced?: boolean
     news?: boolean | NewsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["newsLike"]>
 
@@ -27298,6 +27435,7 @@ export namespace Prisma {
     newsId?: boolean
     playerId?: boolean
     createdAt?: boolean
+    synced?: boolean
     news?: boolean | NewsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["newsLike"]>
 
@@ -27305,9 +27443,10 @@ export namespace Prisma {
     newsId?: boolean
     playerId?: boolean
     createdAt?: boolean
+    synced?: boolean
   }
 
-  export type NewsLikeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"newsId" | "playerId" | "createdAt", ExtArgs["result"]["newsLike"]>
+  export type NewsLikeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"newsId" | "playerId" | "createdAt" | "synced", ExtArgs["result"]["newsLike"]>
   export type NewsLikeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     news?: boolean | NewsDefaultArgs<ExtArgs>
   }
@@ -27327,6 +27466,10 @@ export namespace Prisma {
       newsId: number
       playerId: string
       createdAt: Date
+      /**
+       * Eternaltwin has it too: it goes when it is taken back there
+       */
+      synced: boolean
     }, ExtArgs["result"]["newsLike"]>
     composites: {}
   }
@@ -27754,6 +27897,7 @@ export namespace Prisma {
     readonly newsId: FieldRef<"NewsLike", 'Int'>
     readonly playerId: FieldRef<"NewsLike", 'String'>
     readonly createdAt: FieldRef<"NewsLike", 'DateTime'>
+    readonly synced: FieldRef<"NewsLike", 'Boolean'>
   }
     
 
@@ -28179,6 +28323,1073 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: NewsLikeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model NewsUnlike
+   */
+
+  export type AggregateNewsUnlike = {
+    _count: NewsUnlikeCountAggregateOutputType | null
+    _avg: NewsUnlikeAvgAggregateOutputType | null
+    _sum: NewsUnlikeSumAggregateOutputType | null
+    _min: NewsUnlikeMinAggregateOutputType | null
+    _max: NewsUnlikeMaxAggregateOutputType | null
+  }
+
+  export type NewsUnlikeAvgAggregateOutputType = {
+    newsId: number | null
+  }
+
+  export type NewsUnlikeSumAggregateOutputType = {
+    newsId: number | null
+  }
+
+  export type NewsUnlikeMinAggregateOutputType = {
+    newsId: number | null
+    playerId: string | null
+  }
+
+  export type NewsUnlikeMaxAggregateOutputType = {
+    newsId: number | null
+    playerId: string | null
+  }
+
+  export type NewsUnlikeCountAggregateOutputType = {
+    newsId: number
+    playerId: number
+    _all: number
+  }
+
+
+  export type NewsUnlikeAvgAggregateInputType = {
+    newsId?: true
+  }
+
+  export type NewsUnlikeSumAggregateInputType = {
+    newsId?: true
+  }
+
+  export type NewsUnlikeMinAggregateInputType = {
+    newsId?: true
+    playerId?: true
+  }
+
+  export type NewsUnlikeMaxAggregateInputType = {
+    newsId?: true
+    playerId?: true
+  }
+
+  export type NewsUnlikeCountAggregateInputType = {
+    newsId?: true
+    playerId?: true
+    _all?: true
+  }
+
+  export type NewsUnlikeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NewsUnlike to aggregate.
+     */
+    where?: NewsUnlikeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsUnlikes to fetch.
+     */
+    orderBy?: NewsUnlikeOrderByWithRelationInput | NewsUnlikeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NewsUnlikeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsUnlikes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsUnlikes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned NewsUnlikes
+    **/
+    _count?: true | NewsUnlikeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: NewsUnlikeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: NewsUnlikeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NewsUnlikeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NewsUnlikeMaxAggregateInputType
+  }
+
+  export type GetNewsUnlikeAggregateType<T extends NewsUnlikeAggregateArgs> = {
+        [P in keyof T & keyof AggregateNewsUnlike]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNewsUnlike[P]>
+      : GetScalarType<T[P], AggregateNewsUnlike[P]>
+  }
+
+
+
+
+  export type NewsUnlikeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NewsUnlikeWhereInput
+    orderBy?: NewsUnlikeOrderByWithAggregationInput | NewsUnlikeOrderByWithAggregationInput[]
+    by: NewsUnlikeScalarFieldEnum[] | NewsUnlikeScalarFieldEnum
+    having?: NewsUnlikeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NewsUnlikeCountAggregateInputType | true
+    _avg?: NewsUnlikeAvgAggregateInputType
+    _sum?: NewsUnlikeSumAggregateInputType
+    _min?: NewsUnlikeMinAggregateInputType
+    _max?: NewsUnlikeMaxAggregateInputType
+  }
+
+  export type NewsUnlikeGroupByOutputType = {
+    newsId: number
+    playerId: string
+    _count: NewsUnlikeCountAggregateOutputType | null
+    _avg: NewsUnlikeAvgAggregateOutputType | null
+    _sum: NewsUnlikeSumAggregateOutputType | null
+    _min: NewsUnlikeMinAggregateOutputType | null
+    _max: NewsUnlikeMaxAggregateOutputType | null
+  }
+
+  type GetNewsUnlikeGroupByPayload<T extends NewsUnlikeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NewsUnlikeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NewsUnlikeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NewsUnlikeGroupByOutputType[P]>
+            : GetScalarType<T[P], NewsUnlikeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NewsUnlikeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    newsId?: boolean
+    playerId?: boolean
+    news?: boolean | NewsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["newsUnlike"]>
+
+  export type NewsUnlikeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    newsId?: boolean
+    playerId?: boolean
+    news?: boolean | NewsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["newsUnlike"]>
+
+  export type NewsUnlikeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    newsId?: boolean
+    playerId?: boolean
+    news?: boolean | NewsDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["newsUnlike"]>
+
+  export type NewsUnlikeSelectScalar = {
+    newsId?: boolean
+    playerId?: boolean
+  }
+
+  export type NewsUnlikeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"newsId" | "playerId", ExtArgs["result"]["newsUnlike"]>
+  export type NewsUnlikeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    news?: boolean | NewsDefaultArgs<ExtArgs>
+  }
+  export type NewsUnlikeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    news?: boolean | NewsDefaultArgs<ExtArgs>
+  }
+  export type NewsUnlikeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    news?: boolean | NewsDefaultArgs<ExtArgs>
+  }
+
+  export type $NewsUnlikePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "NewsUnlike"
+    objects: {
+      news: Prisma.$NewsPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      newsId: number
+      playerId: string
+    }, ExtArgs["result"]["newsUnlike"]>
+    composites: {}
+  }
+
+  type NewsUnlikeGetPayload<S extends boolean | null | undefined | NewsUnlikeDefaultArgs> = $Result.GetResult<Prisma.$NewsUnlikePayload, S>
+
+  type NewsUnlikeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NewsUnlikeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit' | 'relationLoadStrategy'> & {
+      select?: NewsUnlikeCountAggregateInputType | true
+    }
+
+  export interface NewsUnlikeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['NewsUnlike'], meta: { name: 'NewsUnlike' } }
+    /**
+     * Find zero or one NewsUnlike that matches the filter.
+     * @param {NewsUnlikeFindUniqueArgs} args - Arguments to find a NewsUnlike
+     * @example
+     * // Get one NewsUnlike
+     * const newsUnlike = await prisma.newsUnlike.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NewsUnlikeFindUniqueArgs>(args: SelectSubset<T, NewsUnlikeFindUniqueArgs<ExtArgs>>): Prisma__NewsUnlikeClient<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one NewsUnlike that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NewsUnlikeFindUniqueOrThrowArgs} args - Arguments to find a NewsUnlike
+     * @example
+     * // Get one NewsUnlike
+     * const newsUnlike = await prisma.newsUnlike.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NewsUnlikeFindUniqueOrThrowArgs>(args: SelectSubset<T, NewsUnlikeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NewsUnlikeClient<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NewsUnlike that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsUnlikeFindFirstArgs} args - Arguments to find a NewsUnlike
+     * @example
+     * // Get one NewsUnlike
+     * const newsUnlike = await prisma.newsUnlike.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NewsUnlikeFindFirstArgs>(args?: SelectSubset<T, NewsUnlikeFindFirstArgs<ExtArgs>>): Prisma__NewsUnlikeClient<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first NewsUnlike that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsUnlikeFindFirstOrThrowArgs} args - Arguments to find a NewsUnlike
+     * @example
+     * // Get one NewsUnlike
+     * const newsUnlike = await prisma.newsUnlike.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NewsUnlikeFindFirstOrThrowArgs>(args?: SelectSubset<T, NewsUnlikeFindFirstOrThrowArgs<ExtArgs>>): Prisma__NewsUnlikeClient<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more NewsUnlikes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsUnlikeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all NewsUnlikes
+     * const newsUnlikes = await prisma.newsUnlike.findMany()
+     * 
+     * // Get first 10 NewsUnlikes
+     * const newsUnlikes = await prisma.newsUnlike.findMany({ take: 10 })
+     * 
+     * // Only select the `newsId`
+     * const newsUnlikeWithNewsIdOnly = await prisma.newsUnlike.findMany({ select: { newsId: true } })
+     * 
+     */
+    findMany<T extends NewsUnlikeFindManyArgs>(args?: SelectSubset<T, NewsUnlikeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a NewsUnlike.
+     * @param {NewsUnlikeCreateArgs} args - Arguments to create a NewsUnlike.
+     * @example
+     * // Create one NewsUnlike
+     * const NewsUnlike = await prisma.newsUnlike.create({
+     *   data: {
+     *     // ... data to create a NewsUnlike
+     *   }
+     * })
+     * 
+     */
+    create<T extends NewsUnlikeCreateArgs>(args: SelectSubset<T, NewsUnlikeCreateArgs<ExtArgs>>): Prisma__NewsUnlikeClient<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many NewsUnlikes.
+     * @param {NewsUnlikeCreateManyArgs} args - Arguments to create many NewsUnlikes.
+     * @example
+     * // Create many NewsUnlikes
+     * const newsUnlike = await prisma.newsUnlike.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NewsUnlikeCreateManyArgs>(args?: SelectSubset<T, NewsUnlikeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many NewsUnlikes and returns the data saved in the database.
+     * @param {NewsUnlikeCreateManyAndReturnArgs} args - Arguments to create many NewsUnlikes.
+     * @example
+     * // Create many NewsUnlikes
+     * const newsUnlike = await prisma.newsUnlike.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many NewsUnlikes and only return the `newsId`
+     * const newsUnlikeWithNewsIdOnly = await prisma.newsUnlike.createManyAndReturn({
+     *   select: { newsId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NewsUnlikeCreateManyAndReturnArgs>(args?: SelectSubset<T, NewsUnlikeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a NewsUnlike.
+     * @param {NewsUnlikeDeleteArgs} args - Arguments to delete one NewsUnlike.
+     * @example
+     * // Delete one NewsUnlike
+     * const NewsUnlike = await prisma.newsUnlike.delete({
+     *   where: {
+     *     // ... filter to delete one NewsUnlike
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NewsUnlikeDeleteArgs>(args: SelectSubset<T, NewsUnlikeDeleteArgs<ExtArgs>>): Prisma__NewsUnlikeClient<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one NewsUnlike.
+     * @param {NewsUnlikeUpdateArgs} args - Arguments to update one NewsUnlike.
+     * @example
+     * // Update one NewsUnlike
+     * const newsUnlike = await prisma.newsUnlike.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NewsUnlikeUpdateArgs>(args: SelectSubset<T, NewsUnlikeUpdateArgs<ExtArgs>>): Prisma__NewsUnlikeClient<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more NewsUnlikes.
+     * @param {NewsUnlikeDeleteManyArgs} args - Arguments to filter NewsUnlikes to delete.
+     * @example
+     * // Delete a few NewsUnlikes
+     * const { count } = await prisma.newsUnlike.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NewsUnlikeDeleteManyArgs>(args?: SelectSubset<T, NewsUnlikeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NewsUnlikes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsUnlikeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many NewsUnlikes
+     * const newsUnlike = await prisma.newsUnlike.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NewsUnlikeUpdateManyArgs>(args: SelectSubset<T, NewsUnlikeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more NewsUnlikes and returns the data updated in the database.
+     * @param {NewsUnlikeUpdateManyAndReturnArgs} args - Arguments to update many NewsUnlikes.
+     * @example
+     * // Update many NewsUnlikes
+     * const newsUnlike = await prisma.newsUnlike.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more NewsUnlikes and only return the `newsId`
+     * const newsUnlikeWithNewsIdOnly = await prisma.newsUnlike.updateManyAndReturn({
+     *   select: { newsId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NewsUnlikeUpdateManyAndReturnArgs>(args: SelectSubset<T, NewsUnlikeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one NewsUnlike.
+     * @param {NewsUnlikeUpsertArgs} args - Arguments to update or create a NewsUnlike.
+     * @example
+     * // Update or create a NewsUnlike
+     * const newsUnlike = await prisma.newsUnlike.upsert({
+     *   create: {
+     *     // ... data to create a NewsUnlike
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the NewsUnlike we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NewsUnlikeUpsertArgs>(args: SelectSubset<T, NewsUnlikeUpsertArgs<ExtArgs>>): Prisma__NewsUnlikeClient<$Result.GetResult<Prisma.$NewsUnlikePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of NewsUnlikes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsUnlikeCountArgs} args - Arguments to filter NewsUnlikes to count.
+     * @example
+     * // Count the number of NewsUnlikes
+     * const count = await prisma.newsUnlike.count({
+     *   where: {
+     *     // ... the filter for the NewsUnlikes we want to count
+     *   }
+     * })
+    **/
+    count<T extends NewsUnlikeCountArgs>(
+      args?: Subset<T, NewsUnlikeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NewsUnlikeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a NewsUnlike.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsUnlikeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NewsUnlikeAggregateArgs>(args: Subset<T, NewsUnlikeAggregateArgs>): Prisma.PrismaPromise<GetNewsUnlikeAggregateType<T>>
+
+    /**
+     * Group by NewsUnlike.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NewsUnlikeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NewsUnlikeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NewsUnlikeGroupByArgs['orderBy'] }
+        : { orderBy?: NewsUnlikeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NewsUnlikeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNewsUnlikeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the NewsUnlike model
+   */
+  readonly fields: NewsUnlikeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for NewsUnlike.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NewsUnlikeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    news<T extends NewsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, NewsDefaultArgs<ExtArgs>>): Prisma__NewsClient<$Result.GetResult<Prisma.$NewsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the NewsUnlike model
+   */
+  interface NewsUnlikeFieldRefs {
+    readonly newsId: FieldRef<"NewsUnlike", 'Int'>
+    readonly playerId: FieldRef<"NewsUnlike", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * NewsUnlike findUnique
+   */
+  export type NewsUnlikeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsUnlike to fetch.
+     */
+    where: NewsUnlikeWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * NewsUnlike findUniqueOrThrow
+   */
+  export type NewsUnlikeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsUnlike to fetch.
+     */
+    where: NewsUnlikeWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * NewsUnlike findFirst
+   */
+  export type NewsUnlikeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsUnlike to fetch.
+     */
+    where?: NewsUnlikeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsUnlikes to fetch.
+     */
+    orderBy?: NewsUnlikeOrderByWithRelationInput | NewsUnlikeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NewsUnlikes.
+     */
+    cursor?: NewsUnlikeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsUnlikes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsUnlikes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsUnlikes.
+     */
+    distinct?: NewsUnlikeScalarFieldEnum | NewsUnlikeScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * NewsUnlike findFirstOrThrow
+   */
+  export type NewsUnlikeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsUnlike to fetch.
+     */
+    where?: NewsUnlikeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsUnlikes to fetch.
+     */
+    orderBy?: NewsUnlikeOrderByWithRelationInput | NewsUnlikeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for NewsUnlikes.
+     */
+    cursor?: NewsUnlikeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsUnlikes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsUnlikes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsUnlikes.
+     */
+    distinct?: NewsUnlikeScalarFieldEnum | NewsUnlikeScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * NewsUnlike findMany
+   */
+  export type NewsUnlikeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
+    /**
+     * Filter, which NewsUnlikes to fetch.
+     */
+    where?: NewsUnlikeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of NewsUnlikes to fetch.
+     */
+    orderBy?: NewsUnlikeOrderByWithRelationInput | NewsUnlikeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing NewsUnlikes.
+     */
+    cursor?: NewsUnlikeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` NewsUnlikes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` NewsUnlikes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of NewsUnlikes.
+     */
+    distinct?: NewsUnlikeScalarFieldEnum | NewsUnlikeScalarFieldEnum[]
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * NewsUnlike create
+   */
+  export type NewsUnlikeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a NewsUnlike.
+     */
+    data: XOR<NewsUnlikeCreateInput, NewsUnlikeUncheckedCreateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * NewsUnlike createMany
+   */
+  export type NewsUnlikeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many NewsUnlikes.
+     */
+    data: NewsUnlikeCreateManyInput | NewsUnlikeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * NewsUnlike createManyAndReturn
+   */
+  export type NewsUnlikeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * The data used to create many NewsUnlikes.
+     */
+    data: NewsUnlikeCreateManyInput | NewsUnlikeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NewsUnlike update
+   */
+  export type NewsUnlikeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a NewsUnlike.
+     */
+    data: XOR<NewsUnlikeUpdateInput, NewsUnlikeUncheckedUpdateInput>
+    /**
+     * Choose, which NewsUnlike to update.
+     */
+    where: NewsUnlikeWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * NewsUnlike updateMany
+   */
+  export type NewsUnlikeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update NewsUnlikes.
+     */
+    data: XOR<NewsUnlikeUpdateManyMutationInput, NewsUnlikeUncheckedUpdateManyInput>
+    /**
+     * Filter which NewsUnlikes to update
+     */
+    where?: NewsUnlikeWhereInput
+    /**
+     * Limit how many NewsUnlikes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsUnlike updateManyAndReturn
+   */
+  export type NewsUnlikeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * The data used to update NewsUnlikes.
+     */
+    data: XOR<NewsUnlikeUpdateManyMutationInput, NewsUnlikeUncheckedUpdateManyInput>
+    /**
+     * Filter which NewsUnlikes to update
+     */
+    where?: NewsUnlikeWhereInput
+    /**
+     * Limit how many NewsUnlikes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * NewsUnlike upsert
+   */
+  export type NewsUnlikeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the NewsUnlike to update in case it exists.
+     */
+    where: NewsUnlikeWhereUniqueInput
+    /**
+     * In case the NewsUnlike found by the `where` argument doesn't exist, create a new NewsUnlike with this data.
+     */
+    create: XOR<NewsUnlikeCreateInput, NewsUnlikeUncheckedCreateInput>
+    /**
+     * In case the NewsUnlike was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NewsUnlikeUpdateInput, NewsUnlikeUncheckedUpdateInput>
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * NewsUnlike delete
+   */
+  export type NewsUnlikeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
+    /**
+     * Filter which NewsUnlike to delete.
+     */
+    where: NewsUnlikeWhereUniqueInput
+    relationLoadStrategy?: RelationLoadStrategy
+  }
+
+  /**
+   * NewsUnlike deleteMany
+   */
+  export type NewsUnlikeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which NewsUnlikes to delete
+     */
+    where?: NewsUnlikeWhereInput
+    /**
+     * Limit how many NewsUnlikes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * NewsUnlike without action
+   */
+  export type NewsUnlikeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the NewsUnlike
+     */
+    select?: NewsUnlikeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the NewsUnlike
+     */
+    omit?: NewsUnlikeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NewsUnlikeInclude<ExtArgs> | null
   }
 
 
@@ -107693,10 +108904,19 @@ export namespace Prisma {
   export const NewsLikeScalarFieldEnum: {
     newsId: 'newsId',
     playerId: 'playerId',
-    createdAt: 'createdAt'
+    createdAt: 'createdAt',
+    synced: 'synced'
   };
 
   export type NewsLikeScalarFieldEnum = (typeof NewsLikeScalarFieldEnum)[keyof typeof NewsLikeScalarFieldEnum]
+
+
+  export const NewsUnlikeScalarFieldEnum: {
+    newsId: 'newsId',
+    playerId: 'playerId'
+  };
+
+  export type NewsUnlikeScalarFieldEnum = (typeof NewsUnlikeScalarFieldEnum)[keyof typeof NewsUnlikeScalarFieldEnum]
 
 
   export const NPCScalarFieldEnum: {
@@ -109775,6 +110995,7 @@ export namespace Prisma {
     updatedDate?: DateTimeFilter<"News"> | Date | string
     poll?: XOR<PollNullableScalarRelationFilter, PollWhereInput> | null
     likedBy?: NewsLikeListRelationFilter
+    unlikedBy?: NewsUnlikeListRelationFilter
   }
 
   export type NewsOrderByWithRelationInput = {
@@ -109794,6 +111015,7 @@ export namespace Prisma {
     updatedDate?: SortOrder
     poll?: PollOrderByWithRelationInput
     likedBy?: NewsLikeOrderByRelationAggregateInput
+    unlikedBy?: NewsUnlikeOrderByRelationAggregateInput
   }
 
   export type NewsWhereUniqueInput = Prisma.AtLeast<{
@@ -109816,6 +111038,7 @@ export namespace Prisma {
     updatedDate?: DateTimeFilter<"News"> | Date | string
     poll?: XOR<PollNullableScalarRelationFilter, PollWhereInput> | null
     likedBy?: NewsLikeListRelationFilter
+    unlikedBy?: NewsUnlikeListRelationFilter
   }, "id">
 
   export type NewsOrderByWithAggregationInput = {
@@ -110059,6 +111282,7 @@ export namespace Prisma {
     newsId?: IntFilter<"NewsLike"> | number
     playerId?: UuidFilter<"NewsLike"> | string
     createdAt?: DateTimeFilter<"NewsLike"> | Date | string
+    synced?: BoolFilter<"NewsLike"> | boolean
     news?: XOR<NewsScalarRelationFilter, NewsWhereInput>
   }
 
@@ -110066,6 +111290,7 @@ export namespace Prisma {
     newsId?: SortOrder
     playerId?: SortOrder
     createdAt?: SortOrder
+    synced?: SortOrder
     news?: NewsOrderByWithRelationInput
   }
 
@@ -110077,6 +111302,7 @@ export namespace Prisma {
     newsId?: IntFilter<"NewsLike"> | number
     playerId?: UuidFilter<"NewsLike"> | string
     createdAt?: DateTimeFilter<"NewsLike"> | Date | string
+    synced?: BoolFilter<"NewsLike"> | boolean
     news?: XOR<NewsScalarRelationFilter, NewsWhereInput>
   }, "newsId_playerId">
 
@@ -110084,6 +111310,7 @@ export namespace Prisma {
     newsId?: SortOrder
     playerId?: SortOrder
     createdAt?: SortOrder
+    synced?: SortOrder
     _count?: NewsLikeCountOrderByAggregateInput
     _avg?: NewsLikeAvgOrderByAggregateInput
     _max?: NewsLikeMaxOrderByAggregateInput
@@ -110098,6 +111325,50 @@ export namespace Prisma {
     newsId?: IntWithAggregatesFilter<"NewsLike"> | number
     playerId?: UuidWithAggregatesFilter<"NewsLike"> | string
     createdAt?: DateTimeWithAggregatesFilter<"NewsLike"> | Date | string
+    synced?: BoolWithAggregatesFilter<"NewsLike"> | boolean
+  }
+
+  export type NewsUnlikeWhereInput = {
+    AND?: NewsUnlikeWhereInput | NewsUnlikeWhereInput[]
+    OR?: NewsUnlikeWhereInput[]
+    NOT?: NewsUnlikeWhereInput | NewsUnlikeWhereInput[]
+    newsId?: IntFilter<"NewsUnlike"> | number
+    playerId?: UuidFilter<"NewsUnlike"> | string
+    news?: XOR<NewsScalarRelationFilter, NewsWhereInput>
+  }
+
+  export type NewsUnlikeOrderByWithRelationInput = {
+    newsId?: SortOrder
+    playerId?: SortOrder
+    news?: NewsOrderByWithRelationInput
+  }
+
+  export type NewsUnlikeWhereUniqueInput = Prisma.AtLeast<{
+    newsId_playerId?: NewsUnlikeNewsIdPlayerIdCompoundUniqueInput
+    AND?: NewsUnlikeWhereInput | NewsUnlikeWhereInput[]
+    OR?: NewsUnlikeWhereInput[]
+    NOT?: NewsUnlikeWhereInput | NewsUnlikeWhereInput[]
+    newsId?: IntFilter<"NewsUnlike"> | number
+    playerId?: UuidFilter<"NewsUnlike"> | string
+    news?: XOR<NewsScalarRelationFilter, NewsWhereInput>
+  }, "newsId_playerId">
+
+  export type NewsUnlikeOrderByWithAggregationInput = {
+    newsId?: SortOrder
+    playerId?: SortOrder
+    _count?: NewsUnlikeCountOrderByAggregateInput
+    _avg?: NewsUnlikeAvgOrderByAggregateInput
+    _max?: NewsUnlikeMaxOrderByAggregateInput
+    _min?: NewsUnlikeMinOrderByAggregateInput
+    _sum?: NewsUnlikeSumOrderByAggregateInput
+  }
+
+  export type NewsUnlikeScalarWhereWithAggregatesInput = {
+    AND?: NewsUnlikeScalarWhereWithAggregatesInput | NewsUnlikeScalarWhereWithAggregatesInput[]
+    OR?: NewsUnlikeScalarWhereWithAggregatesInput[]
+    NOT?: NewsUnlikeScalarWhereWithAggregatesInput | NewsUnlikeScalarWhereWithAggregatesInput[]
+    newsId?: IntWithAggregatesFilter<"NewsUnlike"> | number
+    playerId?: UuidWithAggregatesFilter<"NewsUnlike"> | string
   }
 
   export type NPCWhereInput = {
@@ -115856,6 +117127,7 @@ export namespace Prisma {
     updatedDate?: Date | string
     poll?: PollCreateNestedOneWithoutNewsInput
     likedBy?: NewsLikeCreateNestedManyWithoutNewsInput
+    unlikedBy?: NewsUnlikeCreateNestedManyWithoutNewsInput
   }
 
   export type NewsUncheckedCreateInput = {
@@ -115875,6 +117147,7 @@ export namespace Prisma {
     updatedDate?: Date | string
     poll?: PollUncheckedCreateNestedOneWithoutNewsInput
     likedBy?: NewsLikeUncheckedCreateNestedManyWithoutNewsInput
+    unlikedBy?: NewsUnlikeUncheckedCreateNestedManyWithoutNewsInput
   }
 
   export type NewsUpdateInput = {
@@ -115893,6 +117166,7 @@ export namespace Prisma {
     updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
     poll?: PollUpdateOneWithoutNewsNestedInput
     likedBy?: NewsLikeUpdateManyWithoutNewsNestedInput
+    unlikedBy?: NewsUnlikeUpdateManyWithoutNewsNestedInput
   }
 
   export type NewsUncheckedUpdateInput = {
@@ -115912,6 +117186,7 @@ export namespace Prisma {
     updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
     poll?: PollUncheckedUpdateOneWithoutNewsNestedInput
     likedBy?: NewsLikeUncheckedUpdateManyWithoutNewsNestedInput
+    unlikedBy?: NewsUnlikeUncheckedUpdateManyWithoutNewsNestedInput
   }
 
   export type NewsCreateManyInput = {
@@ -116140,6 +117415,7 @@ export namespace Prisma {
   export type NewsLikeCreateInput = {
     playerId: string
     createdAt?: Date | string
+    synced?: boolean
     news: NewsCreateNestedOneWithoutLikedByInput
   }
 
@@ -116147,11 +117423,13 @@ export namespace Prisma {
     newsId: number
     playerId: string
     createdAt?: Date | string
+    synced?: boolean
   }
 
   export type NewsLikeUpdateInput = {
     playerId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    synced?: BoolFieldUpdateOperationsInput | boolean
     news?: NewsUpdateOneRequiredWithoutLikedByNestedInput
   }
 
@@ -116159,23 +117437,61 @@ export namespace Prisma {
     newsId?: IntFieldUpdateOperationsInput | number
     playerId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    synced?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type NewsLikeCreateManyInput = {
     newsId: number
     playerId: string
     createdAt?: Date | string
+    synced?: boolean
   }
 
   export type NewsLikeUpdateManyMutationInput = {
     playerId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    synced?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type NewsLikeUncheckedUpdateManyInput = {
     newsId?: IntFieldUpdateOperationsInput | number
     playerId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    synced?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type NewsUnlikeCreateInput = {
+    playerId: string
+    news: NewsCreateNestedOneWithoutUnlikedByInput
+  }
+
+  export type NewsUnlikeUncheckedCreateInput = {
+    newsId: number
+    playerId: string
+  }
+
+  export type NewsUnlikeUpdateInput = {
+    playerId?: StringFieldUpdateOperationsInput | string
+    news?: NewsUpdateOneRequiredWithoutUnlikedByNestedInput
+  }
+
+  export type NewsUnlikeUncheckedUpdateInput = {
+    newsId?: IntFieldUpdateOperationsInput | number
+    playerId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type NewsUnlikeCreateManyInput = {
+    newsId: number
+    playerId: string
+  }
+
+  export type NewsUnlikeUpdateManyMutationInput = {
+    playerId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type NewsUnlikeUncheckedUpdateManyInput = {
+    newsId?: IntFieldUpdateOperationsInput | number
+    playerId?: StringFieldUpdateOperationsInput | string
   }
 
   export type NPCCreateInput = {
@@ -122227,7 +123543,17 @@ export namespace Prisma {
     none?: NewsLikeWhereInput
   }
 
+  export type NewsUnlikeListRelationFilter = {
+    every?: NewsUnlikeWhereInput
+    some?: NewsUnlikeWhereInput
+    none?: NewsUnlikeWhereInput
+  }
+
   export type NewsLikeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NewsUnlikeOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -122533,6 +123859,7 @@ export namespace Prisma {
     newsId?: SortOrder
     playerId?: SortOrder
     createdAt?: SortOrder
+    synced?: SortOrder
   }
 
   export type NewsLikeAvgOrderByAggregateInput = {
@@ -122543,15 +123870,45 @@ export namespace Prisma {
     newsId?: SortOrder
     playerId?: SortOrder
     createdAt?: SortOrder
+    synced?: SortOrder
   }
 
   export type NewsLikeMinOrderByAggregateInput = {
     newsId?: SortOrder
     playerId?: SortOrder
     createdAt?: SortOrder
+    synced?: SortOrder
   }
 
   export type NewsLikeSumOrderByAggregateInput = {
+    newsId?: SortOrder
+  }
+
+  export type NewsUnlikeNewsIdPlayerIdCompoundUniqueInput = {
+    newsId: number
+    playerId: string
+  }
+
+  export type NewsUnlikeCountOrderByAggregateInput = {
+    newsId?: SortOrder
+    playerId?: SortOrder
+  }
+
+  export type NewsUnlikeAvgOrderByAggregateInput = {
+    newsId?: SortOrder
+  }
+
+  export type NewsUnlikeMaxOrderByAggregateInput = {
+    newsId?: SortOrder
+    playerId?: SortOrder
+  }
+
+  export type NewsUnlikeMinOrderByAggregateInput = {
+    newsId?: SortOrder
+    playerId?: SortOrder
+  }
+
+  export type NewsUnlikeSumOrderByAggregateInput = {
     newsId?: SortOrder
   }
 
@@ -127721,6 +129078,13 @@ export namespace Prisma {
     connect?: NewsLikeWhereUniqueInput | NewsLikeWhereUniqueInput[]
   }
 
+  export type NewsUnlikeCreateNestedManyWithoutNewsInput = {
+    create?: XOR<NewsUnlikeCreateWithoutNewsInput, NewsUnlikeUncheckedCreateWithoutNewsInput> | NewsUnlikeCreateWithoutNewsInput[] | NewsUnlikeUncheckedCreateWithoutNewsInput[]
+    connectOrCreate?: NewsUnlikeCreateOrConnectWithoutNewsInput | NewsUnlikeCreateOrConnectWithoutNewsInput[]
+    createMany?: NewsUnlikeCreateManyNewsInputEnvelope
+    connect?: NewsUnlikeWhereUniqueInput | NewsUnlikeWhereUniqueInput[]
+  }
+
   export type PollUncheckedCreateNestedOneWithoutNewsInput = {
     create?: XOR<PollCreateWithoutNewsInput, PollUncheckedCreateWithoutNewsInput>
     connectOrCreate?: PollCreateOrConnectWithoutNewsInput
@@ -127732,6 +129096,13 @@ export namespace Prisma {
     connectOrCreate?: NewsLikeCreateOrConnectWithoutNewsInput | NewsLikeCreateOrConnectWithoutNewsInput[]
     createMany?: NewsLikeCreateManyNewsInputEnvelope
     connect?: NewsLikeWhereUniqueInput | NewsLikeWhereUniqueInput[]
+  }
+
+  export type NewsUnlikeUncheckedCreateNestedManyWithoutNewsInput = {
+    create?: XOR<NewsUnlikeCreateWithoutNewsInput, NewsUnlikeUncheckedCreateWithoutNewsInput> | NewsUnlikeCreateWithoutNewsInput[] | NewsUnlikeUncheckedCreateWithoutNewsInput[]
+    connectOrCreate?: NewsUnlikeCreateOrConnectWithoutNewsInput | NewsUnlikeCreateOrConnectWithoutNewsInput[]
+    createMany?: NewsUnlikeCreateManyNewsInputEnvelope
+    connect?: NewsUnlikeWhereUniqueInput | NewsUnlikeWhereUniqueInput[]
   }
 
   export type EnumNewsTypeFieldUpdateOperationsInput = {
@@ -127766,6 +129137,20 @@ export namespace Prisma {
     deleteMany?: NewsLikeScalarWhereInput | NewsLikeScalarWhereInput[]
   }
 
+  export type NewsUnlikeUpdateManyWithoutNewsNestedInput = {
+    create?: XOR<NewsUnlikeCreateWithoutNewsInput, NewsUnlikeUncheckedCreateWithoutNewsInput> | NewsUnlikeCreateWithoutNewsInput[] | NewsUnlikeUncheckedCreateWithoutNewsInput[]
+    connectOrCreate?: NewsUnlikeCreateOrConnectWithoutNewsInput | NewsUnlikeCreateOrConnectWithoutNewsInput[]
+    upsert?: NewsUnlikeUpsertWithWhereUniqueWithoutNewsInput | NewsUnlikeUpsertWithWhereUniqueWithoutNewsInput[]
+    createMany?: NewsUnlikeCreateManyNewsInputEnvelope
+    set?: NewsUnlikeWhereUniqueInput | NewsUnlikeWhereUniqueInput[]
+    disconnect?: NewsUnlikeWhereUniqueInput | NewsUnlikeWhereUniqueInput[]
+    delete?: NewsUnlikeWhereUniqueInput | NewsUnlikeWhereUniqueInput[]
+    connect?: NewsUnlikeWhereUniqueInput | NewsUnlikeWhereUniqueInput[]
+    update?: NewsUnlikeUpdateWithWhereUniqueWithoutNewsInput | NewsUnlikeUpdateWithWhereUniqueWithoutNewsInput[]
+    updateMany?: NewsUnlikeUpdateManyWithWhereWithoutNewsInput | NewsUnlikeUpdateManyWithWhereWithoutNewsInput[]
+    deleteMany?: NewsUnlikeScalarWhereInput | NewsUnlikeScalarWhereInput[]
+  }
+
   export type PollUncheckedUpdateOneWithoutNewsNestedInput = {
     create?: XOR<PollCreateWithoutNewsInput, PollUncheckedCreateWithoutNewsInput>
     connectOrCreate?: PollCreateOrConnectWithoutNewsInput
@@ -127788,6 +129173,20 @@ export namespace Prisma {
     update?: NewsLikeUpdateWithWhereUniqueWithoutNewsInput | NewsLikeUpdateWithWhereUniqueWithoutNewsInput[]
     updateMany?: NewsLikeUpdateManyWithWhereWithoutNewsInput | NewsLikeUpdateManyWithWhereWithoutNewsInput[]
     deleteMany?: NewsLikeScalarWhereInput | NewsLikeScalarWhereInput[]
+  }
+
+  export type NewsUnlikeUncheckedUpdateManyWithoutNewsNestedInput = {
+    create?: XOR<NewsUnlikeCreateWithoutNewsInput, NewsUnlikeUncheckedCreateWithoutNewsInput> | NewsUnlikeCreateWithoutNewsInput[] | NewsUnlikeUncheckedCreateWithoutNewsInput[]
+    connectOrCreate?: NewsUnlikeCreateOrConnectWithoutNewsInput | NewsUnlikeCreateOrConnectWithoutNewsInput[]
+    upsert?: NewsUnlikeUpsertWithWhereUniqueWithoutNewsInput | NewsUnlikeUpsertWithWhereUniqueWithoutNewsInput[]
+    createMany?: NewsUnlikeCreateManyNewsInputEnvelope
+    set?: NewsUnlikeWhereUniqueInput | NewsUnlikeWhereUniqueInput[]
+    disconnect?: NewsUnlikeWhereUniqueInput | NewsUnlikeWhereUniqueInput[]
+    delete?: NewsUnlikeWhereUniqueInput | NewsUnlikeWhereUniqueInput[]
+    connect?: NewsUnlikeWhereUniqueInput | NewsUnlikeWhereUniqueInput[]
+    update?: NewsUnlikeUpdateWithWhereUniqueWithoutNewsInput | NewsUnlikeUpdateWithWhereUniqueWithoutNewsInput[]
+    updateMany?: NewsUnlikeUpdateManyWithWhereWithoutNewsInput | NewsUnlikeUpdateManyWithWhereWithoutNewsInput[]
+    deleteMany?: NewsUnlikeScalarWhereInput | NewsUnlikeScalarWhereInput[]
   }
 
   export type NewsCreateNestedOneWithoutPollInput = {
@@ -127998,6 +129397,20 @@ export namespace Prisma {
     upsert?: NewsUpsertWithoutLikedByInput
     connect?: NewsWhereUniqueInput
     update?: XOR<XOR<NewsUpdateToOneWithWhereWithoutLikedByInput, NewsUpdateWithoutLikedByInput>, NewsUncheckedUpdateWithoutLikedByInput>
+  }
+
+  export type NewsCreateNestedOneWithoutUnlikedByInput = {
+    create?: XOR<NewsCreateWithoutUnlikedByInput, NewsUncheckedCreateWithoutUnlikedByInput>
+    connectOrCreate?: NewsCreateOrConnectWithoutUnlikedByInput
+    connect?: NewsWhereUniqueInput
+  }
+
+  export type NewsUpdateOneRequiredWithoutUnlikedByNestedInput = {
+    create?: XOR<NewsCreateWithoutUnlikedByInput, NewsUncheckedCreateWithoutUnlikedByInput>
+    connectOrCreate?: NewsCreateOrConnectWithoutUnlikedByInput
+    upsert?: NewsUpsertWithoutUnlikedByInput
+    connect?: NewsWhereUniqueInput
+    update?: XOR<XOR<NewsUpdateToOneWithWhereWithoutUnlikedByInput, NewsUpdateWithoutUnlikedByInput>, NewsUncheckedUpdateWithoutUnlikedByInput>
   }
 
   export type DinozCreateNestedOneWithoutNpcsInput = {
@@ -139025,11 +140438,13 @@ export namespace Prisma {
   export type NewsLikeCreateWithoutNewsInput = {
     playerId: string
     createdAt?: Date | string
+    synced?: boolean
   }
 
   export type NewsLikeUncheckedCreateWithoutNewsInput = {
     playerId: string
     createdAt?: Date | string
+    synced?: boolean
   }
 
   export type NewsLikeCreateOrConnectWithoutNewsInput = {
@@ -139039,6 +140454,24 @@ export namespace Prisma {
 
   export type NewsLikeCreateManyNewsInputEnvelope = {
     data: NewsLikeCreateManyNewsInput | NewsLikeCreateManyNewsInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NewsUnlikeCreateWithoutNewsInput = {
+    playerId: string
+  }
+
+  export type NewsUnlikeUncheckedCreateWithoutNewsInput = {
+    playerId: string
+  }
+
+  export type NewsUnlikeCreateOrConnectWithoutNewsInput = {
+    where: NewsUnlikeWhereUniqueInput
+    create: XOR<NewsUnlikeCreateWithoutNewsInput, NewsUnlikeUncheckedCreateWithoutNewsInput>
+  }
+
+  export type NewsUnlikeCreateManyNewsInputEnvelope = {
+    data: NewsUnlikeCreateManyNewsInput | NewsUnlikeCreateManyNewsInput[]
     skipDuplicates?: boolean
   }
 
@@ -139093,6 +140526,31 @@ export namespace Prisma {
     newsId?: IntFilter<"NewsLike"> | number
     playerId?: UuidFilter<"NewsLike"> | string
     createdAt?: DateTimeFilter<"NewsLike"> | Date | string
+    synced?: BoolFilter<"NewsLike"> | boolean
+  }
+
+  export type NewsUnlikeUpsertWithWhereUniqueWithoutNewsInput = {
+    where: NewsUnlikeWhereUniqueInput
+    update: XOR<NewsUnlikeUpdateWithoutNewsInput, NewsUnlikeUncheckedUpdateWithoutNewsInput>
+    create: XOR<NewsUnlikeCreateWithoutNewsInput, NewsUnlikeUncheckedCreateWithoutNewsInput>
+  }
+
+  export type NewsUnlikeUpdateWithWhereUniqueWithoutNewsInput = {
+    where: NewsUnlikeWhereUniqueInput
+    data: XOR<NewsUnlikeUpdateWithoutNewsInput, NewsUnlikeUncheckedUpdateWithoutNewsInput>
+  }
+
+  export type NewsUnlikeUpdateManyWithWhereWithoutNewsInput = {
+    where: NewsUnlikeScalarWhereInput
+    data: XOR<NewsUnlikeUpdateManyMutationInput, NewsUnlikeUncheckedUpdateManyWithoutNewsInput>
+  }
+
+  export type NewsUnlikeScalarWhereInput = {
+    AND?: NewsUnlikeScalarWhereInput | NewsUnlikeScalarWhereInput[]
+    OR?: NewsUnlikeScalarWhereInput[]
+    NOT?: NewsUnlikeScalarWhereInput | NewsUnlikeScalarWhereInput[]
+    newsId?: IntFilter<"NewsUnlike"> | number
+    playerId?: UuidFilter<"NewsUnlike"> | string
   }
 
   export type NewsCreateWithoutPollInput = {
@@ -139110,6 +140568,7 @@ export namespace Prisma {
     createdDate?: Date | string
     updatedDate?: Date | string
     likedBy?: NewsLikeCreateNestedManyWithoutNewsInput
+    unlikedBy?: NewsUnlikeCreateNestedManyWithoutNewsInput
   }
 
   export type NewsUncheckedCreateWithoutPollInput = {
@@ -139128,6 +140587,7 @@ export namespace Prisma {
     createdDate?: Date | string
     updatedDate?: Date | string
     likedBy?: NewsLikeUncheckedCreateNestedManyWithoutNewsInput
+    unlikedBy?: NewsUnlikeUncheckedCreateNestedManyWithoutNewsInput
   }
 
   export type NewsCreateOrConnectWithoutPollInput = {
@@ -139211,6 +140671,7 @@ export namespace Prisma {
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
     likedBy?: NewsLikeUpdateManyWithoutNewsNestedInput
+    unlikedBy?: NewsUnlikeUpdateManyWithoutNewsNestedInput
   }
 
   export type NewsUncheckedUpdateWithoutPollInput = {
@@ -139229,6 +140690,7 @@ export namespace Prisma {
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
     likedBy?: NewsLikeUncheckedUpdateManyWithoutNewsNestedInput
+    unlikedBy?: NewsUnlikeUncheckedUpdateManyWithoutNewsNestedInput
   }
 
   export type PollOptionUpsertWithWhereUniqueWithoutPollInput = {
@@ -139814,6 +141276,7 @@ export namespace Prisma {
     createdDate?: Date | string
     updatedDate?: Date | string
     poll?: PollCreateNestedOneWithoutNewsInput
+    unlikedBy?: NewsUnlikeCreateNestedManyWithoutNewsInput
   }
 
   export type NewsUncheckedCreateWithoutLikedByInput = {
@@ -139832,6 +141295,7 @@ export namespace Prisma {
     createdDate?: Date | string
     updatedDate?: Date | string
     poll?: PollUncheckedCreateNestedOneWithoutNewsInput
+    unlikedBy?: NewsUnlikeUncheckedCreateNestedManyWithoutNewsInput
   }
 
   export type NewsCreateOrConnectWithoutLikedByInput = {
@@ -139865,6 +141329,7 @@ export namespace Prisma {
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
     poll?: PollUpdateOneWithoutNewsNestedInput
+    unlikedBy?: NewsUnlikeUpdateManyWithoutNewsNestedInput
   }
 
   export type NewsUncheckedUpdateWithoutLikedByInput = {
@@ -139883,6 +141348,97 @@ export namespace Prisma {
     createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
     poll?: PollUncheckedUpdateOneWithoutNewsNestedInput
+    unlikedBy?: NewsUnlikeUncheckedUpdateManyWithoutNewsNestedInput
+  }
+
+  export type NewsCreateWithoutUnlikedByInput = {
+    title?: string | null
+    type?: $Enums.NewsType
+    image?: Bytes | null
+    frenchTitle?: string | null
+    frenchText?: string | null
+    englishTitle?: string | null
+    englishText?: string | null
+    spanishTitle?: string | null
+    spanishText?: string | null
+    germanTitle?: string | null
+    germanText?: string | null
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    poll?: PollCreateNestedOneWithoutNewsInput
+    likedBy?: NewsLikeCreateNestedManyWithoutNewsInput
+  }
+
+  export type NewsUncheckedCreateWithoutUnlikedByInput = {
+    id?: number
+    title?: string | null
+    type?: $Enums.NewsType
+    image?: Bytes | null
+    frenchTitle?: string | null
+    frenchText?: string | null
+    englishTitle?: string | null
+    englishText?: string | null
+    spanishTitle?: string | null
+    spanishText?: string | null
+    germanTitle?: string | null
+    germanText?: string | null
+    createdDate?: Date | string
+    updatedDate?: Date | string
+    poll?: PollUncheckedCreateNestedOneWithoutNewsInput
+    likedBy?: NewsLikeUncheckedCreateNestedManyWithoutNewsInput
+  }
+
+  export type NewsCreateOrConnectWithoutUnlikedByInput = {
+    where: NewsWhereUniqueInput
+    create: XOR<NewsCreateWithoutUnlikedByInput, NewsUncheckedCreateWithoutUnlikedByInput>
+  }
+
+  export type NewsUpsertWithoutUnlikedByInput = {
+    update: XOR<NewsUpdateWithoutUnlikedByInput, NewsUncheckedUpdateWithoutUnlikedByInput>
+    create: XOR<NewsCreateWithoutUnlikedByInput, NewsUncheckedCreateWithoutUnlikedByInput>
+    where?: NewsWhereInput
+  }
+
+  export type NewsUpdateToOneWithWhereWithoutUnlikedByInput = {
+    where?: NewsWhereInput
+    data: XOR<NewsUpdateWithoutUnlikedByInput, NewsUncheckedUpdateWithoutUnlikedByInput>
+  }
+
+  export type NewsUpdateWithoutUnlikedByInput = {
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumNewsTypeFieldUpdateOperationsInput | $Enums.NewsType
+    image?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    frenchTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    frenchText?: NullableStringFieldUpdateOperationsInput | string | null
+    englishTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    englishText?: NullableStringFieldUpdateOperationsInput | string | null
+    spanishTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    spanishText?: NullableStringFieldUpdateOperationsInput | string | null
+    germanTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    germanText?: NullableStringFieldUpdateOperationsInput | string | null
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    poll?: PollUpdateOneWithoutNewsNestedInput
+    likedBy?: NewsLikeUpdateManyWithoutNewsNestedInput
+  }
+
+  export type NewsUncheckedUpdateWithoutUnlikedByInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    title?: NullableStringFieldUpdateOperationsInput | string | null
+    type?: EnumNewsTypeFieldUpdateOperationsInput | $Enums.NewsType
+    image?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    frenchTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    frenchText?: NullableStringFieldUpdateOperationsInput | string | null
+    englishTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    englishText?: NullableStringFieldUpdateOperationsInput | string | null
+    spanishTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    spanishText?: NullableStringFieldUpdateOperationsInput | string | null
+    germanTitle?: NullableStringFieldUpdateOperationsInput | string | null
+    germanText?: NullableStringFieldUpdateOperationsInput | string | null
+    createdDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    poll?: PollUncheckedUpdateOneWithoutNewsNestedInput
+    likedBy?: NewsLikeUncheckedUpdateManyWithoutNewsNestedInput
   }
 
   export type DinozCreateWithoutNpcsInput = {
@@ -166792,21 +168348,41 @@ export namespace Prisma {
   export type NewsLikeCreateManyNewsInput = {
     playerId: string
     createdAt?: Date | string
+    synced?: boolean
+  }
+
+  export type NewsUnlikeCreateManyNewsInput = {
+    playerId: string
   }
 
   export type NewsLikeUpdateWithoutNewsInput = {
     playerId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    synced?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type NewsLikeUncheckedUpdateWithoutNewsInput = {
     playerId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    synced?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type NewsLikeUncheckedUpdateManyWithoutNewsInput = {
     playerId?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    synced?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type NewsUnlikeUpdateWithoutNewsInput = {
+    playerId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type NewsUnlikeUncheckedUpdateWithoutNewsInput = {
+    playerId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type NewsUnlikeUncheckedUpdateManyWithoutNewsInput = {
+    playerId?: StringFieldUpdateOperationsInput | string
   }
 
   export type PollOptionCreateManyPollInput = {

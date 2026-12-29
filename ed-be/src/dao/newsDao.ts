@@ -375,28 +375,88 @@ export const hasPlayerLikedNews = async (newsId: number, playerId: string) => {
 	});
 };
 
+const countLikes = (newsId: number) => prisma.newsLike.count({ where: { newsId } });
+
 // Creates a like
 export const likeNews = async (newsId: number, playerId: string) => {
-	await prisma.newsLike.create({
-		data: { newsId, playerId }
-	});
-
-	const likes = await prisma.newsLike.count({
-		where: { newsId }
-	});
-
-	return { newsId, likes, likedByMe: true };
+	await prisma.$transaction([
+		prisma.newsUnlike.deleteMany({ where: { newsId, playerId } }),
+		prisma.newsLike.create({ data: { newsId, playerId } })
+	]);
+	return { newsId, likes: await countLikes(newsId), likedByMe: true };
 };
 
-// Removes a like
+// Removes a like. Eternaltwin has to know it, or it would give the like back.
 export const unlikeNews = async (newsId: number, playerId: string) => {
-	await prisma.newsLike.delete({
-		where: { newsId_playerId: { newsId, playerId } }
-	});
+	await prisma.$transaction([
+		prisma.newsLike.deleteMany({ where: { newsId, playerId } }),
+		prisma.newsUnlike.createMany({ data: { newsId, playerId }, skipDuplicates: true })
+	]);
+	return { newsId, likes: await countLikes(newsId), likedByMe: false };
+};
 
-	const likes = await prisma.newsLike.count({
-		where: { newsId }
-	});
+/** What Eternaltwin does not know yet about the likes of a news. */
+export type NewsLikeChanges = {
+	id: number;
+	likedBy: { playerId: string; createdAt: Date }[];
+	unlikedBy: { playerId: string }[];
+};
 
-	return { newsId, likes, likedByMe: false };
+/**
+ * The likes to synchronize with Eternaltwin, latest news first.
+ *
+ * @param latest - Only this number of news, and those with a change. All of them without it.
+ */
+export const getNewsLikeChanges = async (latest?: number): Promise<NewsLikeChanges[]> => {
+	const select = {
+		id: true,
+		likedBy: { where: { synced: false }, select: { playerId: true, createdAt: true } },
+		unlikedBy: { select: { playerId: true } }
+	};
+	const orderBy = { id: 'desc' } as const;
+	if (latest === undefined) return prisma.news.findMany({ select, orderBy });
+	const news = await prisma.news.findMany({ select, orderBy, take: latest });
+	const changed = await prisma.news.findMany({
+		where: {
+			id: { notIn: news.map(({ id }) => id) },
+			OR: [{ likedBy: { some: { synced: false } } }, { unlikedBy: { some: {} } }]
+		},
+		select,
+		orderBy
+	});
+	return [...news, ...changed];
+};
+
+/**
+ * Take the likes of a news from Eternaltwin.
+ *
+ * What the players did in the game meanwhile is kept, and sent the next time. So are the likes that Eternaltwin
+ * never had, as those of the players it does not know.
+ *
+ * @param unliked - The likes taken back that Eternaltwin was just told about.
+ * @param playerIds - Everybody who likes the news on Eternaltwin.
+ */
+export const applyNewsLikes = async (newsId: number, unliked: string[], playerIds: string[]): Promise<void> => {
+	await prisma.$transaction(async tx => {
+		await tx.newsUnlike.deleteMany({ where: { newsId, playerId: { in: unliked } } });
+		await tx.newsLike.deleteMany({ where: { newsId, synced: true, playerId: { notIn: playerIds } } });
+		await tx.newsLike.updateMany({
+			where: { newsId, synced: false, playerId: { in: playerIds } },
+			data: { synced: true }
+		});
+		const [news, liked, waiting] = await Promise.all([
+			tx.news.count({ where: { id: newsId } }),
+			tx.newsLike.findMany({ where: { newsId }, select: { playerId: true } }),
+			tx.newsUnlike.findMany({ where: { newsId }, select: { playerId: true } })
+		]);
+		const known = new Set([...liked, ...waiting].map(({ playerId }) => playerId));
+		const missing = playerIds.filter(id => !known.has(id));
+		// The news may have been deleted meanwhile.
+		if (news === 0 || missing.length === 0) return;
+		const players = await tx.player.findMany({ where: { id: { in: missing } }, select: { id: true } });
+		await tx.newsLike.createMany({
+			data: players.map(({ id }) => ({ newsId, playerId: id, synced: true })),
+			skipDuplicates: true
+		});
+	});
 };

@@ -24,31 +24,41 @@ import { returnCode } from '@drpg/core/models/enums/returnCode';
 import { Lang, News, NewsType } from '@drpg/prisma';
 import { translateTarget } from '../utils/server/translate.js';
 import { queueActivityNews, queueActivityNewsWithdrawal } from '../utils/server/activityQueue.js';
-import { toActivityText } from './eternaltwinActivityCatalog.js';
+import { apiRoutes } from '../constants/index.js';
+import { removeIcons } from '../utils/string.js';
+import { toPlainNewsText, truncate } from '../utils/newsText.js';
+import { activityNewsKey, toActivityText } from './eternaltwinActivityCatalog.js';
 
-/** Limit of Eternaltwin, in characters */
+/** Limits of Eternaltwin, in characters */
 const ACTIVITY_NEWS_MAX_LENGTH = 200;
+const ACTIVITY_NEWS_BODY_MAX_LENGTH = 2000;
 
-const activityNewsKey = (newsId: number) => `news-${newsId}`;
-
-/** In the Nexus of Eternaltwin: its players see the title, with a link to the game. */
-function announceOnEternaltwin(
-	news: Pick<News, 'id' | 'frenchTitle' | 'englishTitle' | 'spanishTitle' | 'germanTitle'>
-): void {
+/** In the Nexus of Eternaltwin: its players read the news there, with a link to the game. */
+function announceOnEternaltwin(news: Omit<News, 'title' | 'type' | 'createdDate' | 'updatedDate'>): void {
+	const title = (value: string | null) => truncate(removeIcons(value ?? ''), ACTIVITY_NEWS_MAX_LENGTH);
+	const body = (value: string | null) => truncate(toPlainNewsText(value ?? ''), ACTIVITY_NEWS_BODY_MAX_LENGTH);
 	const text = toActivityText({
-		fr: news.frenchTitle ?? undefined,
-		en: news.englishTitle ?? undefined,
-		es: news.spanishTitle ?? undefined,
-		de: news.germanTitle ?? undefined
+		fr: title(news.frenchTitle),
+		en: title(news.englishTitle),
+		es: title(news.spanishTitle),
+		de: title(news.germanTitle)
 	});
 	if (text === undefined) return;
-	for (const [locale, title] of Object.entries(text)) {
-		const characters = [...title];
-		if (characters.length > ACTIVITY_NEWS_MAX_LENGTH) {
-			text[locale] = `${characters.slice(0, ACTIVITY_NEWS_MAX_LENGTH - 1).join('')}…`;
-		}
-	}
-	queueActivityNews({ key: activityNewsKey(news.id), text, url: GLOBAL.config.selfUrl.toString() });
+	const { selfUrl } = GLOBAL.config;
+	queueActivityNews({
+		key: activityNewsKey(news.id),
+		text,
+		body: toActivityText({
+			fr: body(news.frenchText),
+			en: body(news.englishText),
+			es: body(news.spanishText),
+			de: body(news.germanText)
+		}),
+		url: selfUrl.toString(),
+		image: news.image?.length
+			? new URL(`${apiRoutes.newsRoute}/${news.id}/illustration`, selfUrl).toString()
+			: undefined
+	});
 }
 
 /**

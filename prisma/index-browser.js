@@ -267,7 +267,13 @@ exports.Prisma.PollVoteScalarFieldEnum = {
 exports.Prisma.NewsLikeScalarFieldEnum = {
   newsId: 'newsId',
   playerId: 'playerId',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  synced: 'synced'
+};
+
+exports.Prisma.NewsUnlikeScalarFieldEnum = {
+  newsId: 'newsId',
+  playerId: 'playerId'
 };
 
 exports.Prisma.NPCScalarFieldEnum = {
@@ -1221,6 +1227,7 @@ exports.Prisma.ModelName = {
   PollOption: 'PollOption',
   PollVote: 'PollVote',
   NewsLike: 'NewsLike',
+  NewsUnlike: 'NewsUnlike',
   NPC: 'NPC',
   Player: 'Player',
   PlayerEternaltwinToken: 'PlayerEternaltwinToken',

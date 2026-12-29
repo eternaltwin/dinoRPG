@@ -203,6 +203,7 @@ model News {
   updatedDate  DateTime   @default(now()) @updatedAt @db.Timestamp(6)
   poll         Poll?
   likedBy      NewsLike[]
+  unlikedBy    NewsUnlike[]
 
   @@map("news")
 }
@@ -256,11 +257,23 @@ model NewsLike {
   newsId    Int
   playerId  String   @db.Uuid
   createdAt DateTime @default(now()) @db.Timestamp(6)
+  /// Eternaltwin has it too: it goes when it is taken back there
+  synced    Boolean  @default(false)
 
-  news News @relation(fields: [newsId], references: [id])
+  news News @relation(fields: [newsId], references: [id], onDelete: Cascade)
 
   @@id([newsId, playerId])
   @@index([newsId])
+}
+
+/// A like taken back in the game, until Eternaltwin knows it
+model NewsUnlike {
+  newsId   Int
+  playerId String @db.Uuid
+
+  news News @relation(fields: [newsId], references: [id], onDelete: Cascade)
+
+  @@id([newsId, playerId])
 }
 
 model NPC {
