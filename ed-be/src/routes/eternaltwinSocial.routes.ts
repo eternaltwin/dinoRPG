@@ -16,6 +16,7 @@ import { Request, Response, Router } from 'express';
 import { body, param, query, validationResult, type ValidationChain } from 'express-validator';
 import type { IoType } from 'kryo';
 import { JSON_WRITER } from 'kryo-json/json-writer';
+import { getEternaltwinProfile } from '../business/eternaltwinProfileService.js';
 import {
 	createMessage,
 	createThread,
@@ -84,6 +85,8 @@ route(
 	[query('q').isString().trim().isLength({ min: TOPBAR_USERS_MIN_LENGTH, max: 64 })],
 	encode($TopbarUsers, searchUsers)
 );
+
+route('get', '/users/:userId/profile', [param('userId').matches(UUID)], getEternaltwinProfile);
 
 route('get', '/friends', [], encode($FriendsForApp, getFriends));
 

@@ -87,6 +87,30 @@ test('on a phone, the search is in the menu', async ({ page, player: _player, cr
 	await expect(page).toHaveURL(new RegExp(`/player/${other.id}`));
 });
 
+test('a profile shows the avatar and the title of Eternaltwin, or neither without it', async ({ page, player }) => {
+	await page.goto(`/player/${player.id}`);
+	const card = page.locator('.profil').filter({ hasText: 'Profil DinoRPG' });
+	const identity = card.getByTestId('eternaltwin-identity');
+	// Eternaltwin is out of reach
+	await expect(card).toContainText(player.name);
+	await expect(identity).toHaveCount(0);
+
+	const avatar = `https://eternaltwin.org/avatars/${player.id}`;
+	await page.route(`${avatar}?size=200`, route =>
+		route.fulfill({
+			contentType: 'image/svg+xml',
+			body: '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200"/></svg>'
+		})
+	);
+	await answer(page, `/users/${player.id}/profile`, () => ({
+		json: { avatarUrl: avatar, title: { 'fr-FR': 'Grand éleveur', 'en-US': 'Great breeder' } }
+	}));
+	await page.reload();
+	await expect(identity.getByText('Grand éleveur')).toBeVisible();
+	await expect(identity.getByRole('img')).toHaveAttribute('src', `${avatar}?size=200`);
+	await expect(identity.getByRole('link')).toHaveAttribute('href', `https://eternaltwin.org/users/${player.id}`);
+});
+
 test('the friends are listed, and a member can be added', async ({ page, player: _player }) => {
 	const actions: unknown[] = [];
 	await answer(page, '/friends', () => ({ json: FRIENDS }));

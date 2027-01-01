@@ -1,3 +1,4 @@
+import type { EternaltwinProfile } from '@drpg/core/models/eternaltwin/EternaltwinProfile';
 import { $ForumGrammar, type ForumGrammar } from '@eternaltwin/core/forum/forum-grammar';
 import type { Listing } from '@eternaltwin/core/core/listing';
 import {
@@ -46,6 +47,11 @@ export const EternaltwinSocialService = {
 	async searchUsers(q: string): Promise<TopbarUser[]> {
 		const res = await http().get(`${BASE}/users`, { params: { q }, silent: true });
 		return decode($TopbarUsers, res.data);
+	},
+	/** The avatar and the title that a player chose on Eternaltwin. */
+	async getProfile(userId: string): Promise<EternaltwinProfile> {
+		const res = await http().get(`${BASE}/users/${userId}/profile`, { silent: true });
+		return res.data;
 	},
 	/** Those who play DinoRPG first. */
 	async getFriends(): Promise<AppFriend[]> {

@@ -7,6 +7,7 @@
 				{{ $t(`myAccount.profil`) }}
 				<img :src="getImgURL('design', 'info_button')" alt="info_button" />
 			</h3>
+			<EternaltwinIdentity :userId="accountData.id" />
 			<dl>
 				<dt>
 					{{ $t(`myAccount.title`) }}
@@ -119,6 +120,7 @@ import DZUser from '../common/DZUser.vue';
 import DZSelect from '../common/DZSelect.vue';
 import DZCheckbox from '../common/DZCheckbox.vue';
 import DZInput from '../common/DZInput.vue';
+import EternaltwinIdentity from '../social/EternaltwinIdentity.vue';
 
 export default defineComponent({
 	name: 'Profile',
@@ -148,6 +150,7 @@ export default defineComponent({
 		DZSelect,
 		DZUser,
 		DZButton,
+		EternaltwinIdentity,
 		Tippy
 	},
 	props: {
