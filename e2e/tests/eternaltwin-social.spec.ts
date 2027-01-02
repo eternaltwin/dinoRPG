@@ -109,6 +109,15 @@ test('a profile shows the avatar and the title of Eternaltwin, or neither withou
 	await expect(identity.getByText('Grand éleveur')).toBeVisible();
 	await expect(identity.getByRole('img')).toHaveAttribute('src', `${avatar}?size=200`);
 	await expect(identity.getByRole('link')).toHaveAttribute('href', `https://eternaltwin.org/users/${player.id}`);
+	await expect(identity.getByRole('img')).toHaveCSS('width', '100px');
+
+	// The menu of a player has them too, smaller
+	await card.locator('.user-component').click();
+	const menu = page.locator('.player-menu');
+	await expect(menu.getByText('Grand éleveur')).toBeVisible();
+	const small = menu.getByTestId('eternaltwin-identity').getByRole('img');
+	await expect(small).toHaveAttribute('src', `${avatar}?size=200`);
+	await expect(small).toHaveCSS('width', '50px');
 });
 
 test('the friends are listed, and a member can be added', async ({ page, player: _player }) => {

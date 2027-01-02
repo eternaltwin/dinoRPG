@@ -1,5 +1,5 @@
 <template>
-	<div v-if="avatar || title" class="identity" data-testid="eternaltwin-identity">
+	<div v-if="avatar || title" class="identity" :class="{ compact }" data-testid="eternaltwin-identity">
 		<a
 			v-if="avatar"
 			:href="`${ETERNALTWIN_URL}/users/${userId}`"
@@ -7,7 +7,7 @@
 			target="_blank"
 			rel="noopener noreferrer"
 		>
-			<img :src="avatar" :alt="$t('playerMenu.gridMenu.pEternal')" width="100" height="100" @error="avatar = null" />
+			<img :src="avatar" :alt="$t('playerMenu.gridMenu.pEternal')" @error="avatar = null" />
 		</a>
 		<div v-if="title" class="title">{{ title }}</div>
 	</div>
@@ -21,7 +21,11 @@ import { EternaltwinSocialService } from '../../services/EternaltwinSocialServic
 import { ETERNALTWIN_URL } from '../../utils/goTo';
 
 /** The avatar and the title that a player chose on Eternaltwin. Nothing when it does not answer. */
-const props = defineProps<{ userId: string }>();
+const props = defineProps<{
+	userId: string;
+	/** One small line, for a menu. */
+	compact?: boolean;
+}>();
 
 /** Locale ids of Eternaltwin */
 const LOCALES: Record<string, string> = { fr: 'fr-FR', en: 'en-US', es: 'es-SP', de: 'de-DE' };
@@ -49,7 +53,7 @@ watch(
 			const profile = await EternaltwinSocialService.getProfile(userId);
 			// Another profile was opened meanwhile
 			if (userId !== props.userId) return;
-			avatar.value = profile.avatarUrl && withSize(profile.avatarUrl);
+			avatar.value = withSize(profile.avatarUrl);
 			titles.value = profile.title;
 		} catch {
 			// The profile is complete without them
@@ -82,5 +86,20 @@ watch(
 	font-style: italic;
 	text-align: center;
 	overflow-wrap: anywhere;
+}
+.identity.compact {
+	flex-direction: row;
+	gap: 8px;
+	margin: 6px 0 0;
+	a {
+		flex-shrink: 0;
+	}
+	img {
+		width: 50px;
+		height: 50px;
+	}
+	.title {
+		text-align: start;
+	}
 }
 </style>

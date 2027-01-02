@@ -3,6 +3,7 @@
 		<RouterLink class="playerLink" :to="`/player/${loadedPlayer.id}`">
 			{{ $t('playerMenu.title', { player: loadedPlayer.name }) }}
 		</RouterLink>
+		<EternaltwinIdentity :userId="loadedPlayer.id" compact />
 		<div class="grid-menu">
 			<a class="link-block" :href="`https://eternaltwin.org/users/${loadedPlayer.id}`" target="_blank">
 				<img :src="getImgURL('icons', 'small_eternaltwin')" alt="eternaltwinProfile" /><br />
@@ -40,9 +41,11 @@ import EventBus from '../../events/index.js';
 import { Player } from '@drpg/prisma';
 import { playerStore, useEternaltwinStore } from '../../store';
 import { AdminRole } from '@drpg/prisma/enums';
+import EternaltwinIdentity from '../social/EternaltwinIdentity.vue';
 
 export default defineComponent({
 	name: 'PlayerMenu',
+	components: { EternaltwinIdentity },
 	data() {
 		return {
 			loadedPlayer: undefined as undefined | Pick<Player, 'id' | 'name' | 'customText'>,
